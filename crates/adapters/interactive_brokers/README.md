@@ -1,0 +1,97 @@
+# xi-interactive-brokers
+
+
+[XiTrading](https://nautilustrader.io) adapter for
+[Interactive Brokers](https://www.interactivebrokers.com).
+
+The `xi-interactive-brokers` crate wraps the [`ibapi`](https://crates.io/crates/ibapi)
+client and connects it to XiTrading's live data, execution, historical data, and instrument
+loading infrastructure. Optional PyO3 bindings expose the same implementation through
+`xi_trading`.
+
+The official Interactive Brokers TWS API reference can be found at
+<https://ibkrcampus.com/campus/ibkr-api-page/twsapi-doc/>.
+
+## XiTrading
+
+[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
+
+The system spans research, simulation, and live execution, providing research-to-live semantic parity.
+
+## What this crate provides
+
+- `data`: `InteractiveBrokersDataClient` for market data subscriptions and live streaming.
+- `execution`: `InteractiveBrokersExecutionClient` for order submission, account synchronization,
+  and execution updates.
+- `historical`: `HistoricalInteractiveBrokersClient` for historical data requests.
+- `providers`: `InteractiveBrokersInstrumentProvider` for contract lookup, instrument normalization,
+  and symbology conversion.
+- `gateway`: `DockerizedIBGateway` for managing a Dockerized IB Gateway when the `gateway` feature
+  is enabled.
+- `python`: PyO3 bindings exposed through `xi_trading.adapters.interactive_brokers` when the
+  `python` feature is enabled.
+
+## Configuration
+
+See the [integration guide](../../../docs/integrations/interactive_brokers.md) for client settings,
+credentials, and connection setup.
+
+### Default ports
+
+Use `127.0.0.1` unless you are connecting to a remote host.
+
+| Endpoint              | Trading mode | Default port |
+| --------------------- | ------------ | -----------: |
+| IB Gateway            | Paper        |       `4002` |
+| IB Gateway            | Live         |       `4001` |
+| TWS                   | Paper        |       `7497` |
+| TWS                   | Live         |       `7496` |
+| Dockerized IB Gateway | Paper        |       `4002` |
+| Dockerized IB Gateway | Live         |       `4001` |
+
+This crate defaults to `4002`, which matches paper-trading IB Gateway and the
+default Dockerized IB Gateway paper setup. If you are connecting to TWS or to a
+live Gateway session, set the port explicitly in your config.
+
+### Market data timestamps
+
+Configure TWS or IB Gateway to return market data timestamps in UTC before connecting
+XiTrading. The adapter does not convert these timestamps automatically at runtime.
+
+## Feature flags
+
+Feature flags control code inclusion for Rust builds and Python bindings:
+
+- `examples`: Enables the crate's example binaries.
+- `execution` (default): Enables order execution and networking support.
+- `extension-module`: Builds the crate as a Python extension module. This is
+  the feature used by the `xi_trading` package and includes `python` and
+  `gateway`.
+- `gateway`: Enables the Dockerized IB Gateway manager via
+  [`bollard`](https://crates.io/crates/bollard), including its PyO3 bindings when combined with
+  `python`.
+- `python`: Enables [PyO3](https://pyo3.rs) bindings for configs, enums, the historical client,
+  and the instrument provider.
+
+## Documentation
+
+- [Rust API reference](https://docs.rs/nautilus-interactive-brokers)
+- [Integration guide](../../../docs/integrations/interactive_brokers.md): Setup, configuration, symbology, and usage.
+- [Rust examples](examples/): Live data and execution testers.
+- [Python examples](../../../examples/live/interactive_brokers/): Python configuration examples.
+
+## License
+
+The source code for XiTrading is available on GitHub under the
+[GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+
+---
+
+Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+For more information, visit <https://nautilustrader.io>.
+
+Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).
+
+
+© 2015-2026 Nautech Systems Pty Ltd. All rights reserved.

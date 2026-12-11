@@ -1,0 +1,29 @@
+[package]
+name = "xi-trader"
+rust-version.workspace = true
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Container crate for core XiTrading APIs"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+path = "lib.rs"
+
+[features]
+default = []
+test-support = ["xi-model/test-support"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true }
+xi-core = { workspace = true }
+xi-model = { workspace = true }

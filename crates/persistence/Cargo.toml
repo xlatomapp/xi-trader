@@ -1,0 +1,103 @@
+[package]
+name = "xi-persistence"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Data persistence and storage for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_persistence"
+crate-type = ["rlib"]
+
+[features]
+default = []
+defi = ["xi-model/defi"]
+cloud = [
+  "object_store/aws",
+  "object_store/azure",
+  "object_store/gcp",
+  "object_store/http",
+]
+extension-module = [
+  "xi-core/extension-module",
+  "xi-model/extension-module",
+  "xi-serialization/extension-module",
+  "python",
+  "pyo3/extension-module",
+]
+python = [
+  "xi-common/python",
+  "xi-core/python",
+  "xi-model/python",
+  "xi-serialization/python",
+  "pyo3",
+  "pyo3-stub-gen",
+  "cloud",
+]
+high-precision = [
+  "xi-model/high-precision",
+  "xi-testkit/high-precision",
+  "xi-serialization/high-precision",
+]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["cloud", "defi", "high-precision"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true, features = ["live"] }
+xi-core = { workspace = true }
+xi-model = { workspace = true }
+xi-serialization = { workspace = true, features = [
+  "arrow",
+  "arrow-display",
+] }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+arrow = { workspace = true }
+async-trait = { workspace = true }
+blake3 = { workspace = true }
+bon = { workspace = true }
+datafusion = { workspace = true }
+futures = { workspace = true }
+indexmap = { workspace = true }
+jiff = { workspace = true }
+log = { workspace = true }
+object_store = { workspace = true }
+parquet = { workspace = true }
+serde = { workspace = true }
+
+# Replay identity hashes depend on JSON field insertion order
+serde_json = { workspace = true, features = ["preserve_order"] }
+strum = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+url = { workspace = true }
+
+pyo3 = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-model = { workspace = true, features = ["test-support"] }
+xi-testkit = { workspace = true, default-features = false, features = [
+  "datasets",
+] }
+
+rstest = { workspace = true }
+rust_decimal = { workspace = true }
+tempfile = { workspace = true }
+toml = { workspace = true }
+
+[[example]]
+name = "generate-arrow-fixtures"
+path = "examples/generate_arrow_fixtures.rs"
+doc = false

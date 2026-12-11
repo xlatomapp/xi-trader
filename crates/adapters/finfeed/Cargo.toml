@@ -1,0 +1,98 @@
+[package]
+name = "xi-finfeed"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "FinFeed market data integration adapter for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_finfeed"
+crate-type = ["rlib"]
+
+[features]
+default = ["high-precision"]
+extension-module = ["python", "pyo3/extension-module"]
+fuzz = ["xi-live/fuzz"]
+high-precision = ["xi-model/high-precision"]
+python = [
+  "dep:xi-system",
+  "dep:pyo3",
+  "dep:pyo3-async-runtimes",
+  "dep:pyo3-stub-gen",
+  "xi-model/python",
+  "xi-system/python",
+]
+simulation = [
+  "dep:madsim",
+  "xi-core/simulation",
+  "xi-common/simulation",
+  "xi-live/simulation",
+  "xi-network/simulation",
+]
+
+[package.metadata]
+cargo-fuzz = true
+
+[package.metadata.docs.rs]
+features = ["high-precision"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true, features = ["live"] }
+xi-core = { workspace = true }
+xi-live = { workspace = true }
+xi-model = { workspace = true }
+xi-network = { workspace = true }
+xi-system = { workspace = true, optional = true }
+
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+bon = { workspace = true }
+indexmap = { workspace = true }
+jiff = { workspace = true }
+log = { workspace = true }
+parking_lot = { workspace = true }
+rust_decimal = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+strum = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+url = { workspace = true }
+ustr = { workspace = true }
+
+
+pyo3 = { workspace = true, optional = true }
+pyo3-async-runtimes = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[target.'cfg(madsim)'.dependencies]
+madsim = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-live = { workspace = true, features = ["node", "test-support"] }
+xi-testkit = { workspace = true, features = ["testers"] }
+
+criterion = { workspace = true }
+rstest = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+
+[[bench]]
+name = "data"
+harness = false
+
+[[bin]]
+name = "fuzz-rest"
+path = "fuzz/fuzz_targets/fuzz_rest.rs"
+required-features = ["fuzz"]
+test = false
+doc = false
+bench = false

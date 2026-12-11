@@ -1,0 +1,142 @@
+[package]
+name = "xi-backtest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Core backtesting machinery for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_backtest"
+crate-type = ["rlib"]
+
+[features]
+default = []
+examples = ["xi-trading/examples"]
+high-precision = ["xi-model/high-precision"]
+mimalloc = []
+defi = [
+  "xi-common/defi",
+  "xi-data/defi",
+  "xi-model/defi",
+  "xi-persistence?/defi",
+]
+plugin = []
+streaming = ["xi-persistence", "xi-system/streaming"]
+extension-module = [
+  "xi-common/extension-module",
+  "xi-core/extension-module",
+  "xi-execution/extension-module",
+  "xi-model/extension-module",
+  "xi-trading/extension-module",
+  "python",
+  "pyo3/extension-module",
+  "streaming",
+]
+python = [
+  "xi-common/python",
+  "xi-core/python",
+  "xi-data/python",
+  "xi-execution/python",
+  "xi-model/python",
+  "xi-persistence?/python",
+  "xi-portfolio/python",
+  "xi-risk/python",
+  "xi-system/python",
+  "xi-trading/python",
+  "pyo3",
+  "pyo3-stub-gen",
+  "streaming",
+]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["defi", "examples", "high-precision", "plugin", "streaming"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-analysis = { workspace = true }
+xi-common = { workspace = true }
+xi-core = { workspace = true }
+xi-data = { workspace = true }
+xi-execution = { workspace = true }
+xi-model = { workspace = true }
+xi-persistence = { workspace = true, optional = true }
+xi-portfolio = { workspace = true }
+xi-risk = { workspace = true }
+xi-system = { workspace = true }
+xi-trading = { workspace = true }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+blake3 = { workspace = true }
+bon = { workspace = true }
+indexmap = { workspace = true }
+jiff = { workspace = true }
+log = { workspace = true }
+parking_lot = { workspace = true }
+ruint = { workspace = true }
+rust_decimal = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+ustr = { workspace = true }
+
+pyo3 = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-indicators = { workspace = true }
+xi-model = { workspace = true, features = ["test-support"] }
+xi-persistence = { workspace = true }
+xi-testkit = { workspace = true, default-features = false, features = [
+  "datasets",
+  "testers",
+] }
+xi-trading = { workspace = true, features = ["examples"] }
+
+criterion = { workspace = true }
+mimalloc = { workspace = true }
+rstest = { workspace = true }
+rust_decimal_macros = { workspace = true }
+tempfile = { workspace = true }
+
+# Run with `cargo bench -p xi-backtest --bench engine`
+[[bench]]
+name = "engine"
+path = "benches/engine.rs"
+harness = false
+
+# Run with `cargo bench -p xi-backtest --features streaming --bench node`
+[[bench]]
+name = "node"
+path = "benches/node.rs"
+harness = false
+required-features = ["streaming"]
+
+# Run with `cargo run -p xi-backtest --features examples --example engine-ema-cross`
+[[example]]
+name = "engine-ema-cross"
+path = "examples/engine_ema_cross.rs"
+required-features = ["examples"]
+doc = false
+
+# Run with `cargo run -p xi-backtest --features examples,streaming --example node-ema-cross`
+[[example]]
+name = "node-ema-cross"
+path = "examples/node_ema_cross.rs"
+required-features = ["examples", "streaming"]
+doc = false
+
+# Run with `XI_TARDIS_OPTION_CATALOG=/path/to/catalog cargo run -p xi-backtest --features examples,streaming --example tardis-option-chain`
+[[example]]
+name = "tardis-option-chain"
+path = "examples/tardis_option_chain.rs"
+required-features = ["examples", "streaming"]
+doc = false

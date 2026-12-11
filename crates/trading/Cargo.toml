@@ -1,0 +1,79 @@
+[package]
+name = "xi-trading"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Strategy machinery and controllers for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_trading"
+crate-type = ["rlib"]
+
+[features]
+default = []
+defi = ["xi-model/defi"]
+examples = ["xi-indicators"]
+high-precision = ["xi-model/high-precision"]
+extension-module = [
+  "xi-common/extension-module",
+  "xi-core/extension-module",
+  "xi-execution/extension-module",
+  "xi-model/extension-module",
+  "python",
+  "pyo3/extension-module",
+]
+python = [
+  "xi-common/python",
+  "xi-core/python",
+  "xi-execution/python",
+  "xi-model/python",
+  "xi-portfolio/python",
+  "pyo3",
+  "pyo3-stub-gen",
+]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["defi", "examples", "high-precision"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-analysis = { workspace = true }
+xi-common = { workspace = true }
+xi-core = { workspace = true }
+xi-execution = { workspace = true }
+xi-model = { workspace = true }
+xi-portfolio = { workspace = true }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+blake3 = { workspace = true }
+bon = { workspace = true }
+indexmap = { workspace = true }
+jiff = { workspace = true }
+log = { workspace = true }
+rust_decimal = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+strum = { workspace = true }
+ustr = { workspace = true }
+
+xi-indicators = { workspace = true, optional = true }
+pyo3 = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-model = { workspace = true, features = ["test-support"] }
+
+async-trait = { workspace = true }
+bytes = { workspace = true }
+rstest = { workspace = true }
+rust_decimal_macros = { workspace = true }
+tokio = { workspace = true }

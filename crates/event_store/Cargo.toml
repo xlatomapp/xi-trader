@@ -1,0 +1,73 @@
+[package]
+name = "xi-event-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Event store and authoritative log of state-affecting messages for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_event_store"
+crate-type = ["rlib"]
+
+[features]
+default = []
+defi = [
+  "xi-common/defi",
+  "xi-model/defi",
+  "xi-persistence?/defi",
+  "xi-system/defi",
+]
+live = ["xi-common/live"]
+persistence = ["dep:xi-persistence"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true, features = ["build-info-event-store"] }
+xi-core = { workspace = true }
+xi-execution = { workspace = true }
+xi-model = { workspace = true }
+xi-system = { workspace = true }
+
+xi-persistence = { workspace = true, optional = true }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+blake3 = { workspace = true }
+bytes = { workspace = true }
+indexmap = { workspace = true }
+log = { workspace = true }
+parking_lot = { workspace = true }
+redb = { workspace = true }
+rmp-serde = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+ustr = { workspace = true }
+
+[dev-dependencies]
+xi-model = { workspace = true, features = ["test-support"] }
+
+async-trait = { workspace = true }
+criterion = { workspace = true }
+proptest = { workspace = true }
+rstest = { workspace = true }
+tempfile = { workspace = true }
+
+[[bench]]
+name = "hash"
+path = "benches/hash.rs"
+harness = false
+
+[[bench]]
+name = "codec"
+path = "benches/codec.rs"
+harness = false

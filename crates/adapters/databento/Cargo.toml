@@ -1,0 +1,130 @@
+[package]
+name = "xi-databento"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Databento integration adapter for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_databento"
+crate-type = ["rlib"]
+
+[features]
+default = ["live", "high-precision"]
+arrow = ["dep:arrow", "xi-serialization"]
+extension-module = [
+  "xi-core/extension-module",
+  "xi-live?/extension-module",
+  "xi-model/extension-module",
+  "python",
+  "pyo3/extension-module",
+]
+live = [
+  "dep:xi-network",
+  "xi-live",
+  "xi-live/node",
+  "xi-system",
+]
+python = [
+  "arrow",
+  "live",
+  "xi-core/python",
+  "xi-live/python",
+  "xi-model/python",
+  "xi-serialization/python",
+  "xi-system/python",
+  "pyo3",
+  "pyo3-async-runtimes",
+  "pyo3-stub-gen",
+]
+high-precision = [
+  "xi-model/high-precision",
+  "xi-serialization?/high-precision",
+]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["arrow", "high-precision", "live"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true, features = ["live"] }
+xi-core = { workspace = true }
+xi-live = { workspace = true, optional = true }
+xi-model = { workspace = true }
+xi-network = { workspace = true, optional = true }
+xi-serialization = { workspace = true, features = [
+  "arrow",
+], optional = true }
+xi-system = { workspace = true, optional = true }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+databento = { workspace = true }
+fallible-streaming-iterator = { workspace = true }
+indexmap = { workspace = true }
+jiff = { workspace = true }
+log = { workspace = true }
+parking_lot = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+strum = { workspace = true }
+time = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+ustr = { workspace = true }
+zeroize = { workspace = true }
+
+arrow = { workspace = true, optional = true }
+pyo3 = { workspace = true, optional = true }
+pyo3-async-runtimes = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-execution = { workspace = true }
+xi-persistence = { workspace = true }
+xi-testkit = { workspace = true, default-features = false, features = [
+  "testers",
+] }
+
+criterion = { workspace = true }
+dotenvy = { workspace = true }
+proptest = { workspace = true }
+rstest = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+rcgen = { workspace = true }
+rustls = { workspace = true }
+tokio-rustls = { workspace = true }
+
+# Canonical data-path benches; see crates/adapters/databento/benches/BENCHMARKS.md for context
+[[bench]]
+name = "data"
+harness = false
+
+[[bench]]
+name = "micros"
+harness = false
+
+[[bench]]
+name = "clients"
+harness = false
+required-features = ["live"]
+
+# Run with `cargo run --example databento-data-tester --package xi-databento`.
+[[example]]
+name = "databento-data-tester"
+path = "examples/node_data_tester.rs"
+required-features = ["live"]
+doc = false

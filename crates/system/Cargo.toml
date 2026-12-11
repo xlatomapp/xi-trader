@@ -1,0 +1,85 @@
+[package]
+name = "xi-system"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "System orchestration for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_system"
+crate-type = ["rlib"]
+
+[features]
+default = []
+defi = [
+  "xi-common/defi",
+  "xi-data/defi",
+  "xi-model/defi",
+  "xi-persistence?/defi",
+]
+extension-module = ["python", "pyo3/extension-module", "streaming"]
+live = ["xi-common/live"]
+python = [
+  "xi-common/python",
+  "xi-core/python",
+  "xi-persistence/python",
+  "xi-trading/python",
+  "pyo3",
+  "pyo3-stub-gen",
+  "streaming",
+]
+streaming = ["xi-data/streaming", "xi-persistence"]
+tracing-bridge = ["xi-common/tracing-bridge"]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["defi", "live", "streaming", "tracing-bridge"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true }
+xi-core = { workspace = true }
+xi-data = { workspace = true }
+xi-execution = { workspace = true }
+xi-model = { workspace = true }
+xi-portfolio = { workspace = true }
+xi-risk = { workspace = true }
+xi-trading = { workspace = true }
+
+xi-persistence = { workspace = true, optional = true }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+bon = { workspace = true }
+futures = { workspace = true }
+indexmap = { workspace = true }
+log = { workspace = true }
+parking_lot = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sysinfo = { workspace = true }
+ustr = { workspace = true }
+
+pyo3 = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-model = { workspace = true, features = ["test-support"] }
+xi-serialization = { workspace = true }
+xi-testkit = { workspace = true, default-features = false, features = [
+  "testers",
+] }
+
+async-trait = { workspace = true }
+bytes = { workspace = true }
+proptest = { workspace = true }
+rstest = { workspace = true }
+tempfile = { workspace = true }
+toml = { workspace = true }

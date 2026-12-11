@@ -1,0 +1,85 @@
+[package]
+name = "xi-sandbox"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Sandbox execution adapter for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_sandbox"
+crate-type = ["rlib"]
+
+[features]
+default = ["high-precision"]
+extension-module = [
+  "xi-common/extension-module",
+  "xi-core/extension-module",
+  "xi-execution/extension-module",
+  "xi-model/extension-module",
+  "python",
+  "pyo3/extension-module",
+]
+python = [
+  "xi-common/python",
+  "xi-core/python",
+  "xi-execution/python",
+  "xi-model/python",
+  "xi-system/python",
+  "pyo3",
+  "pyo3-stub-gen",
+]
+high-precision = ["xi-model/high-precision"]
+example-databento = ["xi-databento/live", "xi-live/node"]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["example-databento", "high-precision"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true, features = ["live"] }
+xi-core = { workspace = true }
+xi-execution = { workspace = true }
+xi-model = { workspace = true }
+xi-system = { workspace = true, optional = true }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+bon = { workspace = true }
+log = { workspace = true }
+rust_decimal = { workspace = true }
+serde = { workspace = true }
+ustr = { workspace = true }
+
+pyo3 = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-data = { workspace = true }
+xi-databento = { workspace = true }
+xi-live = { workspace = true }
+xi-portfolio = { workspace = true }
+xi-testkit = { workspace = true, default-features = false, features = [
+  "testers",
+] }
+xi-trading = { workspace = true }
+
+dotenvy = { workspace = true }
+rstest = { workspace = true }
+rust_decimal_macros = { workspace = true }
+tokio = { workspace = true }
+toml = { workspace = true }
+
+[[example]]
+name = "databento-cme-sandbox"
+path = "examples/databento_cme.rs"
+required-features = ["example-databento"]
+doc = false

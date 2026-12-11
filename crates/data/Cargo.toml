@@ -1,0 +1,91 @@
+[package]
+name = "xi-data"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Core data handling machinery for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_data"
+crate-type = ["rlib"]
+
+[features]
+default = []
+streaming = ["xi-persistence"]
+high-precision = [
+  "xi-model/high-precision",
+  "xi-serialization/high-precision",
+]
+extension-module = [
+  "xi-core/extension-module",
+  "xi-model/extension-module",
+  "pyo3/extension-module",
+]
+python = [
+  "xi-core/python",
+  "xi-model/python",
+  "xi-persistence?/python",
+  "pyo3",
+  "pyo3-stub-gen",
+]
+defi = [
+  "xi-common/defi",
+  "xi-model/defi",
+  "xi-persistence?/defi",
+  "alloy-primitives",
+]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["defi", "high-precision", "streaming"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true }
+xi-core = { workspace = true }
+xi-model = { workspace = true }
+xi-persistence = { workspace = true, optional = true }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+bon = { workspace = true }
+futures = { workspace = true }
+indexmap = { workspace = true }
+jiff = { workspace = true }
+log = { workspace = true }
+rust_decimal = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+ustr = { workspace = true }
+
+alloy-primitives = { workspace = true, optional = true }
+pyo3 = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-model = { workspace = true, features = ["test-support"] }
+xi-serialization = { workspace = true, features = ["arrow"] }
+
+criterion = { workspace = true }
+parking_lot = { workspace = true }
+proptest = { workspace = true }
+rstest = { workspace = true }
+tokio = { workspace = true, features = ["test-util", "macros", "rt"] }
+
+# Run with `cargo bench -p xi-data --bench engine`
+[[bench]]
+name = "engine"
+harness = false
+
+# Run with `cargo bench -p xi-data --bench aggregation`
+[[bench]]
+name = "aggregation"
+harness = false

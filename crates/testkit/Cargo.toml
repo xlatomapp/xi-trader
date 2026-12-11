@@ -1,0 +1,135 @@
+[package]
+name = "xi-testkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Testing utilities for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_testkit"
+crate-type = ["rlib"]
+
+[features]
+default = ["datasets", "testers"]
+datasets = [
+  "dep:ahash",
+  "dep:anyhow",
+  "dep:aws-lc-rs",
+  "dep:itchy",
+  "dep:xi-model",
+  "dep:xi-network",
+  "dep:xi-serialization",
+  "dep:parquet",
+  "dep:rand",
+  "dep:serde_json",
+]
+testers = [
+  "dep:ahash",
+  "dep:anyhow",
+  "dep:async-trait",
+  "dep:bon",
+  "dep:bytes",
+  "dep:jiff",
+  "dep:indexmap",
+  "dep:log",
+  "dep:xi-model",
+  "dep:xi-trading",
+  "dep:rust_decimal",
+  "dep:serde",
+  "dep:ustr",
+]
+extension-module = [
+  "xi-common/extension-module",
+  "xi-core/extension-module",
+  "xi-model/extension-module",
+  "xi-trading/extension-module",
+  "python",
+  "pyo3/extension-module",
+]
+python = [
+  "datasets",
+  "xi-common/python",
+  "xi-core/python",
+  "xi-model/python",
+  "xi-trading/python",
+  "pyo3",
+  "pyo3-stub-gen",
+  "testers",
+]
+high-precision = [
+  "xi-model?/high-precision",
+  "xi-serialization?/high-precision",
+]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["high-precision"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true }
+xi-core = { workspace = true }
+xi-model = { workspace = true, features = [
+  "test-support",
+], optional = true }
+xi-network = { workspace = true, optional = true }
+xi-serialization = { workspace = true, features = [
+  "arrow",
+], optional = true }
+xi-trading = { workspace = true, optional = true }
+
+parking_lot = { workspace = true }
+tokio = { workspace = true }
+
+ahash = { workspace = true, optional = true }
+anyhow = { workspace = true, optional = true }
+async-trait = { workspace = true, optional = true }
+aws-lc-rs = { workspace = true, optional = true }
+bon = { workspace = true, optional = true }
+bytes = { workspace = true, optional = true }
+indexmap = { workspace = true, optional = true }
+itchy = { workspace = true, optional = true }
+jiff = { workspace = true, optional = true }
+log = { workspace = true, optional = true }
+parquet = { workspace = true, features = ["zstd"], optional = true }
+rand = { workspace = true, optional = true }
+rust_decimal = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+ustr = { workspace = true, optional = true }
+
+pyo3 = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-model = { workspace = true, features = ["test-support"] }
+xi-portfolio = { workspace = true }
+
+arrow = { workspace = true }
+axum = { workspace = true }
+indexmap = { workspace = true }
+rstest = { workspace = true }
+rust_decimal = { workspace = true }
+rust_decimal_macros = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+
+[[bin]]
+name = "prepare-test-data"
+path = "bin/prepare_test_data.rs"
+required-features = ["datasets"]
+test = false
+doc = false
+
+[[test]]
+name = "integration"
+path = "tests/integration/main.rs"
+required-features = ["datasets"]

@@ -1,0 +1,201 @@
+[package]
+name = "xi-okx"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "OKX exchange integration adapter for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_okx"
+crate-type = ["rlib"]
+
+[features]
+default = ["high-precision"]
+extension-module = [
+  "xi-common/extension-module",
+  "xi-core/extension-module",
+  "xi-live/extension-module",
+  "xi-model/extension-module",
+  "xi-network/extension-module",
+  "pyo3/extension-module",
+  "python",
+]
+python = [
+  "dep:xi-system",
+  "xi-common/python",
+  "xi-core/python",
+  "xi-live/python",
+  "xi-model/python",
+  "xi-network/python",
+  "xi-system/python",
+  "pyo3",
+  "pyo3-async-runtimes",
+  "pyo3-stub-gen",
+]
+high-precision = ["xi-model/high-precision"]
+simulation = [
+  "dep:madsim",
+  "xi-common/simulation",
+  "xi-core/simulation",
+  "xi-live/simulation",
+  "xi-network/simulation",
+]
+examples = [
+  "xi-live/node",
+  "xi-network/transport-sockudo",
+  "xi-trading/examples",
+]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["examples", "high-precision"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true, features = ["live"] }
+xi-core = { workspace = true }
+xi-live = { workspace = true }
+xi-model = { workspace = true }
+xi-network = { workspace = true, features = ["transport-sockudo"] }
+xi-system = { workspace = true, optional = true }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+arc-swap = { workspace = true }
+async-stream = { workspace = true }
+async-trait = { workspace = true }
+aws-lc-rs = { workspace = true }
+base64 = { workspace = true }
+bon = { workspace = true }
+dashmap = { workspace = true }
+derive_builder = { workspace = true }
+dotenvy = { workspace = true }
+futures-util = { workspace = true }
+indexmap = { workspace = true }
+jiff = { workspace = true }
+log = { workspace = true }
+parking_lot = { workspace = true }
+rust_decimal = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_urlencoded = { workspace = true }
+strum = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-tungstenite = { workspace = true }
+tokio-util = { workspace = true }
+ustr = { workspace = true }
+zeroize = { workspace = true }
+
+pyo3 = { workspace = true, optional = true }
+pyo3-async-runtimes = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[target.'cfg(madsim)'.dependencies]
+madsim = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-live = { workspace = true, features = ["node", "test-support"] }
+xi-testkit = { workspace = true, default-features = false, features = [
+  "testers",
+] }
+xi-trading = { workspace = true }
+
+axum = { workspace = true }
+criterion = { workspace = true }
+rstest = { workspace = true }
+rust_decimal_macros = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+toml = { workspace = true }
+
+# Canonical benches; see crates/adapters/okx/benches/BENCHMARKS.md for context
+[[bench]]
+name = "data"
+harness = false
+
+[[bench]]
+name = "exec"
+harness = false
+
+[[bench]]
+name = "micros"
+harness = false
+
+[[bench]]
+name = "signing"
+harness = false
+
+[[bin]]
+name = "okx-http-public"
+path = "bin/http_public.rs"
+doc = false
+test = false
+
+[[bin]]
+name = "okx-http-private"
+path = "bin/http_private.rs"
+doc = false
+test = false
+
+[[bin]]
+name = "okx-ws-data"
+path = "bin/ws_data.rs"
+doc = false
+test = false
+
+[[bin]]
+name = "okx-ws-exec"
+path = "bin/ws_exec.rs"
+doc = false
+test = false
+
+# Run with `cargo run -p xi-okx --bin okx-flatten`.
+[[bin]]
+name = "okx-flatten"
+path = "bin/flatten.rs"
+doc = false
+test = false
+
+# Run with `cargo run --example okx-data-tester --package xi-okx --features examples`.
+[[example]]
+name = "okx-data-tester"
+path = "examples/node_data_tester.rs"
+required-features = ["examples"]
+doc = false
+
+# Run with `cargo run --example okx-greeks-tester --package xi-okx --features examples`.
+[[example]]
+name = "okx-greeks-tester"
+path = "examples/node_greeks.rs"
+required-features = ["examples"]
+doc = false
+
+# Run with `cargo run --example okx-exec-tester --package xi-okx --features examples`.
+[[example]]
+name = "okx-exec-tester"
+path = "examples/node_exec_tester.rs"
+required-features = ["examples"]
+doc = false
+
+# Run with `cargo run --example okx-delta-neutral --package xi-okx --features examples`.
+[[example]]
+name = "okx-delta-neutral"
+path = "examples/node_delta_neutral.rs"
+required-features = ["examples"]
+doc = false
+
+# Public market-data validation; explicitly connects to OKX mainnet.
+# Run with `cargo test --package xi-okx --features examples --test okx-book-stress -- --timeout 10 --rounds 18`
+[[test]]
+name = "okx-book-stress"
+path = "tests/stress/book_stress.rs"
+harness = false
+test = false
+required-features = ["examples"]

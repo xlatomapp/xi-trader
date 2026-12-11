@@ -1,0 +1,223 @@
+[package]
+name = "xi-pyo3"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Python bindings for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+publish = false # Never publish to crates.io
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_pyo3"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["adapters"]
+adapters = [
+  "dep:xi-aperiodic",
+  "dep:xi-architect-ax",
+  "dep:xi-betfair",
+  "dep:xi-binance",
+  "dep:xi-bybit",
+  "dep:xi-coinapi",
+  "dep:xi-coinbase",
+  "dep:xi-databento",
+  "dep:xi-deribit",
+  "dep:xi-derive",
+  "dep:xi-dydx",
+  "dep:xi-finfeed",
+  "dep:xi-hyperliquid",
+  "dep:xi-interactive-brokers",
+  "dep:xi-kalshi",
+  "dep:xi-kraken",
+  "dep:xi-lighter",
+  "dep:xi-okx",
+  "dep:xi-polymarket",
+  "dep:xi-sandbox",
+  "dep:xi-tardis",
+]
+arrow = [
+  "xi-betfair?/arrow",
+  "xi-binance?/arrow",
+  "xi-bybit?/arrow",
+  "xi-deribit?/arrow",
+  "xi-hyperliquid?/arrow",
+  "xi-serialization/arrow",
+]
+defi = [
+  "dep:xi-blockchain",
+  "xi-backtest/defi",
+  "xi-blockchain/python",
+  "xi-infrastructure/defi",
+  "xi-persistence/defi",
+]
+extension-module = [
+  "xi-analysis/extension-module",
+  "xi-aperiodic?/extension-module",
+  "xi-architect-ax?/extension-module",
+  "xi-backtest/extension-module",
+  "xi-betfair?/extension-module",
+  "xi-binance?/extension-module",
+  "xi-coinapi?/extension-module",
+  "xi-coinbase?/extension-module",
+  "xi-blockchain?/extension-module",
+  "xi-bybit?/extension-module",
+  "xi-common/extension-module",
+  "xi-core/extension-module",
+  "xi-data/extension-module",
+  "xi-databento?/extension-module",
+  "xi-deribit?/extension-module",
+  "xi-derive?/extension-module",
+  "xi-dydx?/extension-module",
+  "xi-execution/extension-module",
+  "xi-finfeed?/extension-module",
+  "xi-hyperliquid?/extension-module",
+  "xi-indicators/extension-module",
+  "xi-infrastructure/extension-module",
+  "xi-interactive-brokers?/extension-module",
+  "xi-kalshi?/extension-module",
+  "xi-kraken?/extension-module",
+  "xi-lighter?/extension-module",
+  "xi-live/extension-module",
+  "xi-model/extension-module",
+  "xi-okx?/extension-module",
+  "xi-portfolio/extension-module",
+  "xi-polymarket?/extension-module",
+  "xi-sandbox?/extension-module",
+  "xi-persistence/extension-module",
+  "xi-risk/extension-module",
+  "xi-serialization/extension-module",
+  "xi-tardis?/extension-module",
+  "xi-testkit/extension-module",
+  "xi-trading/extension-module",
+  "pyo3/extension-module",
+]
+high-precision = [
+  "xi-model/high-precision",
+  "xi-serialization/high-precision",
+  "xi-testkit/high-precision",
+  "xi-aperiodic?/high-precision",
+  "xi-betfair?/high-precision",
+  "xi-binance?/high-precision",
+  "xi-coinbase?/high-precision",
+  "xi-bybit?/high-precision",
+  "xi-databento?/high-precision",
+  "xi-deribit?/high-precision",
+  "xi-derive?/high-precision",
+  "xi-dydx?/high-precision",
+  "xi-finfeed?/high-precision",
+  "xi-hyperliquid?/high-precision",
+  "xi-kalshi?/high-precision",
+  "xi-kraken?/high-precision",
+  "xi-lighter?/high-precision",
+  "xi-okx?/high-precision",
+  "xi-polymarket?/high-precision",
+  "xi-sandbox?/high-precision",
+  "xi-tardis?/high-precision",
+]
+hypersync = ["defi", "xi-blockchain/hypersync"]
+interactive-brokers-gateway = ["xi-interactive-brokers?/gateway"]
+mimalloc = ["dep:mimalloc"]
+postgres = ["xi-infrastructure/postgres"]
+redis = ["xi-infrastructure/redis"]
+tracing-bridge = ["xi-common/tracing-bridge"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-analysis = { workspace = true, features = ["python"] }
+xi-backtest = { workspace = true, features = ["python", "examples"] }
+xi-common = { workspace = true, features = ["python"] }
+xi-core = { workspace = true, features = ["python"] }
+xi-data = { workspace = true, features = ["python"] }
+xi-execution = { workspace = true, features = ["python"] }
+xi-indicators = { workspace = true, features = ["python"] }
+xi-infrastructure = { workspace = true, features = ["python"] }
+xi-live = { workspace = true, features = [
+  "python",
+  "examples",
+  "plugin",
+] }
+xi-model = { workspace = true, features = ["python"] }
+xi-network = { workspace = true, features = [
+  "python",
+  "transport-sockudo",
+] }
+xi-persistence = { workspace = true, features = ["python"] }
+xi-portfolio = { workspace = true, features = ["python"] }
+xi-risk = { workspace = true, features = ["python"] }
+xi-serialization = { workspace = true, features = ["python"] }
+xi-system = { workspace = true, features = ["python"] }
+xi-testkit = { workspace = true, default-features = false, features = [
+  "python",
+] }
+xi-trading = { workspace = true, features = ["python"] }
+
+# Adapters
+xi-aperiodic = { workspace = true, optional = true, features = [
+  "python",
+] }
+xi-architect-ax = { workspace = true, optional = true, features = [
+  "python",
+] }
+xi-betfair = { workspace = true, optional = true, features = ["python"] }
+xi-binance = { workspace = true, optional = true, features = ["python"] }
+xi-blockchain = { workspace = true, features = [
+  "python",
+], optional = true }
+xi-bybit = { workspace = true, optional = true, features = ["python"] }
+xi-coinapi = { workspace = true, optional = true, features = ["python"] }
+xi-coinbase = { workspace = true, optional = true, features = ["python"] }
+xi-databento = { workspace = true, optional = true, features = [
+  "python",
+  "live",
+] }
+xi-deribit = { workspace = true, optional = true, features = ["python"] }
+xi-derive = { workspace = true, optional = true, features = ["python"] }
+xi-dydx = { workspace = true, optional = true, features = ["python"] }
+xi-finfeed = { workspace = true, optional = true, features = ["python"] }
+xi-hyperliquid = { workspace = true, optional = true, features = [
+  "python",
+] }
+xi-interactive-brokers = { workspace = true, optional = true, features = [
+  "python",
+] }
+xi-kalshi = { workspace = true, optional = true, features = ["python"] }
+xi-kraken = { workspace = true, optional = true, features = ["python"] }
+xi-lighter = { workspace = true, optional = true, features = ["python"] }
+xi-okx = { workspace = true, optional = true, features = ["python"] }
+xi-polymarket = { workspace = true, optional = true, features = [
+  "python",
+] }
+xi-sandbox = { workspace = true, optional = true, features = ["python"] }
+xi-tardis = { workspace = true, optional = true, features = [
+  "python",
+  "replay",
+] }
+
+pyo3 = { workspace = true }
+
+# local_dynamic_tls avoids exhausting static TLS space when the extension is dlopen'd
+[target.'cfg(target_os = "macos")'.dependencies]
+# v2 avoids conflicting with PyArrow's independent mimalloc instance on macOS;
+# remove it once libmimalloc-sys bundles native mimalloc v3.4.4 or later
+mimalloc = { workspace = true, features = [
+  "local_dynamic_tls",
+  "v2",
+], optional = true }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+mimalloc = { workspace = true, features = [
+  "local_dynamic_tls",
+], optional = true }
+
+[dev-dependencies]
+rstest = { workspace = true }

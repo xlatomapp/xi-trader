@@ -1,0 +1,122 @@
+[package]
+name = "xi-interactive-brokers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Interactive Brokers integration adapter for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_interactive_brokers"
+crate-type = ["rlib"]
+
+[features]
+default = ["execution"]
+execution = ["dep:xi-execution", "dep:xi-network"]
+examples = ["xi-live/node", "xi-trading/examples"]
+extension-module = [
+  "gateway",
+  "xi-common/extension-module",
+  "xi-core/extension-module",
+  "xi-execution/extension-module",
+  "xi-live/extension-module",
+  "xi-model/extension-module",
+  "xi-network/extension-module",
+  "pyo3/extension-module",
+  "python",
+]
+python = [
+  "execution",
+  "dep:xi-system",
+  "xi-common/python",
+  "xi-core/python",
+  "xi-execution/python",
+  "xi-live/python",
+  "xi-model/python",
+  "xi-network/python",
+  "xi-system/python",
+  "pyo3",
+  "pyo3-async-runtimes",
+  "pyo3-stub-gen",
+]
+gateway = ["bollard"]
+
+[package.metadata.cargo-machete]
+ignored = [
+  "xi-network", # Activated by the `execution` feature for downstream feature chaining
+]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+features = ["examples", "execution", "gateway"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true }
+xi-core = { workspace = true }
+xi-live = { workspace = true }
+xi-model = { workspace = true }
+
+xi-execution = { workspace = true, optional = true }
+xi-network = { workspace = true, optional = true }
+xi-system = { workspace = true, optional = true }
+
+ahash = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+bon = { workspace = true }
+dashmap = { workspace = true }
+futures-util = { workspace = true }
+ibapi = { workspace = true }
+indexmap = { workspace = true }
+jiff = { workspace = true }
+log = { workspace = true }
+parking_lot = { workspace = true }
+rust_decimal = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+time = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+ustr = { workspace = true }
+
+bollard = { workspace = true, optional = true }
+pyo3 = { workspace = true, optional = true }
+pyo3-async-runtimes = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-execution = { workspace = true }
+xi-testkit = { workspace = true, default-features = false, features = [
+  "testers",
+] }
+xi-trading = { workspace = true }
+rstest = { workspace = true }
+rust_decimal_macros = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+
+# Run live smoke with `cargo run --example ib-data-tester --package xi-interactive-brokers --features examples`.
+# Run embedded config unit tests with `cargo test --example ib-data-tester --package xi-interactive-brokers --features examples`.
+[[example]]
+name = "ib-data-tester"
+path = "examples/node_data_tester.rs"
+required-features = ["examples"]
+doc = false
+
+# Build offline with `cargo run --example ib-exec-tester --package xi-interactive-brokers --features examples`.
+# Set `XI_IB_RUN=1` to connect and `XI_IB_LIVE_ORDERS=1` to submit orders.
+# Run embedded config unit tests with `cargo test --example ib-exec-tester --package xi-interactive-brokers --features examples`.
+[[example]]
+name = "ib-exec-tester"
+path = "examples/node_exec_tester.rs"
+required-features = ["examples"]
+doc = false

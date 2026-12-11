@@ -1,0 +1,44 @@
+[package]
+name = "xi-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Command-line interface for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+high-precision = ["xi-persistence/high-precision"]
+
+[package.metadata.docs.rs]
+features = ["high-precision"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true }
+xi-infrastructure = { workspace = true, features = ["postgres"] }
+xi-model = { workspace = true }
+xi-persistence = { workspace = true, features = ["cloud"] }
+
+anyhow = { workspace = true }
+clap = { workspace = true }
+dotenvy = { workspace = true }
+log = { workspace = true }
+mimalloc = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }
+tempfile = { workspace = true }
+
+[[bin]]
+name = "xi"
+path = "src/bin/cli.rs"
+doc = false
+test = false

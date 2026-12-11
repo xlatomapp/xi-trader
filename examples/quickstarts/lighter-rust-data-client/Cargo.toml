@@ -1,0 +1,44 @@
+[package]
+name = "lighter-rust-data-client"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+
+[workspace]
+
+[dependencies]
+dotenvy = "0.15"
+log = "0.4"
+tokio = { version = "1", default-features = false, features = [
+  "macros",
+  "rt-multi-thread",
+] }
+
+[dependencies.xi-common]
+git = "https://github.com/nautechsystems/nautilus_trader.git"
+branch = "develop"
+features = ["live"]
+
+[dependencies.xi-lighter]
+git = "https://github.com/nautechsystems/nautilus_trader.git"
+branch = "develop"
+default-features = false
+features = ["high-precision"]
+
+[dependencies.xi-live]
+git = "https://github.com/nautechsystems/nautilus_trader.git"
+branch = "develop"
+default-features = false
+features = ["node"]
+
+[dependencies.xi-model]
+git = "https://github.com/nautechsystems/nautilus_trader.git"
+branch = "develop"
+features = ["high-precision"]
+
+[dependencies.xi-testkit]
+git = "https://github.com/nautechsystems/nautilus_trader.git"
+branch = "develop"
+default-features = false
+features = ["testers", "high-precision"]

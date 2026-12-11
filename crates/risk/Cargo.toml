@@ -1,0 +1,59 @@
+[package]
+name = "xi-risk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Core risk management machinery for the Nautilus trading engine"
+categories.workspace = true
+keywords.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "xi_risk"
+crate-type = ["rlib"]
+
+[features]
+default = []
+extension-module = [
+  "xi-core/extension-module",
+  "xi-model/extension-module",
+  "pyo3/extension-module",
+]
+python = [
+  "xi-core/python",
+  "xi-model/python",
+  "pyo3",
+  "pyo3-stub-gen",
+]
+
+[package.metadata.docs.rs]
+# Python docs depend on the local pyo3-stub-gen patch for now, which published crates do not carry
+rustdoc-args = ["--cfg", "docsrs"]
+
+[dependencies]
+xi-common = { workspace = true }
+xi-core = { workspace = true }
+xi-execution = { workspace = true }
+xi-model = { workspace = true }
+xi-portfolio = { workspace = true }
+
+ahash = { workspace = true }
+bon = { workspace = true }
+indexmap = { workspace = true }
+log = { workspace = true }
+rust_decimal = { workspace = true }
+rust_decimal_macros = { workspace = true }
+serde = { workspace = true }
+ustr = { workspace = true }
+
+pyo3 = { workspace = true, optional = true }
+pyo3-stub-gen = { workspace = true, optional = true }
+
+[dev-dependencies]
+xi-model = { workspace = true, features = ["test-support"] }
+
+rstest = { workspace = true }
