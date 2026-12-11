@@ -101,7 +101,7 @@ fn parquet_migration_preserves_high_precision_quote() {
 }
 
 fn migration_command(directory: &Path, source: &Path, target: &Path) -> Command {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_nautilus"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_xi"));
     command
         .args(["catalog", "migrate-parquet"])
         .arg(source)
