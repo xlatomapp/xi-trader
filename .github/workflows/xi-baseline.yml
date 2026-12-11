@@ -35,19 +35,60 @@ jobs:
           rustc --version
           cargo --version
           uv --version
-      - uses: actions/cache@v4
+      - name: Restore dependency downloads
+        id: deps
+        uses: actions/cache/restore@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
             ~/.cache/uv
-          key: ${{ runner.os }}-xi-deps-${{ hashFiles('Cargo.lock', 'python/uv.lock') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-xi-deps-v2-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'python/uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-xi-deps-v2-
+      - name: Restore compiled Rust dependencies
+        id: rust-build
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            target/debug/deps
+            target/debug/build
+            target/debug/.fingerprint
+            target/debug/examples
+          key: ${{ runner.os }}-${{ runner.arch }}-xi-build-v1-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', '**/Cargo.toml', '.cargo/config*', 'python/pyproject.toml', 'scripts/cargo-features.bash', '.github/workflows/xi-baseline.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-xi-build-v1-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', '**/Cargo.toml', '.cargo/config*', 'python/pyproject.toml', 'scripts/cargo-features.bash', '.github/workflows/xi-baseline.yml') }}-
+      - name: Fetch locked dependencies
+        run: |
+          cargo fetch --locked
+          cd python
+          uv sync --frozen --group dev --group test --extra visualization --no-install-project
+      - name: Save dependency downloads
+        if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/uv
+          key: ${{ steps.deps.outputs.cache-primary-key }}
       - name: Validate native and Python baseline
         shell: bash
         run: |
           mkdir -p ci-evidence
           set -o pipefail
           bash scripts/validate-xi-baseline.bash 2>&1 | tee ci-evidence/baseline.log
+      - name: Save reusable Rust build artifacts
+        if: always() && !cancelled() && steps.rust-build.outcome == 'success'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: |
+            target/debug/deps
+            target/debug/build
+            target/debug/.fingerprint
+            target/debug/examples
+          key: ${{ steps.rust-build.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
