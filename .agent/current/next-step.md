@@ -37,10 +37,10 @@ EC-004, EC-005 and EC-007 are the remaining M0 exit criteria; no higher-priority
 
 1. Verify GetDone composition and prerequisite versions.
 2. Resolve locked dependencies without changing versions or disabling tests.
-3. Run baseline gate; fix only migration-related failures.
+3. Accumulate implementation commits without full CI on branch pushes. Keep PR draft during development; mark ready only for merge validation. Inspect the exact PR head SHA and failed job logs; fix migration-related failures before squash merge. A skipped draft job is not acceptance evidence.
 4. Run deterministic backtest and compare results to inherited expectations.
 5. Complete retained-tooling and documentation audit (EC-007); do not delete functional tests or protocol compatibility.
-6. Record evidence, update criteria and squash-merge the validated PR into main.
+6. Record evidence, update criteria and squash-merge the validated PR into main only after the latest ready PR run succeeds. No automatic post-merge build; manual dispatch remains available.
 
 ## Expected outputs
 
