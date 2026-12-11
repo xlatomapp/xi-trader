@@ -1,9 +1,8 @@
 name: Xi Trader baseline
 on:
-  push:
-    branches: [m0/ci-baseline, main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   baseline:
+    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
