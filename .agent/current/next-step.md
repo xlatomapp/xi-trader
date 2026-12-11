@@ -6,7 +6,7 @@ project_owned: true
 record_contract: next-step
 record_schema_version: 1
 id: NEXT-0001
-status: blocked
+status: active
 milestone_id: MILESTONE-0001
 advances_exit_criteria: [EC-004, EC-005, EC-007]
 ---
@@ -15,7 +15,7 @@ advances_exit_criteria: [EC-004, EC-005, EC-007]
 
 ## Objective
 
-Run the complete native and Python build/test gates against the migrated baseline.
+Run the complete native and Python build/test gates against the migrated baseline on GitHub Actions; complete the Xi Trader rename without breaking persisted identity or venue contracts.
 
 ## Why this is next
 
@@ -40,7 +40,7 @@ EC-004, EC-005 and EC-007 are the remaining M0 exit criteria; no higher-priority
 3. Run baseline gate; fix only migration-related failures.
 4. Run deterministic backtest and compare results to inherited expectations.
 5. Complete retained-tooling and documentation audit (EC-007); do not delete functional tests or protocol compatibility.
-6. Record evidence, update criteria and package verified ZIP.
+6. Record evidence, update criteria and squash-merge the validated PR into main.
 
 ## Expected outputs
 
@@ -62,7 +62,7 @@ bash scripts/validate-xi-baseline.bash
 
 ## Stop conditions
 
-- Missing dependency cache/network; incompatible required toolchain; real-capital credentials; failed accounting test.
+- Failed CI gates, unavailable dependencies, incompatible toolchain, live credentials or failed accounting test. Do not merge until resolved.
 
 ## Out of scope
 
