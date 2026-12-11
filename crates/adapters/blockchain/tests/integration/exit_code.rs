@@ -82,7 +82,7 @@ fn blockchain_command(directory: &TempDir) -> Command {
     // Stop dotenv from loading credentials or settings from a parent directory
     fs::write(directory.path().join(".env"), "").unwrap();
     // This Cargo version keeps the hyphen in the binary env var name.
-    let mut command = Command::new(env!("CARGO_BIN_EXE_nautilus-blockchain"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_xi-blockchain"));
     command
         .current_dir(directory.path())
         .env_remove("INFURA_API_KEY")
