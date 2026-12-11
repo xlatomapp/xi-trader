@@ -1,0 +1,32 @@
+name: M0 one-time Xi Trader namespace migration
+on:
+  push:
+    branches: [m0/ci-baseline]
+    paths: ['.github/workflows/m0-namespace-migration.yml']
+permissions:
+  contents: write
+concurrency:
+  group: m0-namespace-migration
+  cancel-in-progress: false
+jobs:
+  migrate:
+    if: github.repository == 'xlatomapp/xi-trader' && github.ref == 'refs/heads/m0/ci-baseline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Apply and verify deterministic namespace migration
+        run: |
+          python scripts/migrate-xi-trader.py
+          git add -A
+          git diff --cached --check
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'refactor: migrate Xi Trader package identity and internal APIs'
+          git push origin HEAD:refs/heads/m0/ci-baseline
