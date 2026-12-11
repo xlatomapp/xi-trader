@@ -1,0 +1,55 @@
+name: Xi Trader baseline
+on:
+  push:
+    branches: [m0/ci-baseline, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: xi-baseline-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned toolchain and system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang cmake pkg-config libssl-dev protobuf-compiler libclang-dev
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          python -m pip install 'uv>=0.13,<0.14'
+          rustc --version
+          cargo --version
+          uv --version
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/uv
+          key: ${{ runner.os }}-xi-deps-${{ hashFiles('Cargo.lock', 'python/uv.lock') }}
+      - name: Validate native and Python baseline
+        shell: bash
+        run: |
+          mkdir -p ci-evidence
+          set -o pipefail
+          bash scripts/validate-xi-baseline.bash 2>&1 | tee ci-evidence/baseline.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-evidence
+          path: ci-evidence/
