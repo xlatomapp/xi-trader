@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,14 +22,14 @@ from decimal import Decimal
 import pytest
 from tests.unit.model.factories import make_own_order
 
-from xi_trading.model import ClientOrderId
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import OwnOrderBook
-from xi_trading.model import Price
-from xi_trading.model import Quantity
+from xi_trader.model import ClientOrderId
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import OwnOrderBook
+from xi_trader.model import Price
+from xi_trader.model import Quantity
 
 
 @pytest.fixture

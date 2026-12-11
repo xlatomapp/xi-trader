@@ -58,7 +58,7 @@ The adapter is implemented in Rust and exposed to Python through PyO3. It provid
 - **Command rejections**: Market-limit and rate-limit errors 26 and 27 emit errors and retain
   pending intent for a later connection instead of triggering that replay.
 
-Python live nodes use the configuration and factory classes from `xi_trading.adapters.kalshi`.
+Python live nodes use the configuration and factory classes from `xi_trader.adapters.kalshi`.
 The lower-level clients and provider are Rust components.
 
 ## Examples

@@ -44,9 +44,9 @@ from ib_v2_order_strategies import IbV2OrderStrategy
 from ib_v2_order_strategies import env_price
 from ib_v2_order_strategies import env_quantity
 
-from xi_trading.model import ContingencyType
-from xi_trading.model import OrderListId
-from xi_trading.model import OrderSide
+from xi_trader.model import ContingencyType
+from xi_trader.model import OrderListId
+from xi_trader.model import OrderSide
 
 
 # %% [markdown]

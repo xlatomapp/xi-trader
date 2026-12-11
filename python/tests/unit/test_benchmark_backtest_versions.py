@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -254,21 +254,21 @@ def test_require_wheel_extension_rejects_modified_install(tmp_path: Path) -> Non
     artifact = tmp_path / "runtime.whl"
     extension = (
         tmp_path
-        / "xi_trading"
+        / "xi_trader"
         / ".venv"
         / "lib"
         / "python3.12"
         / "site-packages"
-        / "xi_trading"
+        / "xi_trader"
         / "runtime.so"
     )
     extension.parent.mkdir(parents=True)
     extension.write_bytes(b"release extension")
     with benchmark.zipfile.ZipFile(artifact, "w") as wheel:
-        wheel.writestr("xi_trading/runtime.so", b"release extension")
+        wheel.writestr("xi_trader/runtime.so", b"release extension")
 
     assert benchmark.require_wheel_extension(artifact, extension) == (
-        "xi_trading/runtime.so",
+        "xi_trader/runtime.so",
         benchmark.file_sha256(extension),
     )
 

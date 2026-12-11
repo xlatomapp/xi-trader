@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -72,11 +72,11 @@ fn eastern_timezone() -> &'static TimeZone {
 #[derive(Clone, Debug, Serialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.backtest", from_py_object)
+    pyo3::pyclass(module = "xi_trader.backtest", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")
 )]
 pub struct InterestRateRecord {
     /// OECD location code using ISO 3166 alpha-3 (e.g., "AUS", "USA") or "EA19".
@@ -190,12 +190,12 @@ impl RolloverInterestCalculator {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.backtest",
+        module = "xi_trader.backtest",
         extends = PySimulationModule,
         unsendable,
     )

@@ -1,10 +1,10 @@
 # xi-derive
 
 
-[XiTrading](https://nautilustrader.io) adapter for the
+[XiTrader](https://nautilustrader.io) adapter for the
 [Derive](https://www.derive.xyz) decentralized derivatives exchange.
 
-The `xi-derive` crate implements the Derive adapter for XiTrading, including typed HTTP
+The `xi-derive` crate implements the Derive adapter for XiTrader, including typed HTTP
 and WebSocket clients, REST and stream models, venue parsing, data and execution client wiring, and
 EIP-712 signing for the official **Derive API**.
 
@@ -18,9 +18,9 @@ converters also reject quote-denominated quantities.
 
 The official Derive API reference can be found at <https://docs.derive.xyz/>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -66,12 +66,12 @@ nightly toolchain.
 
 ## License
 
-The source code for XiTrading is available on GitHub under the
+The source code for XiTrader is available on GitHub under the
 [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

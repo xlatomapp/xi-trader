@@ -2,7 +2,7 @@
 
 
 Plug-in artifact identity and boundary primitives for
-[XiTrading](https://nautilustrader.io).
+[XiTrader](https://nautilustrader.io).
 
 The `xi-plugin` crate provides the public contract that lets an independently compiled Rust
 cdylib carry a versioned identity. It defines versioned build metadata, allocator-safe boundary
@@ -11,9 +11,9 @@ symbol and manifest.
 
 This crate gives plug-in artifacts a consistent identity and a compact contract.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -32,11 +32,11 @@ See [the docs](https://docs.rs/nautilus-plugin) for the API reference.
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

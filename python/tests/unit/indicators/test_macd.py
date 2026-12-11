@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,8 +19,8 @@ Test MACD behavior.
 
 import pytest
 
-from xi_trading.indicators import MovingAverageConvergenceDivergence
-from xi_trading.indicators import MovingAverageType
+from xi_trader.indicators import MovingAverageConvergenceDivergence
+from xi_trader.indicators import MovingAverageType
 
 
 def test_signal_and_histogram_follow_macd_line() -> None:

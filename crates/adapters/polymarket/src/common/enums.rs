@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -31,13 +31,13 @@ use xi_model::enums::{AggressorSide, OrderSide, OrderStatus, TimeInForce};
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.adapters.polymarket",
+        module = "xi_trader.adapters.polymarket",
         from_py_object
     )
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.polymarket")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.polymarket")
 )]
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum PolymarketSignerType {
@@ -65,13 +65,13 @@ impl PolymarketSignerType {
         eq,
         eq_int,
         hash,
-        module = "xi_trading.adapters.polymarket",
+        module = "xi_trader.adapters.polymarket",
         from_py_object,
     )
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.polymarket")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.polymarket")
 )]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize_repr, Deserialize_repr)]
 #[repr(u8)]

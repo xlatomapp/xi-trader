@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -35,9 +35,9 @@ use xi_serialization::arrow_custom_data;
 /// Bybit publishes this stream for linear and inverse contracts only.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.bybit")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.bybit")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.bybit")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.bybit")]
 pub struct BybitLiquidation {
     /// The instrument for this liquidation event.
     pub instrument_id: InstrumentId,
@@ -57,9 +57,9 @@ pub struct BybitLiquidation {
 /// Result from a manual Bybit spot margin borrow operation.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.bybit")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.bybit")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.bybit")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.bybit")]
 pub struct BybitMarginBorrowResult {
     /// The coin the borrow targeted.
     pub coin: String,
@@ -78,9 +78,9 @@ pub struct BybitMarginBorrowResult {
 /// Result from a manual Bybit spot margin repay operation.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.bybit")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.bybit")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.bybit")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.bybit")]
 pub struct BybitMarginRepayResult {
     /// The coin the repay targeted.
     pub coin: String,
@@ -102,9 +102,9 @@ pub struct BybitMarginRepayResult {
 /// Current borrowed amount on Bybit for a coin.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.bybit")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.bybit")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.bybit")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.bybit")]
 pub struct BybitMarginStatusResult {
     /// The coin being queried.
     pub coin: String,

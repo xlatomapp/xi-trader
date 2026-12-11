@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,18 +22,18 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.adapters.kalshi import KALSHI
-from xi_trading.adapters.kalshi import KALSHI_CLIENT_ID
-from xi_trading.adapters.kalshi import KALSHI_VENUE
-from xi_trading.adapters.kalshi import KalshiDataClientConfig
-from xi_trading.adapters.kalshi import KalshiDataClientFactory
-from xi_trading.adapters.kalshi import KalshiEnvironment
-from xi_trading.adapters.kalshi import KalshiExecutionClientConfig
-from xi_trading.adapters.kalshi import KalshiExecutionClientFactory
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import InstrumentId
-from xi_trading.model import TraderId
+from xi_trader.adapters.kalshi import KALSHI
+from xi_trader.adapters.kalshi import KALSHI_CLIENT_ID
+from xi_trader.adapters.kalshi import KALSHI_VENUE
+from xi_trader.adapters.kalshi import KalshiDataClientConfig
+from xi_trader.adapters.kalshi import KalshiDataClientFactory
+from xi_trader.adapters.kalshi import KalshiEnvironment
+from xi_trader.adapters.kalshi import KalshiExecutionClientConfig
+from xi_trader.adapters.kalshi import KalshiExecutionClientFactory
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import InstrumentId
+from xi_trader.model import TraderId
 
 
 EXPECTED_EXPORTS = [
@@ -54,7 +54,7 @@ def test_kalshi_exports_are_exact() -> None:
     """
     Test Kalshi public exports match the supported facade.
     """
-    from xi_trading.adapters import kalshi
+    from xi_trader.adapters import kalshi
 
     assert list(kalshi.__all__) == EXPECTED_EXPORTS
     assert not hasattr(kalshi, "KalshiHttpClient")

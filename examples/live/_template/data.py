@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,11 +19,11 @@ Implement market data subscriptions and historical request hooks.
 
 from typing import override
 
-from xi_trading import live
-from xi_trading.live.clients import MarketDataClient
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
+from xi_trader import live
+from xi_trader.live.clients import MarketDataClient
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
 
 from .constants import NOT_IMPLEMENTED
 

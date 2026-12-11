@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,15 +26,15 @@ immediately. Set `ENVIO_API_TOKEN` for HyperSync access.
 
 import os
 
-from xi_trading.adapters.blockchain import BlockchainDataClientConfig
-from xi_trading.adapters.blockchain import BlockchainDataClientFactory
-from xi_trading.common import Environment
-from xi_trading.config import ImportableActorConfig
-from xi_trading.infrastructure import PostgresConnectOptions
-from xi_trading.live import LiveNode
-from xi_trading.model import Chain
-from xi_trading.model import DexType
-from xi_trading.model import TraderId
+from xi_trader.adapters.blockchain import BlockchainDataClientConfig
+from xi_trader.adapters.blockchain import BlockchainDataClientFactory
+from xi_trader.common import Environment
+from xi_trader.config import ImportableActorConfig
+from xi_trader.infrastructure import PostgresConnectOptions
+from xi_trader.live import LiveNode
+from xi_trader.model import Chain
+from xi_trader.model import DexType
+from xi_trader.model import TraderId
 
 
 ENVIRONMENT = Environment.LIVE

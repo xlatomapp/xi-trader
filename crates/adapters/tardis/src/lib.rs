@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrading](https://nautilustrader.io) adapter for [Tardis](https://tardis.dev).
+//! [XiTrader](https://nautilustrader.io) adapter for [Tardis](https://tardis.dev).
 //!
 //! The `xi-tardis` crate combines Tardis instrument metadata, normalized Tardis Machine streams,
 //! and CSV loaders for cryptocurrency market data across exchanges. It supports live data collection,
@@ -22,9 +22,9 @@
 //!
 //! The official Tardis API reference can be found at <https://docs.tardis.dev/>.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.

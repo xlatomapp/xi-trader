@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -55,7 +55,7 @@ use xi_common::{
         data::{SubscribeCommand, SubscribeCustomData, UnsubscribeCustomData},
     },
     msgbus::{self, ShareableMessageHandler, switchboard::get_custom_topic},
-    nautilus_actor,
+    xi_actor,
     runner::{SyncDataCommandSender, drain_data_cmd_queue, set_data_cmd_sender},
 };
 use xi_core::{
@@ -703,7 +703,7 @@ struct SeriesActor {
     rows: Rc<RefCell<Vec<CustomData>>>,
 }
 
-nautilus_actor!(SeriesActor);
+xi_actor!(SeriesActor);
 
 impl DataActor for SeriesActor {
     fn on_start(&mut self) -> anyhow::Result<()> {

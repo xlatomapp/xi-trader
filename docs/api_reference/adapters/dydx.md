@@ -1,7 +1,7 @@
 # dYdX
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.dydx
+.. automodule:: xi_trader.adapters.dydx
    :show-inheritance:
    :inherited-members:
    :members:

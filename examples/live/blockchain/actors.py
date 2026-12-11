@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,20 +20,20 @@ Example of blockchain actors.
 from typing import Any
 from typing import Self
 
-from xi_trading.common import DataActor
-from xi_trading.common import LogColor
-from xi_trading.common import TimeEvent
-from xi_trading.config import DataActorConfig
-from xi_trading.model import ActorId
-from xi_trading.model import Block
-from xi_trading.model import Chain
-from xi_trading.model import ClientId
-from xi_trading.model import InstrumentId
-from xi_trading.model import Pool
-from xi_trading.model import PoolFeeCollect
-from xi_trading.model import PoolFlash
-from xi_trading.model import PoolLiquidityUpdate
-from xi_trading.model import PoolSwap
+from xi_trader.common import DataActor
+from xi_trader.common import LogColor
+from xi_trader.common import TimeEvent
+from xi_trader.config import DataActorConfig
+from xi_trader.model import ActorId
+from xi_trader.model import Block
+from xi_trader.model import Chain
+from xi_trader.model import ClientId
+from xi_trader.model import InstrumentId
+from xi_trader.model import Pool
+from xi_trader.model import PoolFeeCollect
+from xi_trader.model import PoolFlash
+from xi_trader.model import PoolLiquidityUpdate
+from xi_trader.model import PoolSwap
 
 
 class BlockchainActorConfig(DataActorConfig):

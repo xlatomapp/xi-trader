@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -29,20 +29,20 @@ from threading import Thread
 import pandas as pd
 import pytest
 
-from xi_trading.adapters import binance
-from xi_trading.adapters.binance import BINANCE
-from xi_trading.adapters.binance import BINANCE_CLIENT_ID
-from xi_trading.adapters.binance import BINANCE_VENUE
-from xi_trading.adapters.binance import BinanceDataClientConfig
-from xi_trading.adapters.binance import BinanceInstrumentProviderConfig
-from xi_trading.adapters.binance import BinanceProductType
-from xi_trading.adapters.binance import BinanceSpotMarketDataMode
-from xi_trading.adapters.binance import decode_binance_futures_client_order_id
-from xi_trading.adapters.binance import decode_binance_spot_client_order_id
-from xi_trading.adapters.binance import load_binance_instruments
-from xi_trading.adapters.binance import load_binance_order_book_deltas
-from xi_trading.model import ClientId
-from xi_trading.model import Venue
+from xi_trader.adapters import binance
+from xi_trader.adapters.binance import BINANCE
+from xi_trader.adapters.binance import BINANCE_CLIENT_ID
+from xi_trader.adapters.binance import BINANCE_VENUE
+from xi_trader.adapters.binance import BinanceDataClientConfig
+from xi_trader.adapters.binance import BinanceInstrumentProviderConfig
+from xi_trader.adapters.binance import BinanceProductType
+from xi_trader.adapters.binance import BinanceSpotMarketDataMode
+from xi_trader.adapters.binance import decode_binance_futures_client_order_id
+from xi_trader.adapters.binance import decode_binance_spot_client_order_id
+from xi_trader.adapters.binance import load_binance_instruments
+from xi_trader.adapters.binance import load_binance_order_book_deltas
+from xi_trader.model import ClientId
+from xi_trader.model import Venue
 
 
 WORKSPACE_ROOT = Path(__file__).parents[5]
@@ -97,7 +97,7 @@ def test_binance_migration_exports_runtime_names() -> None:
     assert ClientId.from_str("BINANCE") == BINANCE_CLIENT_ID
     assert Venue.from_str("BINANCE") == BINANCE_VENUE
     assert callable(load_binance_instruments)
-    assert load_binance_order_book_deltas.__module__ == "xi_trading.adapters.binance"
+    assert load_binance_order_book_deltas.__module__ == "xi_trader.adapters.binance"
     assert not hasattr(binance, "BinanceOrderBookDeltaDataLoader")
 
 

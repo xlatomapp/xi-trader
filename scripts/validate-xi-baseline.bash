@@ -12,5 +12,5 @@ bash scripts/strip-adapter-env.bash cargo test --locked --workspace --doc --feat
 cd python
 uv sync --frozen --group dev --group test --extra visualization --no-install-project
 uv run --no-sync maturin develop --locked
-uv run --no-sync python -c 'import xi_trading; import xi_trading._libxi; print(xi_trading.__file__)'
+uv run --no-sync python -c 'import xi_trading; import xi_trader._libxi; print(xi_trader.__file__)'
 bash ../scripts/strip-adapter-env.bash uv run --no-sync pytest tests/

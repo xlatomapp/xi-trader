@@ -6,7 +6,7 @@ The following inherited runtime security design and limitations are retained for
 
 ## Security runtime
 
-This section defines the runtime threat model and security requirements for XiTrading. Use it to assess
+This section defines the runtime threat model and security requirements for XiTrader. Use it to assess
 vulnerabilities, plan hardening, and review changes at a runtime trust boundary.
 
 ### Scope
@@ -48,7 +48,7 @@ operating-system user is outside the isolation model. Safe and fallible interfac
 without exposing secrets beyond the caller's authority. Memory safety at an unsafe or C FFI boundary still
 depends on the caller satisfying its documented contract.
 
-A compromised venue or storage service can lie about its own state or withhold data. XiTrading cannot
+A compromised venue or storage service can lie about its own state or withhold data. XiTrader cannot
 establish the economic truth that such a service conceals. Its inputs must still remain within the parsing,
 memory-safety, resource, state-transition, and diagnostic boundaries defined below.
 
@@ -280,7 +280,7 @@ The following cases do not establish a vulnerability by themselves:
 - **Trusted code**: A strategy or plug-in deliberately uses authority already granted to the process.
 - **Operator configuration**: A trusted operator supplies an unsafe endpoint, credential, permission, or
   deployment setting.
-- **Venue facts**: A venue reports false economic facts that XiTrading cannot verify independently.
+- **Venue facts**: A venue reports false economic facts that XiTrader cannot verify independently.
 - **Development paths**: A test, example, or tool fails without a path to production assets or users.
 - **Correctness**: A defect has no lower-trust trigger and does not weaken a security control.
 

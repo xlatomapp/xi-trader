@@ -38,9 +38,9 @@ let mark = MarkPriceUpdate::new(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import MarkPriceUpdate
-from xi_trading.model import Price
+from xi_trader.model import InstrumentId
+from xi_trader.model import MarkPriceUpdate
+from xi_trader.model import Price
 
 mark = MarkPriceUpdate(
     instrument_id=InstrumentId.from_str("BTCUSDT-PERP.BINANCE"),

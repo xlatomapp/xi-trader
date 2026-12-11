@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -15,7 +15,7 @@
 // -------------------------------------------------------------------------------------------------
 
 //! Converts common C types (primarily UTF-8 encoded `char *` pointers) into
-//! the Rust data structures used throughout XiTrading.
+//! the Rust data structures used throughout XiTrader.
 //!
 //! The conversions are opinionated:
 //!

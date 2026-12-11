@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,36 +19,36 @@ Test cache behavior.
 
 import pytest
 
-from xi_trading.common import Cache
-from xi_trading.common import CacheConfig
-from xi_trading.common import FifoCache
-from xi_trading.core import UUID4
-from xi_trading.model import AccountId
-from xi_trading.model import AggregationSource
-from xi_trading.model import BarType
-from xi_trading.model import ClientOrderId
-from xi_trading.model import Currency
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import LiquiditySide
-from xi_trading.model import Money
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderListId
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderType
-from xi_trading.model import Position
-from xi_trading.model import PositionId
-from xi_trading.model import PositionSide
-from xi_trading.model import Price
-from xi_trading.model import PriceType
-from xi_trading.model import Quantity
-from xi_trading.model import StrategyId
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.model import VenueOrderId
-from xi_trading.model import YieldCurve
+from xi_trader.common import Cache
+from xi_trader.common import CacheConfig
+from xi_trader.common import FifoCache
+from xi_trader.core import UUID4
+from xi_trader.model import AccountId
+from xi_trader.model import AggregationSource
+from xi_trader.model import BarType
+from xi_trader.model import ClientOrderId
+from xi_trader.model import Currency
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import LiquiditySide
+from xi_trader.model import Money
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderListId
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderType
+from xi_trader.model import Position
+from xi_trader.model import PositionId
+from xi_trader.model import PositionSide
+from xi_trader.model import Price
+from xi_trader.model import PriceType
+from xi_trader.model import Quantity
+from xi_trader.model import StrategyId
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.model import VenueOrderId
+from xi_trader.model import YieldCurve
 from tests.providers import TestInstrumentProvider
 
 

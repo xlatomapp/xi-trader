@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,7 +22,7 @@ use xi_common::{
     actor::{DataActor, DataActorCore},
     config::ConfigError,
     enums::LogColor,
-    log_info, nautilus_actor,
+    log_info, xi_actor,
     timer::TimeEvent,
 };
 use xi_model::{
@@ -54,7 +54,7 @@ pub struct DataTester {
     pub(super) books: AHashMap<InstrumentId, OrderBook>,
 }
 
-nautilus_actor!(DataTester);
+xi_actor!(DataTester);
 
 impl DataActor for DataTester {
     #[expect(

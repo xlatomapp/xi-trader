@@ -44,7 +44,7 @@ from ib_v2_order_strategies import IbV2OrderStrategy
 from ib_v2_order_strategies import env_order_side
 from ib_v2_order_strategies import env_quantity
 
-from xi_trading.model import OrderSide
+from xi_trader.model import OrderSide
 
 
 # %%

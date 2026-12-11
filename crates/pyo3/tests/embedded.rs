@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -35,8 +35,8 @@ fn test_embedded_module_shares_host_types_and_selects_adapters() {
             .unwrap();
 
         let module = py.import("_libxi").unwrap();
-        let named = py.import("xi_trading._libxi").unwrap();
-        let model = py.import("xi_trading.model").unwrap();
+        let named = py.import("xi_trader._libxi").unwrap();
+        let model = py.import("xi_trader.model").unwrap();
         let class = model.getattr("InstrumentId").unwrap();
         let value = class
             .call_method1("from_str", ("ETHUSDT.BINANCE",))

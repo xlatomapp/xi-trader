@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -21,13 +21,13 @@ from decimal import Decimal
 
 import pytest
 
-from xi_trading.model import Bet
-from xi_trading.model import BetPosition
-from xi_trading.model import BetSide
-from xi_trading.model import OrderSide
-from xi_trading.model import calc_bets_pnl
-from xi_trading.model import inverse_probability_to_bet
-from xi_trading.model import probability_to_bet
+from xi_trader.model import Bet
+from xi_trader.model import BetPosition
+from xi_trader.model import BetSide
+from xi_trader.model import OrderSide
+from xi_trader.model import calc_bets_pnl
+from xi_trader.model import inverse_probability_to_bet
+from xi_trader.model import probability_to_bet
 
 
 def test_bet_properties_and_payoffs() -> None:

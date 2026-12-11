@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,38 +26,38 @@ from decimal import Decimal
 import pytest
 from tests.providers import TestInstrumentProvider
 
-from xi_trading.core import UUID4
-from xi_trading.model import AccountBalance
-from xi_trading.model import AccountId
-from xi_trading.model import AccountState
-from xi_trading.model import AccountType
-from xi_trading.model import BettingAccount
-from xi_trading.model import CashAccount
-from xi_trading.model import ClientOrderId
-from xi_trading.model import CryptoFuture
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import LeveragedMarginModel
-from xi_trading.model import LiquiditySide
-from xi_trading.model import MarginAccount
-from xi_trading.model import MarginBalance
-from xi_trading.model import Money
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderType
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StandardMarginModel
-from xi_trading.model import StrategyId
-from xi_trading.model import Symbol
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import VenueOrderId
-from xi_trading.model import WalletAccount
-from xi_trading.model import betting_account_from_account_events
-from xi_trading.model import cash_account_from_account_events
-from xi_trading.model import margin_account_from_account_events
-from xi_trading.model import wallet_account_from_account_events
+from xi_trader.core import UUID4
+from xi_trader.model import AccountBalance
+from xi_trader.model import AccountId
+from xi_trader.model import AccountState
+from xi_trader.model import AccountType
+from xi_trader.model import BettingAccount
+from xi_trader.model import CashAccount
+from xi_trader.model import ClientOrderId
+from xi_trader.model import CryptoFuture
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import LeveragedMarginModel
+from xi_trader.model import LiquiditySide
+from xi_trader.model import MarginAccount
+from xi_trader.model import MarginBalance
+from xi_trader.model import Money
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderType
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StandardMarginModel
+from xi_trader.model import StrategyId
+from xi_trader.model import Symbol
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import VenueOrderId
+from xi_trader.model import WalletAccount
+from xi_trader.model import betting_account_from_account_events
+from xi_trader.model import cash_account_from_account_events
+from xi_trader.model import margin_account_from_account_events
+from xi_trader.model import wallet_account_from_account_events
 
 
 def test_cash_account_properties_and_balances() -> None:
@@ -1911,9 +1911,9 @@ def test_account_precondition_errors_do_not_abort_subprocess() -> None:
     """
     code = (
         "from decimal import Decimal\n"
-        "from xi_trading.core import UUID4\n"
-        "from xi_trading.model import AccountBalance, AccountId, AccountState, AccountType\n"
-        "from xi_trading.model import CashAccount, InstrumentId, MarginAccount, Money\n"
+        "from xi_trader.core import UUID4\n"
+        "from xi_trader.model import AccountBalance, AccountId, AccountState, AccountType\n"
+        "from xi_trader.model import CashAccount, InstrumentId, MarginAccount, Money\n"
         "balance = AccountBalance(\n"
         "    Money.from_str('1000.00 USD'), Money.from_str('0.00 USD'), Money.from_str('1000.00 USD')\n"
         ")\n"

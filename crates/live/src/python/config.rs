@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -915,7 +915,7 @@ impl DataClientConfig {
     fn dict(slf: &Bound<'_, Self>) -> PyResult<Py<PyDict>> {
         Ok(slf
             .py()
-            .import("xi_trading.live.config")?
+            .import("xi_trader.live.config")?
             .getattr("config_values")?
             .call1((slf,))?
             .cast::<PyDict>()?
@@ -927,7 +927,7 @@ impl DataClientConfig {
     fn json(slf: &Bound<'_, Self>) -> PyResult<Py<PyBytes>> {
         Ok(slf
             .py()
-            .import("xi_trading.live.config")?
+            .import("xi_trader.live.config")?
             .getattr("config_json")?
             .call1((slf,))?
             .cast::<PyBytes>()?
@@ -939,7 +939,7 @@ impl DataClientConfig {
     fn to_importable(slf: &Bound<'_, Self>, factory: Option<Py<PyAny>>) -> PyResult<Py<PyAny>> {
         Ok(slf
             .py()
-            .import("xi_trading.live.config")?
+            .import("xi_trader.live.config")?
             .getattr("config_importable")?
             .call1((slf, factory))?
             .unbind())
@@ -991,7 +991,7 @@ impl ExecutionClientConfig {
     fn dict(slf: &Bound<'_, Self>) -> PyResult<Py<PyDict>> {
         Ok(slf
             .py()
-            .import("xi_trading.live.config")?
+            .import("xi_trader.live.config")?
             .getattr("config_values")?
             .call1((slf,))?
             .cast::<PyDict>()?
@@ -1003,7 +1003,7 @@ impl ExecutionClientConfig {
     fn json(slf: &Bound<'_, Self>) -> PyResult<Py<PyBytes>> {
         Ok(slf
             .py()
-            .import("xi_trading.live.config")?
+            .import("xi_trader.live.config")?
             .getattr("config_json")?
             .call1((slf,))?
             .cast::<PyBytes>()?
@@ -1015,7 +1015,7 @@ impl ExecutionClientConfig {
     fn to_importable(slf: &Bound<'_, Self>, factory: Option<Py<PyAny>>) -> PyResult<Py<PyAny>> {
         Ok(slf
             .py()
-            .import("xi_trading.live.config")?
+            .import("xi_trader.live.config")?
             .getattr("config_importable")?
             .call1((slf, factory))?
             .unbind())

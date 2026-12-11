@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,7 +24,7 @@ use xi_common::{
     },
     component::Component,
     msgbus::{Endpoint, MStr, TypedHandler, get_message_bus},
-    nautilus_actor,
+    xi_actor,
 };
 use xi_model::identifiers::{ActorId, StrategyId};
 use xi_trading::{ImportableStrategyConfig, Strategy, StrategyNative};
@@ -445,7 +445,7 @@ impl DataActor for Controller {
     }
 }
 
-nautilus_actor!(Controller);
+xi_actor!(Controller);
 
 #[cfg(test)]
 mod tests {
@@ -478,7 +478,7 @@ mod tests {
     #[cfg(feature = "python")]
     use xi_trading::python::strategy::{PyStrategy, PyStrategyInner};
     use xi_trading::{
-        ImportableStrategyConfig, nautilus_strategy,
+        ImportableStrategyConfig, xi_strategy,
         strategy::{StrategyConfig, StrategyCore},
     };
 
@@ -530,7 +530,7 @@ mod tests {
 
     impl DataActor for TestDataActor {}
 
-    nautilus_actor!(TestDataActor);
+    xi_actor!(TestDataActor);
 
     #[derive(Debug)]
     struct TestStrategy {
@@ -547,7 +547,7 @@ mod tests {
 
     impl DataActor for TestStrategy {}
 
-    nautilus_strategy!(TestStrategy);
+    xi_strategy!(TestStrategy);
 
     #[derive(Debug)]
     struct FailingStartActor {
@@ -568,7 +568,7 @@ mod tests {
         }
     }
 
-    nautilus_actor!(FailingStartActor);
+    xi_actor!(FailingStartActor);
 
     #[derive(Debug)]
     struct FailingStartStrategy {
@@ -589,7 +589,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(FailingStartStrategy);
+    xi_strategy!(FailingStartStrategy);
 
     #[derive(Debug)]
     struct ReentrantExitStrategy {
@@ -608,7 +608,7 @@ mod tests {
 
     impl DataActor for ReentrantExitStrategy {}
 
-    nautilus_strategy!(ReentrantExitStrategy, {
+    xi_strategy!(ReentrantExitStrategy, {
         fn on_market_exit(&mut self) {
             Controller::send(&stop_actor_command(self.actor_to_stop)).unwrap();
         }

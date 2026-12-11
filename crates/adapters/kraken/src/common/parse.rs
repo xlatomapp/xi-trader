@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -1542,7 +1542,7 @@ pub fn bar_type_to_futures_resolution(bar_type: BarType) -> anyhow::Result<&'sta
 /// - Short UUID (32 hex chars): passed through
 /// - Free text: max 18 chars
 ///
-/// Sequential XiTrading IDs (e.g. `O202602270023210040011`) exceed the
+/// Sequential XiTrader IDs (e.g. `O202602270023210040011`) exceed the
 /// 18-char free-text limit. These are truncated to 'O' + last 17 chars,
 /// preserving the counter portion for maximum entropy.
 pub fn truncate_cl_ord_id(client_order_id: &ClientOrderId) -> String {

@@ -610,7 +610,7 @@ wheels = [
 ]
 
 [[package]]
-name = "xi-trading"
+name = "xi-trader"
 version = "2.0.0rc11"
 source = { editable = "." }
 

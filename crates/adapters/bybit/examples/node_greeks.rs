@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -43,7 +43,7 @@ use xi_bybit::{
 use xi_common::{
     actor::{DataActor, DataActorConfig, DataActorCore},
     enums::Environment,
-    nautilus_actor,
+    xi_actor,
     timer::TimeEvent,
 };
 use xi_live::node::LiveNode;
@@ -66,7 +66,7 @@ struct GreeksTester {
     subscribed_instruments: Vec<InstrumentId>,
 }
 
-nautilus_actor!(GreeksTester);
+xi_actor!(GreeksTester);
 
 impl GreeksTester {
     fn new(client_id: ClientId) -> Self {

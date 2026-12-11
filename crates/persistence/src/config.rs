@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -80,11 +80,11 @@ pub enum CatalogCompression {
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.persistence", from_py_object, eq)
+    pyo3::pyclass(module = "xi_trader.persistence", from_py_object, eq)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.persistence")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.persistence")
 )]
 pub struct DataCatalogConfig {
     /// The path to the data catalog.
@@ -419,7 +419,7 @@ impl RotationConfig {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.persistence")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.persistence")
 )]
 #[cfg_attr(
     feature = "python",
@@ -427,7 +427,7 @@ impl RotationConfig {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.persistence",
+        module = "xi_trader.persistence",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -481,11 +481,11 @@ pub struct StreamingRecordFilterConfig {
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(frozen, module = "xi_trading.persistence", from_py_object)
+    pyo3::pyclass(frozen, module = "xi_trader.persistence", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.persistence")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.persistence")
 )]
 #[derive(Clone, Debug, Serialize, Deserialize, bon::Builder)]
 #[builder(finish_fn(name = build_inner, vis = ""))]

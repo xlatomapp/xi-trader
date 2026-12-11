@@ -38,9 +38,9 @@ let index = IndexPriceUpdate::new(
 ```
 
 ```python tab="Python"
-from xi_trading.model import IndexPriceUpdate
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
+from xi_trader.model import IndexPriceUpdate
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
 
 index = IndexPriceUpdate(
     instrument_id=InstrumentId.from_str("BTCUSDT-PERP.BINANCE"),

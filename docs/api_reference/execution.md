@@ -1,5 +1,5 @@
 # Execution
 
 ```{eval-rst}
-.. automodule:: xi_trading.execution
+.. automodule:: xi_trader.execution
 ```

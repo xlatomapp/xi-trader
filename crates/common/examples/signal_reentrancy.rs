@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -32,7 +32,7 @@ use xi_common::{
     clock::VirtualClock,
     component::Component,
     logging::{config::LoggerConfig, init_logging, writer::FileWriterConfig},
-    nautilus_actor,
+    xi_actor,
     runner::{SyncDataCommandSender, set_data_cmd_sender},
     signal::Signal,
 };
@@ -108,7 +108,7 @@ struct SignalActor {
     name: &'static str,
 }
 
-nautilus_actor!(SignalActor);
+xi_actor!(SignalActor);
 
 impl DataActor for SignalActor {
     fn on_start(&mut self) -> anyhow::Result<()> {

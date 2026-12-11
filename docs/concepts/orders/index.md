@@ -1,6 +1,6 @@
 # Orders
 
-XiTrading provides a common model for order types, execution instructions, and contingency
+XiTrader provides a common model for order types, execution instructions, and contingency
 relationships across trading venues.
 
 ## Overview
@@ -9,11 +9,11 @@ All order types derive from two fundamentals: *Market* and *Limit* orders. *Mark
 immediate execution at the best available price. Non-marketable *Limit* orders rest in the order
 book at a specified price until matched, while marketable *Limit* orders can take liquidity.
 
-XiTrading supports nine order types (the `OrderType` enum values), summarized under
+XiTrader supports nine order types (the `OrderType` enum values), summarized under
 [Order types](#order-types) with a dedicated guide for each.
 
 :::info
-XiTrading provides a unified API, but order and instruction support varies by venue and adapter.
+XiTrader provides a unified API, but order and instruction support varies by venue and adapter.
 An adapter may deny an unsupported request before submission, or the venue may reject it. Check the
 target integration's capabilities before relying on an option.
 :::
@@ -254,12 +254,12 @@ needed. It records the initial timestamp and applies defaults for the selected o
 The examples in these guides create orders from a `Strategy` context.
 
 See the
-[`OrderFactory` API reference](/docs/python-api-latest/common.html#xi_trading.common.OrderFactory)
+[`OrderFactory` API reference](/docs/python-api-latest/common.html#xi_trader.common.OrderFactory)
 for further details.
 
 ## Order types
 
-XiTrading supports the following order types. Each links to a dedicated guide with a code example.
+XiTrader supports the following order types. Each links to a dedicated guide with a code example.
 Optional parameters are marked with a comment showing the default value.
 
 | Order type                                        | Category             | Description                                                                 |
@@ -305,7 +305,7 @@ brackets.
 
 ## Emulated orders
 
-XiTrading can locally emulate order types that a venue does not natively support, using only
+XiTrader can locally emulate order types that a venue does not natively support, using only
 `MARKET` and `LIMIT` orders for actual execution. See the [Emulated orders](emulated.md) guide for
 the emulation lifecycle, supported types, querying, and best practices.
 

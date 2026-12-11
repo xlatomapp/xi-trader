@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,11 +19,11 @@
 use indexmap::IndexMap;
 use xi_common::{
     actor::{DataActor, DataActorCore, data_actor::DataActorConfig},
-    nautilus_actor,
+    xi_actor,
 };
 use xi_model::identifiers::{ActorId, StrategyId};
 use xi_trading::{
-    nautilus_strategy,
+    xi_strategy,
     strategy::{config::StrategyConfig, core::StrategyCore},
 };
 
@@ -126,7 +126,7 @@ impl DataActor for StateActor {
     }
 }
 
-nautilus_actor!(StateActor);
+xi_actor!(StateActor);
 
 /// Strategy with observable state lifecycle callbacks.
 #[derive(Debug)]
@@ -225,4 +225,4 @@ impl DataActor for StateStrategy {
     }
 }
 
-nautilus_strategy!(StateStrategy);
+xi_strategy!(StateStrategy);

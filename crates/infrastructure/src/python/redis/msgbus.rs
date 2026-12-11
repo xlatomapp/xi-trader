@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -117,10 +117,10 @@ impl RedisMessageBusConfig {
 }
 
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.infrastructure")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.infrastructure")]
 #[pyclass(
     name = "RedisMessageBusFactory",
-    module = "xi_trading.infrastructure",
+    module = "xi_trader.infrastructure",
     from_py_object
 )]
 pub struct PyRedisMessageBusFactory {

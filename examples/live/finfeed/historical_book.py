@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -32,19 +32,19 @@ from collections.abc import Sequence
 from datetime import UTC
 from datetime import datetime
 
-from xi_trading.adapters.finfeed import FINFEED_CLIENT_ID
-from xi_trading.adapters.finfeed import FinFeedDataClientConfig
-from xi_trading.adapters.finfeed import FinFeedDataClientFactory
-from xi_trading.adapters.finfeed import FinFeedInstrumentSelection
-from xi_trading.common import DataActor
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import BookType
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import RecordFlag
-from xi_trading.model import TraderId
+from xi_trader.adapters.finfeed import FINFEED_CLIENT_ID
+from xi_trader.adapters.finfeed import FinFeedDataClientConfig
+from xi_trader.adapters.finfeed import FinFeedDataClientFactory
+from xi_trader.adapters.finfeed import FinFeedInstrumentSelection
+from xi_trader.common import DataActor
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import BookType
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import RecordFlag
+from xi_trader.model import TraderId
 
 
 MARKET_ID = (

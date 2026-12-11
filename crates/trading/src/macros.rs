@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -31,7 +31,7 @@
 /// # Examples
 ///
 /// ```ignore
-/// use xi_trading::{nautilus_strategy, strategy::StrategyCore};
+/// use xi_trading::{xi_strategy, strategy::StrategyCore};
 ///
 /// pub struct MyStrategy {
 ///     core: StrategyCore,
@@ -39,13 +39,13 @@
 /// }
 ///
 /// // Simple form
-/// nautilus_strategy!(MyStrategy);
+/// xi_strategy!(MyStrategy);
 /// ```
 ///
 /// With Strategy hook overrides:
 ///
 /// ```ignore
-/// nautilus_strategy!(MyStrategy, {
+/// xi_strategy!(MyStrategy, {
 ///     fn on_order_rejected(&mut self, event: OrderRejected) {
 ///         // custom handling
 ///     }
@@ -60,22 +60,22 @@
 ///     // ...
 /// }
 ///
-/// nautilus_strategy!(MyStrategy, strat_core, {
+/// xi_strategy!(MyStrategy, strat_core, {
 ///     fn external_order_instrument_ids(&self) -> Option<Vec<InstrumentId>> {
 ///         None
 ///     }
 /// });
 /// ```
 #[macro_export]
-macro_rules! nautilus_strategy {
+macro_rules! xi_strategy {
     ($ty:ty) => {
-        $crate::nautilus_strategy!($ty, core, {});
+        $crate::xi_strategy!($ty, core, {});
     };
     ($ty:ty, $field:ident) => {
-        $crate::nautilus_strategy!($ty, $field, {});
+        $crate::xi_strategy!($ty, $field, {});
     };
     ($ty:ty, { $($extra:item)* }) => {
-        $crate::nautilus_strategy!($ty, core, { $($extra)* });
+        $crate::xi_strategy!($ty, core, { $($extra)* });
     };
     ($ty:ty, $field:ident, { $($extra:item)* }) => {
         impl $ty {
@@ -133,14 +133,14 @@ macro_rules! nautilus_strategy {
 /// # Examples
 ///
 /// ```ignore
-/// use xi_trading::{algorithm::ExecutionAlgorithmCore, nautilus_execution_algorithm};
+/// use xi_trading::{algorithm::ExecutionAlgorithmCore, xi_execution_algorithm};
 ///
 /// pub struct MyExecutionAlgorithm {
 ///     core: ExecutionAlgorithmCore,
 ///     // ...
 /// }
 ///
-/// nautilus_execution_algorithm!(MyExecutionAlgorithm, {
+/// xi_execution_algorithm!(MyExecutionAlgorithm, {
 ///     fn on_order(&mut self, order: OrderAny) -> anyhow::Result<()> {
 ///         // custom handling
 ///         Ok(())
@@ -156,7 +156,7 @@ macro_rules! nautilus_strategy {
 ///     // ...
 /// }
 ///
-/// nautilus_execution_algorithm!(MyExecutionAlgorithm, algorithm_core, {
+/// xi_execution_algorithm!(MyExecutionAlgorithm, algorithm_core, {
 ///     fn on_order(&mut self, order: OrderAny) -> anyhow::Result<()> {
 ///         // custom handling
 ///         Ok(())
@@ -164,19 +164,19 @@ macro_rules! nautilus_strategy {
 /// });
 /// ```
 #[macro_export]
-macro_rules! nautilus_execution_algorithm {
+macro_rules! xi_execution_algorithm {
     ($ty:ty) => {
         compile_error!(
-            "nautilus_execution_algorithm! requires an `on_order` implementation block"
+            "xi_execution_algorithm! requires an `on_order` implementation block"
         );
     };
     ($ty:ty, $field:ident) => {
         compile_error!(
-            "nautilus_execution_algorithm! requires an `on_order` implementation block"
+            "xi_execution_algorithm! requires an `on_order` implementation block"
         );
     };
     ($ty:ty, { $($extra:item)* }) => {
-        $crate::nautilus_execution_algorithm!($ty, core, { $($extra)* });
+        $crate::xi_execution_algorithm!($ty, core, { $($extra)* });
     };
     ($ty:ty, $field:ident, { $($extra:item)* }) => {
         impl $crate::_macro_reexports::DataActorNative for $ty {

@@ -1,7 +1,7 @@
 # Persistence
 
 ```{eval-rst}
-.. automodule:: xi_trading.persistence
+.. automodule:: xi_trader.persistence
    :show-inheritance:
    :inherited-members:
    :members:

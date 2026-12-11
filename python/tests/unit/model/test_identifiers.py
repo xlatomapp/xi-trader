@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,24 +22,24 @@ import re
 
 import pytest
 
-from xi_trading.model import AccountId
-from xi_trading.model import ActorId
-from xi_trading.model import ClientId
-from xi_trading.model import ClientOrderId
-from xi_trading.model import ComponentId
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import InstrumentId
-from xi_trading.model import OptionSeriesId
-from xi_trading.model import OrderListId
-from xi_trading.model import PositionId
-from xi_trading.model import StrategyId
-from xi_trading.model import Symbol
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.model import VenueOrderId
-from xi_trading.model import generic_spread_id_to_list
-from xi_trading.model import new_generic_spread_id
+from xi_trader.model import AccountId
+from xi_trader.model import ActorId
+from xi_trader.model import ClientId
+from xi_trader.model import ClientOrderId
+from xi_trader.model import ComponentId
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import InstrumentId
+from xi_trader.model import OptionSeriesId
+from xi_trader.model import OrderListId
+from xi_trader.model import PositionId
+from xi_trader.model import StrategyId
+from xi_trader.model import Symbol
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.model import VenueOrderId
+from xi_trader.model import generic_spread_id_to_list
+from xi_trader.model import new_generic_spread_id
 
 
 GENERATED_IDENTIFIER_CASES = (

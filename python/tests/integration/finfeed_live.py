@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -41,24 +41,24 @@ from urllib.request import build_opener
 
 from pandas import Timestamp
 
-from xi_trading.adapters.finfeed import FINFEED_CLIENT_ID
-from xi_trading.adapters.finfeed import FinFeedDataClientConfig
-from xi_trading.adapters.finfeed import FinFeedDataClientFactory
-from xi_trading.adapters.finfeed import FinFeedInstrumentSelection
-from xi_trading.adapters.polymarket import PolymarketDataClientConfig
-from xi_trading.adapters.polymarket import PolymarketDataClientFactory
-from xi_trading.adapters.polymarket import PolymarketInstrumentProviderConfig
-from xi_trading.common import DataActor
-from xi_trading.common import Environment
-from xi_trading.config import DataActorConfig
-from xi_trading.live import LiveNode
-from xi_trading.live import NodeState
-from xi_trading.model import ActorId
-from xi_trading.model import AggressorSide
-from xi_trading.model import BarType
-from xi_trading.model import InstrumentId
-from xi_trading.model import TraderId
-from xi_trading.testkit import DataTesterConfig
+from xi_trader.adapters.finfeed import FINFEED_CLIENT_ID
+from xi_trader.adapters.finfeed import FinFeedDataClientConfig
+from xi_trader.adapters.finfeed import FinFeedDataClientFactory
+from xi_trader.adapters.finfeed import FinFeedInstrumentSelection
+from xi_trader.adapters.polymarket import PolymarketDataClientConfig
+from xi_trader.adapters.polymarket import PolymarketDataClientFactory
+from xi_trader.adapters.polymarket import PolymarketInstrumentProviderConfig
+from xi_trader.common import DataActor
+from xi_trader.common import Environment
+from xi_trader.config import DataActorConfig
+from xi_trader.live import LiveNode
+from xi_trader.live import NodeState
+from xi_trader.model import ActorId
+from xi_trader.model import AggressorSide
+from xi_trader.model import BarType
+from xi_trader.model import InstrumentId
+from xi_trader.model import TraderId
+from xi_trader.testkit import DataTesterConfig
 
 
 MARKET_ID = "2026-BALANCE-OF-POWER-D-SENATE-D-HOUSE-949_NO"

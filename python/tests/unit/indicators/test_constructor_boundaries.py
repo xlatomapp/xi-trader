@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,8 +25,8 @@ from types import MappingProxyType
 
 import pytest
 
-from xi_trading import indicators
-from xi_trading.model import InstrumentId
+from xi_trader import indicators
+from xi_trader.model import InstrumentId
 
 
 MAX_PERIOD = 1 << 24
@@ -442,7 +442,7 @@ def test_weighted_average_oversized_length_raises_in_subprocess(period: int) -> 
     """
     script = (
         "import sys\n"
-        "from xi_trading import indicators\n"
+        "from xi_trader import indicators\n"
         "class OversizedWeights:\n"
         "    def __len__(self): return sys.maxsize\n"
         "    def __getitem__(self, index): raise IndexError\n"
@@ -481,8 +481,8 @@ def test_invalid_constructor_raises_ordinary_exception_in_subprocess(call: str) 
     """
     script = (
         "import sys\n"
-        "from xi_trading import indicators\n"
-        "from xi_trading.model import InstrumentId\n"
+        "from xi_trader import indicators\n"
+        "from xi_trader.model import InstrumentId\n"
         "try:\n"
         f"    {call}\n"
         "except ValueError as e:\n"

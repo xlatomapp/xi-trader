@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -27,12 +27,12 @@ Run from the repository root:
 
 import argparse
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.common import DataActor
-from xi_trading.common import LogLevel
-from xi_trading.common import Signal
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import LoggerConfig
+from xi_trader.backtest import BacktestEngine
+from xi_trader.common import DataActor
+from xi_trader.common import LogLevel
+from xi_trader.common import Signal
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import LoggerConfig
 
 
 class SubscribingActor(DataActor):

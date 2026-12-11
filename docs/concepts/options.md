@@ -224,8 +224,8 @@ inconsistent. Stop the session after such an error.
 Python constructors default the optional final argument to `<UNDERLYING>.<VENUE>`.
 
 ```python
-from xi_trading.model import InstrumentId
-from xi_trading.model import OptionSeriesId
+from xi_trader.model import InstrumentId
+from xi_trader.model import OptionSeriesId
 
 series_id = OptionSeriesId.from_expiry(
     "DERIBIT", "BTC", "USDC", "2026-03-20", InstrumentId.from_str("BTCUSDT.BINANCE")
@@ -299,7 +299,7 @@ Nautilus provides two subscription levels:
 Subscribe to venue-provided Greeks for a single option contract from an actor or strategy:
 
 ```python
-from xi_trading.model import ClientId
+from xi_trader.model import ClientId
 
 client_id = ClientId("DERIBIT")
 self.subscribe_option_greeks(instrument_id, client_id=client_id)
@@ -332,8 +332,8 @@ The engine routes incoming data, runs snapshot timers, and manages quote, Greeks
 subscriptions to data clients.
 
 ```python
-from xi_trading.model import OptionSeriesId
-from xi_trading.model import StrikeRange
+from xi_trader.model import OptionSeriesId
+from xi_trader.model import StrikeRange
 
 series_id = OptionSeriesId(...)  # venue, underlying, settlement currency, expiry
 
@@ -471,9 +471,9 @@ Configure a `BacktestNode` run with both data streams for the option instruments
 the series:
 
 ```python
-from xi_trading.config import BacktestDataConfig
-from xi_trading.config import DataCatalogConfig
-from xi_trading.model import XiDataType
+from xi_trader.config import BacktestDataConfig
+from xi_trader.config import DataCatalogConfig
+from xi_trader.model import XiDataType
 
 data = [
     BacktestDataConfig(
@@ -527,8 +527,8 @@ Set the fee model explicitly on the simulated venue. The venue name does not sel
 ```python
 from decimal import Decimal
 
-from xi_trading.execution import CappedOptionFeeModel
-from xi_trading.execution import TieredNotionalOptionFeeModel
+from xi_trader.execution import CappedOptionFeeModel
+from xi_trader.execution import TieredNotionalOptionFeeModel
 
 deribit_like = CappedOptionFeeModel(
     maker_rate=Decimal("0.0003"),

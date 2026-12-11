@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -34,22 +34,22 @@ import sys
 from typing import Any
 from typing import Self
 
-from xi_trading.adapters.polymarket import POLYMARKET
-from xi_trading.adapters.polymarket import PolymarketCryptoPrice
-from xi_trading.adapters.polymarket import PolymarketCryptoTwap
-from xi_trading.adapters.polymarket import PolymarketDataClientConfig
-from xi_trading.adapters.polymarket import PolymarketDataClientFactory
-from xi_trading.adapters.polymarket import PolymarketEquityPrice
-from xi_trading.adapters.polymarket import PolymarketInstrumentProviderConfig
-from xi_trading.common import DataActor
-from xi_trading.common import Environment
-from xi_trading.config import DataActorConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import ActorId
-from xi_trading.model import ClientId
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import TraderId
+from xi_trader.adapters.polymarket import POLYMARKET
+from xi_trader.adapters.polymarket import PolymarketCryptoPrice
+from xi_trader.adapters.polymarket import PolymarketCryptoTwap
+from xi_trader.adapters.polymarket import PolymarketDataClientConfig
+from xi_trader.adapters.polymarket import PolymarketDataClientFactory
+from xi_trader.adapters.polymarket import PolymarketEquityPrice
+from xi_trader.adapters.polymarket import PolymarketInstrumentProviderConfig
+from xi_trader.common import DataActor
+from xi_trader.common import Environment
+from xi_trader.config import DataActorConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import ActorId
+from xi_trader.model import ClientId
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import TraderId
 
 
 TRADER_ID = TraderId.from_str("TESTER-001")

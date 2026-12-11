@@ -56,14 +56,14 @@ let order = self.order().trailing_stop_limit(
 ```python tab="Python"
 from decimal import Decimal
 
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import TimeInForce
-from xi_trading.model import TrailingOffsetType
-from xi_trading.model import TrailingStopLimitOrder
-from xi_trading.model import TriggerType
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import TimeInForce
+from xi_trader.model import TrailingOffsetType
+from xi_trader.model import TrailingStopLimitOrder
+from xi_trader.model import TriggerType
 
 order: TrailingStopLimitOrder = self.order_factory.trailing_stop_limit(
     instrument_id=InstrumentId.from_str("AUD/USD.CURRENEX"),
@@ -88,7 +88,7 @@ market. On the first update, its trigger price materializes from `trailing_offse
 :::
 
 See the
-[`TrailingStopLimitOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trading.model.TrailingStopLimitOrder)
+[`TrailingStopLimitOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trader.model.TrailingStopLimitOrder)
 for further details.
 
 ## Related guides

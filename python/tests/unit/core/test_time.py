@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,24 +24,24 @@ from datetime import datetime
 
 import pytest
 
-from xi_trading.core import MILLISECONDS_IN_SECOND
-from xi_trading.core import NANOSECONDS_IN_MICROSECOND
-from xi_trading.core import NANOSECONDS_IN_MILLISECOND
-from xi_trading.core import NANOSECONDS_IN_SECOND
-from xi_trading.core import dt_to_unix_nanos
-from xi_trading.core import is_within_last_24_hours
-from xi_trading.core import last_weekday_nanos
-from xi_trading.core import micros_to_nanos
-from xi_trading.core import millis_to_nanos
-from xi_trading.core import nanos_to_micros
-from xi_trading.core import nanos_to_millis
-from xi_trading.core import nanos_to_secs
-from xi_trading.core import secs_to_millis
-from xi_trading.core import secs_to_nanos
-from xi_trading.core import unix_nanos_to_dt
-from xi_trading.core import unix_nanos_to_iso8601
-from xi_trading.core.datetime import dt_to_unix_nanos as dt_to_unix_nanos_from_datetime_module
-from xi_trading.core.datetime import unix_nanos_to_dt as unix_nanos_to_dt_from_datetime_module
+from xi_trader.core import MILLISECONDS_IN_SECOND
+from xi_trader.core import NANOSECONDS_IN_MICROSECOND
+from xi_trader.core import NANOSECONDS_IN_MILLISECOND
+from xi_trader.core import NANOSECONDS_IN_SECOND
+from xi_trader.core import dt_to_unix_nanos
+from xi_trader.core import is_within_last_24_hours
+from xi_trader.core import last_weekday_nanos
+from xi_trader.core import micros_to_nanos
+from xi_trader.core import millis_to_nanos
+from xi_trader.core import nanos_to_micros
+from xi_trader.core import nanos_to_millis
+from xi_trader.core import nanos_to_secs
+from xi_trader.core import secs_to_millis
+from xi_trader.core import secs_to_nanos
+from xi_trader.core import unix_nanos_to_dt
+from xi_trader.core import unix_nanos_to_iso8601
+from xi_trader.core.datetime import dt_to_unix_nanos as dt_to_unix_nanos_from_datetime_module
+from xi_trader.core.datetime import unix_nanos_to_dt as unix_nanos_to_dt_from_datetime_module
 
 
 def test_time_constants_match_conversion_scale() -> None:

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,44 +25,44 @@ from textwrap import dedent
 
 import pytest
 
-from xi_trading.core import UUID4
-from xi_trading.model import AccountId
-from xi_trading.model import ClientOrderId
-from xi_trading.model import ContingencyType
-from xi_trading.model import Currency
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import InstrumentId
-from xi_trading.model import LimitIfTouchedOrder
-from xi_trading.model import LimitOrder
-from xi_trading.model import LiquiditySide
-from xi_trading.model import MarketIfTouchedOrder
-from xi_trading.model import MarketOrder
-from xi_trading.model import MarketToLimitOrder
-from xi_trading.model import Money
-from xi_trading.model import OrderAccepted
-from xi_trading.model import OrderCanceled
-from xi_trading.model import OrderDenied
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderInitialized
-from xi_trading.model import OrderRejected
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import OrderSubmitted
-from xi_trading.model import OrderType
-from xi_trading.model import PositionSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StopLimitOrder
-from xi_trading.model import StopMarketOrder
-from xi_trading.model import StrategyId
-from xi_trading.model import TimeInForce
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import TrailingOffsetType
-from xi_trading.model import TrailingStopLimitOrder
-from xi_trading.model import TrailingStopMarketOrder
-from xi_trading.model import TriggerType
-from xi_trading.model import VenueOrderId
+from xi_trader.core import UUID4
+from xi_trader.model import AccountId
+from xi_trader.model import ClientOrderId
+from xi_trader.model import ContingencyType
+from xi_trader.model import Currency
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import InstrumentId
+from xi_trader.model import LimitIfTouchedOrder
+from xi_trader.model import LimitOrder
+from xi_trader.model import LiquiditySide
+from xi_trader.model import MarketIfTouchedOrder
+from xi_trader.model import MarketOrder
+from xi_trader.model import MarketToLimitOrder
+from xi_trader.model import Money
+from xi_trader.model import OrderAccepted
+from xi_trader.model import OrderCanceled
+from xi_trader.model import OrderDenied
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderInitialized
+from xi_trader.model import OrderRejected
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import OrderSubmitted
+from xi_trader.model import OrderType
+from xi_trader.model import PositionSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StopLimitOrder
+from xi_trader.model import StopMarketOrder
+from xi_trader.model import StrategyId
+from xi_trader.model import TimeInForce
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import TrailingOffsetType
+from xi_trader.model import TrailingStopLimitOrder
+from xi_trader.model import TrailingStopMarketOrder
+from xi_trader.model import TriggerType
+from xi_trader.model import VenueOrderId
 
 
 def test_market_order_construction() -> None:
@@ -1300,7 +1300,7 @@ def test_order_from_dict_rejects_invalid_domain_strings_subprocess(order_factory
         """\
         import json
         import sys
-        from xi_trading import model
+        from xi_trader import model
 
         order_class = getattr(model, sys.argv[1])
         values, cases, required_fields = json.loads(sys.argv[2])

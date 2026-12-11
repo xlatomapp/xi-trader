@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
 //  You may not use this file except in compliance with the License.
@@ -471,9 +471,9 @@ fn dict_to_params(py: Python<'_>, params: Option<Py<PyDict>>) -> PyResult<Option
 /// Both Python (through this wrapper) and the global registries share the same
 /// underlying actor instance, ensuring mutations are visible from both sides.
 #[allow(non_camel_case_types)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.common")]
 #[pyo3::pyclass(
-    module = "xi_trading.common",
+    module = "xi_trader.common",
     name = "DataActor",
     unsendable,
     subclass,
@@ -2802,11 +2802,11 @@ impl PyDataActor {
     fn py_request_join(
         slf: &Bound<'_, Self>,
         py: Python<'_>,
-        #[gen_stub(override_type(type_repr = "typing.Sequence[str | core.UUID4]", imports = ("typing", "xi_trading.core")))]
+        #[gen_stub(override_type(type_repr = "typing.Sequence[str | core.UUID4]", imports = ("typing", "xi_trader.core")))]
         request_ids: Vec<Bound<'_, PyAny>>,
         #[gen_stub(override_type(type_repr = "typing.Callable[[str], None] | None"))]
         callback: Option<Py<PyAny>>,
-        #[gen_stub(override_type(type_repr = "str | core.UUID4 | None", imports = ("xi_trading.core",)))]
+        #[gen_stub(override_type(type_repr = "str | core.UUID4 | None", imports = ("xi_trader.core",)))]
         request_id: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<String> {
         let actor_id = request_join_actor_id(
@@ -2834,7 +2834,7 @@ impl PyDataActor {
     #[pyo3(name = "is_pending_request")]
     fn py_is_pending_request(
         &self,
-        #[gen_stub(override_type(type_repr = "str | core.UUID4", imports = ("xi_trading.core",)))]
+        #[gen_stub(override_type(type_repr = "str | core.UUID4", imports = ("xi_trader.core",)))]
         request_id: &Bound<'_, PyAny>,
     ) -> PyResult<bool> {
         let id = crate::python::response::extract_request_id(request_id)?;

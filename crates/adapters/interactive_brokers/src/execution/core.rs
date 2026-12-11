@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -141,7 +141,7 @@ pub(super) fn coded_denial_reason(code: &str, detail: &str) -> String {
 /// It manages order submission, modification, cancellation, and execution reporting.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.interactive_brokers", unsendable)
+    pyo3::pyclass(module = "xi_trader.adapters.interactive_brokers", unsendable)
 )]
 pub struct InteractiveBrokersExecutionClient {
     /// Core execution client functionality.

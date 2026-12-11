@@ -10,8 +10,8 @@
 # ## Prerequisites
 #
 # - Python 3.13+
-# - [XiTrading](https://pypi.org/project/nautilus_trader/) 2.x installed
-#   (`pip install -U --pre xi_trading`)
+# - [XiTrader](https://pypi.org/project/nautilus_trader/) 2.x installed
+#   (`pip install -U --pre xi_trader`)
 # - [databento](https://pypi.org/project/databento/) Python client library (`pip install databento`)
 # - [Databento](https://databento.com) account with API key set as `DATABENTO_API_KEY`
 
@@ -101,9 +101,9 @@ df
 import shutil
 from pathlib import Path
 
-from xi_trading.adapters.databento import DatabentoDataLoader
-from xi_trading.model import InstrumentId
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.adapters.databento import DatabentoDataLoader
+from xi_trader.model import InstrumentId
+from xi_trader.persistence import ParquetDataCatalog
 
 
 # %%

@@ -3,7 +3,7 @@
 Tardis provides granular cryptocurrency market data, including tick-by-tick order book snapshots and
 updates, trades, open interest, funding rates, option summaries, and liquidations.
 
-XiTrading integrates with the Tardis API, Tardis Machine WebSocket server, and Tardis CSV
+XiTrader integrates with the Tardis API, Tardis Machine WebSocket server, and Tardis CSV
 formats. The capabilities of this adapter include:
 
 - CSV loading and streaming functions read Tardis-format files into Nautilus data in bulk or
@@ -23,12 +23,12 @@ A `TARDIS_API_KEY` is required for Nautilus instrument metadata calls. Tardis Ma
 ## Overview
 
 The adapter is implemented in Rust with optional Python bindings. Its components are compiled into
-XiTrading, so it does not require a separate Tardis client library installation. Consult the
+XiTrader, so it does not require a separate Tardis client library installation. Consult the
 [Tardis documentation](https://docs.tardis.dev/) for the upstream APIs, formats, and server.
 
 The minimum tested Tardis Node version used by Tardis Machine is **18.3.8**. This version includes
 the Deribit fix introduced in 18.2.2 for order book normalization when queued updates already
-covered by a snapshot arrive after it. XiTrading does not pin the version in your Tardis Machine
+covered by a snapshot arrive after it. XiTrader does not pin the version in your Tardis Machine
 deployment.
 
 For OKX real-time streaming after **2026-10-31**, use Tardis Node 18.3.8 or later. This release
@@ -39,9 +39,9 @@ port 8443 on that date.
 
 Tardis provides *normalized* market data, a unified format consistent across supported exchanges.
 This normalization lets one parser handle data from any [Tardis-supported exchange](#venues).
-XiTrading does not support exchange-native Tardis market data formats in this adapter.
+XiTrader does not support exchange-native Tardis market data formats in this adapter.
 
-The following normalized Tardis Machine formats are supported by XiTrading. See the official
+The following normalized Tardis Machine formats are supported by XiTrader. See the official
 [Tardis data type reference](https://docs.tardis.dev/tardis-machine/data-types) for field schemas.
 
 | Tardis format       | Nautilus data type                                            |
@@ -89,8 +89,8 @@ aggregation.
 
 ## Symbology and normalization
 
-The Tardis integration normalizes symbols consistently for compatibility with XiTrading's crypto exchange
-adapters. XiTrading usually uses the native exchange names supplied by Tardis. For some exchanges, it
+The Tardis integration normalizes symbols consistently for compatibility with XiTrader's crypto exchange
+adapters. XiTrader usually uses the native exchange names supplied by Tardis. For some exchanges, it
 adjusts raw symbols to match Nautilus symbology, as shown below:
 
 ### Common rules
@@ -173,7 +173,7 @@ real-time streaming. Historical BitMEX replay, channels, and normalization remai
 
 ## Environment variables
 
-The following environment variables are used by Tardis and XiTrading.
+The following environment variables are used by Tardis and XiTrader.
 
 - `TM_API_KEY`: API key passed to the Tardis Machine process for historical data access.
 - `TARDIS_API_KEY`: API key for Nautilus instrument metadata requests.
@@ -383,7 +383,7 @@ To run a replay in Python, create a script similar to the following:
 import asyncio
 from pathlib import Path
 
-from xi_trading.adapters.tardis import run_tardis_machine_replay
+from xi_trader.adapters.tardis import run_tardis_machine_replay
 
 
 async def run():
@@ -482,7 +482,7 @@ file can keep lower precision metadata.
 ```python
 from pathlib import Path
 
-from xi_trading.adapters.tardis import convert_tardis_options_chain_csv
+from xi_trader.adapters.tardis import convert_tardis_options_chain_csv
 
 
 convert_tardis_options_chain_csv(
@@ -530,8 +530,8 @@ To load the data, create a script similar to the following:
 ```python
 from pathlib import Path
 
-from xi_trading.adapters.tardis import load_tardis_deltas
-from xi_trading.model import InstrumentId
+from xi_trader.adapters.tardis import load_tardis_deltas
+from xi_trader.model import InstrumentId
 
 
 instrument_id = InstrumentId.from_str("BTC-PERPETUAL.DERIBIT")
@@ -607,8 +607,8 @@ parameter accepts values in `[1, 1_000_000]` and controls how many records are r
 ```python
 from pathlib import Path
 
-from xi_trading.adapters.tardis import stream_tardis_trades
-from xi_trading.model import InstrumentId
+from xi_trader.adapters.tardis import stream_tardis_trades
+from xi_trader.model import InstrumentId
 
 instrument_id = InstrumentId.from_str("BTC-PERPETUAL.DERIBIT")
 filepath = Path("large_trades_file.csv")
@@ -637,8 +637,8 @@ For order book data, streaming is available for both deltas and depth snapshots:
 ```python
 from pathlib import Path
 
-from xi_trading.adapters.tardis import stream_tardis_deltas
-from xi_trading.adapters.tardis import stream_tardis_depth_from_snapshot5
+from xi_trader.adapters.tardis import stream_tardis_deltas
+from xi_trader.adapters.tardis import stream_tardis_depth_from_snapshot5
 
 
 filepath = Path("book_snapshot_5.csv")
@@ -661,7 +661,7 @@ Quote data can be streamed similarly:
 ```python
 from pathlib import Path
 
-from xi_trading.adapters.tardis import stream_tardis_quotes
+from xi_trader.adapters.tardis import stream_tardis_quotes
 
 
 filepath = Path("quotes.csv")
@@ -747,7 +747,7 @@ lower-kebab exchange IDs such as `binance-futures`.
 ```python
 import asyncio
 
-from xi_trading.adapters.tardis import TardisHttpClient
+from xi_trader.adapters.tardis import TardisHttpClient
 
 
 async def run():
@@ -843,9 +843,9 @@ from `option_summary` messages.
 Create Python stream options from Tardis JSON, then pass them to the public data client config:
 
 ```python
-from xi_trading.adapters.tardis import StreamNormalizedRequestOptions
-from xi_trading.adapters.tardis import TardisDataClientConfig
-from xi_trading.adapters.tardis import TardisDataClientFactory
+from xi_trader.adapters.tardis import StreamNormalizedRequestOptions
+from xi_trader.adapters.tardis import TardisDataClientConfig
+from xi_trader.adapters.tardis import TardisDataClientFactory
 
 
 stream_options = StreamNormalizedRequestOptions.from_json(

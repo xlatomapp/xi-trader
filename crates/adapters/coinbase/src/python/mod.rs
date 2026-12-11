@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -86,7 +86,7 @@ fn extract_coinbase_exec_config(
     }
 }
 
-/// Exposed through `xi_trading.adapters.coinbase`.
+/// Exposed through `xi_trader.adapters.coinbase`.
 ///
 /// # Errors
 ///
@@ -94,7 +94,7 @@ fn extract_coinbase_exec_config(
 #[pymodule]
 pub fn coinbase(_: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.coinbase",
+        "xi_trader.adapters.coinbase",
         m,
         COINBASE,
         COINBASE_CLIENT_ID = *COINBASE_CLIENT_ID,

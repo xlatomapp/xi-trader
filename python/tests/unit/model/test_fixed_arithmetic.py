@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,13 +23,13 @@ from decimal import Decimal
 
 import pytest
 
-from xi_trading.model import FIXED_PRECISION
-from xi_trading.model import HIGH_PRECISION
-from xi_trading.model import Currency
-from xi_trading.model import CurrencyType
-from xi_trading.model import Money
-from xi_trading.model import Price
-from xi_trading.model import Quantity
+from xi_trader.model import FIXED_PRECISION
+from xi_trader.model import HIGH_PRECISION
+from xi_trader.model import Currency
+from xi_trader.model import CurrencyType
+from xi_trader.model import Money
+from xi_trader.model import Price
+from xi_trader.model import Quantity
 
 
 USD = Currency.from_str("USD")

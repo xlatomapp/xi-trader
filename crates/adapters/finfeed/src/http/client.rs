@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -41,7 +41,7 @@ use xi_network::{
     backoff::ExponentialBackoff,
     dst::time,
     http::{
-        HttpClient, HttpRedirectPolicy, RETRY_AFTER, StatusCode, create_standard_nautilus_headers,
+        HttpClient, HttpRedirectPolicy, RETRY_AFTER, StatusCode, create_standard_xi_headers,
         parse_retry_after,
     },
     retry::{RetryConfig, RetryError, RetryManager},
@@ -203,7 +203,7 @@ impl FinFeedHttpClient {
         })?;
 
         let client = HttpClient::builder()
-            .headers(create_standard_nautilus_headers().into_iter().collect())
+            .headers(create_standard_xi_headers().into_iter().collect())
             .timeout_secs(config.timeout_secs)
             .redact_url(true)
             .redirect_policy(HttpRedirectPolicy::Reject)

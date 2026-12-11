@@ -45,12 +45,12 @@ let order = self.order().limit(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import LimitOrder
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import TimeInForce
+from xi_trader.model import InstrumentId
+from xi_trader.model import LimitOrder
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import TimeInForce
 
 order: LimitOrder = self.order_factory.limit(
     instrument_id=InstrumentId.from_str("ETHUSDT-PERP.BINANCE"),
@@ -66,7 +66,7 @@ order: LimitOrder = self.order_factory.limit(
 )
 ```
 
-See the [`LimitOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trading.model.LimitOrder)
+See the [`LimitOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trader.model.LimitOrder)
 for further details.
 
 ## Related guides

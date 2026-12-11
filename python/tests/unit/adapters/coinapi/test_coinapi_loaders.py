@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -31,20 +31,20 @@ from urllib.parse import urlsplit
 import pytest
 from tests.providers import TestInstrumentProvider
 
-from xi_trading.adapters import coinapi
-from xi_trading.adapters.coinapi import CoinApiDataLoader
-from xi_trading.model import FIXED_PRECISION
-from xi_trading.model import AggressorSide
-from xi_trading.model import BarType
-from xi_trading.model import BookAction
-from xi_trading.model import Currency
-from xi_trading.model import CurrencyPair
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import RecordFlag
+from xi_trader.adapters import coinapi
+from xi_trader.adapters.coinapi import CoinApiDataLoader
+from xi_trader.model import FIXED_PRECISION
+from xi_trader.model import AggressorSide
+from xi_trader.model import BarType
+from xi_trader.model import BookAction
+from xi_trader.model import Currency
+from xi_trader.model import CurrencyPair
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import RecordFlag
 
 
 FIXTURES = Path(__file__).resolve().parents[5] / "crates/adapters/coinapi/test_data/csv"

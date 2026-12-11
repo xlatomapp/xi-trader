@@ -47,12 +47,12 @@ let trade = TradeTick::new(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import TradeId
-from xi_trading.model import TradeTick
-from xi_trading.model import AggressorSide
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import TradeId
+from xi_trader.model import TradeTick
+from xi_trader.model import AggressorSide
 
 trade = TradeTick(
     instrument_id=InstrumentId.from_str("BTCUSDT.BINANCE"),

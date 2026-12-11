@@ -71,13 +71,13 @@ let gold = Commodity::builder()
 ```
 
 ```python tab="Python"
-from xi_trading.model import AssetClass
-from xi_trading.model import Commodity
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
+from xi_trader.model import AssetClass
+from xi_trader.model import Commodity
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
 
 gold = Commodity(
     instrument_id=InstrumentId.from_str("GOLD.COMEX"),

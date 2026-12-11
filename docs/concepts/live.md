@@ -133,8 +133,8 @@ This lifecycle sketch leaves node configuration and request serving to the appli
 ```python
 import asyncio
 
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveNodeHandle
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveNodeHandle
 
 
 async def wait_until_running(
@@ -449,8 +449,8 @@ let config = LiveNodeConfig {
 ```
 
 ```python tab="Python"
-from xi_trading.live import LiveNodeConfig
-from xi_trading.live import QueueMonitorConfig
+from xi_trader.live import LiveNodeConfig
+from xi_trader.live import QueueMonitorConfig
 
 config = LiveNodeConfig(
     queue_monitor=QueueMonitorConfig(
@@ -503,7 +503,7 @@ time at the crossing, a fresh event ID, and event timestamps.
 
 Actors subscribe with `subscribe_queue_state(...)` and receive events through
 `on_queue_state(...)`. The Python API exposes `SystemChannel`, `QueueCondition`, `QueueState`, and
-`QueueStateChanged` from `xi_trading.common`. Publication stays on the in-process typed message
+`QueueStateChanged` from `xi_trader.common`. Publication stays on the in-process typed message
 bus, and the event has no wire representation for external message-bus streaming. See
 [Queue pressure state](actors.md#queue-pressure-state) for actor examples.
 
@@ -575,7 +575,7 @@ builder option. Publication requires the `LiveNode` runner. The standalone `Asyn
 these events.
 
 Actors subscribe with `subscribe_socket_state(...)` and receive events through `on_socket_state(...)`. The
-Python API exposes `SocketState` and `SocketStateChanged` from `xi_trading.common`. Delivery stays on the
+Python API exposes `SocketState` and `SocketStateChanged` from `xi_trader.common`. Delivery stays on the
 typed in-process bus. External message-bus streaming and wire formats do not expose these events.
 
 ### Endpoint reconnect commands
@@ -614,7 +614,7 @@ awaits the post-stop delay, disconnects clients, and stops the engines. It does 
 the process.
 
 ```python
-from xi_trading.config import LiveNodeConfig
+from xi_trader.config import LiveNodeConfig
 
 config = LiveNodeConfig(shutdown_on_error=True)
 ```

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -42,8 +42,8 @@ use super::INSTRUMENT_HANDLER_NAME;
 const COMMAND_CAPACITY: usize = 1024;
 
 /// Supervises a Python client's operations until their terminal results are retrieved.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
-#[pyclass(module = "xi_trading.live", name = "_ClientRuntime", frozen, weakref)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
+#[pyclass(module = "xi_trader.live", name = "_ClientRuntime", frozen, weakref)]
 #[derive(Debug)]
 pub struct ClientRuntime {
     owner: ThreadId,
@@ -93,7 +93,7 @@ impl ClientRuntime {
     fn py_new(py: Python<'_>, client: &Bound<'_, PyAny>, capacity: usize) -> PyResult<Self> {
         let name = client.getattr("client_id")?.str()?.to_string();
         let logger = py
-            .import("xi_trading.common")?
+            .import("xi_trader.common")?
             .getattr("Logger")?
             .call1((&name,))?
             .unbind();
@@ -469,7 +469,7 @@ impl ClientRuntime {
             },
         )?;
 
-        py.import("xi_trading.live._coroutine")?
+        py.import("xi_trader.live._coroutine")?
             .call_method1("track_cancellation", (task, notify))?;
         Ok(())
     }
@@ -484,7 +484,7 @@ impl ClientRuntime {
 
         if request && !task.call_method0("done")?.extract::<bool>()? {
             task.py()
-                .import("xi_trading.live._coroutine")?
+                .import("xi_trader.live._coroutine")?
                 .call_method1("cancel_supervised", (task,))?;
         }
 
@@ -674,7 +674,7 @@ enum Phase {
     Done,
 }
 
-#[pyclass(module = "xi_trading.live", name = "_ClientOperation")]
+#[pyclass(module = "xi_trader.live", name = "_ClientOperation")]
 struct RuntimeOperation {
     runtime: Py<ClientRuntime>,
     kind: OperationKind,
@@ -998,7 +998,7 @@ fn is_cancelled(py: Python<'_>, e: &PyErr) -> PyResult<bool> {
 fn coroutine_driver(py: Python<'_>) -> PyResult<&Py<PyAny>> {
     static DRIVER: PyOnceLock<Py<PyAny>> = PyOnceLock::new();
     DRIVER.get_or_try_init(py, || {
-        let module = py.import("xi_trading.live._coroutine")?;
+        let module = py.import("xi_trader.live._coroutine")?;
         Ok(module.getattr("drive")?.unbind())
     })
 }

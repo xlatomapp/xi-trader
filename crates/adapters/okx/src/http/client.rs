@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -18,7 +18,7 @@
 //! <https://www.okx.com/docs-v5/en/>.
 //!
 //! The core type exported by this module is [`OKXHttpClient`].  It offers an
-//! interface to all exchange endpoints currently required by XiTrading.
+//! interface to all exchange endpoints currently required by XiTrader.
 //!
 //! Key responsibilities handled internally:
 //! • Request signing and header composition for private routes (HMAC-SHA256).
@@ -79,7 +79,7 @@ use xi_model::{
 };
 use xi_network::{
     http::{
-        HttpClient, HttpRedirectPolicy, Method, StatusCode, create_standard_nautilus_headers,
+        HttpClient, HttpRedirectPolicy, Method, StatusCode, create_standard_xi_headers,
         parse_retry_after,
     },
     ratelimiter::quota::Quota,
@@ -1276,7 +1276,7 @@ impl OKXRawHttpClient {
     /// Builds the default headers to include with each request (e.g., `User-Agent`).
     fn default_headers(environment: OKXEnvironment) -> HashMap<String, String> {
         let mut headers: HashMap<String, String> =
-            create_standard_nautilus_headers().into_iter().collect();
+            create_standard_xi_headers().into_iter().collect();
 
         if environment == OKXEnvironment::Demo {
             headers.insert("x-simulated-trading".to_string(), "1".to_string());
@@ -2533,11 +2533,11 @@ struct TradeQuoteCurrencyList {
 #[derive(Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.okx", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.okx", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.okx")
 )]
 pub struct OKXHttpClient {
     pub(crate) inner: Arc<OKXRawHttpClient>,

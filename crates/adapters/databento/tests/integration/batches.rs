@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -29,7 +29,7 @@ use xi_common::{
         DataCommand, SubscribeBars, SubscribeCommand, SubscribeQuotes, SubscribeTrades,
         UnsubscribeBars, UnsubscribeCommand, UnsubscribeQuotes, UnsubscribeTrades,
     },
-    nautilus_actor,
+    xi_actor,
 };
 use xi_core::{Params, UnixNanos, time::get_atomic_clock_realtime};
 use xi_databento::{data::DatabentoDataClientConfig, factories::DatabentoDataClientFactory};
@@ -218,7 +218,7 @@ impl DataActor for BatchActor {
         Ok(())
     }
 }
-nautilus_actor!(BatchActor);
+xi_actor!(BatchActor);
 
 #[rstest]
 #[tokio::test]

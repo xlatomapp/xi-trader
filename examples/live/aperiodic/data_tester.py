@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,17 +25,17 @@ access to Binance USD-M public instrument metadata.
 import asyncio
 import time
 
-from xi_trading.adapters.aperiodic import AperiodicDataClientConfig
-from xi_trading.adapters.aperiodic import AperiodicDataClientFactory
-from xi_trading.adapters.aperiodic import AperiodicDataset
-from xi_trading.adapters.aperiodic import AperiodicSeries
-from xi_trading.common import DataActor
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import ClientId
-from xi_trading.model import CustomData
-from xi_trading.model import InstrumentId
-from xi_trading.model import TraderId
+from xi_trader.adapters.aperiodic import AperiodicDataClientConfig
+from xi_trader.adapters.aperiodic import AperiodicDataClientFactory
+from xi_trader.adapters.aperiodic import AperiodicDataset
+from xi_trader.adapters.aperiodic import AperiodicSeries
+from xi_trader.common import DataActor
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import ClientId
+from xi_trader.model import CustomData
+from xi_trader.model import InstrumentId
+from xi_trader.model import TraderId
 
 
 NODE_NAME = "APERIODIC-DATA-TESTER"

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,20 +23,20 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.common import DataActor
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import DataCatalogConfig
-from xi_trading.core import UUID4
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.trading import Strategy
+from xi_trader.backtest import BacktestEngine
+from xi_trader.common import DataActor
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import DataCatalogConfig
+from xi_trader.core import UUID4
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.trading import Strategy
 from tests.providers import TestInstrumentProvider
 
 

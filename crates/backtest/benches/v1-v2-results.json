@@ -99,8 +99,8 @@
       "artifact_sha256": "687fe654278de95b788d352272c3970adc33bdd8936da50f96d63d748c205fae",
       "backend": "cython",
       "embedded_source_commit": null,
-      "engine_module": "xi_trading.backtest.engine",
-      "extension_path": "/tmp/nautilus-backtest-compare.FvurtH/env-v1/lib/python3.12/site-packages/xi_trading/backtest/engine.cpython-312-x86_64-linux-gnu.so",
+      "engine_module": "xi_trader.backtest.engine",
+      "extension_path": "/tmp/nautilus-backtest-compare.FvurtH/env-v1/lib/python3.12/site-packages/xi_trader/backtest/engine.cpython-312-x86_64-linux-gnu.so",
       "extension_sha256": "bfda18b09cc5bf4a6cf83249d3552a2f767bf47774341525f14193986fc308b5",
       "high_precision": true,
       "installed_artifact_url": "file:///tmp/nautilus-backtest-compare.FvurtH/wheels-v1/nautilus_trader-1.231.0-cp312-cp312-manylinux_2_39_x86_64.whl",
@@ -114,7 +114,7 @@
       "source_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source_untracked_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source_worktree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "wheel_extension_path": "xi_trading/backtest/engine.cpython-312-x86_64-linux-gnu.so",
+      "wheel_extension_path": "xi_trader/backtest/engine.cpython-312-x86_64-linux-gnu.so",
       "wheel_extension_sha256": "bfda18b09cc5bf4a6cf83249d3552a2f767bf47774341525f14193986fc308b5"
     },
     "v2": {
@@ -122,8 +122,8 @@
       "artifact_sha256": "894dc4e2d60d9672dcfb6d61d58877324caf14466dc0d560545fb69525888a9f",
       "backend": "pyo3",
       "embedded_source_commit": "908c571caec0af086c1d1a8edbcf7bcbb07d6621",
-      "engine_module": "xi_trading.backtest",
-      "extension_path": "/tmp/nautilus-backtest-compare.FvurtH/env-v2-release-clean/lib/python3.12/site-packages/xi_trading/_libxi.cpython-312-x86_64-linux-gnu.so",
+      "engine_module": "xi_trader.backtest",
+      "extension_path": "/tmp/nautilus-backtest-compare.FvurtH/env-v2-release-clean/lib/python3.12/site-packages/xi_trader/_libxi.cpython-312-x86_64-linux-gnu.so",
       "extension_sha256": "93e2b5034a251a4069f9109c789602dba41424a12b7248435d60852a5379c681",
       "high_precision": true,
       "installed_artifact_url": "file:///tmp/nautilus-backtest-compare.FvurtH/wheels-v2-correct/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
@@ -137,7 +137,7 @@
       "source_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source_untracked_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source_worktree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "wheel_extension_path": "xi_trading/_libxi.cpython-312-x86_64-linux-gnu.so",
+      "wheel_extension_path": "xi_trader/_libxi.cpython-312-x86_64-linux-gnu.so",
       "wheel_extension_sha256": "93e2b5034a251a4069f9109c789602dba41424a12b7248435d60852a5379c681"
     }
   },

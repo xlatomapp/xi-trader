@@ -4,7 +4,7 @@ Shared chart layout for the order book backtest tutorials.
 
 import plotly.graph_objects as go
 
-from xi_trading.analysis.themes import get_theme
+from xi_trader.analysis.themes import get_theme
 
 
 THEME = get_theme("nautilus_dark")

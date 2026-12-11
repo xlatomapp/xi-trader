@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,30 +23,30 @@ from typing import Self
 
 import pytest
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.common import ComponentState
-from xi_trading.common import DataActor
-from xi_trading.common import DataActorConfig
-from xi_trading.core import UUID4
-from xi_trading.model import ActorId
-from xi_trading.model import ClientOrderId
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import InstrumentId
-from xi_trading.model import MarketOrder
-from xi_trading.model import OrderDenied
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StrategyId
-from xi_trading.model import TimeInForce
-from xi_trading.model import TraderId
-from xi_trading.trading import ExecutionAlgorithm
-from xi_trading.trading import ExecutionAlgorithmConfig
-from xi_trading.trading import ImportableExecutionAlgorithmConfig
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.common import ComponentState
+from xi_trader.common import DataActor
+from xi_trader.common import DataActorConfig
+from xi_trader.core import UUID4
+from xi_trader.model import ActorId
+from xi_trader.model import ClientOrderId
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import InstrumentId
+from xi_trader.model import MarketOrder
+from xi_trader.model import OrderDenied
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StrategyId
+from xi_trader.model import TimeInForce
+from xi_trader.model import TraderId
+from xi_trader.trading import ExecutionAlgorithm
+from xi_trader.trading import ExecutionAlgorithmConfig
+from xi_trader.trading import ImportableExecutionAlgorithmConfig
 
 
 DATA_PUBLISHING_REGISTRATION_ERROR = "ExecutionAlgorithm must be registered before publishing data"

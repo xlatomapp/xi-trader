@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -292,7 +292,7 @@ impl TardisMachineClient {
 /// # Errors
 ///
 /// Returns an error if reading the config file or replay execution fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction]
 #[pyo3(name = "run_tardis_machine_replay")]
 #[pyo3(signature = (config_filepath))]

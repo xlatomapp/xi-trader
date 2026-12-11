@@ -1,13 +1,13 @@
 # Adapters and Integrations
 
-This document describes how XiTrading classifies adapters, the path between
+This document describes how XiTrader classifies adapters, the path between
 tiers, and how community adapters can be listed.
 
 > [!IMPORTANT]
 >
 > Third-party listings support wider connectivity options for the community beyond what the official
 > project can maintain alone. They are not a distribution channel for commercial products. Monetization
-> is limited to approved incentive programs that fund XiTrading.
+> is limited to approved incentive programs that fund XiTrader.
 
 For naming rules, disclaimer requirements, and trademark guidance, see [TRADEMARK.md](./TRADEMARK.md).
 
@@ -15,13 +15,13 @@ For naming rules, disclaimer requirements, and trademark guidance, see [TRADEMAR
 
 ### Official
 
-Maintained in the [xi_trading](https://github.com/nautechsystems/nautilus_trader)
+Maintained in the [xi_trader](https://github.com/nautechsystems/nautilus_trader)
 repository or the [nautechsystems](https://github.com/nautechsystems) GitHub
 organization, and designated as official by project maintainers. Documented and
 supported by maintainers.
 
 **Requirements:** Strategic and technical fit, maintainability, demand, legal suitability,
-alignment with the XiTrading domain model and standard adapter patterns.
+alignment with the XiTrader domain model and standard adapter patterns.
 
 ### Community
 
@@ -71,11 +71,11 @@ framework applies going forward.
 
 ## Support
 
-XiTrading maintainers provide support for official adapters only. Issues
+XiTrader maintainers provide support for official adapters only. Issues
 with community or external adapters should be directed to their respective
 maintainers.
 
-If you believe an issue originates in the XiTrading core rather than a
+If you believe an issue originates in the XiTrader core rather than a
 third-party adapter, please file a minimal reproducible example against the
 [core repository](https://github.com/nautechsystems/nautilus_trader/issues).
 
@@ -114,7 +114,7 @@ Community adapters listed here met the listing criteria at the time of review.
 - Complies with [TRADEMARK.md](./TRADEMARK.md) (naming and disclaimer).
 - Licensed under an open-source license *compatible* with LGPL v3.0.
 - Maintainer is identifiable and contactable.
-- Overall quality meets XiTrading maintainers' expectations.
+- Overall quality meets XiTrader maintainers' expectations.
 - Repository shows activity within the last six months.
 - Repository includes installation or usage documentation.
 - Repository is the original upstream, not a fork, mirror, or republished copy.
@@ -124,8 +124,8 @@ Community adapters listed here met the listing criteria at the time of review.
 The restriction on commercial offerings also covers the adapter maintainer's employer.
 
 As an exception to the incentive program restriction, an adapter may use a program that directs all
-rewards other than user fee discounts to XiTrading, with prior written approval from
-XiTrading maintainers. All other criteria still apply.
+rewards other than user fee discounts to XiTrader, with prior written approval from
+XiTrader maintainers. All other criteria still apply.
 
 These criteria apply for as long as an adapter is listed.
 
@@ -137,11 +137,11 @@ service, or organization the adapter involves.
 
 Maintainers review against the listing criteria above and decide whether to add the listing.
 Maintainers may update or remove a community listing if it no longer meets the
-listing criteria or misrepresents its relationship to XiTrading.
+listing criteria or misrepresents its relationship to XiTrader.
 
 ### Community adapters
 
-Community adapters are externally maintained and are not supported by XiTrading maintainers.
+Community adapters are externally maintained and are not supported by XiTrader maintainers.
 
 | Project                                      | Description                                | Maintainer   |
 | -------------------------------------------- | ------------------------------------------ | ------------ |

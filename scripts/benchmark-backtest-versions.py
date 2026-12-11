@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -240,89 +240,89 @@ class Bindings:
 
 def load_bindings() -> Bindings:  # noqa: PLR0915
     """
-    Import the installed XiTrading runtime and normalize its public API.
+    Import the installed XiTrader runtime and normalize its public API.
     """
-    version = importlib.metadata.version("xi-trading")
+    version = importlib.metadata.version("xi-trader")
     if version.startswith("1."):
-        from xi_trading.backtest.config import BacktestEngineConfig
-        from xi_trading.backtest.engine import BacktestEngine
-        from xi_trading.common.config import LoggingConfig
-        from xi_trading.model import Symbol
-        from xi_trading.model.data import Bar
-        from xi_trading.model.data import BarSpecification
-        from xi_trading.model.data import BarType
-        from xi_trading.model.data import BookOrder
-        from xi_trading.model.data import OrderBookDelta
-        from xi_trading.model.data import OrderBookDeltas
-        from xi_trading.model.data import OrderBookDepth10 as OrderBookDepth
-        from xi_trading.model.data import QuoteTick
-        from xi_trading.model.data import TradeTick
-        from xi_trading.model.enums import AccountType
-        from xi_trading.model.enums import AggregationSource
-        from xi_trading.model.enums import AggressorSide
-        from xi_trading.model.enums import BarAggregation
-        from xi_trading.model.enums import BookAction
-        from xi_trading.model.enums import BookType
-        from xi_trading.model.enums import OmsType
-        from xi_trading.model.enums import OrderSide
-        from xi_trading.model.enums import PriceType
-        from xi_trading.model.enums import TimeInForce
-        from xi_trading.model.enums import TrailingOffsetType
-        from xi_trading.model.enums import TriggerType
-        from xi_trading.model.identifiers import ClientId
-        from xi_trading.model.identifiers import InstrumentId
-        from xi_trading.model.identifiers import TradeId
-        from xi_trading.model.identifiers import Venue
-        from xi_trading.model.instruments import CryptoPerpetual
-        from xi_trading.model.objects import Currency
-        from xi_trading.model.objects import Money
-        from xi_trading.model.objects import Price
-        from xi_trading.model.objects import Quantity
-        from xi_trading.risk.config import RiskEngineConfig
-        from xi_trading.trading.strategy import Strategy
+        from xi_trader.backtest.config import BacktestEngineConfig
+        from xi_trader.backtest.engine import BacktestEngine
+        from xi_trader.common.config import LoggingConfig
+        from xi_trader.model import Symbol
+        from xi_trader.model.data import Bar
+        from xi_trader.model.data import BarSpecification
+        from xi_trader.model.data import BarType
+        from xi_trader.model.data import BookOrder
+        from xi_trader.model.data import OrderBookDelta
+        from xi_trader.model.data import OrderBookDeltas
+        from xi_trader.model.data import OrderBookDepth10 as OrderBookDepth
+        from xi_trader.model.data import QuoteTick
+        from xi_trader.model.data import TradeTick
+        from xi_trader.model.enums import AccountType
+        from xi_trader.model.enums import AggregationSource
+        from xi_trader.model.enums import AggressorSide
+        from xi_trader.model.enums import BarAggregation
+        from xi_trader.model.enums import BookAction
+        from xi_trader.model.enums import BookType
+        from xi_trader.model.enums import OmsType
+        from xi_trader.model.enums import OrderSide
+        from xi_trader.model.enums import PriceType
+        from xi_trader.model.enums import TimeInForce
+        from xi_trader.model.enums import TrailingOffsetType
+        from xi_trader.model.enums import TriggerType
+        from xi_trader.model.identifiers import ClientId
+        from xi_trader.model.identifiers import InstrumentId
+        from xi_trader.model.identifiers import TradeId
+        from xi_trader.model.identifiers import Venue
+        from xi_trader.model.instruments import CryptoPerpetual
+        from xi_trader.model.objects import Currency
+        from xi_trader.model.objects import Money
+        from xi_trader.model.objects import Price
+        from xi_trader.model.objects import Quantity
+        from xi_trader.risk.config import RiskEngineConfig
+        from xi_trader.trading.strategy import Strategy
 
         generation = "v1"
     else:
-        from xi_trading.backtest import BacktestEngine
-        from xi_trading.backtest import BacktestEngineConfig
-        from xi_trading.common import LoggerConfig as LoggingConfig
-        from xi_trading.model import AccountType
-        from xi_trading.model import AggregationSource
-        from xi_trading.model import AggressorSide
-        from xi_trading.model import Bar
-        from xi_trading.model import BarAggregation
-        from xi_trading.model import BarSpecification
-        from xi_trading.model import BarType
-        from xi_trading.model import BookAction
-        from xi_trading.model import BookOrder
-        from xi_trading.model import BookType
-        from xi_trading.model import ClientId
-        from xi_trading.model import CryptoPerpetual
-        from xi_trading.model import Currency
-        from xi_trading.model import InstrumentId
-        from xi_trading.model import Money
-        from xi_trading.model import OmsType
-        from xi_trading.model import OrderBookDelta
-        from xi_trading.model import OrderBookDeltas
+        from xi_trader.backtest import BacktestEngine
+        from xi_trader.backtest import BacktestEngineConfig
+        from xi_trader.common import LoggerConfig as LoggingConfig
+        from xi_trader.model import AccountType
+        from xi_trader.model import AggregationSource
+        from xi_trader.model import AggressorSide
+        from xi_trader.model import Bar
+        from xi_trader.model import BarAggregation
+        from xi_trader.model import BarSpecification
+        from xi_trader.model import BarType
+        from xi_trader.model import BookAction
+        from xi_trader.model import BookOrder
+        from xi_trader.model import BookType
+        from xi_trader.model import ClientId
+        from xi_trader.model import CryptoPerpetual
+        from xi_trader.model import Currency
+        from xi_trader.model import InstrumentId
+        from xi_trader.model import Money
+        from xi_trader.model import OmsType
+        from xi_trader.model import OrderBookDelta
+        from xi_trader.model import OrderBookDeltas
 
         try:
-            from xi_trading.model import OrderBookDepth
+            from xi_trader.model import OrderBookDepth
         except ImportError:
-            from xi_trading.model import OrderBookDepth10 as OrderBookDepth
-        from xi_trading.model import OrderSide
-        from xi_trading.model import Price
-        from xi_trading.model import PriceType
-        from xi_trading.model import Quantity
-        from xi_trading.model import QuoteTick
-        from xi_trading.model import Symbol
-        from xi_trading.model import TimeInForce
-        from xi_trading.model import TradeId
-        from xi_trading.model import TradeTick
-        from xi_trading.model import TrailingOffsetType
-        from xi_trading.model import TriggerType
-        from xi_trading.model import Venue
-        from xi_trading.risk import RiskEngineConfig
-        from xi_trading.trading import Strategy
+            from xi_trader.model import OrderBookDepth10 as OrderBookDepth
+        from xi_trader.model import OrderSide
+        from xi_trader.model import Price
+        from xi_trader.model import PriceType
+        from xi_trader.model import Quantity
+        from xi_trader.model import QuoteTick
+        from xi_trader.model import Symbol
+        from xi_trader.model import TimeInForce
+        from xi_trader.model import TradeId
+        from xi_trader.model import TradeTick
+        from xi_trader.model import TrailingOffsetType
+        from xi_trader.model import TriggerType
+        from xi_trader.model import Venue
+        from xi_trader.risk import RiskEngineConfig
+        from xi_trader.trading import Strategy
 
         generation = "v2"
 
@@ -1137,7 +1137,7 @@ def installed_artifact_url() -> str:
     """
     Return the wheel URL recorded by the installed distribution.
     """
-    direct_url = importlib.metadata.distribution("xi-trading").read_text("direct_url.json")
+    direct_url = importlib.metadata.distribution("xi-trader").read_text("direct_url.json")
     if direct_url is None:
         raise RuntimeError("Installed distribution does not record its source artifact")
     try:
@@ -1171,7 +1171,7 @@ def extension_path(bindings: Bindings) -> Path:
     path = Path(inspect.getfile(engine_module)).resolve()
 
     if bindings.generation == "v2":
-        import xi_trading._libxi as extension_module
+        import xi_trader._libxi as extension_module
 
         path = Path(extension_module.__file__).resolve()
     return path
@@ -1183,9 +1183,9 @@ def require_wheel_extension(artifact: Path, extension: Path) -> tuple[str, str]:
     """
     extension_sha256 = file_sha256(extension)
     try:
-        package_index = len(extension.parts) - 1 - extension.parts[::-1].index("xi_trading")
+        package_index = len(extension.parts) - 1 - extension.parts[::-1].index("xi_trader")
     except ValueError as e:
-        raise RuntimeError(f"Extension is outside the xi_trading package: {extension}") from e
+        raise RuntimeError(f"Extension is outside the xi_trader package: {extension}") from e
     expected_member = "/".join(extension.parts[package_index:])
     with zipfile.ZipFile(artifact) as wheel:
         members = [member for member in wheel.infolist() if member.filename == expected_member]
@@ -1223,11 +1223,11 @@ def runtime_identity(args: argparse.Namespace) -> dict[str, Any]:
     """
     bindings = load_bindings()
     if bindings.generation == "v1":
-        from xi_trading.model.objects import HIGH_PRECISION
+        from xi_trader.model.objects import HIGH_PRECISION
     else:
-        from xi_trading.model import HIGH_PRECISION
+        from xi_trader.model import HIGH_PRECISION
 
-    version = importlib.metadata.version("xi-trading")
+    version = importlib.metadata.version("xi-trader")
     source_root_arg = Path(args.source_root)
     source_root = source_root_arg.resolve()
     git = shutil.which("git")
@@ -1302,9 +1302,9 @@ def runtime_identity(args: argparse.Namespace) -> dict[str, Any]:
     expected = {
         "backend": args.expected_backend,
         "engine_module": (
-            "xi_trading.backtest.engine"
+            "xi_trader.backtest.engine"
             if args.expected_backend == "cython"
-            else "xi_trading.backtest"
+            else "xi_trader.backtest"
         ),
         "package_version": args.expected_version,
     }

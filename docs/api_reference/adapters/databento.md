@@ -1,7 +1,7 @@
 # Databento
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.databento
+.. automodule:: xi_trader.adapters.databento
    :show-inheritance:
    :inherited-members:
    :members:

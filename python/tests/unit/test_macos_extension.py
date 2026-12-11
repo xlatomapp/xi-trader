@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -33,7 +33,7 @@ pytestmark = pytest.mark.skipif(sys.platform != "darwin", reason="macOS-specific
         pytest.param(
             """
             import pyarrow
-            import xi_trading
+            import xi_trader
 
             print("reached end", flush=True)
             """,
@@ -42,10 +42,10 @@ pytestmark = pytest.mark.skipif(sys.platform != "darwin", reason="macOS-specific
         ),
         pytest.param(
             """
-            import xi_trading
+            import xi_trader
             import pandas
 
-            from xi_trading.model import Currency
+            from xi_trader.model import Currency
 
             Currency.from_str("USDC")
             print("currency constructed", flush=True)
@@ -57,7 +57,7 @@ pytestmark = pytest.mark.skipif(sys.platform != "darwin", reason="macOS-specific
             """
             import tempfile
 
-            from xi_trading.persistence import ParquetDataCatalog
+            from xi_trader.persistence import ParquetDataCatalog
             import pandas
 
             with tempfile.TemporaryDirectory() as directory:

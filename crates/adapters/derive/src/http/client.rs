@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -41,7 +41,7 @@ use xi_network::{
     ConnectionUrl,
     http::{
         HttpClient, HttpClientError, HttpRedirectPolicy, HttpResponse, Method, RETRY_AFTER, Url,
-        create_standard_nautilus_headers, parse_retry_after,
+        create_standard_xi_headers, parse_retry_after,
     },
     retry::{RetryConfig, RetryManager},
 };
@@ -886,7 +886,7 @@ fn build_client(
 ) -> std::result::Result<HttpClient, HttpClientError> {
     HttpClient::builder()
         .redirect_policy(HttpRedirectPolicy::Reject)
-        .headers(create_standard_nautilus_headers().into_iter().collect())
+        .headers(create_standard_xi_headers().into_iter().collect())
         .header_keys(vec![RETRY_AFTER.as_str().to_string()])
         .timeout_secs(timeout_secs)
         .maybe_proxy_url(proxy_url)

@@ -18,7 +18,7 @@ mkdir -p "$CASE_ROOT/bin" "$CASE_ROOT/copyright" \
 git -C "$CASE_ROOT/copyright" init --quiet
 CURRENT_YEAR=$(date -u +%Y)
 printf '# Copyright (C) 2015-%s\n' "$CURRENT_YEAR" > "$CASE_ROOT/copyright/B.py"
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 printf '# Copyright (C) 2015-%s\n' "$CURRENT_YEAR" > "$CASE_ROOT/copyright/a.py"
 printf '# Missing header\n' > "$CASE_ROOT/copyright/space path.py"
 git -C "$CASE_ROOT/copyright" add B.py a.py 'space path.py'

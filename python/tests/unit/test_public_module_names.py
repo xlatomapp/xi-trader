@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -39,9 +39,9 @@ def runtime_exports() -> dict[str, dict[str, object]]:
     """
     Discover public facade exports independently of the generated stubs.
     """
-    package = importlib.import_module("xi_trading")
-    adapters = importlib.import_module("xi_trading.adapters")
-    native_prefix = "xi_trading._libxi"
+    package = importlib.import_module("xi_trader")
+    adapters = importlib.import_module("xi_trader.adapters")
+    native_prefix = "xi_trader._libxi"
     binding_ids = {
         id(obj)
         for name, native_module in sys.modules.copy().items()
@@ -110,15 +110,15 @@ def test_public_binding_modules_discovered(runtime_exports: dict[str, dict[str, 
     Require classes, functions, re-exports, and wheel-only bindings in the inventory.
     """
     expected = {
-        "xi_trading.adapters.blockchain": {
+        "xi_trader.adapters.blockchain": {
             "BlockchainDataClientConfig",
             "BlockchainDataClientFactory",
             "DexPoolFilters",
         },
-        "xi_trading.adapters.coinapi": {"CoinApiDataLoader"},
-        "xi_trading.adapters.interactive_brokers": {"DockerizedIBGateway"},
-        "xi_trading.config": {"StrategyConfig"},
-        "xi_trading.model": {
+        "xi_trader.adapters.coinapi": {"CoinApiDataLoader"},
+        "xi_trader.adapters.interactive_brokers": {"DockerizedIBGateway"},
+        "xi_trader.config": {"StrategyConfig"},
+        "xi_trader.model": {
             "AmmType",
             "Blockchain",
             "Chain",
@@ -126,15 +126,15 @@ def test_public_binding_modules_discovered(runtime_exports: dict[str, dict[str, 
             "DexType",
             "SignificantFiguresTickScheme",
         },
-        "xi_trading.trading": {"fx_next_start"},
+        "xi_trader.trading": {"fx_next_start"},
     }
 
     for module_name, names in expected.items():
         assert names <= runtime_exports[module_name].keys()
 
     assert (
-        runtime_exports["xi_trading.config"]["StrategyConfig"]
-        is runtime_exports["xi_trading.trading"]["StrategyConfig"]
+        runtime_exports["xi_trader.config"]["StrategyConfig"]
+        is runtime_exports["xi_trader.trading"]["StrategyConfig"]
     )
 
 
@@ -157,9 +157,9 @@ def test_public_binding_exports_and_class_owners(
 @pytest.mark.parametrize(
     ("module_name", "name"),
     [
-        ("xi_trading.analysis", "create_equity_curve"),
-        ("xi_trading.core", "NANOSECONDS_IN_SECOND"),
-        ("xi_trading", "__version__"),
+        ("xi_trader.analysis", "create_equity_curve"),
+        ("xi_trader.core", "NANOSECONDS_IN_SECOND"),
+        ("xi_trader", "__version__"),
     ],
 )
 def test_public_export_check_detects_omitted_implicit_export(
@@ -185,7 +185,7 @@ def test_public_export_check_detects_missing_stub(
     """
     Report the runtime export even when its package stub is absent.
     """
-    module = "xi_trading.adapters.interactive_brokers"
+    module = "xi_trader.adapters.interactive_brokers"
     bindings = {"DockerizedIBGateway": runtime_exports[module]["DockerizedIBGateway"]}
 
     assert _module_export_mismatches(PYTHON_ROOT, module, bindings) == []
@@ -198,7 +198,7 @@ def test_model_fixed_precision_export() -> None:
     """
     Match the native wheel constant and its public stub annotation.
     """
-    model = importlib.import_module("xi_trading.model")
+    model = importlib.import_module("xi_trader.model")
     stub = _read_module_stub(model.__name__)
     annotations = {
         node.target.id: ast.unparse(node.annotation)
@@ -218,8 +218,8 @@ def test_live_portfolio_config_reexport() -> None:
     """
     Keep the live alias and the defining portfolio module.
     """
-    live = importlib.import_module("xi_trading.live")
-    portfolio = importlib.import_module("xi_trading.portfolio")
+    live = importlib.import_module("xi_trader.live")
+    portfolio = importlib.import_module("xi_trader.portfolio")
     stub = _read_module_stub(live.__name__)
 
     assert live.PortfolioConfig is portfolio.PortfolioConfig
@@ -236,7 +236,7 @@ def test_public_binding_check_detects_missing_function(
     """
     Detect an omitted function using the runtime inventory.
     """
-    module_name = "xi_trading.trading"
+    module_name = "xi_trader.trading"
     stub = _read_module_stub(module_name)
     bindings = {"fx_next_start": runtime_exports[module_name]["fx_next_start"]}
 
@@ -249,7 +249,7 @@ def test_public_binding_check_detects_missing_function(
     ]
 
     assert _export_mismatches(module_name, bindings, stub) == [
-        "xi_trading.trading.fx_next_start: in stub __all__ without a declaration",
+        "xi_trader.trading.fx_next_start: in stub __all__ without a declaration",
     ]
 
 
@@ -259,7 +259,7 @@ def test_public_export_check_detects_missing_constant(
     """
     Detect an omitted constant that is still listed in the stub export list.
     """
-    module_name = "xi_trading.adapters.coinapi"
+    module_name = "xi_trader.adapters.coinapi"
     stub = _read_module_stub(module_name)
     bindings = runtime_exports[module_name]
 
@@ -286,7 +286,7 @@ def test_public_export_check_detects_missing_adapter_module(
     """
     Detect a missing adapter import still listed in the stub's __all__.
     """
-    module_name = "xi_trading.adapters"
+    module_name = "xi_trader.adapters"
     stub = _read_module_stub(module_name)
     bindings = runtime_exports[module_name]
 
@@ -429,8 +429,8 @@ def _reexport_mismatch(
     if isinstance(obj, type) and source != obj.__module__:
         return f"{label}: class re-export must import from {obj.__module__}"
 
-    if source == "xi_trading._libxi" or source.startswith(
-        "xi_trading._libxi.",
+    if source == "xi_trader._libxi" or source.startswith(
+        "xi_trader._libxi.",
     ):
         return f"{label}: re-export imports from the private extension"
 

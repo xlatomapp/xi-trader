@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -37,7 +37,7 @@ use crate::config::{
     DexPoolFilters, QuoteSpendLimit,
 };
 
-#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trading.adapters.blockchain")]
+#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trader.adapters.blockchain")]
 #[pymethods]
 impl DexPoolFilters {
     /// Defines filtering criteria for the DEX pool universe that the data client will operate on.
@@ -50,7 +50,7 @@ impl DexPoolFilters {
     }
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trading.adapters.blockchain")]
+#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trader.adapters.blockchain")]
 #[pymethods]
 impl QuoteSpendLimit {
     /// Defines the maximum quote-token spend for a directed BUY swap pair.
@@ -73,7 +73,7 @@ impl QuoteSpendLimit {
     }
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trading.adapters.blockchain")]
+#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trader.adapters.blockchain")]
 #[pymethods]
 impl BlockchainProviderIdentity {
     /// Stable local identity for one RPC provider and its failure domains.
@@ -88,7 +88,7 @@ impl BlockchainProviderIdentity {
     }
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trading.adapters.blockchain")]
+#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trader.adapters.blockchain")]
 #[pymethods]
 impl BlockchainVerificationProviderConfig {
     /// Configuration for one read-only verification RPC provider.
@@ -109,7 +109,7 @@ impl BlockchainVerificationProviderConfig {
     }
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trading.adapters.blockchain")]
+#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trader.adapters.blockchain")]
 #[pymethods]
 impl BlockchainChainAnchorConfig {
     /// Locally trusted finalized chain checkpoint and freshness policy.
@@ -139,7 +139,7 @@ impl BlockchainChainAnchorConfig {
     }
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trading.adapters.blockchain")]
+#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trader.adapters.blockchain")]
 #[pymethods]
 impl BlockchainVerificationConfig {
     /// Independent verification topology and reviewed local deployment identity.
@@ -170,7 +170,7 @@ impl BlockchainVerificationConfig {
     }
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trading.adapters.blockchain")]
+#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trader.adapters.blockchain")]
 #[pymethods]
 impl BlockchainDataClientConfig {
     /// Configuration for blockchain data clients.
@@ -180,15 +180,15 @@ impl BlockchainDataClientConfig {
     fn py_new(
         #[gen_stub(
             override_type(
-                type_repr = "xi_trading.model.Chain",
-                imports = ("xi_trading.model",),
+                type_repr = "xi_trader.model.Chain",
+                imports = ("xi_trader.model",),
             ),
         )]
         chain: &Chain,
         #[gen_stub(
             override_type(
-                type_repr = "typing.Sequence[xi_trading.model.DexType]",
-                imports = ("typing", "xi_trading.model"),
+                type_repr = "typing.Sequence[xi_trader.model.DexType]",
+                imports = ("typing", "xi_trader.model"),
             ),
         )]
         dex_ids: Vec<DexType>,
@@ -201,8 +201,8 @@ impl BlockchainDataClientConfig {
         pool_filters: Option<DexPoolFilters>,
         #[gen_stub(
             override_type(
-                type_repr = "typing.Optional[xi_trading.infrastructure.PostgresConnectOptions]",
-                imports = ("typing", "xi_trading.infrastructure"),
+                type_repr = "typing.Optional[xi_trader.infrastructure.PostgresConnectOptions]",
+                imports = ("typing", "xi_trader.infrastructure"),
             ),
         )]
         postgres_cache_database_config: Option<PostgresConnectOptions>,
@@ -231,8 +231,8 @@ impl BlockchainDataClientConfig {
     #[getter]
     #[gen_stub(
         override_return_type(
-            type_repr = "xi_trading.model.Chain",
-            imports = ("xi_trading.model",),
+            type_repr = "xi_trader.model.Chain",
+            imports = ("xi_trader.model",),
         ),
     )]
     fn chain(&self) -> Chain {
@@ -280,7 +280,7 @@ impl BlockchainDataClientConfig {
     }
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trading.adapters.blockchain")]
+#[pyo3_stub_gen::derive::gen_stub_pymethods(module = "xi_trader.adapters.blockchain")]
 #[pymethods]
 impl BlockchainExecutionClientConfig {
     /// Configuration for blockchain execution clients.
@@ -291,8 +291,8 @@ impl BlockchainExecutionClientConfig {
         client_id: AccountId,
         #[gen_stub(
             override_type(
-                type_repr = "xi_trading.model.Chain",
-                imports = ("xi_trading.model",),
+                type_repr = "xi_trader.model.Chain",
+                imports = ("xi_trader.model",),
             ),
         )]
         chain: &Chain,
@@ -310,8 +310,8 @@ impl BlockchainExecutionClientConfig {
         unlimited_approval: bool,
         #[gen_stub(
             override_type(
-                type_repr = "typing.Optional[xi_trading.infrastructure.PostgresConnectOptions]",
-                imports = ("typing", "xi_trading.infrastructure"),
+                type_repr = "typing.Optional[xi_trader.infrastructure.PostgresConnectOptions]",
+                imports = ("typing", "xi_trader.infrastructure"),
             ),
         )]
         postgres_cache_database_config: Option<PostgresConnectOptions>,
@@ -380,8 +380,8 @@ impl BlockchainExecutionClientConfig {
     #[getter]
     #[gen_stub(
         override_return_type(
-            type_repr = "xi_trading.model.Chain",
-            imports = ("xi_trading.model",),
+            type_repr = "xi_trader.model.Chain",
+            imports = ("xi_trader.model",),
         ),
     )]
     fn chain(&self) -> Chain {

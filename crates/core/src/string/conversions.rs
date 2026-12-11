@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -325,7 +325,7 @@ mod tests {
     #[case("é123DEf", "é123_d_ef")]
     #[case("\u{4E2D}XMLParser", "\u{4E2D}xml_parser")]
     #[case("é--x", "é_x")]
-    #[case("xi_model::data::bar::Bar", "nautilus_model_data_bar_bar")] // nautilus-import-ok
+    #[case("xi_model::data::bar::Bar", "nautilus_model_data_bar_bar")] // xi-import-ok
     fn test_to_snake_case(#[case] input: &str, #[case] expected: &str) {
         assert_eq!(to_snake_case(input), expected);
     }

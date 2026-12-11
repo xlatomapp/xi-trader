@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -44,7 +44,7 @@ use crate::{
 /// # Errors
 ///
 /// Returns an error if the `exchange` or `instrument_type` cannot be parsed.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "tardis_normalize_symbol_str")]
 #[pyo3(signature = (symbol, exchange, instrument_type, is_inverse=None))]
 pub fn py_tardis_normalize_symbol_str(
@@ -87,7 +87,7 @@ fn extract_tardis_data_config(
     }
 }
 
-/// Exposed through `xi_trading.adapters.tardis`.
+/// Exposed through `xi_trader.adapters.tardis`.
 ///
 /// # Errors
 ///

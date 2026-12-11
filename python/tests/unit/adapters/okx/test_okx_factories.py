@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,18 +20,18 @@ Test okx factories behavior.
 import pytest
 from unit.adapters.example_modules import load_example_module
 
-from xi_trading.adapters.okx import OKX
-from xi_trading.adapters.okx import OKXDataClientConfig
-from xi_trading.adapters.okx import OKXDataClientFactory
-from xi_trading.adapters.okx import OKXEnvironment
-from xi_trading.adapters.okx import OKXExecutionClientConfig
-from xi_trading.adapters.okx import OKXExecutionClientFactory
-from xi_trading.adapters.okx import OKXInstrumentType
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveRiskEngineConfig
-from xi_trading.model import AccountId
-from xi_trading.model import TraderId
+from xi_trader.adapters.okx import OKX
+from xi_trader.adapters.okx import OKXDataClientConfig
+from xi_trader.adapters.okx import OKXDataClientFactory
+from xi_trader.adapters.okx import OKXEnvironment
+from xi_trader.adapters.okx import OKXExecutionClientConfig
+from xi_trader.adapters.okx import OKXExecutionClientFactory
+from xi_trader.adapters.okx import OKXInstrumentType
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveRiskEngineConfig
+from xi_trader.model import AccountId
+from xi_trader.model import TraderId
 
 
 SMOKE_API_KEY = "test_key"

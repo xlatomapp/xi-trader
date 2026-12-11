@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,20 +19,20 @@ Binance custom data Parquet catalog regression tests.
 
 from decimal import Decimal
 
-from xi_trading.adapters.binance import BinanceFuturesLiquidation
-from xi_trading.adapters.binance import BinanceFuturesOpenInterest
-from xi_trading.adapters.binance import BinanceFuturesTicker
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import InstrumentId
-from xi_trading.model import XiDataType
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
-from xi_trading.model import Venue
-from xi_trading.model import register_custom_data_class
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.adapters.binance import BinanceFuturesLiquidation
+from xi_trader.adapters.binance import BinanceFuturesOpenInterest
+from xi_trader.adapters.binance import BinanceFuturesTicker
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import InstrumentId
+from xi_trader.model import XiDataType
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
+from xi_trader.model import Venue
+from xi_trader.model import register_custom_data_class
+from xi_trader.persistence import ParquetDataCatalog
 
 
 register_custom_data_class(BinanceFuturesTicker)

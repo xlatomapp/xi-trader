@@ -1,6 +1,6 @@
 # Concepts
 
-These guides explain the core components, architecture, and design of XiTrading.
+These guides explain the core components, architecture, and design of XiTrader.
 
 ## Overview
 

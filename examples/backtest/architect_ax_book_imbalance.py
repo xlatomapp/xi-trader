@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,22 +25,22 @@ from pathlib import Path
 
 import pandas as pd
 
-from xi_trading.adapters.databento import DatabentoDataLoader
-from xi_trading.backtest import BacktestEngine
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import AssetClass
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import PerpetualContract
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
+from xi_trader.adapters.databento import DatabentoDataLoader
+from xi_trader.backtest import BacktestEngine
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import AssetClass
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import PerpetualContract
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "live" / "architect_ax"))

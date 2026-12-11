@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -31,8 +31,8 @@ use crate::{
 };
 
 /// Python wrapper for `StrikeRange` (complex enum).
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")]
-#[pyclass(name = "StrikeRange", module = "xi_trading.model", from_py_object)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")]
+#[pyclass(name = "StrikeRange", module = "xi_trader.model", from_py_object)]
 #[derive(Clone, Debug)]
 pub struct PyStrikeRange {
     pub inner: StrikeRange,

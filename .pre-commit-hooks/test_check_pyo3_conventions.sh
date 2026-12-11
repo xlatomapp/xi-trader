@@ -130,15 +130,15 @@ done
 module_case="$CASE_ROOT/adapter-modules"
 write_rs "$module_case/crates/adapters/sample/src/config.rs" \
   '#[cfg_attr(feature = "python", pyo3::pyclass(' \
-  '    module = "xi_trading._libxi.sample",' \
+  '    module = "xi_trader._libxi.sample",' \
   '))]' \
   '#[cfg_attr(feature = "python", pyo3_stub_gen::derive::gen_stub_pyclass(' \
-  '    module = "xi_trading.adapters.sample",' \
+  '    module = "xi_trader.adapters.sample",' \
   '))]' \
   'pub struct Config;' \
-  '#[pyo3::pyclass(module = "xi_trading.adapters.sample")]' \
+  '#[pyo3::pyclass(module = "xi_trader.adapters.sample")]' \
   'pub struct LegacyConfig;' \
-  '#[custom_data(pyo3, stub_module = "xi_trading.adapters.sample")]' \
+  '#[custom_data(pyo3, stub_module = "xi_trader.adapters.sample")]' \
   'pub struct Data;'
 if ! run_hook "$module_case"; then
   echo "Expected runtime and public stub module paths to pass"
@@ -147,15 +147,15 @@ if ! run_hook "$module_case"; then
 fi
 
 write_rs "$module_case/crates/adapters/sample/src/invalid.rs" \
-  '#[pyo3::pyclass(module = "xi_trading.other.sample")]' \
+  '#[pyo3::pyclass(module = "xi_trader.other.sample")]' \
   'pub struct WrongRuntime;' \
   '#[cfg_attr(feature = "python", pyo3_stub_gen::derive::gen_stub_pyclass(' \
-  '    module = "xi_trading._libxi.sample",' \
+  '    module = "xi_trader._libxi.sample",' \
   '))]' \
   'pub struct WrongStub;' \
-  '#[gen_stub_pyclass_enum(module = "xi_trading._libxi.sample")]' \
+  '#[gen_stub_pyclass_enum(module = "xi_trader._libxi.sample")]' \
   'pub enum WrongEnum { Value }' \
-  '#[custom_data(pyo3, stub_module = "xi_trading._libxi.sample")]' \
+  '#[custom_data(pyo3, stub_module = "xi_trader._libxi.sample")]' \
   'pub struct WrongData;'
 if run_hook "$module_case"; then
   echo "Expected invalid runtime and private stub module paths to fail"

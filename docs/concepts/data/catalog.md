@@ -1,6 +1,6 @@
 # Data Catalog
 
-The data catalog stores XiTrading data in [Parquet](https://parquet.apache.org) files for
+The data catalog stores XiTrader data in [Parquet](https://parquet.apache.org) files for
 backtesting, live trading, and research.
 
 ## Overview and architecture
@@ -24,7 +24,7 @@ Pass a local path or URI as the first constructor argument:
 ```python
 from pathlib import Path
 
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.persistence import ParquetDataCatalog
 
 
 CATALOG_PATH = Path.cwd() / "catalog"
@@ -87,7 +87,7 @@ or `|`. The catalog rejects such a URI when it opens, with an error that names i
 | `max_row_group_size` | Maximum rows per written row group          | 131,072          |
 
 ```python
-from xi_trading.config import DataCatalogConfig
+from xi_trader.config import DataCatalogConfig
 
 
 catalog = DataCatalogConfig(path="./catalog", compression="snappy", max_row_group_size=65_536)
@@ -296,13 +296,13 @@ representations redact the values.
 ### Basic usage examples
 
 ```python
-from xi_trading.config import BacktestDataConfig
-from xi_trading.config import DataCatalogConfig
-from xi_trading.model import BarAggregation
-from xi_trading.model import BarSpecification
-from xi_trading.model import InstrumentId
-from xi_trading.model import XiDataType
-from xi_trading.model import PriceType
+from xi_trader.config import BacktestDataConfig
+from xi_trader.config import DataCatalogConfig
+from xi_trader.model import BarAggregation
+from xi_trader.model import BarSpecification
+from xi_trader.model import InstrumentId
+from xi_trader.model import XiDataType
+from xi_trader.model import PriceType
 
 quote_data = BacktestDataConfig(
     data_type=XiDataType.QuoteTick,
@@ -357,16 +357,16 @@ Pass the data configurations to `BacktestRunConfig`:
 ```python
 from decimal import Decimal
 
-from xi_trading.config import BacktestDataConfig
-from xi_trading.config import BacktestRunConfig
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.config import DataCatalogConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import InstrumentId
-from xi_trading.model import XiDataType
-from xi_trading.model import OmsType
+from xi_trader.config import BacktestDataConfig
+from xi_trader.config import BacktestRunConfig
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.config import DataCatalogConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import InstrumentId
+from xi_trader.model import XiDataType
+from xi_trader.model import OmsType
 
 data_configs = [
     BacktestDataConfig(

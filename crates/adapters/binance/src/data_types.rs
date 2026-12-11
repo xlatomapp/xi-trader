@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -39,9 +39,9 @@ use crate::common::bar::BinanceBar;
 /// Binance Futures current open interest snapshot.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.binance")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.binance")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.binance")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.binance")]
 pub struct BinanceFuturesOpenInterest {
     /// The instrument for this snapshot.
     pub instrument_id: InstrumentId,
@@ -56,11 +56,11 @@ pub struct BinanceFuturesOpenInterest {
 /// Binance Futures historical open interest point.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.binance", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.binance", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.binance")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.binance")
 )]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BinanceFuturesOpenInterestHistPoint {
@@ -95,11 +95,11 @@ impl BinanceFuturesOpenInterestHistPoint {
 /// contracts resolve them from the cached instrument definition.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.binance", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.binance", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.binance")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.binance")
 )]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BinanceFuturesOpenInterestHist {
@@ -189,9 +189,9 @@ impl CustomDataTrait for BinanceFuturesOpenInterestHist {
 /// Binance Futures liquidation update from the `forceOrder` stream.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.binance")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.binance")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.binance")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.binance")]
 pub struct BinanceFuturesLiquidation {
     /// The instrument for this liquidation event.
     pub instrument_id: InstrumentId,
@@ -215,11 +215,11 @@ pub struct BinanceFuturesLiquidation {
 /// Binance Spot 24-hour ticker statistics from the `ticker` stream.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.binance", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.binance", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.binance")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.binance")
 )]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BinanceSpotTicker {
@@ -320,11 +320,11 @@ impl CustomDataTrait for BinanceSpotTicker {
 /// Binance Futures mark-price stream update with venue-specific fields.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.binance", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.binance", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.binance")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.binance")
 )]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BinanceFuturesMarkPriceUpdate {
@@ -395,9 +395,9 @@ impl CustomDataTrait for BinanceFuturesMarkPriceUpdate {
 /// Binance Futures 24-hour ticker statistics from the `ticker` stream.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.binance")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.binance")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.binance")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.binance")]
 pub struct BinanceFuturesTicker {
     /// The instrument for these 24-hour statistics.
     pub instrument_id: InstrumentId,

@@ -1,4 +1,4 @@
-# Xi Trading change log
+# Xi Trader change log
 
 ## Unreleased
 

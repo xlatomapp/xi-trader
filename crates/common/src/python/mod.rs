@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -66,7 +66,7 @@ pub fn config_error_to_pyvalue_err(e: ConfigError) -> PyErr {
     to_pyvalue_err(e)
 }
 
-/// Exposed through `xi_trading.common`.
+/// Exposed through `xi_trader.common`.
 ///
 /// # Errors
 ///

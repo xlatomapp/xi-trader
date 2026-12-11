@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -120,9 +120,9 @@ impl PortfolioConfig {
 }
 
 /// Wrapper providing shared access to [`Portfolio`] from Python.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.portfolio")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.portfolio")]
 #[pyo3::pyclass(
-    module = "xi_trading.portfolio",
+    module = "xi_trader.portfolio",
     name = "Portfolio",
     unsendable,
     from_py_object
@@ -544,7 +544,7 @@ impl PyPortfolio {
     }
 }
 
-/// Exposed through `xi_trading.portfolio`.
+/// Exposed through `xi_trader.portfolio`.
 ///
 /// # Errors
 ///

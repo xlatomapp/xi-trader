@@ -11,7 +11,7 @@ Source builds and the Rust crates require [Rust](https://www.rust-lang.org)
 ([installation guide](https://www.rust-lang.org/tools/install)).
 
 :::info
-XiTrading *must* compile and run on **Linux, macOS, and Windows**. Please keep portability in
+XiTrader *must* compile and run on **Linux, macOS, and Windows**. Please keep portability in
 mind: use `std::path::Path` in code and follow the
 [shell portability policy](shell.md#define-the-portability-target) for scripts.
 :::
@@ -36,7 +36,7 @@ sudo apt-get install -y build-essential clang lld curl git make pkg-config
 xcode-select --install
 ```
 
-From the extracted Xi Trading repository root, install the pinned project tools:
+From the extracted Xi Trader repository root, install the pinned project tools:
 
 ```bash
 curl https://sh.rustup.rs -sSf | sh
@@ -94,7 +94,7 @@ make install-debug
 
 ### 2. Install development tools
 
-XiTrading pins every development tool so that all contributors and CI run identical versions.
+XiTrader pins every development tool so that all contributors and CI run identical versions.
 A single Makefile target installs the full set:
 
 ```bash
@@ -106,9 +106,9 @@ This installs:
 - **Shared Cargo CLIs** pinned in `.nautilus-engineering/tools.toml`: `cargo-audit`, `cargo-binstall`,
   `cargo-deny`, `cargo-edit`, `cargo-fuzz`, `cargo-hawk`, `cargo-llvm-cov`, `cargo-machete`,
   `cargo-nextest`, and `cargo-vet`.
-- **XiTrading Cargo CLIs** pinned in `Cargo.toml` under `[workspace.metadata.tools]`:
+- **XiTrader Cargo CLIs** pinned in `Cargo.toml` under `[workspace.metadata.tools]`:
   `cargo-codspeed`, `cbindgen`, `flamegraph`, and `lychee`.
-- **XiTrading Cargo CLI** pinned in `tools.toml`: `tokei` (line counter).
+- **XiTrader Cargo CLI** pinned in `tools.toml`: `tokei` (line counter).
 - **Prebuilt binaries** pinned in `.nautilus-engineering/tools.toml`: `prek` (pre-commit runner) and
   `osv-scanner` (vulnerability scanner).
 - **Clippy and rust-analyzer** for the stable toolchain pinned in `rust-toolchain.toml`.
@@ -156,11 +156,11 @@ to read current version numbers exists, do not copy them into docs, runner image
 | ----------------------------------------- | -------------------------------------------------------- |
 | `rust-toolchain.toml`                     | Rust toolchain.                                          |
 | `Cargo.toml` and `Cargo.lock`             | Rust workspace dependencies and exact resolution.        |
-| `Cargo.toml` `[workspace.metadata.tools]` | XiTrading-specific Cargo tools.                     |
+| `Cargo.toml` `[workspace.metadata.tools]` | XiTrader-specific Cargo tools.                     |
 | `python/pyproject.toml`                   | Python dependencies and supported Python and uv ranges.  |
 | `python/uv.lock`                          | Exact Python dependency resolution.                      |
 | `.nautilus-engineering/tools.toml`        | Shared engineering tools.                                |
-| `tools.toml`                              | XiTrading-specific tools without a native manifest. |
+| `tools.toml`                              | XiTrader-specific tools without a native manifest. |
 
 The shared catalog includes uv, `prek`, `pip-audit`, `osv-scanner`, and common Cargo
 tools. The local catalog retains the docs.rs nightly, Miri toolchain, and `pypi-attestations` pins.
@@ -197,7 +197,7 @@ Make sure the Rust compiler reports **zero errors** -- broken builds slow everyo
 
 ### 4. Configure environment variables
 
-XiTrading keeps its uv-managed environment at `python/.venv`, beside `python/pyproject.toml`.
+XiTrader keeps its uv-managed environment at `python/.venv`, beside `python/pyproject.toml`.
 This follows [uv's default project environment layout](https://docs.astral.sh/uv/concepts/projects/layout/#the-project-environment),
 where uv and Python editors expect to discover the environment.
 
@@ -546,7 +546,7 @@ Initialize PostgreSQL, Redis, and pgAdmin from the repository root:
 make init-services
 ```
 
-This starts the containers and initializes the XiTrading database schema. To start the
+This starts the containers and initializes the XiTrader database schema. To start the
 containers without reinitializing the schema, run `make start-services`. To start one service, use
 the Compose file directly:
 
@@ -627,7 +627,7 @@ cargo run --locked --package xi-cli --bin nautilus -- --help
 
 :::warning
 On Linux systems with GNOME, `/usr/bin/nautilus` is normally the GNOME file manager. Select the
-XiTrading CLI with one of these methods:
+XiTrader CLI with one of these methods:
 
 - Put `~/.cargo/bin` before `/usr/bin` in `PATH`.
 - Run `~/.cargo/bin/nautilus` explicitly.

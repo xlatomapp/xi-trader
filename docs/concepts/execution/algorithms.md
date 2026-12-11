@@ -1,7 +1,7 @@
 # Execution Algorithms
 
 An `ExecutionAlgorithm` receives primary orders selected by `exec_algorithm_id` and can split them
-into smaller spawned orders. XiTrading supports custom algorithms and includes a native Rust
+into smaller spawned orders. XiTrader supports custom algorithms and includes a native Rust
 TWAP implementation. Use this page to configure TWAP, write an algorithm, and manage spawned
 orders.
 
@@ -13,8 +13,8 @@ TWAP spreads a primary order across regular intervals to reduce the market impac
 the full quantity at once. To register the native algorithm with an initialized `BacktestEngine`:
 
 ```python
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.config import ExecutionAlgorithmConfig
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.config import ExecutionAlgorithmConfig
 
 engine.add_native_exec_algorithm(
     "TwapAlgorithm",
@@ -58,9 +58,9 @@ To define a Python execution algorithm, subclass `ExecutionAlgorithm` and implem
 `on_order(...)`:
 
 ```python
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.trading import ExecutionAlgorithm
-from xi_trading.config import ExecutionAlgorithmConfig
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.trading import ExecutionAlgorithm
+from xi_trader.config import ExecutionAlgorithmConfig
 
 
 class MyExecutionAlgorithm(ExecutionAlgorithm):

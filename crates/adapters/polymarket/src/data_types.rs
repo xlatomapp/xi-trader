@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,7 +30,7 @@ use xi_model::custom_data;
 ///
 /// The adapter normalizes both live frames and the two-minute subscription snapshot into this
 /// per-tick custom data type.
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.polymarket")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.polymarket")]
 pub struct PolymarketCryptoPrice {
     /// Lowercase USD-quoted venue symbol, e.g. `btcusd`.
     pub symbol: String,
@@ -60,7 +60,7 @@ pub struct PolymarketCryptoPrice {
 /// protocol error and is not emitted; the previous observation remains authoritative, so
 /// emission resumes only at a newer timestamp in a subsequent frame. Snapshot processing stops
 /// at the first conflicting or invalid point and discards the remaining points in that frame.
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.polymarket")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.polymarket")]
 pub struct PolymarketCryptoTwap {
     /// Lowercase USD-quoted venue symbol, e.g. `btcusd`.
     pub symbol: String,
@@ -85,7 +85,7 @@ pub struct PolymarketCryptoTwap {
 ///
 /// Covers equities, ETFs, forex pairs, metals, and commodities. The adapter normalizes both
 /// live frames and the two-minute subscription snapshot into this per-tick custom data type.
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.polymarket")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.polymarket")]
 pub struct PolymarketEquityPrice {
     /// Lowercase venue symbol, e.g. `aapl`, `eurusd`, or `xauusd`.
     pub symbol: String,

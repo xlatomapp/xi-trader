@@ -1,7 +1,7 @@
 # Position
 
 ```{eval-rst}
-.. automodule:: xi_trading.model
+.. automodule:: xi_trader.model
    :no-index:
    :show-inheritance:
    :members: Position, PositionAdjustmentType, PositionSide

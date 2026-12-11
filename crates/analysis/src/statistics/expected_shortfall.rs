@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -48,11 +48,11 @@ use crate::{Returns, statistic::PortfolioStatistic, statistics::value_at_risk::p
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.analysis", from_py_object)
+    pyo3::pyclass(module = "xi_trader.analysis", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.analysis")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.analysis")
 )]
 pub struct ExpectedShortfall {
     /// The confidence level `c` in `(0, 1)` (default: 0.95).

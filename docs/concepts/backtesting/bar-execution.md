@@ -4,7 +4,7 @@ Bar data records the open, high, low, close, and volume for an interval. It does
 occurred within that interval or whether the high preceded the low. Bar-based execution thus simulates a
 plausible intrabar path rather than reconstructing the original trades.
 
-XiTrading converts each execution bar into synthetic market updates for an L1 order book.
+XiTrader converts each execution bar into synthetic market updates for an L1 order book.
 Resting orders match as those updates move through the bar.
 
 ## Bar timestamp convention
@@ -85,13 +85,13 @@ Configure adaptive ordering on the venue:
 ```python
 from decimal import Decimal
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import Venue
+from xi_trader.backtest import BacktestEngine
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import Venue
 
 engine = BacktestEngine(BacktestEngineConfig())
 engine.add_venue(
@@ -129,8 +129,8 @@ do not release older delayed commands.
 ```python
 from decimal import Decimal
 
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.execution import StaticLatencyModel
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.execution import StaticLatencyModel
 
 engine.add_venue(
     venue=Venue("SIM"),
@@ -160,8 +160,8 @@ boundary. Data with the exact same timestamp may otherwise be processed after th
 Set `time_bars_build_delay` in `DataEngineConfig` to delay the timer:
 
 ```python
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import DataEngineConfig
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import DataEngineConfig
 
 config = BacktestEngineConfig(
     data_engine=DataEngineConfig(

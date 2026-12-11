@@ -3,7 +3,7 @@
 Binance was founded in 2017. It is one of the largest cryptocurrency exchanges by daily trading volume and
 open interest in crypto assets and derivatives.
 
-XiTrading provides Binance integration for live market data and execution. The adapter is
+XiTrader provides Binance integration for live market data and execution. The adapter is
 implemented in Rust and exposed to Python through the same public configurations, factories, and
 data types.
 
@@ -48,10 +48,10 @@ client:
 ```python
 import asyncio
 
-from xi_trading.adapters.binance import BinanceDataClientConfig
-from xi_trading.adapters.binance import BinanceInstrumentProviderConfig
-from xi_trading.adapters.binance import BinanceProductType
-from xi_trading.adapters.binance import load_binance_instruments
+from xi_trader.adapters.binance import BinanceDataClientConfig
+from xi_trader.adapters.binance import BinanceInstrumentProviderConfig
+from xi_trader.adapters.binance import BinanceProductType
+from xi_trader.adapters.binance import load_binance_instruments
 
 config = BinanceDataClientConfig(
     product_type=BinanceProductType.USD_M,
@@ -70,7 +70,7 @@ supported Binance product and is rejected.
 For Binance depth CSV data, call the stateless loader directly:
 
 ```python
-from xi_trading.adapters.binance import load_binance_order_book_deltas
+from xi_trader.adapters.binance import load_binance_order_book_deltas
 
 df = load_binance_order_book_deltas(path, nrows=1_000_000)
 ```
@@ -125,7 +125,7 @@ flag for this persistence. Convert catalogs that still use the legacy Python-wri
 ## Symbology
 
 Native Binance symbols are used where possible for spot and futures contracts.
-Because XiTrading supports multi-venue trading, it must distinguish between
+Because XiTrader supports multi-venue trading, it must distinguish between
 `BTCUSDT` the spot pair and `BTCUSDT` the perpetual futures contract (Binance
 uses the same symbol for both).
 
@@ -631,8 +631,8 @@ this combination into Binance's close-all instruction and rejects `close_positio
 Allow Binance whole-position exits in the risk engine configuration:
 
 ```python
-from xi_trading.adapters.binance import BINANCE_VENUE
-from xi_trading.config import LiveRiskEngineConfig
+from xi_trader.adapters.binance import BINANCE_VENUE
+from xi_trader.config import LiveRiskEngineConfig
 
 risk_engine = LiveRiskEngineConfig(
     full_position_exit_venues=[BINANCE_VENUE],
@@ -689,7 +689,7 @@ error. Use `activation_price` instead.
 
 ## Link & Trade
 
-The adapter prefixes supported client order IDs with the XiTrading integration ID for
+The adapter prefixes supported client order IDs with the XiTrader integration ID for
 Binance's [Link and Trade](https://www.binance.com/en/support/faq/detail/a78a065d0c4846aaa1af474d8e712ab9)
 program. No user configuration is required.
 
@@ -725,7 +725,7 @@ When querying Binance directly (REST API, web UI, or your own HTTP code), the
 the original Nautilus `ClientOrderId`:
 
 ```python
-from xi_trading.adapters.binance import (
+from xi_trader.adapters.binance import (
     decode_binance_futures_client_order_id,
     decode_binance_spot_client_order_id,
 )
@@ -1000,9 +1000,9 @@ Spot 24-hour ticker custom data requires public JSON market-data mode and an
 `instrument_id` metadata value:
 
 ```python
-from xi_trading.adapters.binance import BinanceSpotTicker
-from xi_trading.model import ClientId
-from xi_trading.model import DataType
+from xi_trader.adapters.binance import BinanceSpotTicker
+from xi_trader.model import ClientId
+from xi_trader.model import DataType
 
 self.subscribe_data(
     data_type=DataType(
@@ -1021,9 +1021,9 @@ subscription because Binance Spot SBE does not provide the stream.
 Subscribe to 24-hour ticker statistics for a specific Futures instrument:
 
 ```python
-from xi_trading.adapters.binance import BinanceFuturesTicker
-from xi_trading.model import ClientId
-from xi_trading.model import DataType
+from xi_trader.adapters.binance import BinanceFuturesTicker
+from xi_trader.model import ClientId
+from xi_trader.model import DataType
 
 client_id = ClientId.from_str("BINANCE")
 
@@ -1046,9 +1046,9 @@ Subscribe to `BinanceFuturesMarkPriceUpdate` (including funding rate info)
 from your actor or strategy:
 
 ```python
-from xi_trading.adapters.binance import BinanceFuturesMarkPriceUpdate
-from xi_trading.model import DataType
-from xi_trading.model import ClientId
+from xi_trader.adapters.binance import BinanceFuturesMarkPriceUpdate
+from xi_trader.model import DataType
+from xi_trader.model import ClientId
 
 # In your `on_start` method
 self.subscribe_data(
@@ -1065,8 +1065,8 @@ method wrapped in `CustomData`. Unwrap the payload with `data.data` and check it
 type, as this method handles all custom/generic data.
 
 ```python
-from xi_trading.adapters.binance import BinanceFuturesMarkPriceUpdate
-from xi_trading.model import CustomData
+from xi_trader.adapters.binance import BinanceFuturesMarkPriceUpdate
+from xi_trader.model import CustomData
 
 
 def on_data(self, data: CustomData) -> None:
@@ -1087,9 +1087,9 @@ Subscribe to liquidation updates for either:
 - all symbols (`!forceOrder@arr`) by omitting `instrument_id`.
 
 ```python
-from xi_trading.adapters.binance import BinanceFuturesLiquidation
-from xi_trading.model import ClientId
-from xi_trading.model import DataType
+from xi_trader.adapters.binance import BinanceFuturesLiquidation
+from xi_trader.model import ClientId
+from xi_trader.model import DataType
 
 client_id = ClientId.from_str("BINANCE")
 
@@ -1124,10 +1124,10 @@ Open interest is request-only. The Futures data client has no open interest subs
 `"5m"`:
 
 ```python
-from xi_trading.adapters.binance import BinanceFuturesOpenInterest
-from xi_trading.adapters.binance import BinanceFuturesOpenInterestHist
-from xi_trading.model import ClientId
-from xi_trading.model import DataType
+from xi_trader.adapters.binance import BinanceFuturesOpenInterest
+from xi_trader.adapters.binance import BinanceFuturesOpenInterestHist
+from xi_trader.model import ClientId
+from xi_trader.model import DataType
 
 client_id = ClientId.from_str("BINANCE")
 
@@ -1505,7 +1505,7 @@ For Spot JSON partial and diff depth streams, the `update_speed` subscription pa
 With the data client configured for JSON market data, subscribe to top-20 snapshots at 100ms:
 
 ```python
-from xi_trading.model import BookType
+from xi_trader.model import BookType
 
 self.subscribe_book_deltas(
     instrument_id,
@@ -1520,7 +1520,7 @@ active stream, so it does not require the original params.
 
 :::note
 Exposed to Python as `BinanceSpotMarketDataMode` on
-`xi_trading.adapters.binance`.
+`xi_trader.adapters.binance`.
 :::
 
 ### Key types
@@ -1530,7 +1530,7 @@ format, so no configuration is needed. A secret that parses as a PKCS#8 Ed25519 
 Ed25519. Anything else is treated as an HMAC secret.
 
 **Ed25519 is strongly recommended.** Binance recommends Ed25519 for its
-superior performance and security. A future version of XiTrading will
+superior performance and security. A future version of XiTrader will
 require Ed25519 exclusively.
 
 | Key Type | Data Clients | Execution Clients | Status                                           |
@@ -1577,7 +1577,7 @@ from the releases page and run it to generate a keypair.
    header and footer.
 4. Configure permissions (Enable Spot & Margin Trading, etc.).
 
-**Using with XiTrading**
+**Using with XiTrader**
 
 Set the private key as your API secret:
 
@@ -1771,7 +1771,7 @@ data and liquidity differ from production.
 The instrument provider controls selection and filters:
 
 ```python
-from xi_trading.adapters.binance import BinanceInstrumentProviderConfig
+from xi_trader.adapters.binance import BinanceInstrumentProviderConfig
 
 instrument_provider = BinanceInstrumentProviderConfig(
     load_all=False,
@@ -1802,7 +1802,7 @@ warn when explicitly selected through `load_ids` or the `symbols` filter.
 To suppress these warnings:
 
 ```python
-from xi_trading.adapters.binance import BinanceInstrumentProviderConfig
+from xi_trader.adapters.binance import BinanceInstrumentProviderConfig
 
 instrument_provider = BinanceInstrumentProviderConfig(
     load_all=True,
@@ -1831,10 +1831,10 @@ To use hedge mode, configure it on Binance, set
 both venue position sides:
 
 ```python
-from xi_trading.adapters.binance import BinanceExecutionClientConfig
-from xi_trading.adapters.binance import BinanceProductType
-from xi_trading.model import AccountId
-from xi_trading.model import OmsType
+from xi_trader.adapters.binance import BinanceExecutionClientConfig
+from xi_trader.adapters.binance import BinanceProductType
+from xi_trader.model import AccountId
+from xi_trader.model import OmsType
 
 config = BinanceExecutionClientConfig(
     account_id=AccountId.from_str("BINANCE-001"),

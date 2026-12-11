@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -31,7 +31,7 @@ use std::path::PathBuf;
 pub fn get_workspace_root_path() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .parent() // crates/core -> crates/
-        .and_then(|p| p.parent()) // crates/ -> xi_trading/
+        .and_then(|p| p.parent()) // crates/ -> xi_trader/
         .expect("Failed to get workspace root")
         .to_path_buf()
 }

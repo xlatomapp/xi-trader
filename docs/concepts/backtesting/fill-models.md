@@ -1,7 +1,7 @@
 # Fill Models
 
 Historical data cannot show how a simulated order would have interacted with other market
-participants. A **fill model** controls the assumptions XiTrading makes about limit-order
+participants. A **fill model** controls the assumptions XiTrader makes about limit-order
 eligibility, one-tick slippage, and optional synthetic liquidity.
 
 ## Behavior by book type
@@ -75,12 +75,12 @@ Pass a built-in or custom Python model object directly to `BacktestVenueConfig`:
 ```python
 from decimal import Decimal
 
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.execution import DefaultFillModel
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import OmsType
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.execution import DefaultFillModel
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import OmsType
 
 venue = BacktestVenueConfig(
     name="SIM",
@@ -105,8 +105,8 @@ Synthetic book models use the same constructor parameters:
 ```python
 from decimal import Decimal
 
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.execution import ThreeTierFillModel
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.execution import ThreeTierFillModel
 
 venue = BacktestVenueConfig(
     name="SIM",
@@ -142,7 +142,7 @@ It may also implement:
 - `fill_limit_inside_spread() -> bool`
 - `get_orderbook_for_fill_simulation(instrument, order, best_bid, best_ask) -> OrderBook | None`
 
-Subclassing `xi_trading.execution.FillModel` supplies default implementations for these
+Subclassing `xi_trader.execution.FillModel` supplies default implementations for these
 methods: limit fills return `True`, slippage and spread fills return `False`, and the liquidity hook
 returns `None`. Compatible objects do not need to inherit `FillModel`; omitted optional methods use
 these same defaults. Objects missing either required method raise `TypeError` during configuration.

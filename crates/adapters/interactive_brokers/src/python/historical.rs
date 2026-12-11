@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,7 +19,7 @@
 use ibapi::contracts::Contract;
 use jiff::Timestamp;
 use pyo3::{prelude::*, types::PyList};
-use xi_common::live::block_on_nautilus_with;
+use xi_common::live::block_on_xi_with;
 use xi_core::python::{to_pyruntime_err, to_pyvalue_err};
 use xi_model::{
     data::{Bar, Data},
@@ -44,7 +44,7 @@ impl HistoricalInteractiveBrokersClient {
         instrument_provider: InteractiveBrokersInstrumentProvider,
         config: InteractiveBrokersDataClientConfig,
     ) -> PyResult<Self> {
-        block_on_nautilus_with(move || Self::connect_with_provider(instrument_provider, config))
+        block_on_xi_with(move || Self::connect_with_provider(instrument_provider, config))
             .map_err(to_pyruntime_err)
     }
 

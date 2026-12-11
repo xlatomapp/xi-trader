@@ -33,7 +33,7 @@ cp "$pkg_dir/pyproject.toml" "$pkg_dir/uv.lock" "$wheel_project/"
 
 wheel_project_native="$(native_path "$wheel_project")"
 wheel_path="$(native_path "$1")"
-uv sync --project "$wheel_project_native" --python "$project_python" --frozen --group test --extra visualization --no-install-package xi-trading
+uv sync --project "$wheel_project_native" --python "$project_python" --frozen --group test --extra visualization --no-install-package xi-trader
 wheel_python="$(uv run --project "$wheel_project_native" --no-sync python -c 'import sys; print(sys.executable)')"
 uv pip install --python "$wheel_python" --reinstall --no-deps "${wheel_path}[visualization]"
 

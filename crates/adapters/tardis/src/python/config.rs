@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -86,7 +86,7 @@ impl TardisInstrumentMiniInfo {
 /// # Errors
 ///
 /// Returns an error if the bar aggregation kind is unsupported.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "bar_spec_to_tardis_trade_bar_string")]
 pub fn py_bar_spec_to_tardis_trade_bar_string(bar_spec: &BarSpecification) -> PyResult<String> {
     bar_spec_to_tardis_trade_bar_string(bar_spec).map_err(to_pyvalue_err)

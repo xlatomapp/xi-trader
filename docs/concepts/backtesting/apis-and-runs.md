@@ -1,6 +1,6 @@
 # Backtest APIs and Repeated Runs
 
-XiTrading provides a **low-level** `BacktestEngine` API for direct control and a **high-level**
+XiTrader provides a **low-level** `BacktestEngine` API for direct control and a **high-level**
 `BacktestNode` API for catalog-backed, configurable runs.
 
 ## Choosing an API level
@@ -25,8 +25,8 @@ The low-level API centers on `BacktestEngine`. Create the engine with a
 `BacktestEngineConfig`, then add venues, instruments, components, and data before calling `run()`:
 
 ```python
-from xi_trading.backtest import BacktestEngine
-from xi_trading.config import BacktestEngineConfig
+from xi_trader.backtest import BacktestEngine
+from xi_trader.config import BacktestEngineConfig
 
 engine = BacktestEngine(BacktestEngineConfig())
 engine.add_venue(...)
@@ -136,17 +136,17 @@ Build the node before adding strategies through its run-specific methods:
 ```python
 from decimal import Decimal
 
-from xi_trading.backtest import BacktestNode
-from xi_trading.config import BacktestDataConfig
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import BacktestRunConfig
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.config import DataCatalogConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import XiDataType
-from xi_trading.model import OmsType
+from xi_trader.backtest import BacktestNode
+from xi_trader.config import BacktestDataConfig
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import BacktestRunConfig
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.config import DataCatalogConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import XiDataType
+from xi_trader.model import OmsType
 
 venue = BacktestVenueConfig(
     name="SIM",
@@ -248,7 +248,7 @@ Set `BacktestEngineConfig.shutdown_on_error=True` to request a normal shutdown w
 emits an error record:
 
 ```python
-from xi_trading.config import BacktestEngineConfig
+from xi_trader.config import BacktestEngineConfig
 
 config = BacktestEngineConfig(shutdown_on_error=True)
 ```

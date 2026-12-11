@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -33,13 +33,13 @@ pub(crate) const HOUR_SECONDS: i64 = 3600;
 #[derive(Clone, Debug, Serialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         name = "FinFeedListingsQuery",
-        module = "xi_trading.adapters.finfeed",
+        module = "xi_trader.adapters.finfeed",
         frozen,
         from_py_object
     )
@@ -68,13 +68,13 @@ impl ListingsQuery {
 #[derive(Clone, Debug, Serialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         name = "FinFeedActiveQuery",
-        module = "xi_trading.adapters.finfeed",
+        module = "xi_trader.adapters.finfeed",
         frozen,
         from_py_object
     )
@@ -104,13 +104,13 @@ impl ActiveQuery {
 #[derive(Clone, Debug, Serialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         name = "FinFeedActivityQuery",
-        module = "xi_trading.adapters.finfeed",
+        module = "xi_trader.adapters.finfeed",
         frozen,
         from_py_object
     )
@@ -132,13 +132,13 @@ impl ActivityQuery {
 #[derive(Clone, Debug, Serialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         name = "FinFeedHistoryQuery",
-        module = "xi_trading.adapters.finfeed",
+        module = "xi_trader.adapters.finfeed",
         frozen,
         from_py_object
     )
@@ -189,13 +189,13 @@ impl HistoryQuery {
 #[derive(Clone, Debug, Serialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         name = "FinFeedFlatFileOhlcvQuery",
-        module = "xi_trading.adapters.finfeed",
+        module = "xi_trader.adapters.finfeed",
         frozen,
         from_py_object
     )
@@ -232,13 +232,13 @@ impl FlatFileOhlcvQuery {
 #[derive(Clone, Debug, Serialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         name = "FinFeedOhlcvQuery",
-        module = "xi_trading.adapters.finfeed",
+        module = "xi_trader.adapters.finfeed",
         frozen,
         from_py_object
     )
@@ -301,13 +301,13 @@ impl OhlcvQuery {
 #[derive(Clone, Copy, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         name = "FinFeedPagination",
-        module = "xi_trading.adapters.finfeed",
+        module = "xi_trader.adapters.finfeed",
         frozen,
         from_py_object
     )

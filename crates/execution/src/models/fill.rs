@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -306,11 +306,11 @@ pub(crate) fn is_price_tradable(instrument: &InstrumentAny, price: Price) -> boo
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct DefaultFillModel {
     state: ProbabilisticFillState,
@@ -378,11 +378,11 @@ impl FillModel for DefaultFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct BestPriceFillModel {
     state: ProbabilisticFillState,
@@ -488,11 +488,11 @@ impl FillModel for BestPriceFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct OneTickSlippageFillModel {
     state: ProbabilisticFillState,
@@ -574,11 +574,11 @@ impl FillModel for OneTickSlippageFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct ProbabilisticFillModel {
     state: ProbabilisticFillState,
@@ -666,11 +666,11 @@ impl FillModel for ProbabilisticFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct TwoTierFillModel {
     state: ProbabilisticFillState,
@@ -768,11 +768,11 @@ impl FillModel for TwoTierFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct ThreeTierFillModel {
     state: ProbabilisticFillState,
@@ -887,11 +887,11 @@ impl FillModel for ThreeTierFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct LimitOrderPartialFillModel {
     state: ProbabilisticFillState,
@@ -990,11 +990,11 @@ impl FillModel for LimitOrderPartialFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct SizeAwareFillModel {
     state: ProbabilisticFillState,
@@ -1115,11 +1115,11 @@ impl FillModel for SizeAwareFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct CompetitionAwareFillModel {
     state: ProbabilisticFillState,
@@ -1214,11 +1214,11 @@ impl FillModel for CompetitionAwareFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct VolumeSensitiveFillModel {
     state: ProbabilisticFillState,
@@ -1330,11 +1330,11 @@ impl FillModel for VolumeSensitiveFillModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.execution", unsendable, from_py_object)
+    pyo3::pyclass(module = "xi_trader.execution", unsendable, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 pub struct MarketHoursFillModel {
     state: ProbabilisticFillState,

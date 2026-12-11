@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -96,7 +96,7 @@ impl ClockFactory {
     fn live_default() -> Self {
         Self::new(|| {
             Rc::new(RefCell::new(
-                xi_common::live::clock::LiveClock::default(), // nautilus-import-ok
+                xi_common::live::clock::LiveClock::default(), // xi-import-ok
             ))
         })
     }

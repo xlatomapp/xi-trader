@@ -2,7 +2,7 @@
 
 - **Envio HyperSync Rust SDK contributors**
   - Usage: `src/hypersync/types.rs` adapts the SDK's block and log types for the
-    fields XiTrading reads over JSON.
+    fields XiTrader reads over JSON.
   - Source: [`hypersync-client` 2.0.0, pinned source][envio-source]
   - License: Mozilla Public License 2.0
   - Full text: [MPL-2.0-Envio-HyperSync.txt][mpl]

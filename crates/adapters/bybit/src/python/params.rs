@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -90,7 +90,7 @@ mod tests {
 
 /// Parameters for fetching tickers via HTTP API.
 #[pyclass(from_py_object)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")]
 #[derive(Clone, Debug)]
 pub struct BybitTickersParams {
     #[pyo3(get, set)]
@@ -143,7 +143,7 @@ impl From<BybitTickersParams> for crate::http::query::BybitTickersParams {
 ///
 /// Enum-typed fields are accepted as strings and parsed at the binding boundary.
 #[pyclass(from_py_object)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")]
 #[derive(Clone, Debug, Default)]
 pub struct BybitNativeTpSlParams {
     #[pyo3(get, set)]

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import pytest
 
-import xi_trading.live as live  # noqa: PLR0402 - Load the Python package; the root attribute can refer to the native module.
+import xi_trader.live as live  # noqa: PLR0402 - Load the Python package; the root attribute can refer to the native module.
 
 
 @pytest.fixture(scope="module")
@@ -124,7 +124,7 @@ def test_adapter_stub_names_and_properties_match_runtime(name: str, stub_classes
 
     assert actual == expected
     assert runtime.__name__ == name
-    assert runtime.__module__ == "xi_trading.live"
+    assert runtime.__module__ == "xi_trader.live"
 
 
 @pytest.mark.parametrize("name", ["DataClientConfig", "ExecutionClientConfig"])

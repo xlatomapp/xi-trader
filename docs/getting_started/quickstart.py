@@ -9,7 +9,7 @@
 # ## Prerequisites
 #
 # - Python 3.13-3.15
-# - XiTrading 2.x installed (`pip install -U --pre xi_trading`). The `--pre`
+# - XiTrader 2.x installed (`pip install -U --pre xi_trader`). The `--pre`
 #   flag is required while 2.x ships as `2.0.0rcN`; without it pip installs the 1.x
 #   line, whose Python API differs and cannot run this page.
 # - NumPy and pandas (`pip install numpy pandas`). The wheel declares no runtime
@@ -30,13 +30,13 @@
 # %%
 from decimal import Decimal
 
-from xi_trading.config import StrategyConfig
-from xi_trading.indicators import ExponentialMovingAverage
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderSide
-from xi_trading.trading import Strategy
+from xi_trader.config import StrategyConfig
+from xi_trader.indicators import ExponentialMovingAverage
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderSide
+from xi_trader.trading import Strategy
 
 
 class EMACrossConfig(StrategyConfig):
@@ -124,20 +124,20 @@ class EMACross(Strategy):
 import numpy as np
 import pandas as pd
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.common import LogLevel
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import Currency
-from xi_trading.model import CurrencyPair
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
-from xi_trading.model import Venue
+from xi_trader.backtest import BacktestEngine
+from xi_trader.common import LogLevel
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import Currency
+from xi_trader.model import CurrencyPair
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
+from xi_trader.model import Venue
 
 
 # Create a EUR/USD instrument on the SIM venue

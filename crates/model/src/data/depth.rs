@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -48,11 +48,11 @@ const DEPTH_SIDE_LIST: &str = "List(Struct(price: Decimal128(38, 16), size: Deci
 #[serde(try_from = "OrderBookDepthRaw")]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 pub struct OrderBookDepth {
     /// The instrument ID for the book.

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -58,7 +58,7 @@ use tokio::{
     task::JoinHandle,
 };
 use url::Url;
-use xi_common::live::{block_on_nautilus_with, get_runtime};
+use xi_common::live::{block_on_xi_with, get_runtime};
 use xi_core::UnixNanos;
 use xi_serialization::arrow::{KEY_IDENTIFIER, StringColumnRef};
 
@@ -101,7 +101,7 @@ impl<T: Send> Iterator for BlockingBatchStream<T> {
     type Item = T;
 
     fn next(&mut self) -> Option<Self::Item> {
-        block_on_nautilus_with(|| self.receiver.recv())
+        block_on_xi_with(|| self.receiver.recv())
     }
 }
 
@@ -183,7 +183,7 @@ impl DataBackendSession {
 
         let batch_stream = self.parquet_files_batch_stream(table_name, file_paths, sql_query)?;
         let schema = batch_stream.schema();
-        let mut batches = block_on_nautilus_with(|| batch_stream.try_collect::<Vec<_>>())?;
+        let mut batches = block_on_xi_with(|| batch_stream.try_collect::<Vec<_>>())?;
         if batches.is_empty() {
             batches.push(RecordBatch::new_empty(schema));
         }
@@ -247,7 +247,7 @@ impl DataBackendSession {
             .map(ListingTableUrl::parse)
             .collect::<Result<Vec<_>>>()?;
         let state = self.session_ctx.state();
-        let config = block_on_nautilus_with(|| {
+        let config = block_on_xi_with(|| {
             ListingTableConfig::new_with_multi_paths(table_paths)
                 .with_listing_options(listing_options)
                 .infer_schema(&state)
@@ -274,8 +274,8 @@ impl DataBackendSession {
     ) -> Result<SendableRecordBatchStream> {
         let default_query = format!("SELECT * FROM {table_name} ORDER BY ts_init");
         let sql_query = sql_query.unwrap_or(&default_query);
-        let query = block_on_nautilus_with(|| self.session_ctx.sql(sql_query))?;
-        block_on_nautilus_with(|| query.execute_stream())
+        let query = block_on_xi_with(|| self.session_ctx.sql(sql_query))?;
+        block_on_xi_with(|| query.execute_stream())
     }
 
     /// Clears all registered tables.
@@ -1123,7 +1123,7 @@ mod tests {
             .register_parquet_files_table("quotes", vec![path])
             .unwrap();
         let query = build_query("quotes", None, None, None);
-        let plan = block_on_nautilus_with(|| async {
+        let plan = block_on_xi_with(|| async {
             session
                 .session_ctx
                 .sql(&query)

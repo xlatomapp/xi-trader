@@ -1,6 +1,6 @@
 # Python
 
-XiTrading provides a Python control surface over the Rust core through PyO3. This guide explains which
+XiTrader provides a Python control surface over the Rust core through PyO3. This guide explains which
 runtime owns each part of the system and where Python code executes. It also identifies the Python interfaces
 that form the supported public contract.
 
@@ -9,8 +9,8 @@ see [Installation](../getting_started/installation.md).
 
 ## Runtime model
 
-The Python package combines Python facades under `xi_trading` with the compiled
-`xi_trading._libxi` extension. Prebuilt wheels contain the extension and do not require a
+The Python package combines Python facades under `xi_trader` with the compiled
+`xi_trader._libxi` extension. Prebuilt wheels contain the extension and do not require a
 Rust toolchain at runtime.
 
 | Layer              | Responsibility                                                                                 |
@@ -79,7 +79,7 @@ cache-backing contract.
 
 ## Public API contract
 
-The generated type stubs under `python/xi_trading/` define the supported Rust-bound Python surface. They
+The generated type stubs under `python/xi_trader/` define the supported Rust-bound Python surface. They
 record public classes, methods, properties, parameters, and return types from the Rust binding
 sources. The [Python API reference](../api_reference/index.md) renders the same public modules and
 their documentation.
@@ -121,7 +121,7 @@ multiple owners for the same runtime state.
 ## Support boundaries
 
 Official adapters are implemented in Rust and exposed through Python configs, factories, clients,
-and data types under `xi_trading.adapters`. Their integration guides define the supported venue
+and data types under `xi_trader.adapters`. Their integration guides define the supported venue
 capabilities.
 
 Custom live adapters subclass the Python client bases and register through `LiveNodeBuilder` or

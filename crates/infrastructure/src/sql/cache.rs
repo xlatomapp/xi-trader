@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -33,7 +33,7 @@ use xi_common::{
             POSITION_OMS_KEY_PREFIX, register_loaded_currencies,
         },
     },
-    live::{block_on_nautilus_with, get_runtime},
+    live::{block_on_xi_with, get_runtime},
     logging::{log_task_awaiting, log_task_started, log_task_stopped},
     signal::Signal,
 };
@@ -86,11 +86,11 @@ const SCHEMA_MIGRATION_COMMAND: &str = "run `xi database init` to migrate";
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.infrastructure", from_py_object)
+    pyo3::pyclass(module = "xi_trader.infrastructure", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.infrastructure")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.infrastructure")
 )]
 pub struct PostgresCacheConfig {
     /// The Postgres host address.
@@ -376,7 +376,7 @@ impl PostgresCacheDatabase {
 
     fn load_state(&self, key: String) -> anyhow::Result<AHashMap<String, Bytes>> {
         let pool = self.pool.clone();
-        block_on_nautilus_with(move || async move {
+        block_on_xi_with(move || async move {
             let value = DatabaseQueries::load_value(&pool, &key).await?;
             match value {
                 Some(value) => serde_json::from_slice(&value).map_err(Into::into),
@@ -781,7 +781,7 @@ impl CacheDatabaseAdapter for PostgresCacheDatabase {
 
     fn flush(&mut self) -> anyhow::Result<()> {
         let trader_id = self.trader_id;
-        block_on_nautilus_with(|| async {
+        block_on_xi_with(|| async {
             let (reply, result) = tokio::sync::oneshot::channel();
             self.tx.send(WriteCommand::Flush(reply))?;
             result.await?
@@ -1001,7 +1001,7 @@ impl CacheDatabaseAdapter for PostgresCacheDatabase {
     ) -> anyhow::Result<Option<InstrumentAny>> {
         let pool = self.pool.clone();
         let instrument_id = *instrument_id;
-        block_on_nautilus_with(move || async move { load_instrument(&pool, &instrument_id).await })
+        block_on_xi_with(move || async move { load_instrument(&pool, &instrument_id).await })
     }
 
     fn load_synthetic_sync(
@@ -1010,7 +1010,7 @@ impl CacheDatabaseAdapter for PostgresCacheDatabase {
     ) -> anyhow::Result<Option<SyntheticInstrument>> {
         let pool = self.pool.clone();
         let instrument_id = *instrument_id;
-        block_on_nautilus_with(move || async move {
+        block_on_xi_with(move || async move {
             DatabaseQueries::load_synthetic(&pool, &instrument_id).await
         })
     }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,16 +26,16 @@ API credentials are optional. When omitted, mainnet uses `BYBIT_API_KEY` and
 
 from __future__ import annotations
 
-from xi_trading.adapters.bybit import BybitDataClientConfig
-from xi_trading.adapters.bybit import BybitDataClientFactory
-from xi_trading.adapters.bybit import BybitEnvironment
-from xi_trading.adapters.bybit import BybitProductType
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import ClientId
-from xi_trading.model import InstrumentId
-from xi_trading.model import TraderId
-from xi_trading.testkit import DataTesterConfig
+from xi_trader.adapters.bybit import BybitDataClientConfig
+from xi_trader.adapters.bybit import BybitDataClientFactory
+from xi_trader.adapters.bybit import BybitEnvironment
+from xi_trader.adapters.bybit import BybitProductType
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import ClientId
+from xi_trader.model import InstrumentId
+from xi_trader.model import TraderId
+from xi_trader.testkit import DataTesterConfig
 
 
 BYBIT = "BYBIT"

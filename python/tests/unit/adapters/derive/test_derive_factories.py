@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,17 +22,17 @@ from decimal import Decimal
 import pytest
 from unit.adapters.example_modules import load_example_module
 
-from xi_trading.adapters.derive import DERIVE
-from xi_trading.adapters.derive import DeriveDataClientConfig
-from xi_trading.adapters.derive import DeriveDataClientFactory
-from xi_trading.adapters.derive import DeriveEnvironment
-from xi_trading.adapters.derive import DeriveExecutionClientConfig
-from xi_trading.adapters.derive import DeriveExecutionClientFactory
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveRiskEngineConfig
-from xi_trading.model import AccountId
-from xi_trading.model import TraderId
+from xi_trader.adapters.derive import DERIVE
+from xi_trader.adapters.derive import DeriveDataClientConfig
+from xi_trader.adapters.derive import DeriveDataClientFactory
+from xi_trader.adapters.derive import DeriveEnvironment
+from xi_trader.adapters.derive import DeriveExecutionClientConfig
+from xi_trader.adapters.derive import DeriveExecutionClientFactory
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveRiskEngineConfig
+from xi_trader.model import AccountId
+from xi_trader.model import TraderId
 
 
 SMOKE_WALLET_ADDRESS = "0x0000000000000000000000000000000000000001"

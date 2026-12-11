@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -57,8 +57,8 @@ use crate::{
 const ERROR_MONOTONICITY: &str = "`data` was not monotonically increasing by the `ts_init` field";
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")]
-#[pyclass(frozen, name = "XiDataType", module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")]
+#[pyclass(frozen, name = "XiDataType", module = "xi_trader.model")]
 pub struct PyXiDataType {
     inner: XiDataType,
 }
@@ -173,8 +173,8 @@ impl PyXiDataType {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")]
-#[pyclass(frozen, name = "XiRecordType", module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")]
+#[pyclass(frozen, name = "XiRecordType", module = "xi_trader.model")]
 pub struct PyXiRecordType {
     inner: XiRecordType,
 }
@@ -639,8 +639,8 @@ fn py_decode_record_batch_to_custom_data(
 /// # Example
 ///
 /// ```python
-/// from xi_trading.model.custom import customdataclass
-/// from xi_trading.model import register_custom_data_class
+/// from xi_trader.model.custom import customdataclass
+/// from xi_trader.model import register_custom_data_class
 ///
 /// @customdataclass()
 /// class MarketTickPython:
@@ -651,7 +651,7 @@ fn py_decode_record_batch_to_custom_data(
 /// register_custom_data_class(MarketTickPython)
 /// ```
 #[cfg(feature = "python")]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 pub fn register_custom_data_class(data_class: &Bound<'_, PyAny>) -> PyResult<()> {
     use std::sync::Arc;

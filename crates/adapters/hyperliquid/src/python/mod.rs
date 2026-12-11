@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -71,7 +71,7 @@ use crate::{
 /// # Errors
 ///
 /// Returns an error if the async runtime cannot be created.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.hyperliquid")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.hyperliquid")]
 #[pyfunction]
 #[pyo3(name = "builder_fee_approve")]
 fn py_builder_fee_approve() -> PyResult<bool> {
@@ -100,7 +100,7 @@ fn py_builder_fee_approve() -> PyResult<bool> {
 /// # Errors
 ///
 /// Returns an error if the async runtime cannot be created.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.hyperliquid")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.hyperliquid")]
 #[pyfunction]
 #[pyo3(name = "builder_fee_revoke")]
 fn py_builder_fee_revoke() -> PyResult<bool> {
@@ -120,7 +120,7 @@ fn py_builder_fee_revoke() -> PyResult<bool> {
 ///
 /// The CLOID is derived from a keccak256 hash of the `client_order_id`,
 /// truncated to 16 bytes, represented as a hex string with `0x` prefix.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.hyperliquid")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.hyperliquid")]
 #[pyfunction]
 #[pyo3(name = "hyperliquid_cloid_from_client_order_id")]
 fn py_hyperliquid_cloid_from_client_order_id(client_order_id: ClientOrderId) -> String {
@@ -132,7 +132,7 @@ fn py_hyperliquid_cloid_from_client_order_id(client_order_id: ClientOrderId) -> 
 /// # Errors
 ///
 /// Returns an error if the symbol does not contain a valid Hyperliquid product type suffix.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.hyperliquid")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.hyperliquid")]
 #[pyfunction]
 #[pyo3(name = "hyperliquid_product_type_from_symbol")]
 fn py_hyperliquid_product_type_from_symbol(symbol: &str) -> PyResult<HyperliquidProductType> {
@@ -144,7 +144,7 @@ fn py_hyperliquid_product_type_from_symbol(symbol: &str) -> PyResult<Hyperliquid
 /// # Errors
 ///
 /// Returns an error if the selected vault address or private key is invalid.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.hyperliquid")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.hyperliquid")]
 #[pyfunction]
 #[pyo3(name = "hyperliquid_resolve_execution_account_address", signature = (private_key=None, vault_address=None, account_address=None, environment=HyperliquidEnvironment::Mainnet))]
 fn py_hyperliquid_resolve_execution_account_address(
@@ -209,11 +209,11 @@ fn extract_hyperliquid_exec_config(
     }
 }
 
-/// Exposed through `xi_trading.adapters.hyperliquid`.
+/// Exposed through `xi_trader.adapters.hyperliquid`.
 #[pymodule]
 pub fn hyperliquid(m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.hyperliquid",
+        "xi_trader.adapters.hyperliquid",
         m,
         HYPERLIQUID,
         HYPERLIQUID_CLIENT_ID = *HYPERLIQUID_CLIENT_ID,

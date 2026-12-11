@@ -1,10 +1,10 @@
 # xi-cli
 
 
-Command-line interface and tools for [XiTrading](https://nautilustrader.io).
+Command-line interface and tools for [XiTrader](https://nautilustrader.io).
 
 The `xi-cli` crate provides a command-line interface for managing and
-operating XiTrading installations. It includes tools for database management,
+operating XiTrader installations. It includes tools for database management,
 system configuration, and operational utilities:
 
 - Database initialization and management commands.
@@ -20,9 +20,9 @@ Build it from the `xi-blockchain` crate with the `hypersync` feature.
 - `high-precision`: Builds catalog migration with 128-bit fixed-point values and up to 16 decimal
   places. The published `xi` binary enables this feature.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -34,11 +34,11 @@ See [the docs](https://docs.rs/nautilus-cli) for more detailed usage.
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

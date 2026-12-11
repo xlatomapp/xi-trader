@@ -1,7 +1,7 @@
 # Execution Testing Spec
 
 Use this test matrix to validate adapter execution functionality with the Rust `ExecTester` strategy. Python
-exposes it as a built-in strategy configured through `xi_trading.testkit.ExecTesterConfig`. Rust code
+exposes it as a built-in strategy configured through `xi_trader.testkit.ExecTesterConfig`. Rust code
 imports it from `xi_testkit::testers`. Cases use prefixed IDs (for example, TC-E01) and are grouped by
 functionality.
 
@@ -33,16 +33,16 @@ Before running execution tests:
 
 **Python node setup**:
 
-Use `xi_trading.live.LiveNode`. Call `LiveNode.builder(...)` when you need to
+Use `xi_trader.live.LiveNode`. Call `LiveNode.builder(...)` when you need to
 register adapter client factories before the node is built.
 
 ```python
-from xi_trading.common import Environment
-from xi_trading.config import LiveExecutionEngineConfig
-from xi_trading.config import LiveRiskEngineConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
-from xi_trading.testkit import ExecTesterConfig
+from xi_trader.common import Environment
+from xi_trader.config import LiveExecutionEngineConfig
+from xi_trader.config import LiveRiskEngineConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
+from xi_trader.testkit import ExecTesterConfig
 
 node = (
     LiveNode.builder("TESTER-001", TraderId("TESTER-001"), Environment.SANDBOX)

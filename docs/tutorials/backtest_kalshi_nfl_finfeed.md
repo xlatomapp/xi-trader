@@ -1,7 +1,7 @@
 # Replay Kalshi NFL Trades (FinFeed)
 
 Download the first-quarter trades for an NFL point spread from FinFeed, save them in a Parquet
-catalog, and replay them through XiTrading's `BacktestEngine`. A Python actor uses the
+catalog, and replay them through XiTrader's `BacktestEngine`. A Python actor uses the
 recorded prices to demonstrate a directional exponential moving average (EMA) crossover. The toy
 signal has no expected alpha advantage.
 

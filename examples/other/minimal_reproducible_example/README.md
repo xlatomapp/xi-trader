@@ -1,6 +1,6 @@
 # Minimal Reproducible Example
 
-A bare-minimum template for reproducing and reporting issues with XiTrading.
+A bare-minimum template for reproducing and reporting issues with XiTrader.
 
 ## Why This Template?
 

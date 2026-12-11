@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -36,7 +36,7 @@ use crate::{
 /// # Errors
 ///
 /// Returns an error if `secs` is non-finite or cannot be represented as `u64` nanoseconds.
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "secs_to_nanos")]
 pub fn py_secs_to_nanos(secs: f64) -> PyResult<u64> {
     secs_to_nanos(secs).map_err(to_pyvalue_err)
@@ -49,7 +49,7 @@ pub fn py_secs_to_nanos(secs: f64) -> PyResult<u64> {
 /// # Errors
 ///
 /// Returns an error if `secs` is non-finite or cannot be represented as `u64` milliseconds.
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "secs_to_millis")]
 pub fn py_secs_to_millis(secs: f64) -> PyResult<u64> {
     secs_to_millis(secs).map_err(to_pyvalue_err)
@@ -62,7 +62,7 @@ pub fn py_secs_to_millis(secs: f64) -> PyResult<u64> {
 /// # Errors
 ///
 /// Returns an error if `millis` is non-finite or cannot be represented as `u64` nanoseconds.
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "millis_to_nanos")]
 pub fn py_millis_to_nanos(millis: f64) -> PyResult<u64> {
     millis_to_nanos(millis).map_err(to_pyvalue_err)
@@ -75,7 +75,7 @@ pub fn py_millis_to_nanos(millis: f64) -> PyResult<u64> {
 /// # Errors
 ///
 /// Returns an error if `micros` is non-finite or cannot be represented as `u64` nanoseconds.
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "micros_to_nanos")]
 pub fn py_micros_to_nanos(micros: f64) -> PyResult<u64> {
     micros_to_nanos(micros).map_err(to_pyvalue_err)
@@ -86,7 +86,7 @@ pub fn py_micros_to_nanos(micros: f64) -> PyResult<u64> {
 /// Casting u64 to f64 may lose precision for large values,
 /// but is acceptable when computing fractional seconds.
 #[must_use]
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "nanos_to_secs")]
 pub fn py_nanos_to_secs(nanos: u64) -> f64 {
     nanos_to_secs(nanos)
@@ -94,7 +94,7 @@ pub fn py_nanos_to_secs(nanos: u64) -> f64 {
 
 /// Converts nanoseconds (ns) to milliseconds (ms).
 #[must_use]
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "nanos_to_millis")]
 pub const fn py_nanos_to_millis(nanos: u64) -> u64 {
     nanos_to_millis(nanos)
@@ -102,7 +102,7 @@ pub const fn py_nanos_to_millis(nanos: u64) -> u64 {
 
 /// Converts nanoseconds (ns) to microseconds (μs).
 #[must_use]
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "nanos_to_micros")]
 pub const fn py_nanos_to_micros(nanos: u64) -> u64 {
     nanos_to_micros(nanos)
@@ -111,7 +111,7 @@ pub const fn py_nanos_to_micros(nanos: u64) -> u64 {
 /// Converts a UNIX nanoseconds timestamp to an ISO 8601 (RFC 3339) format string.
 ///
 /// All `UnixNanos` values are representable by this formatter.
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(
     name = "unix_nanos_to_iso8601",
     signature = (timestamp_ns, nanos_precision=Some(true))
@@ -137,7 +137,7 @@ pub fn py_unix_nanos_to_iso8601(
 /// Returns an error if:
 /// - The date is invalid.
 /// - The weekday falls before the UNIX epoch or past the `UnixNanos` range.
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "last_weekday_nanos")]
 pub fn py_last_weekday_nanos(year: i32, month: u32, day: u32) -> PyResult<u64> {
     Ok(last_weekday_nanos(year, month, day)
@@ -150,7 +150,7 @@ pub fn py_last_weekday_nanos(year: i32, month: u32, day: u32) -> PyResult<u64> {
 /// # Errors
 ///
 /// Returns an error if the timestamp is invalid.
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "is_within_last_24_hours")]
 pub fn py_is_within_last_24_hours(timestamp_ns: u64) -> PyResult<bool> {
     is_within_last_24_hours(UnixNanos::from(timestamp_ns)).map_err(to_pyvalue_err)

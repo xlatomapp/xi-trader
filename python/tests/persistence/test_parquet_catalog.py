@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,15 +25,15 @@ import pyarrow.parquet as pq
 import pytest
 from tests.stubs import TestDataProviderPyo3
 
-from xi_trading.common import Cache
-from xi_trading.common import Clock
-from xi_trading.common import Environment
-from xi_trading.model import XiDataType
-from xi_trading.persistence import CatalogBackend
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.persistence import StreamingFeatherWriter
-from xi_trading.persistence.catalog_to_df import CatalogOutput
-from xi_trading.persistence.catalog_to_df import query_catalog
+from xi_trader.common import Cache
+from xi_trader.common import Clock
+from xi_trader.common import Environment
+from xi_trader.model import XiDataType
+from xi_trader.persistence import CatalogBackend
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.persistence import StreamingFeatherWriter
+from xi_trader.persistence.catalog_to_df import CatalogOutput
+from xi_trader.persistence.catalog_to_df import query_catalog
 
 
 @pytest.mark.parametrize(

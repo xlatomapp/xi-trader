@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,42 +28,42 @@ from tests.unit.model.factories import make_order_status_report
 from tests.unit.model.factories import make_position_fill
 from tests.unit.model.factories import make_position_status_report
 
-from xi_trading.core import UUID4
-from xi_trading.model import AccountId
-from xi_trading.model import AvgPxReconciliation
-from xi_trading.model import ClientId
-from xi_trading.model import ClientOrderId
-from xi_trading.model import ContingencyType
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import ExecutionMassStatus
-from xi_trading.model import FillReport
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import OrderInitialized
-from xi_trading.model import OrderListId
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderSnapshot
-from xi_trading.model import OrderStatusReport
-from xi_trading.model import OrderType
-from xi_trading.model import PortfolioSnapshot
-from xi_trading.model import Position
-from xi_trading.model import PositionAdjusted
-from xi_trading.model import PositionAdjustmentType
-from xi_trading.model import PositionChanged
-from xi_trading.model import PositionClosed
-from xi_trading.model import PositionId
-from xi_trading.model import PositionOpened
-from xi_trading.model import PositionSide
-from xi_trading.model import PositionSnapshot
-from xi_trading.model import PositionStatusReport
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StrategyId
-from xi_trading.model import TimeInForce
-from xi_trading.model import TraderId
-from xi_trading.model import TriggerType
-from xi_trading.model import Venue
-from xi_trading.model import VenueOrderId
+from xi_trader.core import UUID4
+from xi_trader.model import AccountId
+from xi_trader.model import AvgPxReconciliation
+from xi_trader.model import ClientId
+from xi_trader.model import ClientOrderId
+from xi_trader.model import ContingencyType
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import ExecutionMassStatus
+from xi_trader.model import FillReport
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import OrderInitialized
+from xi_trader.model import OrderListId
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderSnapshot
+from xi_trader.model import OrderStatusReport
+from xi_trader.model import OrderType
+from xi_trader.model import PortfolioSnapshot
+from xi_trader.model import Position
+from xi_trader.model import PositionAdjusted
+from xi_trader.model import PositionAdjustmentType
+from xi_trader.model import PositionChanged
+from xi_trader.model import PositionClosed
+from xi_trader.model import PositionId
+from xi_trader.model import PositionOpened
+from xi_trader.model import PositionSide
+from xi_trader.model import PositionSnapshot
+from xi_trader.model import PositionStatusReport
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StrategyId
+from xi_trader.model import TimeInForce
+from xi_trader.model import TraderId
+from xi_trader.model import TriggerType
+from xi_trader.model import Venue
+from xi_trader.model import VenueOrderId
 
 
 def test_fill_report_to_dict_and_from_dict_roundtrip(audusd_id: InstrumentId) -> None:

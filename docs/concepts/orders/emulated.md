@@ -53,7 +53,7 @@ The same `OrderEmulator` component manages supported emulated order types in all
 [environment contexts](../architecture.md#environment-contexts).
 
 :::note
-XiTrading does not configure a fixed count limit for emulated orders. Available memory and the
+XiTrader does not configure a fixed count limit for emulated orders. Available memory and the
 cost of market data processing provide practical limits.
 :::
 

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,7 +30,7 @@ use xi_common::{
     component::Component,
     greeks::{GreeksCalculator, InstrumentGreeksParams, PortfolioGreeksParams},
     live::clock::LiveClock,
-    nautilus_actor,
+    xi_actor,
 };
 use xi_model::{
     data::{
@@ -105,7 +105,7 @@ impl GreeksActor {
     }
 }
 
-nautilus_actor!(GreeksActor);
+xi_actor!(GreeksActor);
 
 impl DataActor for GreeksActor {
     fn on_start(&mut self) -> anyhow::Result<()> {

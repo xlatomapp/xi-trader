@@ -19,7 +19,7 @@ Reports can be generated using two approaches:
 
 Each method returns an empty DataFrame when no matching data exists.
 
-Report generation requires pandas, which `xi_trading.analysis` imports lazily: the module
+Report generation requires pandas, which `xi_trader.analysis` imports lazily: the module
 imports without pandas installed, and the `ImportError` surfaces when you generate a report. The
 `visualization` extra installs it.
 
@@ -33,7 +33,7 @@ own columns and index for analysis.
 Generates a full view of all orders:
 
 ```python
-from xi_trading.analysis import ReportProvider
+from xi_trader.analysis import ReportProvider
 
 # From a completed backtest run
 orders_report = engine.generate_orders_report()
@@ -167,7 +167,7 @@ field list. The report drops `signed_qty`, `base_currency`, `quote_currency`, an
 Tracks account balance and margin changes over time:
 
 ```python
-from xi_trading.model import Venue
+from xi_trader.model import Venue
 
 venue = Venue("BINANCE")
 
@@ -255,7 +255,7 @@ archives a closed cycle.
 ```python
 from decimal import Decimal
 
-from xi_trading.model import Money
+from xi_trader.model import Money
 
 pnl_by_currency = {}
 
@@ -323,10 +323,10 @@ category is derived, and the difference between position returns and portfolio r
 
 ### Visualization
 
-XiTrading provides interactive tearsheets and plots through Plotly:
+XiTrader provides interactive tearsheets and plots through Plotly:
 
 ```python
-from xi_trading.analysis import create_tearsheet
+from xi_trader.analysis import create_tearsheet
 
 # After backtest run
 engine.run()
@@ -348,7 +348,7 @@ For more control, generate individual plots:
 ```python
 import pandas as pd
 
-from xi_trading.analysis import create_equity_curve
+from xi_trader.analysis import create_equity_curve
 
 returns = pd.Series(
     [0.01, -0.005, 0.002],
@@ -362,7 +362,7 @@ fig.write_image("equity.png")  # Export to PNG (requires kaleido)
 Install visualization dependencies:
 
 ```bash
-uv pip install --pre "xi_trading[visualization]"
+uv pip install --pre "xi_trader[visualization]"
 ```
 
 ## Report generation patterns
@@ -374,9 +374,9 @@ During live trading, generate reports periodically:
 ```python
 from datetime import timedelta
 
-from xi_trading.analysis import ReportProvider
-from xi_trading.common import DataActor
-from xi_trading.common import TimeEvent
+from xi_trader.analysis import ReportProvider
+from xi_trader.common import DataActor
+from xi_trader.common import TimeEvent
 
 
 class ReportingActor(DataActor):

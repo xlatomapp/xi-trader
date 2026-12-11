@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -21,36 +21,36 @@ from decimal import Decimal
 
 import pytest
 
-from xi_trading.core import UUID4
-from xi_trading.execution import BestPriceFillModel
-from xi_trading.execution import CappedOptionFeeModel
-from xi_trading.execution import CompetitionAwareFillModel
-from xi_trading.execution import DefaultFillModel
-from xi_trading.execution import FeeModel
-from xi_trading.execution import FillModel
-from xi_trading.execution import FixedFeeModel
-from xi_trading.execution import LimitOrderPartialFillModel
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.execution import MarketHoursFillModel
-from xi_trading.execution import OneTickSlippageFillModel
-from xi_trading.execution import PerContractFeeModel
-from xi_trading.execution import ProbabilisticFillModel
-from xi_trading.execution import ProbabilityPriceFeeModel
-from xi_trading.execution import SizeAwareFillModel
-from xi_trading.execution import StaticLatencyModel
-from xi_trading.execution import ThreeTierFillModel
-from xi_trading.execution import TieredNotionalOptionFeeModel
-from xi_trading.execution import TwoTierFillModel
-from xi_trading.execution import VolumeSensitiveFillModel
-from xi_trading.model import ClientOrderId
-from xi_trading.model import MarketOrder
-from xi_trading.model import Money
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StrategyId
-from xi_trading.model import TimeInForce
-from xi_trading.model import TraderId
+from xi_trader.core import UUID4
+from xi_trader.execution import BestPriceFillModel
+from xi_trader.execution import CappedOptionFeeModel
+from xi_trader.execution import CompetitionAwareFillModel
+from xi_trader.execution import DefaultFillModel
+from xi_trader.execution import FeeModel
+from xi_trader.execution import FillModel
+from xi_trader.execution import FixedFeeModel
+from xi_trader.execution import LimitOrderPartialFillModel
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.execution import MarketHoursFillModel
+from xi_trader.execution import OneTickSlippageFillModel
+from xi_trader.execution import PerContractFeeModel
+from xi_trader.execution import ProbabilisticFillModel
+from xi_trader.execution import ProbabilityPriceFeeModel
+from xi_trader.execution import SizeAwareFillModel
+from xi_trader.execution import StaticLatencyModel
+from xi_trader.execution import ThreeTierFillModel
+from xi_trader.execution import TieredNotionalOptionFeeModel
+from xi_trader.execution import TwoTierFillModel
+from xi_trader.execution import VolumeSensitiveFillModel
+from xi_trader.model import ClientOrderId
+from xi_trader.model import MarketOrder
+from xi_trader.model import Money
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StrategyId
+from xi_trader.model import TimeInForce
+from xi_trader.model import TraderId
 from tests.providers import TestInstrumentProvider
 
 

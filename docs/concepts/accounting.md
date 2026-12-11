@@ -401,7 +401,7 @@ for ccy, margin_balance in margin_account.account_margins().items():
 
 ## Margin models
 
-XiTrading provides flexible margin calculation models for the calculated
+XiTrader provides flexible margin calculation models for the calculated
 path (backtests, and live strategies running with `calculate_account_state=True`
 for reconciliation). Reported margins from a venue flow straight into the
 account's `margins` or `account_margins` stores without going through a model.
@@ -498,7 +498,7 @@ On a $1,000 account: the standard model blocks the trade. The leveraged model al
 
 ### Python model selection
 
-Pass a built-in model, a subclass of `xi_trading.model.MarginModel`, or a compatible Python object
+Pass a built-in model, a subclass of `xi_trader.model.MarginModel`, or a compatible Python object
 as `margin_model` to `BacktestVenueConfig`, `BacktestEngine.add_venue()`, or `SandboxExecutionClientConfig`.
 Models apply only to margin accounts. No `MarginModelConfig` wrapper is needed.
 See [Backtesting](backtesting/accounts-and-margin.md#margin-models).

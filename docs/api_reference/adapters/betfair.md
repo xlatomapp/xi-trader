@@ -1,7 +1,7 @@
 # Betfair
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.betfair
+.. automodule:: xi_trader.adapters.betfair
    :show-inheritance:
    :inherited-members:
    :members:

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,8 +22,8 @@ import weakref
 
 import pytest
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
 from tests.unit.test_component_ownership import OwnershipActor
 from tests.unit.test_component_ownership import OwnershipExecutionAlgorithm
 from tests.unit.test_component_ownership import OwnershipStrategy

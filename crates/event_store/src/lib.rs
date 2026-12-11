@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Event store and authoritative log of state-affecting messages for [XiTrading](https://nautilustrader.io).
+//! Event store and authoritative log of state-affecting messages for [XiTrader](https://nautilustrader.io).
 //!
 //! The `xi-event-store` crate provides an embedded, append-only event store that captures
 //! commands, events, venue reports, and correlations flowing across the message bus. Combined with
@@ -23,9 +23,9 @@
 //!
 //! See `README.md` for the high-level specification.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -17,7 +17,7 @@
 use clap::Parser;
 use xi_persistence::backend::migration::parse_storage_option;
 
-/// Command-line interface for XiTrading.
+/// Command-line interface for XiTrader.
 #[derive(Debug, Parser)]
 #[clap(version, about, author)]
 pub struct XiCli {
@@ -25,7 +25,7 @@ pub struct XiCli {
     pub(crate) command: Commands,
 }
 
-/// Available top-level commands for the XiTrading CLI.
+/// Available top-level commands for the XiTrader CLI.
 #[derive(Debug, Parser)]
 pub enum Commands {
     Database(DatabaseOpt),

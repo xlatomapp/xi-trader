@@ -1,14 +1,14 @@
 # Aperiodic
 
 [Aperiodic](https://aperiodic.io/?ref=nautilus) publishes historical and live market microstructure
-aggregates for perpetual contracts. The XiTrading adapter loads typed Parquet history and
+aggregates for perpetual contracts. The XiTrader adapter loads typed Parquet history and
 streams closed aggregates for Binance USD-M, OKX perpetuals, and Hyperliquid perpetuals, including
 tokenized markets and Hyperliquid builder-deployed (HIP-3) markets.
 
 ## Overview
 
 The adapter is implemented in Rust with Python bindings. The Python package
-`xi_trading.adapters.aperiodic` exports:
+`xi_trader.adapters.aperiodic` exports:
 
 | Export                       | Purpose                                             |
 | ---------------------------- | --------------------------------------------------- |
@@ -54,16 +54,16 @@ other provider interfaces.
 
 ## Integrator attribution
 
-The adapter automatically sends `User-Agent: XiTrading/<version>` on Aperiodic REST requests
+The adapter automatically sends `User-Agent: XiTrader/<version>` on Aperiodic REST requests
 and WebSocket handshakes, including retries and reconnects.
 
 Create an account through the [Aperiodic referral link](https://aperiodic.io/?ref=nautilus) to
-credit the signup to XiTrading. Signup and usage attribution are separate.
+credit the signup to XiTrader. Signup and usage attribution are separate.
 
 ## Examples
 
 Run these commands from the repository root with an entitled `APERIODIC_API_KEY`. For Python,
-use a [XiTrading build](../getting_started/installation.md) with Aperiodic bindings in
+use a [XiTrader build](../getting_started/installation.md) with Aperiodic bindings in
 `python/.venv`.
 
 ### Request bounded history
@@ -177,15 +177,15 @@ The two clients share the native instrument ID. Aperiodic's typed custom topics 
 Binance's `BarType` topics, so both can run in one node without competing for the same data topic.
 
 ```python
-from xi_trading.adapters.aperiodic import AperiodicDataClientConfig
-from xi_trading.adapters.aperiodic import AperiodicDataClientFactory
-from xi_trading.adapters.binance import BinanceDataClientConfig
-from xi_trading.adapters.binance import BinanceDataClientFactory
-from xi_trading.adapters.binance import BinanceInstrumentProviderConfig
-from xi_trading.adapters.binance import BinanceProductType
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
+from xi_trader.adapters.aperiodic import AperiodicDataClientConfig
+from xi_trader.adapters.aperiodic import AperiodicDataClientFactory
+from xi_trader.adapters.binance import BinanceDataClientConfig
+from xi_trader.adapters.binance import BinanceDataClientFactory
+from xi_trader.adapters.binance import BinanceInstrumentProviderConfig
+from xi_trader.adapters.binance import BinanceProductType
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
 
 node = (
     LiveNode.builder("BINANCE-APERIODIC", TraderId("TESTER-001"), Environment.LIVE)
@@ -435,7 +435,7 @@ for node options and the [crate README](../../crates/adapters/aperiodic/README.m
 
 ## Aperiodic documentation
 
-- [Aperiodic's XiTrading page](https://aperiodic.io/integrations/nautilus-trader?ref=nautilus).
+- [Aperiodic's XiTrader page](https://aperiodic.io/integrations/nautilus-trader?ref=nautilus).
 - [REST history and partitions](https://aperiodic.io/api-docs/rest?ref=nautilus).
 - [Live WebSocket protocol](https://aperiodic.io/api-docs/live?ref=nautilus).
 - [Atlas symbol definitions](https://github.com/aperiodic-io/atlas).

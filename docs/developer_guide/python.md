@@ -1,6 +1,6 @@
 # Python
 
-[Python](https://www.python.org/) provides most user-facing code in XiTrading. Its ecosystem of
+[Python](https://www.python.org/) provides most user-facing code in XiTrader. Its ecosystem of
 libraries and frameworks supports strategy development, data analysis, and system integration.
 
 ## Code style

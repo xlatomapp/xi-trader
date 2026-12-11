@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -46,10 +46,10 @@ use crate::{
 /// sub-microsecond precision. Canceling an awaitable cancels that call; `cancel` permanently
 /// cancels all pending and future calls on this client.
 #[derive(Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedHttpClient",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen
 )]
 pub struct PyFinFeedHttpClient {

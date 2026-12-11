@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -281,7 +281,7 @@ def _adapter_module_violations(path: Path, source: str, masked: str) -> list[str
     violations = []
 
     # Existing adapters also use public paths for runtime metadata
-    runtime_prefixes = ("xi_trading.adapters.", "xi_trading._libxi.")
+    runtime_prefixes = ("xi_trader.adapters.", "xi_trader._libxi.")
 
     for start, _, masked_attribute, attribute in _attributes(masked, source, 0, len(source)):
         is_stub_attribute = re.search(r"\bgen_stub_\w+\b", masked_attribute) is not None

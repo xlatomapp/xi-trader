@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -37,21 +37,21 @@ use crate::cache::database::BlockchainCacheDatabase;
 ///
 /// Returns an error if `pool_address` is not a valid pool identifier, or if the database connection
 /// or query fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.blockchain")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.blockchain")]
 #[pyfunction]
 #[pyo3(name = "load_pool_snapshot")]
 #[pyo3(signature = (pg_config, chain_id, pool_address, before_block=None, require_valid=true))]
 #[gen_stub(
     override_return_type(
-        type_repr = "typing.Optional[xi_trading.model.PoolSnapshot]",
-        imports = ("typing", "xi_trading.model"),
+        type_repr = "typing.Optional[xi_trader.model.PoolSnapshot]",
+        imports = ("typing", "xi_trader.model"),
     ),
 )]
 pub fn py_load_pool_snapshot(
     #[gen_stub(
         override_type(
-            type_repr = "xi_trading.infrastructure.PostgresConnectOptions",
-            imports = ("xi_trading.infrastructure",),
+            type_repr = "xi_trader.infrastructure.PostgresConnectOptions",
+            imports = ("xi_trader.infrastructure",),
         ),
     )]
     pg_config: PostgresConnectOptions,

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,19 +28,19 @@ from decimal import Decimal
 
 import pytest
 
-from xi_trading.analysis import PortfolioStatistic
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import Currency
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import Venue
-from xi_trading.trading import ImportableStrategyConfig
+from xi_trader.analysis import PortfolioStatistic
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import Currency
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import Venue
+from xi_trader.trading import ImportableStrategyConfig
 from tests.providers import TestInstrumentProvider
 
 
@@ -48,8 +48,8 @@ def test_portfolio_public_module_exports_pyo3_classes() -> None:
     """
     Test portfolio public module exports pyo3 classes.
     """
-    portfolio = importlib.import_module("xi_trading.portfolio")
-    native_portfolio = importlib.import_module("xi_trading._libxi.portfolio")
+    portfolio = importlib.import_module("xi_trader.portfolio")
+    native_portfolio = importlib.import_module("xi_trader._libxi.portfolio")
 
     assert portfolio.Portfolio is native_portfolio.Portfolio
     assert portfolio.PortfolioConfig is native_portfolio.PortfolioConfig
@@ -61,7 +61,7 @@ def test_portfolio_config_defaults_equity_curve_on_and_allows_opt_out() -> None:
     """
     Test portfolio config defaults equity curve on and allows opt out.
     """
-    from xi_trading.portfolio import PortfolioConfig
+    from xi_trader.portfolio import PortfolioConfig
 
     default = PortfolioConfig()
     disabled = PortfolioConfig(equity_curve=False)
@@ -79,13 +79,13 @@ def test_portfolio_public_module_sets_runtime_module_names() -> None:
         """
         import importlib
 
-        portfolio = importlib.import_module("xi_trading.portfolio")
-        native_portfolio = importlib.import_module("xi_trading._libxi.portfolio")
+        portfolio = importlib.import_module("xi_trader.portfolio")
+        native_portfolio = importlib.import_module("xi_trader._libxi.portfolio")
 
         assert portfolio.Portfolio is native_portfolio.Portfolio
         assert portfolio.PortfolioConfig is native_portfolio.PortfolioConfig
-        assert portfolio.Portfolio.__module__ == "xi_trading.portfolio"
-        assert portfolio.PortfolioConfig.__module__ == "xi_trading.portfolio"
+        assert portfolio.Portfolio.__module__ == "xi_trader.portfolio"
+        assert portfolio.PortfolioConfig.__module__ == "xi_trader.portfolio"
         """,
     )
 
@@ -104,10 +104,10 @@ def test_live_reexports_portfolio_config_for_compatibility() -> None:
     """
     Test live reexports portfolio config for compatibility.
     """
-    from xi_trading.backtest import BacktestEngineConfig
-    from xi_trading.live import LiveNodeConfig
-    from xi_trading.live import PortfolioConfig as LivePortfolioConfig
-    from xi_trading.portfolio import PortfolioConfig
+    from xi_trader.backtest import BacktestEngineConfig
+    from xi_trader.live import LiveNodeConfig
+    from xi_trader.live import PortfolioConfig as LivePortfolioConfig
+    from xi_trader.portfolio import PortfolioConfig
 
     live_config = LiveNodeConfig(portfolio=LivePortfolioConfig())
     backtest_config = BacktestEngineConfig(portfolio=PortfolioConfig())
@@ -250,9 +250,9 @@ def test_engine_held_balance_float_precision_does_not_abort_subprocess(precision
         import sys
         from decimal import Decimal
 
-        from xi_trading.backtest import BacktestEngine, BacktestEngineConfig
-        from xi_trading.execution import MakerTakerFeeModel
-        from xi_trading.model import (
+        from xi_trader.backtest import BacktestEngine, BacktestEngineConfig
+        from xi_trader.execution import MakerTakerFeeModel
+        from xi_trader.model import (
             AccountType, Currency, CurrencyPair, CurrencyType, Money, OmsType, QuoteTick, Venue,
         )
 

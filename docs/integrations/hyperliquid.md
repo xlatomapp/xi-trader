@@ -28,7 +28,7 @@ Direct client access is available for lower-level API calls.
 
 ## Builder code attribution
 
-Mainnet orders carry the XiTrading builder code at a **zero fee rate**. Attribution adds no
+Mainnet orders carry the XiTrader builder code at a **zero fee rate**. Attribution adds no
 trading cost and helps us measure usage and prioritize maintenance. Users who attribute order flow
 at scale may qualify for direct support through the [Institutional](https://nautilustrader.io/institutional/) tier.
 
@@ -44,7 +44,7 @@ Orders omit the builder address in these cases:
 - **Attribution disabled** (`include_builder_attribution=False`).
 
 ```python
-from xi_trading.adapters.hyperliquid import HyperliquidExecutionClientConfig
+from xi_trader.adapters.hyperliquid import HyperliquidExecutionClientConfig
 
 config = HyperliquidExecutionClientConfig(
     include_builder_attribution=False,
@@ -71,7 +71,7 @@ cargo run -p xi-hyperliquid --bin hyperliquid-builder-fee-approve
 Or from Python:
 
 ```python
-from xi_trading.adapters.hyperliquid import builder_fee_approve
+from xi_trader.adapters.hyperliquid import builder_fee_approve
 
 builder_fee_approve()
 ```
@@ -88,7 +88,7 @@ cargo run -p xi-hyperliquid --bin hyperliquid-builder-fee-revoke
 Or from Python:
 
 ```python
-from xi_trading.adapters.hyperliquid import builder_fee_revoke
+from xi_trader.adapters.hyperliquid import builder_fee_revoke
 
 builder_fee_revoke()
 ```
@@ -203,7 +203,7 @@ HIP-3 builder-deployed perpetuals are included in `PERP`. Set a non-empty list t
 to specific products, as in the Spot-only example below. Client construction rejects an empty list.
 
 ```python
-from xi_trading.adapters.hyperliquid import (
+from xi_trader.adapters.hyperliquid import (
     HyperliquidExecutionClientConfig,
     HyperliquidProductType,
 )
@@ -381,8 +381,8 @@ Strategies select markets by `instrument_id`.
 Direct `HyperliquidHttpClient` calls exclude HIP-3 dexes unless you opt in:
 
 ```python
-from xi_trading.adapters.hyperliquid import HyperliquidEnvironment
-from xi_trading.adapters.hyperliquid import HyperliquidHttpClient
+from xi_trader.adapters.hyperliquid import HyperliquidEnvironment
+from xi_trader.adapters.hyperliquid import HyperliquidHttpClient
 
 client = HyperliquidHttpClient.from_env(HyperliquidEnvironment.MAINNET)
 instruments = await client.load_instrument_definitions(
@@ -539,8 +539,8 @@ before running the examples below.
 For direct `HyperliquidHttpClient` usage, opt in through `load_instrument_definitions`:
 
 ```python
-from xi_trading.adapters.hyperliquid import HyperliquidEnvironment
-from xi_trading.adapters.hyperliquid import HyperliquidHttpClient
+from xi_trader.adapters.hyperliquid import HyperliquidEnvironment
+from xi_trader.adapters.hyperliquid import HyperliquidHttpClient
 
 client = HyperliquidHttpClient.from_env(HyperliquidEnvironment.MAINNET)
 instruments = await client.load_instrument_definitions(
@@ -617,8 +617,8 @@ Use the `userOutcome` actions on `HyperliquidHttpClient` (Rust and Python) to ma
 
 ```python
 from decimal import Decimal
-from xi_trading.adapters.hyperliquid import HyperliquidEnvironment
-from xi_trading.adapters.hyperliquid import HyperliquidHttpClient
+from xi_trader.adapters.hyperliquid import HyperliquidEnvironment
+from xi_trader.adapters.hyperliquid import HyperliquidHttpClient
 
 client = HyperliquidHttpClient.from_env(HyperliquidEnvironment.MAINNET)
 
@@ -707,8 +707,8 @@ tokens. Set `HyperliquidDataClientConfig.instrument_provider` to scope the instr
 Hyperliquid reads only `InstrumentProviderConfig.filters`. To select individual markets, use `symbols`.
 
 ```python
-from xi_trading.adapters.hyperliquid import HyperliquidDataClientConfig
-from xi_trading.config import InstrumentProviderConfig
+from xi_trader.adapters.hyperliquid import HyperliquidDataClientConfig
+from xi_trader.config import InstrumentProviderConfig
 
 config = HyperliquidDataClientConfig(
     instrument_provider=InstrumentProviderConfig(
@@ -778,8 +778,8 @@ To fetch a narrower set outside a `LiveNode`, call `load_instrument_definitions`
 `HyperliquidHttpClient` directly with the product flags you want:
 
 ```python
-from xi_trading.adapters.hyperliquid import HyperliquidEnvironment
-from xi_trading.adapters.hyperliquid import HyperliquidHttpClient
+from xi_trader.adapters.hyperliquid import HyperliquidEnvironment
+from xi_trader.adapters.hyperliquid import HyperliquidHttpClient
 
 client = HyperliquidHttpClient.from_env(HyperliquidEnvironment.MAINNET)
 instruments = await client.load_instrument_definitions(
@@ -840,7 +840,7 @@ precision. `mantissa` is only valid when `nSigFigs=5` and accepts `1`, `2`, or
 `5`.
 
 ```python
-from xi_trading.model import BookType
+from xi_trader.model import BookType
 
 self.subscribe_book_deltas(
     instrument_id=instrument_id,
@@ -890,9 +890,9 @@ the default perp dex. To follow a HIP-3 builder dex instead, pass its venue iden
 `metadata["dex"]`:
 
 ```python
-from xi_trading.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
-from xi_trading.adapters.hyperliquid import HyperliquidAllMids
-from xi_trading.model import DataType
+from xi_trader.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
+from xi_trader.adapters.hyperliquid import HyperliquidAllMids
+from xi_trader.model import DataType
 
 self.subscribe_data(
     data_type=DataType(HyperliquidAllMids.__name__, metadata={"dex": "xyz"}),
@@ -916,9 +916,9 @@ Set its canonical Nautilus ID in `metadata["instrument_id"]`:
 | `ts_init`       | `int`          | UNIX timestamp in nanoseconds when the object was built.                   |
 
 ```python
-from xi_trading.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
-from xi_trading.adapters.hyperliquid import HyperliquidOpenInterest
-from xi_trading.model import DataType
+from xi_trader.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
+from xi_trader.adapters.hyperliquid import HyperliquidOpenInterest
+from xi_trader.model import DataType
 
 self.subscribe_data(
     data_type=DataType(
@@ -940,9 +940,9 @@ public order-flow research. It has `instrument_id`, `price`, `size`,
 `ts_init`. Subscribe with the same canonical instrument metadata:
 
 ```python
-from xi_trading.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
-from xi_trading.adapters.hyperliquid import HyperliquidPublicTrade
-from xi_trading.model import DataType
+from xi_trader.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
+from xi_trader.adapters.hyperliquid import HyperliquidPublicTrade
+from xi_trader.model import DataType
 
 self.subscribe_data(
     data_type=DataType(
@@ -1009,10 +1009,10 @@ Opt in to `HyperliquidTwapHistory` and `HyperliquidTwapSliceFill` with the targe
 | `ts_init`       | `int`                  | UNIX timestamp in nanoseconds when the object was built. |
 
 ```python
-from xi_trading.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
-from xi_trading.adapters.hyperliquid import HyperliquidTwapHistory
-from xi_trading.adapters.hyperliquid import HyperliquidTwapSliceFill
-from xi_trading.model import DataType
+from xi_trader.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
+from xi_trader.adapters.hyperliquid import HyperliquidTwapHistory
+from xi_trader.adapters.hyperliquid import HyperliquidTwapSliceFill
+from xi_trader.model import DataType
 
 self.subscribe_data(
     data_type=DataType(
@@ -1040,8 +1040,8 @@ In a Python `LiveNode` strategy, `on_data` receives `CustomData`. Read its `.dat
 ```python
 from decimal import Decimal
 
-from xi_trading.adapters.hyperliquid import HyperliquidOpenInterest
-from xi_trading.model import CustomData
+from xi_trader.adapters.hyperliquid import HyperliquidOpenInterest
+from xi_trader.model import CustomData
 
 
 def on_data(self, data: CustomData) -> None:
@@ -1097,10 +1097,10 @@ correct mapping for appended listings.
 ```python
 from decimal import Decimal
 
-from xi_trading.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
-from xi_trading.adapters.hyperliquid import HyperliquidAllDexsAssetCtxs
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
+from xi_trader.adapters.hyperliquid import HYPERLIQUID_CLIENT_ID
+from xi_trader.adapters.hyperliquid import HyperliquidAllDexsAssetCtxs
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
 
 self.subscribe_data(
     data_type=DataType(HyperliquidAllDexsAssetCtxs.__name__),
@@ -1338,7 +1338,7 @@ cancels open orders at a scheduled deadline. A new deadline replaces the previou
 Venue `scheduledCancel` updates map to Nautilus `CANCELED` status.
 
 :::warning
-Expiry cancels **every open order** for the signed account, including orders placed outside XiTrading.
+Expiry cancels **every open order** for the signed account, including orders placed outside XiTrader.
 An API wallet acts for its master account; a configured vault address targets that vault or subaccount.
 Scheduled cancellation does not close positions.
 :::
@@ -1357,8 +1357,8 @@ because the account did not meet the volume requirement. If the feature fails or
 For a running node, set `scheduled_cancel_timeout_secs` in its execution config:
 
 ```python
-from xi_trading.adapters.hyperliquid import HyperliquidEnvironment
-from xi_trading.adapters.hyperliquid import HyperliquidExecutionClientConfig
+from xi_trader.adapters.hyperliquid import HyperliquidEnvironment
+from xi_trader.adapters.hyperliquid import HyperliquidExecutionClientConfig
 
 exec_config = HyperliquidExecutionClientConfig(
     environment=HyperliquidEnvironment.TESTNET,
@@ -1396,8 +1396,8 @@ Outside a running node, call it from an async task with [API credentials](#api-c
 ```python
 import time
 
-from xi_trading.adapters.hyperliquid import HyperliquidEnvironment
-from xi_trading.adapters.hyperliquid import HyperliquidHttpClient
+from xi_trader.adapters.hyperliquid import HyperliquidEnvironment
+from xi_trader.adapters.hyperliquid import HyperliquidHttpClient
 
 client = HyperliquidHttpClient(environment=HyperliquidEnvironment.TESTNET)
 deadline_ms = time.time_ns() // 1_000_000 + 60_000
@@ -1935,7 +1935,7 @@ The API wallet signs those orders on its behalf.
    [vault address configuration](#vault-trading).
 
 On mainnet, orders with builder attribution require the master account to
-[approve the XiTrading builder code](#builder-fee-approval) once, even at a 0% fee.
+[approve the XiTrader builder code](#builder-fee-approval) once, even at a 0% fee.
 Supply the master key as `HYPERLIQUID_PK` only in the approval command's environment. Supply the
 API wallet key to the trading process. Set `include_builder_attribution=False` in Python or
 `include_builder_attribution: false` in serialized config to trade without that approval.

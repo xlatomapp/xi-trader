@@ -1007,10 +1007,10 @@ The Python execution config selects trade modes as follows:
 | Event contract     | `isolated` | Always, independently of `margin_mode`.                               |
 
 ```python
-from xi_trading.adapters.okx import OKXExecutionClientConfig
-from xi_trading.adapters.okx import OKXInstrumentType
-from xi_trading.adapters.okx import OKXMarginMode
-from xi_trading.model import AccountId
+from xi_trader.adapters.okx import OKXExecutionClientConfig
+from xi_trader.adapters.okx import OKXInstrumentType
+from xi_trader.adapters.okx import OKXMarginMode
+from xi_trader.model import AccountId
 
 
 exec_config = OKXExecutionClientConfig(
@@ -1432,8 +1432,8 @@ the event contract series list, then requests instruments for each series. When 
 those values directly as series IDs.
 
 ```python
-from xi_trading.adapters.okx import OKXDataClientConfig
-from xi_trading.adapters.okx import OKXInstrumentType
+from xi_trader.adapters.okx import OKXDataClientConfig
+from xi_trader.adapters.okx import OKXInstrumentType
 
 
 data_config = OKXDataClientConfig(instrument_types=[OKXInstrumentType.EVENTS])
@@ -1529,8 +1529,8 @@ export OKX_API_PASSPHRASE="your_demo_passphrase"
 Set `environment=OKXEnvironment.DEMO` in your client configuration:
 
 ```python
-from xi_trading.adapters.okx import OKXDataClientConfig
-from xi_trading.adapters.okx import OKXEnvironment
+from xi_trader.adapters.okx import OKXDataClientConfig
+from xi_trader.adapters.okx import OKXEnvironment
 
 
 data_config = OKXDataClientConfig(environment=OKXEnvironment.DEMO)
@@ -1564,8 +1564,8 @@ Despite its enum name, `US` also selects the endpoints for Australian accounts r
 `region` defaults to `GLOBAL`. For example, an EEA account:
 
 ```python
-from xi_trading.adapters.okx import OKXDataClientConfig
-from xi_trading.adapters.okx import OKXRegion
+from xi_trader.adapters.okx import OKXDataClientConfig
+from xi_trader.adapters.okx import OKXRegion
 
 
 data_config = OKXDataClientConfig(region=OKXRegion.EEA)

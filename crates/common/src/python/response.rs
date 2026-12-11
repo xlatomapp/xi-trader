@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
 //  You may not use this file except in compliance with the License.
@@ -61,8 +61,8 @@ use crate::{
 };
 
 /// Historical response metadata with a lazily converted Python payload.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.common")]
-#[pyclass(name = "DataResponse", module = "xi_trading.common", frozen)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.common")]
+#[pyclass(name = "DataResponse", module = "xi_trader.common", frozen)]
 pub struct PyDataResponse {
     envelope: DataResponseEnvelope,
     data: PyOnceLock<Py<PyAny>>,

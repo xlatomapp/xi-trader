@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,16 +23,16 @@ from typing import TYPE_CHECKING
 
 
 if TYPE_CHECKING:
-    from xi_trading.model import ClientId
-    from xi_trading.model import ClientOrderId
-    from xi_trading.model import InstrumentId
-    from xi_trading.model import OrderSide
-    from xi_trading.model import Price
-    from xi_trading.model import Quantity
-    from xi_trading.model import QuoteTick
-    from xi_trading.model import TradeTick
-    from xi_trading.trading import Strategy
-    from xi_trading.trading import StrategyConfig
+    from xi_trader.model import ClientId
+    from xi_trader.model import ClientOrderId
+    from xi_trader.model import InstrumentId
+    from xi_trader.model import OrderSide
+    from xi_trader.model import Price
+    from xi_trader.model import Quantity
+    from xi_trader.model import QuoteTick
+    from xi_trader.model import TradeTick
+    from xi_trader.trading import Strategy
+    from xi_trader.trading import StrategyConfig
 
 # Executed as source by Rust, outside the Python package
 # ruff: noqa: INP001

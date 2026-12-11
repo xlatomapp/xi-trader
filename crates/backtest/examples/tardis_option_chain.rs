@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -51,7 +51,7 @@ use xi_model::{
     types::{Price, Quantity},
 };
 use xi_persistence::{backend::parquet::catalog::ParquetDataCatalog, config::DataCatalogConfig};
-use xi_trading::{Strategy, StrategyConfig, StrategyCore, nautilus_strategy};
+use xi_trading::{Strategy, StrategyConfig, StrategyCore, xi_strategy};
 
 const VENUE: &str = "DERIBIT";
 const CATALOG_PATH: &str = "./catalog";
@@ -221,7 +221,7 @@ impl OptionChainBacktest {
     }
 }
 
-nautilus_strategy!(OptionChainBacktest);
+xi_strategy!(OptionChainBacktest);
 
 impl DataActor for OptionChainBacktest {
     fn on_start(&mut self) -> anyhow::Result<()> {

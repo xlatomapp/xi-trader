@@ -161,7 +161,7 @@ Pass the config to `add_builtin_strategy` on a `LiveNode` or
 runs entirely in Rust.
 
 ```python
-from xi_trading.trading import DeltaNeutralVolConfig
+from xi_trader.trading import DeltaNeutralVolConfig
 
 config = DeltaNeutralVolConfig(
     option_family="BTC-USD",

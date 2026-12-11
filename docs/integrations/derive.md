@@ -24,7 +24,7 @@ The Derive adapter is implemented in Rust under `crates/adapters/derive`. It exp
 
 Execution flows use EIP-712 typed-data signing against the venue's per-action module contracts.
 
-Python surface available from `xi_trading.adapters.derive`:
+Python surface available from `xi_trader.adapters.derive`:
 
 - `DeriveDataClientConfig`, `DeriveExecutionClientConfig`
 - `DeriveDataClientFactory`, `DeriveExecutionClientFactory`
@@ -79,7 +79,7 @@ Testnet also lists options and perpetuals on `ANT` and `XAUT`. Check `public/get
 for listings on your selected network. Add the underlying symbols to `DeriveDataClientConfig.currencies`.
 For example, adding `NVDA` loads `NVDA-PERP.DERIVE` and the NVDA option chain.
 The adapter uses `CryptoPerpetual` and `CryptoOption`, both with asset class `CRYPTOCURRENCY`.
-Use native symbols or underlying codes to select these markets in XiTrading.
+Use native symbols or underlying codes to select these markets in XiTrader.
 [Derive RWA contracts](https://docs.derive.xyz/rwa-assets)
 [Derive instrument listings](https://docs.derive.xyz/api-reference/market-data/publicget_all_instruments)
 
@@ -323,7 +323,7 @@ Production deployments select the network via `DeriveDataClientConfig::environme
 
 ## Referral code attribution
 
-Every signed order, replace, and trigger order carries the hard-coded XiTrading referral
+Every signed order, replace, and trigger order carries the hard-coded XiTrader referral
 code. Derive funds the referral program from its own revenue, so attribution adds no trading cost,
 needs no approval, and is not configurable. This helps us gauge real usage of the integration
 and prioritize ongoing maintenance.
@@ -822,8 +822,8 @@ The session key needs `trade:all` (`Trade(All)`) across all subaccounts. Onboard
 ```python
 from decimal import Decimal
 
-from xi_trading.adapters.derive import DeriveEnvironment
-from xi_trading.adapters.derive import DeriveExecutionClientConfig
+from xi_trader.adapters.derive import DeriveEnvironment
+from xi_trader.adapters.derive import DeriveExecutionClientConfig
 
 exec_config = DeriveExecutionClientConfig(
     environment=DeriveEnvironment.TESTNET,
@@ -1503,15 +1503,15 @@ trader identifier, while `DeriveExecutionClientConfig` supplies the account iden
 ```python
 from decimal import Decimal
 
-from xi_trading.adapters.derive import DeriveDataClientConfig
-from xi_trading.adapters.derive import DeriveDataClientFactory
-from xi_trading.adapters.derive import DeriveEnvironment
-from xi_trading.adapters.derive import DeriveExecutionClientConfig
-from xi_trading.adapters.derive import DeriveExecutionClientFactory
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import AccountId
-from xi_trading.model import TraderId
+from xi_trader.adapters.derive import DeriveDataClientConfig
+from xi_trader.adapters.derive import DeriveDataClientFactory
+from xi_trader.adapters.derive import DeriveEnvironment
+from xi_trader.adapters.derive import DeriveExecutionClientConfig
+from xi_trader.adapters.derive import DeriveExecutionClientFactory
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import AccountId
+from xi_trader.model import TraderId
 
 trader_id = TraderId("TESTER-001")
 

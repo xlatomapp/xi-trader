@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,16 +23,16 @@ import sys
 
 import pytest
 
-from xi_trading._libxi.live import _ClientRuntime as ClientRuntime
-from xi_trading.config import InstrumentProviderConfig
-from xi_trading.live.providers import InstrumentProvider
-from xi_trading.model import Currency
-from xi_trading.testkit.providers import TestInstrumentProvider
+from xi_trader._libxi.live import _ClientRuntime as ClientRuntime
+from xi_trader.config import InstrumentProviderConfig
+from xi_trader.live.providers import InstrumentProvider
+from xi_trader.model import Currency
+from xi_trader.testkit.providers import TestInstrumentProvider
 
 
 @pytest.mark.parametrize(
     "first_import",
-    ["xi_trading.config", "xi_trading.live", "xi_trading.live.providers"],
+    ["xi_trader.config", "xi_trader.live", "xi_trader.live.providers"],
 )
 def test_provider_reexport_supports_import_order(first_import: str) -> None:
     """
@@ -40,8 +40,8 @@ def test_provider_reexport_supports_import_order(first_import: str) -> None:
     """
     code = f"""
 import {first_import}
-from xi_trading.live import InstrumentProvider
-from xi_trading.live.providers import InstrumentProvider as OriginalProvider
+from xi_trader.live import InstrumentProvider
+from xi_trader.live.providers import InstrumentProvider as OriginalProvider
 assert InstrumentProvider is OriginalProvider
 assert InstrumentProvider().count == 0
 """

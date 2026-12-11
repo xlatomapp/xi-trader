@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -710,7 +710,7 @@ mod tests {
     #[cfg(feature = "live")]
     #[rstest]
     fn test_builder_without_clock_factory_uses_live_clock_default() {
-        use xi_common::live::clock::LiveClock; // nautilus-import-ok
+        use xi_common::live::clock::LiveClock; // xi-import-ok
 
         let kernel = XiKernelBuilder::new(
             "DefaultClockKernel".to_string(),

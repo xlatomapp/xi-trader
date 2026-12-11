@@ -45,9 +45,9 @@ from _common import resolve_ib_endpoint
 from _common import schedule_node_stop
 from ib_v2_order_strategies import ib_client_id
 
-from xi_trading.model import StrategyId
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
+from xi_trader.model import StrategyId
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
 
 
 # %% [markdown]

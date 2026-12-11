@@ -563,7 +563,7 @@ The capture run places real orders on dYdX mainnet by default. To capture a test
 set `DYDX_NETWORK` to `DydxNetwork::Testnet` before building (see [Run the example](#run-the-example)).
 :::
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
 ```bash
 make sync

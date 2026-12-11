@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,16 +25,16 @@ import weakref
 
 import pytest
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.common import DataActor
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import InstrumentId
-from xi_trading.model import register_custom_data_class
-from xi_trading.persistence import RustTestCustomData
-from xi_trading.trading import ExecutionAlgorithm
-from xi_trading.trading import Strategy
+from xi_trader.backtest import BacktestEngine
+from xi_trader.common import DataActor
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import InstrumentId
+from xi_trader.model import register_custom_data_class
+from xi_trader.persistence import RustTestCustomData
+from xi_trader.trading import ExecutionAlgorithm
+from xi_trader.trading import Strategy
 
 
 INSTRUMENT_ID = InstrumentId.from_str("CUSTOM.TEST")
@@ -338,10 +338,10 @@ def test_topic_operations_on_foreign_thread_raise_without_aborting() -> None:
     code = textwrap.dedent(
         """\
         import threading
-        from xi_trading.backtest import BacktestEngine
-        from xi_trading.config import BacktestEngineConfig
-        from xi_trading.common import DataActor
-        from xi_trading.trading import Strategy, ExecutionAlgorithm
+        from xi_trader.backtest import BacktestEngine
+        from xi_trader.config import BacktestEngineConfig
+        from xi_trader.common import DataActor
+        from xi_trader.trading import Strategy, ExecutionAlgorithm
 
         engine = BacktestEngine(BacktestEngineConfig(bypass_logging=True, run_analysis=False))
         components = (DataActor(), Strategy(), ExecutionAlgorithm())

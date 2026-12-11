@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,23 +23,23 @@ import pytest
 from unit.adapters.example_modules import capture_exec_tester_main
 from unit.adapters.example_modules import load_example_module
 
-from xi_trading.adapters.binance import BinanceDataClientConfig
-from xi_trading.adapters.binance import BinanceSpotMarketDataMode
-from xi_trading.adapters.sandbox import SandboxExecutionClientConfig
-from xi_trading.adapters.sandbox import SandboxExecutionClientFactory
-from xi_trading.common import Environment
-from xi_trading.execution import DefaultFillModel
-from xi_trading.execution import FeeModel
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.execution import ProbabilityPriceFeeModel
-from xi_trading.execution import StaticLatencyModel
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveRiskEngineConfig
-from xi_trading.model import AccountId
-from xi_trading.model import Currency
-from xi_trading.model import Money
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
+from xi_trader.adapters.binance import BinanceDataClientConfig
+from xi_trader.adapters.binance import BinanceSpotMarketDataMode
+from xi_trader.adapters.sandbox import SandboxExecutionClientConfig
+from xi_trader.adapters.sandbox import SandboxExecutionClientFactory
+from xi_trader.common import Environment
+from xi_trader.execution import DefaultFillModel
+from xi_trader.execution import FeeModel
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.execution import ProbabilityPriceFeeModel
+from xi_trader.execution import StaticLatencyModel
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveRiskEngineConfig
+from xi_trader.model import AccountId
+from xi_trader.model import Currency
+from xi_trader.model import Money
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
 
 
 SANDBOX = "SANDBOX"

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,20 +20,20 @@ Implement reconciliation hooks and simulate market order execution.
 from types import NotImplementedType
 from typing import override
 
-from xi_trading import live
-from xi_trading import model
-from xi_trading.live.clients import ExecutionClient
-from xi_trading.model import AccountBalance
-from xi_trading.model import Currency
-from xi_trading.model import FillReport
-from xi_trading.model import LiquiditySide
-from xi_trading.model import Money
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatusReport
-from xi_trading.model import OrderType
-from xi_trading.model import PositionStatusReport
-from xi_trading.model import TradeId
-from xi_trading.model import VenueOrderId
+from xi_trader import live
+from xi_trader import model
+from xi_trader.live.clients import ExecutionClient
+from xi_trader.model import AccountBalance
+from xi_trader.model import Currency
+from xi_trader.model import FillReport
+from xi_trader.model import LiquiditySide
+from xi_trader.model import Money
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatusReport
+from xi_trader.model import OrderType
+from xi_trader.model import PositionStatusReport
+from xi_trader.model import TradeId
+from xi_trader.model import VenueOrderId
 
 from .constants import NOT_IMPLEMENTED
 

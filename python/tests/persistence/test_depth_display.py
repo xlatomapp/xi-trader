@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,17 +23,17 @@ from pathlib import Path
 import pyarrow as pa
 import pytest
 
-from xi_trading.model import BookOrder
-from xi_trading.model import InstrumentId
-from xi_trading.model import XiDataType
-from xi_trading.model import OrderBookDepth
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.persistence.catalog_to_df import ArrowCStream
-from xi_trading.persistence.catalog_to_df import CatalogOutput
-from xi_trading.persistence.catalog_to_df import query_catalog
+from xi_trader.model import BookOrder
+from xi_trader.model import InstrumentId
+from xi_trader.model import XiDataType
+from xi_trader.model import OrderBookDepth
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.persistence.catalog_to_df import ArrowCStream
+from xi_trader.persistence.catalog_to_df import CatalogOutput
+from xi_trader.persistence.catalog_to_df import query_catalog
 
 
 @pytest.mark.parametrize("output", list(CatalogOutput))

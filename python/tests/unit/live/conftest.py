@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,9 +23,9 @@ from unittest.mock import Mock
 
 import pytest
 
-from xi_trading import common
-from xi_trading.common import Logger
-from xi_trading.live import providers
+from xi_trader import common
+from xi_trader.common import Logger
+from xi_trader.live import providers
 
 
 @pytest.fixture

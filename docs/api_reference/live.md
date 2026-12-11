@@ -1,7 +1,7 @@
 # Live
 
 ```{eval-rst}
-.. automodule:: xi_trading.live
+.. automodule:: xi_trader.live
    :show-inheritance:
    :inherited-members:
    :members:
@@ -14,7 +14,7 @@ Override hooks are documented in the [adapter interface](../developer_guide/pyth
 This API listing shows public methods; see the guide for ownership and migration rules.
 
 ```{eval-rst}
-.. automodule:: xi_trading.live.clients
+.. automodule:: xi_trader.live.clients
    :members: DataClientFactory, DataClient, MarketDataClient, ExecutionClientFactory, ExecutionClient
    :show-inheritance:
    :inherited-members:
@@ -24,7 +24,7 @@ This API listing shows public methods; see the guide for ownership and migration
 ## Python instrument providers
 
 ```{eval-rst}
-.. automodule:: xi_trading.live.providers
+.. automodule:: xi_trader.live.providers
    :members: InstrumentProvider
    :member-order: bysource
 ```

@@ -1,18 +1,18 @@
 # xi-blockchain
 
 
-[XiTrading](https://nautilustrader.io) blockchain adapter for DeFi data ingestion.
+[XiTrader](https://nautilustrader.io) blockchain adapter for DeFi data ingestion.
 
 The `xi-blockchain` crate loads DEX pools and token definitions and ingests real-time and
 historical on-chain data for analytics and trading strategies. It connects RPC and optional
-HyperSync sources to XiTrading for block, swap, and liquidity-event processing.
+HyperSync sources to XiTrader for block, swap, and liquidity-event processing.
 
 Official API references: [Ethereum JSON-RPC](https://ethereum.org/en/developers/docs/apis/json-rpc/)
 and [Envio HyperSync](https://docs.envio.dev/docs/HyperSync/overview).
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -101,13 +101,13 @@ The turmoil tests simulate various network conditions (reconnections, partitions
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 The `hypersync` feature includes MPL-2.0 code. See the [third-party notices](licenses/THIRD_PARTY_LICENSES.md).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

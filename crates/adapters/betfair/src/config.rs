@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -118,11 +118,11 @@ fn build_stream_config(
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.betfair", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.betfair", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.betfair")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.betfair")
 )]
 pub struct BetfairDataClientConfig {
     /// Account currency code.
@@ -346,11 +346,11 @@ impl BetfairDataClientConfig {
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.betfair", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.betfair", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.betfair")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.betfair")
 )]
 pub struct BetfairExecutionClientConfig {
     /// Account ID for the client core.

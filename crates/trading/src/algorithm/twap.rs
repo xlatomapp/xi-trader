@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -53,7 +53,7 @@ use xi_model::{
 use super::{
     ExecutionAlgorithm, ExecutionAlgorithmConfig, ExecutionAlgorithmCore, ExecutionAlgorithmNative,
 };
-use crate::nautilus_execution_algorithm;
+use crate::xi_execution_algorithm;
 
 /// Configuration for [`TwapAlgorithm`].
 pub type TwapAlgorithmConfig = ExecutionAlgorithmConfig;
@@ -114,7 +114,7 @@ impl DataActor for TwapAlgorithm {
     }
 }
 
-nautilus_execution_algorithm!(TwapAlgorithm, {
+xi_execution_algorithm!(TwapAlgorithm, {
     fn on_order(&mut self, order: OrderAny) -> anyhow::Result<()> {
         let primary_id = order.client_order_id();
 

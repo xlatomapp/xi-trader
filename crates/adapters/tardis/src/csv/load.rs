@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -2032,7 +2032,7 @@ hyperliquid,BTC,1640995201000001,1640995201100000,true,ask,49991.0,4.0";
         assert_eq!(deltas[0].action, BookAction::Clear);
     }
 
-    // Curates the large Tardis Deribit CSV.gz into XiTrading Parquet format.
+    // Curates the large Tardis Deribit CSV.gz into XiTrader Parquet format.
     // Run manually: `cargo test -p xi-tardis --features arrow test_curate_deribit_deltas -- --ignored --nocapture`
     #[cfg(feature = "arrow")]
     #[rstest]

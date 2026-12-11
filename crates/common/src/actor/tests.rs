@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -106,7 +106,7 @@ use crate::{
             get_trades_topic,
         },
     },
-    nautilus_actor,
+    xi_actor,
     runner::{
         SyncDataCommandSender, SystemChannel, data_cmd_queue_is_empty, drain_data_cmd_queue,
         get_data_cmd_sender, set_data_cmd_sender,
@@ -408,7 +408,7 @@ impl DataActor for FacadeOnlyActor {
     }
 }
 
-nautilus_actor!(TestDataActor);
+xi_actor!(TestDataActor);
 
 impl DataActor for TestDataActor {
     #[expect(clippy::panic_in_result_fn)] // Hook errors are logged, so overlap must panic
@@ -651,7 +651,7 @@ struct MacroTestCustomFieldActor {
     inner: DataActorCore,
 }
 
-nautilus_actor!(MacroTestCustomFieldActor, inner);
+xi_actor!(MacroTestCustomFieldActor, inner);
 
 impl DataActor for MacroTestCustomFieldActor {}
 
@@ -6441,7 +6441,7 @@ struct FailingRetirementActor {
     core: DataActorCore,
 }
 
-nautilus_actor!(FailingRetirementActor);
+xi_actor!(FailingRetirementActor);
 
 impl DataActor for FailingRetirementActor {
     fn on_reset(&mut self) -> anyhow::Result<()> {
@@ -6562,7 +6562,7 @@ impl SaveLoadActor {
     }
 }
 
-nautilus_actor!(SaveLoadActor);
+xi_actor!(SaveLoadActor);
 
 impl DataActor for SaveLoadActor {
     fn on_save(&self) -> anyhow::Result<IndexMap<String, Vec<u8>>> {
@@ -8371,7 +8371,7 @@ struct ReentrantSignalActor {
     trace: Rc<RefCell<Vec<String>>>,
 }
 
-nautilus_actor!(ReentrantSignalActor);
+xi_actor!(ReentrantSignalActor);
 
 impl DataActor for ReentrantSignalActor {
     fn on_signal(&mut self, signal: &Signal) -> anyhow::Result<()> {

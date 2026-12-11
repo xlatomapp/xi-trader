@@ -1,6 +1,6 @@
 # Tutorials
 
-These tutorials give step-by-step instructions for XiTrading features and workflows.
+These tutorials give step-by-step instructions for XiTrader features and workflows.
 
 :::info
 Most Python tutorials are Jupytext percent-format files in the docs
@@ -20,7 +20,7 @@ Rust tutorials use the commands shown on their pages.
 
 ## Recommended order
 
-If you are new to XiTrading, complete these tutorials in order:
+If you are new to XiTrader, complete these tutorials in order:
 
 1. [Quickstart](../getting_started/quickstart): Run your first backtest in five minutes with synthetic data.
 1. [Backtest (Low-Level API)](../getting_started/backtest_low_level): Use `BacktestEngine` directly

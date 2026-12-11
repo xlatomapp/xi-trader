@@ -1,7 +1,7 @@
 # Adapters
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters
+.. automodule:: xi_trader.adapters
 ```
 
 ```{eval-rst}

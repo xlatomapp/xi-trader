@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -50,7 +50,7 @@ use xi_model::data::{CustomData, Data as XiData, DataType, custom::CustomDataTra
 use xi_network::{
     RECONNECTED, SocketStateSink,
     error::SendError,
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     ratelimiter::quota::Quota,
     transport::Message as TransportMessage,
     websocket::{
@@ -1296,7 +1296,7 @@ impl PolymarketPolyBoltFeed {
     }
 
     fn websocket_config(&self) -> WebSocketConfig {
-        let headers = create_standard_nautilus_headers();
+        let headers = create_standard_xi_headers();
 
         WebSocketConfig {
             url: self.inner.url.clone(),

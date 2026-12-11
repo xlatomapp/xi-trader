@@ -2,10 +2,10 @@
 
 ## 1. Install
 
-Build the local Xi Trading source with Python 3.13–3.15. Follow the [installation guide](installation.md), then verify the import. No Xi package has been published. M0 executable validation is pending.
+Build the local Xi Trader source with Python 3.13–3.15. Follow the [installation guide](installation.md), then verify the import. No Xi package has been published. M0 executable validation is pending.
 
 ```bash
-uv run --project python --no-sync python -c "import xi_trading; print(xi_trading.__version__)"
+uv run --project python --no-sync python -c "import xi_trading; print(xi_trader.__version__)"
 ```
 
 ## 2. Run the quickstart
@@ -32,7 +32,7 @@ order book imbalance, grid market making) once the engine mechanics are clear.
 
 ## Backtesting API levels
 
-XiTrading provides two API levels for backtesting:
+XiTrader provides two API levels for backtesting:
 
 | API level                             | Entry point      | Best for                                                              |
 | :------------------------------------ | :--------------- | :-------------------------------------------------------------------- |

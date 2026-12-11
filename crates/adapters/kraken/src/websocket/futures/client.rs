@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -46,7 +46,7 @@ use xi_model::{
 };
 use xi_network::{
     ConnectionUrl,
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     mode::ConnectionMode,
     websocket::{
         AUTHENTICATION_TIMEOUT_SECS, AuthTracker, SubscriptionState, TransportBackend,
@@ -362,7 +362,7 @@ impl KrakenFuturesWebSocketClient {
         self.signal.store(false, Ordering::Relaxed);
 
         let (raw_handler, raw_rx) = channel_epoch_message_handler();
-        let headers = create_standard_nautilus_headers();
+        let headers = create_standard_xi_headers();
 
         let ws_config = WebSocketConfig {
             url: self.url.expose().to_owned(),

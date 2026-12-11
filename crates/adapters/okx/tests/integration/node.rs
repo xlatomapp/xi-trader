@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -71,7 +71,7 @@ use xi_okx::{
     http::client::OKXResponse,
 };
 use xi_trading::{
-    nautilus_strategy,
+    xi_strategy,
     strategy::{Strategy, StrategyConfig, StrategyCore},
 };
 
@@ -103,7 +103,7 @@ impl DataActor for SubmitOnStart {
     }
 }
 
-nautilus_strategy!(SubmitOnStart, {
+xi_strategy!(SubmitOnStart, {
     fn on_order_event(&mut self, event: OrderEventAny) {
         let query = matches!(
             (self.query_on, &event),

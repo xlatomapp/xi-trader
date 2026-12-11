@@ -1,5 +1,5 @@
 # Common
 
 ```{eval-rst}
-.. automodule:: xi_trading.common
+.. automodule:: xi_trader.common
 ```

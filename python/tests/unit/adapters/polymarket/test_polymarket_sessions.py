@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,11 +23,11 @@ import time
 
 import pytest
 
-from xi_trading.adapters.polymarket import PolymarketExecutionClientConfig
-from xi_trading.adapters.polymarket import PolymarketSessionKeyClient
-from xi_trading.adapters.polymarket import PolymarketSessionKeyClientConfig
-from xi_trading.adapters.polymarket import PolymarketSignatureType
-from xi_trading.adapters.polymarket import PolymarketSignerType
+from xi_trader.adapters.polymarket import PolymarketExecutionClientConfig
+from xi_trader.adapters.polymarket import PolymarketSessionKeyClient
+from xi_trader.adapters.polymarket import PolymarketSessionKeyClientConfig
+from xi_trader.adapters.polymarket import PolymarketSignatureType
+from xi_trader.adapters.polymarket import PolymarketSignerType
 
 
 PRIVATE_KEY = "0x" + "0" * 63 + "1"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -15,7 +15,7 @@
 #  limitations under the License.
 # -------------------------------------------------------------------------------------------------
 """
-Check example imports against the current XiTrading Python package.
+Check example imports against the current XiTrader Python package.
 """
 
 from __future__ import annotations
@@ -147,7 +147,7 @@ def _check_imports(
         import_lines = [
             line.strip()
             for line in source_text.splitlines()
-            if line.strip().startswith(("from xi_trading", "import xi_trading"))
+            if line.strip().startswith(("from xi_trader", "import xi_trader"))
         ]
         return [
             issue
@@ -160,12 +160,12 @@ def _check_imports(
             issues.extend(
                 f"{label}:{node.lineno}: missing module {alias.name}"
                 for alias in node.names
-                if alias.name.startswith("xi_trading") and not _module_sources(alias.name)
+                if alias.name.startswith("xi_trader") and not _module_sources(alias.name)
             )
         elif (
             isinstance(node, ast.ImportFrom)
             and node.module
-            and node.module.startswith("xi_trading")
+            and node.module.startswith("xi_trader")
         ):
             if not _module_sources(node.module):
                 issues.append(f"{label}:{node.lineno}: missing module {node.module}")
@@ -204,12 +204,12 @@ def main() -> int:
         )
 
     if issues:
-        print("Invalid XiTrading imports found in examples:")
+        print("Invalid XiTrader imports found in examples:")
         print()
         print("\n".join(issues))
         return 1
 
-    print(f"All XiTrading imports resolve in {checked} example sources")
+    print(f"All XiTrader imports resolve in {checked} example sources")
     return 0
 
 

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -56,8 +56,8 @@ macro_rules! response {
     ($wrapper:ident, $response:ident, $name:tt, $key:ident: $key_type:ty, $data:ty,
      $input:ident: $input_type:ty, $convert:expr, [$($input_meta:meta),*], $copy:ident) => {
         #[doc = concat!("An owned ", $name, " response.")]
-        #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
-        #[pyclass(name = $name, module = "xi_trading.live", frozen, from_py_object)]
+        #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
+        #[pyclass(name = $name, module = "xi_trader.live", frozen, from_py_object)]
         #[derive(Debug, Clone)]
         pub struct $wrapper {
             pub(crate) response: $response,
@@ -138,10 +138,10 @@ impl PyTradesResponse {
 }
 
 /// An owned `InstrumentResponse` response.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
 #[pyclass(
     name = "InstrumentResponse",
-    module = "xi_trading.live",
+    module = "xi_trader.live",
     frozen,
     from_py_object
 )]
@@ -235,10 +235,10 @@ impl PyInstrumentResponse {
 }
 
 /// An owned `InstrumentsResponse` response.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
 #[pyclass(
     name = "InstrumentsResponse",
-    module = "xi_trading.live",
+    module = "xi_trader.live",
     frozen,
     from_py_object
 )]
@@ -340,10 +340,10 @@ impl PyInstrumentsResponse {
 }
 
 /// An owned `CustomDataResponse` response.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
 #[pyclass(
     name = "CustomDataResponse",
-    module = "xi_trading.live",
+    module = "xi_trader.live",
     frozen,
     from_py_object
 )]
@@ -448,10 +448,10 @@ impl PyCustomDataResponse {
 }
 
 /// An owned `OptionChainReferencePriceResponse` response.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
 #[pyclass(
     name = "OptionChainReferencePriceResponse",
-    module = "xi_trading.live",
+    module = "xi_trader.live",
     frozen,
     from_py_object
 )]

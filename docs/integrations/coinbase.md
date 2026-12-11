@@ -22,7 +22,7 @@ Components:
 - `CoinbaseExecutionClientFactory`: Execution client factory. Spot vs CFM derivatives is selected by
   `account_type` on the config.
 
-Python surface available from `xi_trading.adapters.coinbase`:
+Python surface available from `xi_trader.adapters.coinbase`:
 
 - `CoinbaseDataClientConfig`, `CoinbaseExecutionClientConfig`
 - `CoinbaseDataClientFactory`, `CoinbaseExecutionClientFactory`
@@ -44,12 +44,12 @@ Coinbase provides documentation for the Advanced Trade API:
 - [API key authentication](https://docs.cdp.coinbase.com/coinbase-app/authentication-authorization/api-key-authentication)
 - [Rate limiting](https://docs.cdp.coinbase.com/coinbase-app/api-architecture/rate-limiting)
 
-Read the Coinbase documentation with this XiTrading integration guide.
+Read the Coinbase documentation with this XiTrader integration guide.
 
 :::info
 This adapter targets the Coinbase Advanced Trade API. The separate
 [Coinbase International Exchange (INTX)](https://international.coinbase.com) venue is not covered. Its adapter
-was removed in XiTrading 1.224.0.
+was removed in XiTrader 1.224.0.
 :::
 
 ## Products
@@ -836,10 +836,10 @@ command lost a race with the shutdown signal.
 Configurations are constructed from the adapter's public Python module:
 
 ```python
-from xi_trading.adapters.coinbase import CoinbaseDataClientConfig
-from xi_trading.adapters.coinbase import CoinbaseEnvironment
-from xi_trading.adapters.coinbase import CoinbaseExecutionClientConfig
-from xi_trading.model import AccountId
+from xi_trader.adapters.coinbase import CoinbaseDataClientConfig
+from xi_trader.adapters.coinbase import CoinbaseEnvironment
+from xi_trader.adapters.coinbase import CoinbaseExecutionClientConfig
+from xi_trader.model import AccountId
 
 data_config = CoinbaseDataClientConfig(
     api_key="YOUR_COINBASE_API_KEY",

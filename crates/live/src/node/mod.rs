@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -3743,7 +3743,7 @@ mod tests {
             ShareableMessageHandler, TypedHandler, TypedIntoHandler,
             switchboard::get_event_order_topic,
         },
-        nautilus_actor,
+        xi_actor,
         runner::{SyncTradingCommandSender, TradingCommandSender},
         signal::Signal,
         timer::{TimeEvent, TimeEventCallback},
@@ -3790,7 +3790,7 @@ mod tests {
     use xi_system::{KernelEventStore, RegisteredComponents, event_store::EventStoreConfig};
     use xi_testkit::cache::TestCacheDatabaseControl;
     use xi_trading::{
-        nautilus_strategy,
+        xi_strategy,
         strategy::{config::StrategyConfig, core::StrategyCore},
     };
 
@@ -4100,7 +4100,7 @@ mod tests {
         }
     }
 
-    nautilus_actor!(StartupSocketActor);
+    xi_actor!(StartupSocketActor);
 
     impl Log for ExternalIngressLogCapture {
         fn enabled(&self, metadata: &Metadata<'_>) -> bool {
@@ -4123,7 +4123,7 @@ mod tests {
         stop_on_start: Option<LiveNodeHandle>,
     }
 
-    nautilus_actor!(FailingTimerActor);
+    xi_actor!(FailingTimerActor);
 
     impl DataActor for FailingTimerActor {
         fn on_start(&mut self) -> anyhow::Result<()> {
@@ -5147,7 +5147,7 @@ mod tests {
         panic_on_socket: bool,
     }
 
-    nautilus_strategy!(SocketSignalStrategy);
+    xi_strategy!(SocketSignalStrategy);
 
     impl DataActor for SocketSignalStrategy {
         fn on_start(&mut self) -> anyhow::Result<()> {
@@ -7809,7 +7809,7 @@ mod tests {
 
     impl DataActor for TestStrategy {}
 
-    nautilus_strategy!(TestStrategy, {
+    xi_strategy!(TestStrategy, {
         fn external_order_instrument_ids(&self) -> Option<Vec<InstrumentId>> {
             self.core.config.external_order_instrument_ids.clone()
         }
@@ -8686,7 +8686,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(SubmissionCallbackStrategy, {
+    xi_strategy!(SubmissionCallbackStrategy, {
         fn on_order_accepted(&mut self, event: OrderAccepted) {
             if self.callback == "accepted" {
                 self.queue_command(event.client_order_id);
@@ -10488,7 +10488,7 @@ mod tests {
         received: Rc<RefCell<Vec<&'static str>>>,
     }
 
-    nautilus_actor!(StopCallbackActor);
+    xi_actor!(StopCallbackActor);
 
     impl DataActor for StopCallbackActor {
         fn on_stop(&mut self) -> anyhow::Result<()> {
@@ -15703,7 +15703,7 @@ mod tests {
             }
         }
 
-        nautilus_strategy!(ManagedStopStrategy, {
+        xi_strategy!(ManagedStopStrategy, {
             fn on_market_exit(&mut self) {
                 self.trace.borrow_mut().push("market_exit");
                 self.exit_started.notify_one();
@@ -15869,7 +15869,7 @@ mod tests {
         }
 
         #[cfg(feature = "python")]
-        nautilus_actor!(FailingStopActor);
+        xi_actor!(FailingStopActor);
 
         #[cfg(feature = "python")]
         impl DataActor for FailingStopActor {

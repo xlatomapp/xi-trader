@@ -1,4 +1,4 @@
-// Adapted by Nautech Systems for XiTrading's public Python package layout
+// Adapted by Nautech Systems for XiTrader's public Python package layout
 
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -616,7 +616,7 @@ impl StubInfoBuilder {
 fn is_stub_module(default_module_name: &str, module: &str) -> bool {
     // The extension supplies bindings to the surrounding public package
     let output_root = match default_module_name {
-        "xi_trading._libxi" => "xi_trading".to_string(),
+        "xi_trader._libxi" => "xi_trader".to_string(),
         name => name.replace('-', "_"),
     };
 
@@ -634,12 +634,12 @@ mod tests {
     use super::*;
 
     #[rstest]
-    #[case::public_root("xi_trading", true)]
-    #[case::public_model_module("xi_trading.model", true)]
-    #[case::native_default_module("xi_trading._libxi", true)]
+    #[case::public_root("xi_trader", true)]
+    #[case::public_model_module("xi_trader.model", true)]
+    #[case::native_default_module("xi_trader._libxi", true)]
     #[case::unrelated_package_with_common_prefix("xi_trading_extra.model", false)]
     fn test_nautilus_module_paths(#[case] module: &str, #[case] expected: bool) {
-        assert_eq!(is_stub_module("xi_trading._libxi", module), expected);
+        assert_eq!(is_stub_module("xi_trader._libxi", module), expected);
     }
 
     #[test]
@@ -651,7 +651,7 @@ mod tests {
         use crate::{TypeInfo, generate::variable::VariableDef};
 
         let root = tempfile::tempdir()?;
-        let default_module = "xi_trading._libxi";
+        let default_module = "xi_trader._libxi";
 
         let mut stub_info = StubInfo {
             modules: BTreeMap::new(),
@@ -661,7 +661,7 @@ mod tests {
             default_module_name: default_module.to_string(),
         };
 
-        for name in ["xi_trading.model", "xi_trading_extra.model"] {
+        for name in ["xi_trader.model", "xi_trading_extra.model"] {
             let module = Module {
                 name: name.to_string(),
                 default_module_name: default_module.to_string(),
@@ -688,7 +688,7 @@ mod tests {
 
         let error = stub_info.generate().unwrap_err().to_string();
 
-        let public_stub = root.path().join("xi_trading/model/__init__.pyi");
+        let public_stub = root.path().join("xi_trader/model/__init__.pyi");
         assert!(fs::read_to_string(public_stub)?.contains("\nCOUNT: int\n"));
         assert!(error.contains("Module 'xi_trading_extra.model' has PyO3 items"));
         assert_eq!(fs::read_to_string(unrelated_stub)?, "COUNT: str\n");

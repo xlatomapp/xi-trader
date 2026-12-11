@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,21 +28,21 @@ import pytest
 from tests.providers import TestInstrumentProvider as TestInstrumentProviderPyo3
 from tests.stubs import TestDataProviderPyo3
 
-from xi_trading import model
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import InstrumentId
-from xi_trading.model import XiDataType
-from xi_trading.model import XiInstrumentType
-from xi_trading.model import XiRecordType
-from xi_trading.model import Price
-from xi_trading.model import register_custom_data_class
-from xi_trading.model.custom import customdataclass
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.persistence import RustTestCustomData
-from xi_trading.persistence import RustTestPriceMapCustomData
-from xi_trading.persistence.catalog_to_df import CatalogOutput
-from xi_trading.persistence.catalog_to_df import query_catalog
+from xi_trader import model
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import InstrumentId
+from xi_trader.model import XiDataType
+from xi_trader.model import XiInstrumentType
+from xi_trader.model import XiRecordType
+from xi_trader.model import Price
+from xi_trader.model import register_custom_data_class
+from xi_trader.model.custom import customdataclass
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.persistence import RustTestCustomData
+from xi_trader.persistence import RustTestPriceMapCustomData
+from xi_trader.persistence.catalog_to_df import CatalogOutput
+from xi_trader.persistence.catalog_to_df import query_catalog
 
 
 pytestmark = pytest.mark.skipif(
@@ -132,8 +132,8 @@ def test_catalog_to_df_imports_parquet_catalog() -> None:
     Verify catalog to df imports parquet catalog.
     """
     code = """
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.persistence import catalog_to_df
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.persistence import catalog_to_df
 
 assert catalog_to_df._RUST_CATALOG_TYPES == (ParquetDataCatalog,)
 """

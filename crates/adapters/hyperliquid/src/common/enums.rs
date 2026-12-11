@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -222,12 +222,12 @@ pub enum HyperliquidOrderType {
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.hyperliquid")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.hyperliquid")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.hyperliquid",
+        module = "xi_trader.adapters.hyperliquid",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -261,12 +261,12 @@ pub enum HyperliquidTpSl {
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.hyperliquid")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.hyperliquid")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.hyperliquid",
+        module = "xi_trader.adapters.hyperliquid",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -337,12 +337,12 @@ impl From<OrderType> for HyperliquidConditionalOrderType {
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.hyperliquid")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.hyperliquid")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.hyperliquid",
+        module = "xi_trader.adapters.hyperliquid",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1037,12 +1037,12 @@ pub enum HyperliquidLeverageType {
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.hyperliquid")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.hyperliquid")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.hyperliquid",
+        module = "xi_trader.adapters.hyperliquid",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1114,14 +1114,14 @@ fn is_outcome_wire_symbol(symbol: &str) -> bool {
 #[strum(ascii_case_insensitive, serialize_all = "lowercase")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.hyperliquid")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.hyperliquid")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.hyperliquid",
+        module = "xi_trader.adapters.hyperliquid",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )

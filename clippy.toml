@@ -24,7 +24,7 @@ doc-valid-idents = [
   "FinFeedAPI",
   "HyperSync",
   "MessagePack",
-  "XiTrading",
+  "XiTrader",
   "PancakeSwap",
   "PascalCase",
   "PnL",

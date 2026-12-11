@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -27,34 +27,34 @@ from typing import ClassVar
 
 import pytest
 
-from xi_trading.common import Cache
-from xi_trading.common import CacheConfig
-from xi_trading.common import ComponentState
-from xi_trading.common import DataActor
-from xi_trading.common import DataActorConfig
-from xi_trading.common import Environment
-from xi_trading.common import ImportableActorConfig
-from xi_trading.common import MessageBusConfig
-from xi_trading.live import LiveDataEngineConfig
-from xi_trading.live import LiveExecutionEngineConfig
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveNodeConfig
-from xi_trading.live import LiveRiskEngineConfig
-from xi_trading.live import PortfolioConfig
-from xi_trading.live.config import ImportableConfig
-from xi_trading.model import ActorId
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import StrategyId
-from xi_trading.model import TraderId
-from xi_trading.portfolio import Portfolio
-from xi_trading.testkit.functions import eventually
-from xi_trading.trading import ExecutionAlgorithm
-from xi_trading.trading import ExecutionAlgorithmConfig
-from xi_trading.trading import ImportableControllerConfig
-from xi_trading.trading import ImportableExecutionAlgorithmConfig
-from xi_trading.trading import ImportableStrategyConfig
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
+from xi_trader.common import Cache
+from xi_trader.common import CacheConfig
+from xi_trader.common import ComponentState
+from xi_trader.common import DataActor
+from xi_trader.common import DataActorConfig
+from xi_trader.common import Environment
+from xi_trader.common import ImportableActorConfig
+from xi_trader.common import MessageBusConfig
+from xi_trader.live import LiveDataEngineConfig
+from xi_trader.live import LiveExecutionEngineConfig
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveNodeConfig
+from xi_trader.live import LiveRiskEngineConfig
+from xi_trader.live import PortfolioConfig
+from xi_trader.live.config import ImportableConfig
+from xi_trader.model import ActorId
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import StrategyId
+from xi_trader.model import TraderId
+from xi_trader.portfolio import Portfolio
+from xi_trader.testkit.functions import eventually
+from xi_trader.trading import ExecutionAlgorithm
+from xi_trader.trading import ExecutionAlgorithmConfig
+from xi_trader.trading import ImportableControllerConfig
+from xi_trader.trading import ImportableExecutionAlgorithmConfig
+from xi_trader.trading import ImportableStrategyConfig
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
 from tests.unit.common.actor import ConfiguredIdProbeStrategy
 from tests.unit.common.actor import ControllerRegistrationProbe
 from tests.unit.common.actor import LifecycleProbeStrategy
@@ -252,12 +252,12 @@ def test_importable_strategy_config_construction() -> None:
     """
     config = ImportableStrategyConfig(
         strategy_path="tests.unit.common.actor:TestStrategy",
-        config_path="xi_trading.trading:StrategyConfig",
+        config_path="xi_trader.trading:StrategyConfig",
         config={"strategy_id": "S-001"},
     )
 
     assert config.strategy_path == "tests.unit.common.actor:TestStrategy"
-    assert config.config_path == "xi_trading.trading:StrategyConfig"
+    assert config.config_path == "xi_trader.trading:StrategyConfig"
     assert config.config == {"strategy_id": "S-001"}
 
 
@@ -348,7 +348,7 @@ async def test_live_node_start_stop_dispose_local() -> None:
     node.add_strategy_from_config(
         ImportableStrategyConfig(
             strategy_path="tests.unit.common.actor:LifecycleProbeStrategy",
-            config_path="xi_trading.trading:StrategyConfig",
+            config_path="xi_trader.trading:StrategyConfig",
             config={},
         ),
     )
@@ -383,9 +383,9 @@ def test_live_node_run_restores_sigint_handler() -> None:
     script = dedent("""
         import signal
 
-        from xi_trading.common import DataActor, Environment
-        from xi_trading.live import LiveNode
-        from xi_trading.model import TraderId
+        from xi_trader.common import DataActor, Environment
+        from xi_trader.live import LiveNode
+        from xi_trader.model import TraderId
 
         node = (
             LiveNode.builder("TEST", TraderId("TESTER-SIGINT"), Environment.SANDBOX)
@@ -433,9 +433,9 @@ def test_live_node_worker_preserves_sigterm_disposition() -> None:
         import signal
         from concurrent.futures import ThreadPoolExecutor
 
-        from xi_trading.common import DataActor, Environment
-        from xi_trading.live import LiveNode, NodeState
-        from xi_trading.model import TraderId
+        from xi_trader.common import DataActor, Environment
+        from xi_trader.live import LiveNode, NodeState
+        from xi_trader.model import TraderId
 
         def run_node():
             node = (
@@ -558,7 +558,7 @@ async def test_live_node_strategy_start_failure_disposes_resources() -> None:
     node.add_strategy_from_config(
         ImportableStrategyConfig(
             strategy_path="tests.unit.common.actor:FailingStartStrategy",
-            config_path="xi_trading.trading:StrategyConfig",
+            config_path="xi_trader.trading:StrategyConfig",
             config={},
         ),
     )
@@ -786,7 +786,7 @@ def test_add_strategy_from_config_registers(live_node: LiveNode) -> None:
     """
     config = ImportableStrategyConfig(
         strategy_path="tests.unit.common.actor:TestStrategy",
-        config_path="xi_trading.trading:StrategyConfig",
+        config_path="xi_trader.trading:StrategyConfig",
         config={},
     )
 
@@ -844,7 +844,7 @@ def test_add_strategy_from_config_with_unsettable_field_raises(live_node: LiveNo
     """
     config = ImportableStrategyConfig(
         strategy_path="tests.unit.common.actor:ConfiguredIdProbeStrategy",
-        config_path="xi_trading.trading:StrategyConfig",
+        config_path="xi_trader.trading:StrategyConfig",
         config={"log_events": "not_a_bool"},
     )
 
@@ -871,7 +871,7 @@ def test_add_exec_algorithm_from_config_registers_v2_instance(live_node: LiveNod
     """
     config = ImportableExecutionAlgorithmConfig(
         exec_algorithm_path="tests.unit.test_live_node:LifecycleExecutionAlgorithm",
-        config_path="xi_trading.trading:ExecutionAlgorithmConfig",
+        config_path="xi_trader.trading:ExecutionAlgorithmConfig",
         config={"exec_algorithm_id": "PY-LIVE-CONFIG"},
     )
 
@@ -978,7 +978,7 @@ def test_add_strategy_from_config_derives_class_derived_id() -> None:
 
     config = ImportableStrategyConfig(
         strategy_path="tests.unit.test_live_node:DefaultIdLiveStrategy",
-        config_path="xi_trading.trading:StrategyConfig",
+        config_path="xi_trader.trading:StrategyConfig",
         config={},
     )
 
@@ -1001,7 +1001,7 @@ def test_add_actors_from_config_derive_distinct_class_derived_ids() -> None:
     configs = [
         ImportableActorConfig(
             actor_path=f"tests.unit.test_live_node:{class_name}",
-            config_path="xi_trading.common:DataActorConfig",
+            config_path="xi_trader.common:DataActorConfig",
             config={},
         )
         for class_name in ("DefaultIdLiveActor", "SecondDefaultIdLiveActor")
@@ -1030,7 +1030,7 @@ def test_add_actors_from_config_derive_ids_without_a_forwarding_constructor() ->
     configs = [
         ImportableActorConfig(
             actor_path=f"tests.unit.test_live_node:{class_name}",
-            config_path="xi_trading.common:DataActorConfig",
+            config_path="xi_trader.common:DataActorConfig",
             config={},
         )
         for class_name in ("NonForwardingLiveActor", "SecondNonForwardingLiveActor")

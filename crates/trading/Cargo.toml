@@ -13,7 +13,7 @@ keywords.workspace = true
 workspace = true
 
 [lib]
-name = "xi_trading"
+name = "xi_trader"
 crate-type = ["rlib"]
 
 [features]

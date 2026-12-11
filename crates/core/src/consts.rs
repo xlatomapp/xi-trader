@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -16,24 +16,24 @@
 
 //! Core constants.
 
-/// The XiTrading string constant.
-pub static XI_TRADER: &str = "XiTrading";
+/// The XiTrader string constant.
+pub static XI_TRADER: &str = "XiTrader";
 
 /// The `xi-core` crate version string embedded at compile time.
 pub static XI_VERSION_CORE: &str = env!("CARGO_PKG_VERSION");
 
-/// The XiTrading version string selected for the compiled application.
+/// The XiTrader version string selected for the compiled application.
 pub static XI_VERSION: &str = if cfg!(feature = "python") {
     env!("XI_VERSION")
 } else {
     XI_VERSION_CORE
 };
 
-/// The XiTrading common User-Agent string including the current version at compile time.
+/// The XiTrader common User-Agent string including the current version at compile time.
 pub static XI_USER_AGENT: &str = if cfg!(feature = "python") {
     env!("XI_USER_AGENT")
 } else {
-    concat!("XiTrading/", env!("CARGO_PKG_VERSION"))
+    concat!("XiTrader/", env!("CARGO_PKG_VERSION"))
 };
 
 /// Prefix for log messages outside the main logging subsystem.
@@ -52,7 +52,7 @@ mod tests {
         assert_eq!(XI_VERSION, env!("CARGO_PKG_VERSION"));
         assert_eq!(
             XI_USER_AGENT,
-            concat!("XiTrading/", env!("CARGO_PKG_VERSION")),
+            concat!("XiTrader/", env!("CARGO_PKG_VERSION")),
         );
     }
 

@@ -4,7 +4,7 @@ Founded in 2018, Bybit is one of the largest cryptocurrency exchanges in terms
 of daily trading volume and open interest of crypto assets and crypto
 derivative products.
 
-XiTrading provides Bybit integration for live market data and execution. The adapter is
+XiTrader provides Bybit integration for live market data and execution. The adapter is
 implemented in Rust and exposed to Python through the same public configurations, factories, and
 data types.
 
@@ -43,7 +43,7 @@ directly.
 
 ## Bybit documentation
 
-Read the [Bybit help center](https://www.bybit.com/en/help-center) with this XiTrading integration guide.
+Read the [Bybit help center](https://www.bybit.com/en/help-center) with this XiTrader integration guide.
 
 ## Products
 
@@ -136,8 +136,8 @@ environment with the `environment` enum on your client configuration.
 The default environment for live trading with real funds.
 
 ```python
-from xi_trading.adapters.bybit import BybitEnvironment
-from xi_trading.adapters.bybit import BybitExecutionClientConfig
+from xi_trader.adapters.bybit import BybitEnvironment
+from xi_trader.adapters.bybit import BybitExecutionClientConfig
 
 config = BybitExecutionClientConfig(
     api_key="YOUR_API_KEY",
@@ -155,8 +155,8 @@ Create demo API keys from the
 [Bybit demo trading page](https://www.bybit.com/en/demo-trading).
 
 ```python
-from xi_trading.adapters.bybit import BybitEnvironment
-from xi_trading.adapters.bybit import BybitExecutionClientConfig
+from xi_trader.adapters.bybit import BybitEnvironment
+from xi_trader.adapters.bybit import BybitExecutionClientConfig
 
 config = BybitExecutionClientConfig(
     api_key="YOUR_DEMO_API_KEY",
@@ -170,7 +170,7 @@ Environment variables: `BYBIT_DEMO_API_KEY`, `BYBIT_DEMO_API_SECRET`
 :::warning
 **Demo environment limitations**:
 
-- The WebSocket Trade API is **not supported** for demo trading. XiTrading automatically uses the HTTP REST API for order operations in demo mode, including order lists, batch modifies, and batch cancels, which are sent as individual requests.
+- The WebSocket Trade API is **not supported** for demo trading. XiTrader automatically uses the HTTP REST API for order operations in demo mode, including order lists, batch modifies, and batch cancels, which are sent as individual requests.
 - The `execution.fast` private channel is **not supported**. Setting `use_ws_execution_fast=True` in demo mode is rejected; use the standard execution stream.
 - Native TP/SL and option params (`order_iv`, `mmp`) on new orders work in demo via the HTTP create-order endpoint.
 - The custom TP/SL trigger prices `tp_trigger_price` and `sl_trigger_price` are not supported in demo (orders
@@ -184,8 +184,8 @@ Environment variables: `BYBIT_DEMO_API_KEY`, `BYBIT_DEMO_API_SECRET`
 A separate test network for development and integration testing.
 
 ```python
-from xi_trading.adapters.bybit import BybitEnvironment
-from xi_trading.adapters.bybit import BybitExecutionClientConfig
+from xi_trader.adapters.bybit import BybitEnvironment
+from xi_trader.adapters.bybit import BybitExecutionClientConfig
 
 config = BybitExecutionClientConfig(
     api_key="YOUR_TESTNET_API_KEY",
@@ -690,7 +690,7 @@ wire spellings. The adapter matches them case-insensitively and always sends the
 Set `smp_type` on the execution client config to send that value on every order the client submits:
 
 ```python
-from xi_trading.adapters.bybit import BybitExecutionClientConfig
+from xi_trader.adapters.bybit import BybitExecutionClientConfig
 
 config = BybitExecutionClientConfig(
     api_key="YOUR_API_KEY",
@@ -809,7 +809,7 @@ Subscribe to per-instrument Greeks or aggregate them into option chain
 snapshots with ATM-relative strike filtering. See the
 [options concept guide](../concepts/options.md) for subscription patterns and
 the [options data tutorial](../tutorials/options_data_bybit.md) for a
-step-by-step walkthrough. XiTrading builds the option chain view locally
+step-by-step walkthrough. XiTrader builds the option chain view locally
 from Bybit's per-contract option market data.
 
 Bar (kline) data is not available for options. Bybit does not provide kline
@@ -850,7 +850,7 @@ through the Bybit interface if you need one, and manage the resulting position e
 
 ## Spot margin borrowing and repayment
 
-XiTrading can automatically repay spot margin borrows after BUY orders fill, and strategies can drive borrowing, repayment, and borrow queries manually.
+XiTrader can automatically repay spot margin borrows after BUY orders fill, and strategies can drive borrowing, repayment, and borrow queries manually.
 
 ### Background
 
@@ -883,7 +883,7 @@ submits it. After restoring such an order, check the outstanding borrow before r
 **Example**:
 
 ```python
-from xi_trading.adapters.bybit import BybitExecutionClientConfig
+from xi_trader.adapters.bybit import BybitExecutionClientConfig
 
 config = BybitExecutionClientConfig(
     api_key="YOUR_API_KEY",
@@ -980,11 +980,11 @@ Manual repayment differs from auto-repayment:
 Subscribe with each type's name and unwrap the `CustomData` in `on_data`:
 
 ```python
-from xi_trading.adapters.bybit import BybitMarginBorrowResult
-from xi_trading.adapters.bybit import BybitMarginRepayResult
-from xi_trading.adapters.bybit import BybitMarginStatusResult
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
+from xi_trader.adapters.bybit import BybitMarginBorrowResult
+from xi_trader.adapters.bybit import BybitMarginRepayResult
+from xi_trader.adapters.bybit import BybitMarginStatusResult
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
 
 
 class MyStrategy(Strategy):
@@ -1040,10 +1040,10 @@ Subscribe from an actor or strategy with `DataType(BybitLiquidation.__name__)`. 
 `instrument_id` metadata key is required:
 
 ```python
-from xi_trading.adapters.bybit import BybitLiquidation
-from xi_trading.model import ClientId
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
+from xi_trader.adapters.bybit import BybitLiquidation
+from xi_trader.model import ClientId
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
 
 self.subscribe_data(
     data_type=DataType(

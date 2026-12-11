@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -35,9 +35,9 @@ use crate::{common::consts::DERIBIT_VENUE, http::models::DeribitBookSummaryRaw};
 /// Emitted from the `deribit_volatility_index.{index_name}` WebSocket channel.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.deribit")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.deribit")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.deribit")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.deribit")]
 pub struct DeribitVolatilityIndex {
     /// The index identifier (for example `"btc_usd"` or `"eth_usd"`).
     pub index_name: String,
@@ -56,9 +56,9 @@ pub struct DeribitVolatilityIndex {
 /// Convert from the wire DTO via [`DeribitBookSummary::from_raw`].
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.deribit")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.deribit")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.deribit")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.deribit")]
 pub struct DeribitBookSummary {
     /// Nautilus instrument identifier (venue-qualified).
     pub instrument_id: InstrumentId,

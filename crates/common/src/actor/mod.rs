@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -16,7 +16,7 @@
 
 //! Actor system for event-driven message processing.
 //!
-//! This module provides the actor framework used throughout XiTrading for handling
+//! This module provides the actor framework used throughout XiTrader for handling
 //! data processing, event management, and asynchronous message handling. Actors are
 //! lightweight components that process messages in isolation.
 

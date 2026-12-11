@@ -1,7 +1,7 @@
 # OKX
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.okx
+.. automodule:: xi_trader.adapters.okx
    :show-inheritance:
    :inherited-members:
    :members:

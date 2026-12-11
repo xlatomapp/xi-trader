@@ -1,9 +1,9 @@
 # Polymarket
 
-This page documents the Polymarket adapter module in `xi_trading.adapters.polymarket`.
+This page documents the Polymarket adapter module in `xi_trader.adapters.polymarket`.
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.polymarket
+.. automodule:: xi_trader.adapters.polymarket
    :show-inheritance:
    :inherited-members:
    :members:

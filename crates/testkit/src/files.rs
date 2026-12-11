@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -33,7 +33,7 @@ use rand::{RngExt, rng};
 use serde_json::Value;
 use xi_core::hex;
 use xi_network::{
-    http::{HttpClient, HttpResponseStream, create_standard_nautilus_headers},
+    http::{HttpClient, HttpResponseStream, create_standard_xi_headers},
     retry::{RetryConfig, RetryManager},
 };
 
@@ -274,7 +274,7 @@ fn download_file(
         .enable_all()
         .build()?;
     let client = HttpClient::builder()
-        .headers(create_standard_nautilus_headers().into_iter().collect())
+        .headers(create_standard_xi_headers().into_iter().collect())
         .build()?;
     let timeout = Duration::from_secs(timeout_secs);
 

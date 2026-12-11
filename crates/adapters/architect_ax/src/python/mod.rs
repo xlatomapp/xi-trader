@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -214,7 +214,7 @@ impl AxSelfTradeBehavior {
     }
 }
 
-/// Exposed through `xi_trading.adapters.architect_ax`.
+/// Exposed through `xi_trader.adapters.architect_ax`.
 ///
 /// # Errors
 ///
@@ -222,7 +222,7 @@ impl AxSelfTradeBehavior {
 #[pymodule]
 pub fn architect_ax(_: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.architect_ax",
+        "xi_trader.adapters.architect_ax",
         m,
         AX,
         AX_CLIENT_ID = *AX_CLIENT_ID,

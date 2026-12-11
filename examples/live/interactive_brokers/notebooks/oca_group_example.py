@@ -47,8 +47,8 @@ from ib_v2_order_strategies import env_ib_oca_type
 from ib_v2_order_strategies import env_price
 from ib_v2_order_strategies import env_quantity
 
-from xi_trading.adapters import interactive_brokers as ib
-from xi_trading.model import OrderSide
+from xi_trader.adapters import interactive_brokers as ib
+from xi_trader.model import OrderSide
 
 
 # %%

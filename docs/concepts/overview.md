@@ -2,7 +2,7 @@
 
 ## Introduction
 
-XiTrading is an open-source, production-grade, Rust-native engine for multi-asset,
+XiTrader is an open-source, production-grade, Rust-native engine for multi-asset,
 multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single event-driven
@@ -17,7 +17,7 @@ deployment divergence. Live execution still introduces venue, transport, timing,
 external-activity, and reconciliation behavior that a simulation may not reproduce. See
 [Backtest and live differences](live.md#backtest-and-live-differences).
 
-XiTrading is asset-class-agnostic. Any venue with a REST API or WebSocket feed can be
+XiTrader is asset-class-agnostic. Any venue with a REST API or WebSocket feed can be
 integrated through modular adapters. Integrations span centralized and decentralized crypto
 exchanges (CEX and DEX), foreign exchange (FX), equities, futures, options, and betting exchanges.
 
@@ -41,13 +41,13 @@ exchanges (CEX and DEX), foreign exchange (FX), equities, futures, options, and 
 - **AI training**: High-throughput simulation supports workloads such as training AI trading agents
   with reinforcement learning (RL) or evolutionary strategies (ES).
 
-## Why XiTrading?
+## Why XiTrader?
 
 Trading strategy research typically happens in Python using vectorized approaches, while
 production trading systems are built separately using event-driven architectures in
 compiled languages.
 
-XiTrading removes this separation.
+XiTrader removes this separation.
 
 A Rust-native core provides a deterministic event-driven runtime for both research and live
 execution, while Python serves as the control plane. The same architecture, execution
@@ -59,13 +59,13 @@ prebuilt Python wheel does not require a Rust toolchain.
 
 ## Use cases
 
-XiTrading supports three main use cases:
+XiTrader supports three main use cases:
 
 - Backtest trading systems on historical data (`backtest`).
 - Simulate trading systems with real-time data and virtual execution (`sandbox`).
 - Deploy trading systems live on real or paper accounts (`live`).
 
-XiTrading provides backtest and live node implementations for both Python and Rust.
+XiTrader provides backtest and live node implementations for both Python and Rust.
 The sandbox adapter supplies simulated execution for a `sandbox` environment.
 
 :::note
@@ -116,7 +116,7 @@ plus [orders](orders/) and [positions](positions.md) that aggregate events to de
 
 ## Timestamps
 
-XiTrading represents system timestamps as **UNIX nanoseconds**. Its standard ISO 8601
+XiTrader represents system timestamps as **UNIX nanoseconds**. Its standard ISO 8601
 (RFC 3339) formatter uses UTC and preserves all nine fractional digits. A millisecond formatter
 preserves three fractional digits for selected displays, such as good-till-date (GTD) expiry times.
 
@@ -152,7 +152,7 @@ For the complete specification, see
 
 ## Data types
 
-XiTrading defines the following built-in market and reference data types. Availability for
+XiTrader defines the following built-in market and reference data types. Availability for
 historical requests and live subscriptions depends on the provider and adapter. See
 [Data](data/index.md) for their fields and behavior.
 

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -48,10 +48,10 @@ use crate::{
 /// Local decoding failures raise `ValueError`; downloads and REST failures raise `RuntimeError`.
 /// Requested chunk sizes must be in `[1, 1_000_000]`.
 #[derive(Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.coinapi")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.coinapi")]
 #[pyclass(
     name = "CoinApiDataLoader",
-    module = "xi_trading.adapters.coinapi",
+    module = "xi_trader.adapters.coinapi",
     frozen
 )]
 pub struct PyCoinApiDataLoader {
@@ -302,7 +302,7 @@ impl PyCoinApiDataLoader {
 
     /// Retrieves a current L2 book using a registered REST symbol mapping.
     #[pyo3(signature = (instrument_id, depth=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[xi_trading.model.OrderBook]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[xi_trader.model.OrderBook]", imports = ("typing", "xi_trader.model")))]
     fn request_book_snapshot<'py>(
         &self,
         py: Python<'py>,
@@ -324,7 +324,7 @@ impl PyCoinApiDataLoader {
     /// Bounds are timezone-aware datetimes in `[start, end)`; conversion or retrieval failures
     /// raise without partial results.
     #[pyo3(signature = (instrument_id, start, end, limit=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.QuoteTick]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.QuoteTick]]", imports = ("typing", "xi_trader.model")))]
     fn request_quotes<'py>(
         &self,
         py: Python<'py>,
@@ -354,7 +354,7 @@ impl PyCoinApiDataLoader {
     /// Bounds are timezone-aware datetimes in `[start, end)`; conversion or retrieval failures
     /// raise without partial results.
     #[pyo3(signature = (instrument_id, start, end, limit=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.TradeTick]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.TradeTick]]", imports = ("typing", "xi_trader.model")))]
     fn request_trades<'py>(
         &self,
         py: Python<'py>,
@@ -384,7 +384,7 @@ impl PyCoinApiDataLoader {
     /// Bounds are timezone-aware datetimes in `[start, end)`; conversion or retrieval failures
     /// raise without partial results.
     #[pyo3(signature = (bar_type, start, end, limit=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.Bar]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.Bar]]", imports = ("typing", "xi_trader.model")))]
     fn request_bars<'py>(
         &self,
         py: Python<'py>,

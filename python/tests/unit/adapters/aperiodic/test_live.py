@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -33,30 +33,30 @@ import pyarrow.parquet as pq
 import pytest
 import simplejson
 
-from xi_trading.adapters.aperiodic import AperiodicAggregate
-from xi_trading.adapters.aperiodic import AperiodicChannel
-from xi_trading.adapters.aperiodic import AperiodicDataClientConfig
-from xi_trading.adapters.aperiodic import AperiodicDataClientFactory
-from xi_trading.adapters.aperiodic import AperiodicDataset
-from xi_trading.adapters.aperiodic import AperiodicFlow
-from xi_trading.adapters.aperiodic import AperiodicOhlcv
-from xi_trading.adapters.aperiodic import AperiodicRowSource
-from xi_trading.adapters.aperiodic import AperiodicSeries
-from xi_trading.adapters.binance import BinanceDataClientConfig
-from xi_trading.adapters.binance import BinanceDataClientFactory
-from xi_trading.adapters.binance import BinanceProductType
-from xi_trading.common import DataActor
-from xi_trading.common import DataResponse
-from xi_trading.common import Environment
-from xi_trading.config import ImportableControllerConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import ClientId
-from xi_trading.model import CustomData
-from xi_trading.model import InstrumentId
-from xi_trading.model import TraderId
-from xi_trading.trading import Controller
+from xi_trader.adapters.aperiodic import AperiodicAggregate
+from xi_trader.adapters.aperiodic import AperiodicChannel
+from xi_trader.adapters.aperiodic import AperiodicDataClientConfig
+from xi_trader.adapters.aperiodic import AperiodicDataClientFactory
+from xi_trader.adapters.aperiodic import AperiodicDataset
+from xi_trader.adapters.aperiodic import AperiodicFlow
+from xi_trader.adapters.aperiodic import AperiodicOhlcv
+from xi_trader.adapters.aperiodic import AperiodicRowSource
+from xi_trader.adapters.aperiodic import AperiodicSeries
+from xi_trader.adapters.binance import BinanceDataClientConfig
+from xi_trader.adapters.binance import BinanceDataClientFactory
+from xi_trader.adapters.binance import BinanceProductType
+from xi_trader.common import DataActor
+from xi_trader.common import DataResponse
+from xi_trader.common import Environment
+from xi_trader.config import ImportableControllerConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import ClientId
+from xi_trader.model import CustomData
+from xi_trader.model import InstrumentId
+from xi_trader.model import TraderId
+from xi_trader.trading import Controller
 
 
 ADAPTERS = Path(__file__).resolve().parents[5] / "crates" / "adapters"
@@ -492,7 +492,7 @@ async def test_custom_topics_history_and_binance_instrument_ownership(  # noqa: 
             .with_controller(
                 ImportableControllerConfig(
                     controller_path=f"{__name__}:RetirementController",
-                    config_path="xi_trading.config:DataActorConfig",
+                    config_path="xi_trader.config:DataActorConfig",
                     config={},
                 ),
             )

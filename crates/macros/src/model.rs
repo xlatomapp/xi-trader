@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -712,7 +712,7 @@ mod tests {
     #[rstest]
     fn pyo3_expansion_is_model_only() {
         let expanded = expand_custom_data(
-            quote! { pyo3, stub_module = "xi_trading.test" },
+            quote! { pyo3, stub_module = "xi_trader.test" },
             quote! {
                 pub struct TestData {
                     pub value: f64,

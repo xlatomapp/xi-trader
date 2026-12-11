@@ -1,7 +1,7 @@
 # xi-coinapi
 
 
-[XiTrading](https://nautilustrader.io) adapter for the
+[XiTrader](https://nautilustrader.io) adapter for the
 [CoinAPI Market Data API](https://www.coinapi.io/products/market-data-api?ref=nautilus).
 API Bricks provides CoinAPI and FinFeedAPI.
 
@@ -12,9 +12,9 @@ Order execution and account management are unsupported.
 
 The official CoinAPI API reference can be found at <https://www.coinapi.io/products/market-data-api/docs?ref=nautilus>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.

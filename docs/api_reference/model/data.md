@@ -1,7 +1,7 @@
 # Data
 
 ```{eval-rst}
-.. automodule:: xi_trading.model
+.. automodule:: xi_trader.model
    :no-index:
    :show-inheritance:
    :members: AggregationSource, AggressorSide, Bar, BarAggregation, BarIntervalType, BarSpecification, BarType, CustomData, DataType, DefiData, FundingRateUpdate, GreeksData, IndexPriceUpdate, InstrumentClose, InstrumentCloseType, InstrumentStatus, MarketStatus, MarketStatusAction, MarkPriceUpdate, OptionChainSlice, OptionGreekValues, OptionGreeks, PortfolioGreeks, PriceType, QuoteTick, TradeTick, YieldCurve

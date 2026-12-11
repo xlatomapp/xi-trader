@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -32,7 +32,7 @@ use xi_common::live::dst::time;
 use xi_core::{string::secret::SecretString, time::get_atomic_clock_realtime};
 use xi_live::task::TaskGroup;
 use xi_network::{
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     websocket::{AuthTracker, MessageHandler, SubscriptionState, WebSocketClient, WebSocketConfig},
 };
 
@@ -622,7 +622,7 @@ fn connection_config(config: &KalshiDataClientConfig) -> anyhow::Result<WebSocke
             anyhow::anyhow!("Kalshi WebSocket connection failed: I/O error: InvalidInput")
         })?;
 
-    let mut headers = create_standard_nautilus_headers();
+    let mut headers = create_standard_xi_headers();
     headers.extend(
         auth_headers
             .into_iter()

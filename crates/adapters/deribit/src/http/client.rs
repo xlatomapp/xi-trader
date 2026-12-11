@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -54,7 +54,7 @@ use xi_model::{
 };
 use xi_network::{
     http::{
-        HttpClient, HttpRedirectPolicy, Method, create_standard_nautilus_headers, parse_retry_after,
+        HttpClient, HttpRedirectPolicy, Method, create_standard_xi_headers, parse_retry_after,
     },
     ratelimiter::quota::Quota,
     retry::{RetryConfig, RetryManager},
@@ -322,7 +322,7 @@ impl DeribitRawHttpClient {
         proxy_url: Option<String>,
         reject_redirects: bool,
     ) -> Result<HttpClient, DeribitHttpError> {
-        let headers = create_standard_nautilus_headers().into_iter().collect();
+        let headers = create_standard_xi_headers().into_iter().collect();
         let header_keys = vec![RETRY_AFTER_HEADER.to_string()];
         let quotas = Self::rate_limiter_quotas();
         let build_error = |e| anyhow::anyhow!("Failed to create HTTP client: {e}").into();
@@ -888,11 +888,11 @@ impl DeribitRawHttpClient {
 #[derive(Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.deribit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.deribit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.deribit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.deribit")
 )]
 pub struct DeribitHttpClient {
     pub(crate) inner: Arc<DeribitRawHttpClient>,

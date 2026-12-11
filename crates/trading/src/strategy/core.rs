@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -48,7 +48,7 @@ use super::{
 /// and state.
 ///
 /// This struct is intended to be held as a member within a user's custom strategy struct.
-/// Use the `nautilus_strategy!` macro to provide the trait accessors required by
+/// Use the `xi_strategy!` macro to provide the trait accessors required by
 /// [`Strategy`](crate::strategy::Strategy), [`StrategyNative`], and
 /// [`DataActor`](xi_common::actor::DataActor). It does not deref to
 /// [`DataActorCore`]; normal strategy logic should use facade methods on the

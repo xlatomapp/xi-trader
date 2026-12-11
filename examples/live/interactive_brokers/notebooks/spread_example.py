@@ -45,9 +45,9 @@ from ib_v2_order_strategies import IbV2OrderStrategy
 from ib_v2_order_strategies import env_quantity
 from ib_v2_order_strategies import ib_order_tags
 
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderSide
-from xi_trading.model import new_generic_spread_id
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderSide
+from xi_trader.model import new_generic_spread_id
 
 
 # %% [markdown]

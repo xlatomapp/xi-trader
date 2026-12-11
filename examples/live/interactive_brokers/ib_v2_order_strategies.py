@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 # -------------------------------------------------------------------------------------------------
 """
@@ -23,27 +23,27 @@ from _common import default_es_put_spread_instrument_id
 from _common import default_spx_index_instrument_id
 from _common import default_ym_future_instrument_id
 
-from xi_trading.adapters import interactive_brokers
-from xi_trading.core import UUID4
-from xi_trading.core.datetime import unix_nanos_to_dt
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import ClientId
-from xi_trading.model import ClientOrderId
-from xi_trading.model import ContingencyType
-from xi_trading.model import InstrumentId
-from xi_trading.model import LimitOrder
-from xi_trading.model import MarketOrder
-from xi_trading.model import OrderListId
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StopMarketOrder
-from xi_trading.model import StrategyId
-from xi_trading.model import TimeInForce
-from xi_trading.model import TriggerType
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
+from xi_trader.adapters import interactive_brokers
+from xi_trader.core import UUID4
+from xi_trader.core.datetime import unix_nanos_to_dt
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import ClientId
+from xi_trader.model import ClientOrderId
+from xi_trader.model import ContingencyType
+from xi_trader.model import InstrumentId
+from xi_trader.model import LimitOrder
+from xi_trader.model import MarketOrder
+from xi_trader.model import OrderListId
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StopMarketOrder
+from xi_trader.model import StrategyId
+from xi_trader.model import TimeInForce
+from xi_trader.model import TriggerType
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
 
 
 def env_bool(name: str, default: bool = False) -> bool:

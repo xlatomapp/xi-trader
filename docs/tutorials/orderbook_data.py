@@ -2,7 +2,7 @@
 # # Order Book Data
 #
 # Load Bybit order book archives and convert normalized venue rows into
-# XiTrading order book deltas for the Binance and Bybit backtest tutorials.
+# XiTrader order book deltas for the Binance and Bybit backtest tutorials.
 
 # %%
 from __future__ import annotations
@@ -17,8 +17,8 @@ from pathlib import Path
 from zipfile import ZipFile, is_zipfile
 
 import pandas as pd
-from xi_trading import __version__
-from xi_trading.model import (
+from xi_trader import __version__
+from xi_trader.model import (
     BookAction,
     BookOrder,
     CryptoPerpetual,
@@ -29,7 +29,7 @@ from xi_trading.model import (
     Quantity,
     RecordFlag,
 )
-from xi_trading.testkit.providers import TEST_DATA_DIR, TestDataProvider
+from xi_trader.testkit.providers import TEST_DATA_DIR, TestDataProvider
 
 
 def sample_data_path(name: str) -> Path:
@@ -38,7 +38,7 @@ def sample_data_path(name: str) -> Path:
 
     Reads from the `test_data/` directory in a source checkout, and downloads to a
     temporary directory otherwise, so the loaders that only accept a file path work from
-    an installed wheel. Downloads are cached per installed XiTrading version.
+    an installed wheel. Downloads are cached per installed XiTrader version.
 
     """
     local = TEST_DATA_DIR / name

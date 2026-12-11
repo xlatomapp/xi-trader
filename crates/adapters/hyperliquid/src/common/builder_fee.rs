@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -42,7 +42,7 @@ use alloy::{
 };
 use alloy_primitives::{Address, B256, keccak256};
 use serde::{Deserialize, Serialize};
-use xi_network::http::{HttpClient, HttpRedirectPolicy, Method, create_standard_nautilus_headers};
+use xi_network::http::{HttpClient, HttpRedirectPolicy, Method, create_standard_xi_headers};
 
 use super::{
     consts::{HYPERLIQUID_CHAIN_ID, XI_BUILDER_ADDRESS, exchange_url},
@@ -289,7 +289,7 @@ async fn submit_builder_fee_update(
         .map_err(|e| Error::transport(format!("Failed to serialize: {e}")))?;
 
     let mut headers: HashMap<String, String> =
-        create_standard_nautilus_headers().into_iter().collect();
+        create_standard_xi_headers().into_iter().collect();
     headers.insert("Content-Type".to_string(), "application/json".to_string());
     limiter.acquire(exchange_weight_for_batch(0)).await;
     let response = client

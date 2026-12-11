@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -47,7 +47,7 @@ use xi_testkit::common::{itch_aapl_equity, load_itch_aapl_deltas};
 use xi_trading::{
     Strategy, StrategyConfig, StrategyCore,
     examples::strategies::{GridMarketMaker, GridMarketMakerConfig},
-    nautilus_strategy,
+    xi_strategy,
 };
 
 // Subsample for CI (covers initial snapshot + active trading)
@@ -115,7 +115,7 @@ impl MarketOrderStrategy {
     }
 }
 
-nautilus_strategy!(MarketOrderStrategy);
+xi_strategy!(MarketOrderStrategy);
 
 impl Debug for MarketOrderStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

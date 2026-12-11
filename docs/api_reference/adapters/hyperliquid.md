@@ -5,7 +5,7 @@ See the integration guide's
 for support levels and validation limits, including experimental HIP-4 outcome markets.
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.hyperliquid
+.. automodule:: xi_trader.adapters.hyperliquid
    :show-inheritance:
    :inherited-members:
    :members:

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,36 +24,36 @@ from decimal import Decimal
 import pytest
 from tests.providers import TestInstrumentProvider
 
-from xi_trading.model import AssetClass
-from xi_trading.model import BettingInstrument
-from xi_trading.model import BinaryOption
-from xi_trading.model import Cfd
-from xi_trading.model import Commodity
-from xi_trading.model import CryptoFuture
-from xi_trading.model import CryptoFuturesSpread
-from xi_trading.model import CryptoOption
-from xi_trading.model import CryptoOptionSpread
-from xi_trading.model import CryptoPerpetual
-from xi_trading.model import Currency
-from xi_trading.model import CurrencyPair
-from xi_trading.model import Equity
-from xi_trading.model import ExerciseStyle
-from xi_trading.model import FuturesContract
-from xi_trading.model import FuturesSpread
-from xi_trading.model import IndexInstrument
-from xi_trading.model import InstrumentClass
-from xi_trading.model import InstrumentId
-from xi_trading.model import OptionContract
-from xi_trading.model import OptionKind
-from xi_trading.model import OptionSpread
-from xi_trading.model import PerpetualContract
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import SettlementType
-from xi_trading.model import Symbol
-from xi_trading.model import SyntheticInstrument
-from xi_trading.model import TokenizedAsset
-from xi_trading.model import Venue
+from xi_trader.model import AssetClass
+from xi_trader.model import BettingInstrument
+from xi_trader.model import BinaryOption
+from xi_trader.model import Cfd
+from xi_trader.model import Commodity
+from xi_trader.model import CryptoFuture
+from xi_trader.model import CryptoFuturesSpread
+from xi_trader.model import CryptoOption
+from xi_trader.model import CryptoOptionSpread
+from xi_trader.model import CryptoPerpetual
+from xi_trader.model import Currency
+from xi_trader.model import CurrencyPair
+from xi_trader.model import Equity
+from xi_trader.model import ExerciseStyle
+from xi_trader.model import FuturesContract
+from xi_trader.model import FuturesSpread
+from xi_trader.model import IndexInstrument
+from xi_trader.model import InstrumentClass
+from xi_trader.model import InstrumentId
+from xi_trader.model import OptionContract
+from xi_trader.model import OptionKind
+from xi_trader.model import OptionSpread
+from xi_trader.model import PerpetualContract
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import SettlementType
+from xi_trader.model import Symbol
+from xi_trader.model import SyntheticInstrument
+from xi_trader.model import TokenizedAsset
+from xi_trader.model import Venue
 
 
 GENERIC_INSTRUMENT_TYPES = (

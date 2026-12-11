@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -127,8 +127,8 @@ fn reject_parquet_as_of(as_of: Option<&Bound<'_, PyAny>>) -> PyResult<()> {
 }
 
 /// A catalog for writing data to Parquet files.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.persistence")]
-#[pyclass(name = "ParquetDataCatalog", module = "xi_trading.persistence")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.persistence")]
+#[pyclass(name = "ParquetDataCatalog", module = "xi_trader.persistence")]
 pub struct PyParquetDataCatalog {
     inner: ParquetDataCatalog,
     mutation_lock: Mutex<()>,

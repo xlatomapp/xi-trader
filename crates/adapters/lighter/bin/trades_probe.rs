@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -41,7 +41,7 @@ use xi_lighter::{
     signing::auth_token::build_auth_token_for,
 };
 use xi_model::identifiers::TraderId;
-use xi_network::http::{HttpClient, HttpRedirectPolicy, Method, create_standard_nautilus_headers};
+use xi_network::http::{HttpClient, HttpRedirectPolicy, Method, create_standard_xi_headers};
 
 type RawQueryParam<'a> = (&'static str, Cow<'a, str>);
 type RawQueryProbe<'a> = (&'static str, Vec<RawQueryParam<'a>>);
@@ -315,7 +315,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("=== Raw HTTP probes (bypass our query struct) ===");
     let raw = HttpClient::builder()
         .redirect_policy(HttpRedirectPolicy::Reject)
-        .headers(create_standard_nautilus_headers().into_iter().collect())
+        .headers(create_standard_xi_headers().into_iter().collect())
         .build()?;
     let base = "https://mainnet.zklighter.elliot.ai/api/v1/trades";
     let auth_param = auth.expose_secret();

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,50 +26,50 @@ from decimal import Decimal
 import pandas as pd
 import pytest
 
-from xi_trading.backtest import BacktestDataConfig
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.backtest import BacktestRunConfig
-from xi_trading.backtest import BacktestVenueConfig
-from xi_trading.backtest import CfdSwapModule
-from xi_trading.backtest import CfdSwapRate
-from xi_trading.backtest import FXRolloverInterestModule
-from xi_trading.backtest import InterestRateRecord
-from xi_trading.common import CacheConfig
-from xi_trading.common import LoggerConfig
-from xi_trading.common import MessageBusConfig
-from xi_trading.config import LiveNodeConfig
-from xi_trading.core import UUID4
-from xi_trading.data import DataEngineConfig
-from xi_trading.execution import BestPriceFillModel
-from xi_trading.execution import CappedOptionFeeModel
-from xi_trading.execution import ExecutionEngineConfig
-from xi_trading.execution import FeeModel
-from xi_trading.execution import StaticLatencyModel
-from xi_trading.execution import TieredNotionalOptionFeeModel
-from xi_trading.live import PortfolioConfig
-from xi_trading.model import AccountType
-from xi_trading.model import BarAggregation
-from xi_trading.model import BarSpecification
-from xi_trading.model import BookType
-from xi_trading.model import ClientId
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import LeveragedMarginModel
-from xi_trading.model import Money
-from xi_trading.model import XiDataType
-from xi_trading.model import XiInstrumentType
-from xi_trading.model import XiRecordType
-from xi_trading.model import OmsType
-from xi_trading.model import OtoTriggerMode
-from xi_trading.model import PriceType
-from xi_trading.model import StandardMarginModel
-from xi_trading.persistence import CatalogBackend
-from xi_trading.persistence import DataCatalogConfig
-from xi_trading.persistence import RotationConfig
-from xi_trading.persistence import RotationMode
-from xi_trading.persistence import StreamingConfig
-from xi_trading.risk import RiskEngineConfig
-from xi_trading.trading import ImportableControllerConfig
+from xi_trader.backtest import BacktestDataConfig
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.backtest import BacktestRunConfig
+from xi_trader.backtest import BacktestVenueConfig
+from xi_trader.backtest import CfdSwapModule
+from xi_trader.backtest import CfdSwapRate
+from xi_trader.backtest import FXRolloverInterestModule
+from xi_trader.backtest import InterestRateRecord
+from xi_trader.common import CacheConfig
+from xi_trader.common import LoggerConfig
+from xi_trader.common import MessageBusConfig
+from xi_trader.config import LiveNodeConfig
+from xi_trader.core import UUID4
+from xi_trader.data import DataEngineConfig
+from xi_trader.execution import BestPriceFillModel
+from xi_trader.execution import CappedOptionFeeModel
+from xi_trader.execution import ExecutionEngineConfig
+from xi_trader.execution import FeeModel
+from xi_trader.execution import StaticLatencyModel
+from xi_trader.execution import TieredNotionalOptionFeeModel
+from xi_trader.live import PortfolioConfig
+from xi_trader.model import AccountType
+from xi_trader.model import BarAggregation
+from xi_trader.model import BarSpecification
+from xi_trader.model import BookType
+from xi_trader.model import ClientId
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import LeveragedMarginModel
+from xi_trader.model import Money
+from xi_trader.model import XiDataType
+from xi_trader.model import XiInstrumentType
+from xi_trader.model import XiRecordType
+from xi_trader.model import OmsType
+from xi_trader.model import OtoTriggerMode
+from xi_trader.model import PriceType
+from xi_trader.model import StandardMarginModel
+from xi_trader.persistence import CatalogBackend
+from xi_trader.persistence import DataCatalogConfig
+from xi_trader.persistence import RotationConfig
+from xi_trader.persistence import RotationMode
+from xi_trader.persistence import StreamingConfig
+from xi_trader.risk import RiskEngineConfig
+from xi_trader.trading import ImportableControllerConfig
 
 
 def test_engine_config_defaults() -> None:

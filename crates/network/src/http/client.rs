@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -2460,7 +2460,7 @@ mod tests {
 
     #[rstest]
     #[case::without_user_agent(None)]
-    #[case::with_user_agent(Some("XiTrading/proxy-test-73"))]
+    #[case::with_user_agent(Some("XiTrader/proxy-test-73"))]
     #[tokio::test]
     async fn test_http_client_uses_connect_and_proxy_authorization_for_https(
         #[case] user_agent: Option<&str>,

@@ -1,6 +1,6 @@
 # Python Stub Generation
 
-This specification defines how `xi-pyo3-stubgen` generates type stubs for XiTrading's
+This specification defines how `xi-pyo3-stubgen` generates type stubs for XiTrader's
 public Python API. Each package's stubs must describe the Rust bindings and Python code it exports.
 
 Nautilus maintains the unpublished `xi-pyo3-stubgen` crate in `crates/pyo3-stubgen`.
@@ -27,7 +27,7 @@ runtime `__doc__`. The Python driver adds package exports, then runs Ruff lint f
 
 Define each class in the stub for its **runtime `__module__`**. Other public packages that expose
 the class re-export it. For example, the extension registers `Price` in its native `model` submodule,
-but `Price.__module__` is `xi_trading.model`. Its definition belongs in `xi_trading/model/__init__.pyi`.
+but `Price.__module__` is `xi_trader.model`. Its definition belongs in `xi_trader/model/__init__.pyi`.
 Type checkers read that file in place of `__init__.py`, so it must also include the package's Python exports.
 
 ## Binding and export requirements
@@ -76,7 +76,7 @@ Keep the local `pyo3-stub-gen` and `pyo3-stub-gen-derive` package versions at th
 annotation release pinned in the root `Cargo.toml`. Cargo selects the local metadata patch only
 when its version satisfies that pin. The exported Python source distribution omits the internal
 crates and removes the patch, so its lockfile resolves the same annotation release from crates.io.
-The generator executable inherits the XiTrading workspace version.
+The generator executable inherits the XiTrader workspace version.
 
 ## Acceptance checks
 

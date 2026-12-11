@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -38,7 +38,7 @@ use super::{
     config::GridMarketMakerConfig,
 };
 use crate::{
-    nautilus_strategy,
+    xi_strategy,
     strategy::{Strategy, StrategyCore},
 };
 
@@ -150,7 +150,7 @@ impl GridMarketMaker {
     }
 }
 
-nautilus_strategy!(GridMarketMaker, {
+xi_strategy!(GridMarketMaker, {
     fn on_order_rejected(&mut self, event: OrderRejected) {
         self.pending_self_cancels.remove(&event.client_order_id);
         // Reset so the next quote tick can retry placing the full grid

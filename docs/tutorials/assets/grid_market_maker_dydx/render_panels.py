@@ -1,7 +1,7 @@
 """
 Render the dYdX grid market maker tutorial panels from a captured live run.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
     make sync
     # Capture a live run (mainnet by default; for testnet, set the DYDX_NETWORK
@@ -29,8 +29,8 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from xi_trading.analysis.tearsheet import _write_figure
-from xi_trading.analysis.themes import get_theme
+from xi_trader.analysis.tearsheet import _write_figure
+from xi_trader.analysis.themes import get_theme
 
 
 OUT = Path(__file__).resolve().parent

@@ -1,7 +1,7 @@
 """
 Render the FX bars tutorial panels from a backtest run.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
     make sync
     uv run --project python --no-sync \
@@ -23,26 +23,26 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from xi_trading.analysis.tearsheet import _write_figure
-from xi_trading.analysis.themes import get_theme
-from xi_trading.common import LogLevel
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import FXRolloverInterestModule
-from xi_trading.backtest import InterestRateRecord
-from xi_trading.config import LoggerConfig
-from xi_trading.config import RiskEngineConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.execution import ProbabilisticFillModel
-from xi_trading.model import AccountType
-from xi_trading.model import BarType
-from xi_trading.model import Currency
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.testkit.providers import TestDataProvider
-from xi_trading.testkit.providers import TestInstrumentProvider
+from xi_trader.analysis.tearsheet import _write_figure
+from xi_trader.analysis.themes import get_theme
+from xi_trader.common import LogLevel
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import FXRolloverInterestModule
+from xi_trader.backtest import InterestRateRecord
+from xi_trader.config import LoggerConfig
+from xi_trader.config import RiskEngineConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.execution import ProbabilisticFillModel
+from xi_trader.model import AccountType
+from xi_trader.model import BarType
+from xi_trader.model import Currency
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.testkit.providers import TestDataProvider
+from xi_trader.testkit.providers import TestInstrumentProvider
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ema_cross import EMACross

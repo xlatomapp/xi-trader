@@ -78,7 +78,7 @@ __pycache__/
 requirements*
 venv*/
 .venv*/
-python/xi_trading/_libxi.pyi
+python/xi_trader/_libxi.pyi
 
 # Build environment and temp
 _build/
@@ -176,8 +176,8 @@ bench_data/
 /docs/tutorials/databento/
 /examples/backtest/notebooks/catalog/
 /examples/notebooks/catalog/
-xi_trading/**/.gitignore
-xi_trading.egg-info
+xi_trader/**/.gitignore
+xi_trader.egg-info
 /test_data/catalog/
 /test_data/large/*
 /test_data/local/

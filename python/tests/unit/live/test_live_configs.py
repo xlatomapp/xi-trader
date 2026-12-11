@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -21,25 +21,25 @@ import re
 
 import pytest
 
-from xi_trading.common import CacheConfig
-from xi_trading.common import LoggerConfig
-from xi_trading.common import MessageBusConfig
-from xi_trading.core import UUID4
-from xi_trading.live import DataClientConfig
-from xi_trading.live import ExecutionClientConfig
-from xi_trading.live import InstrumentProviderConfig
-from xi_trading.live import LiveDataEngineConfig
-from xi_trading.live import LiveExecutionEngineConfig
-from xi_trading.live import LiveNodeConfig
-from xi_trading.live import LiveRiskEngineConfig
-from xi_trading.live import PluginConfig
-from xi_trading.live import PortfolioConfig
-from xi_trading.live import QueueMonitorConfig
-from xi_trading.live import RoutingConfig
-from xi_trading.live import SubmissionRecoveryPolicy
-from xi_trading.model import BarIntervalType
-from xi_trading.model import ClientId
-from xi_trading.model import Venue
+from xi_trader.common import CacheConfig
+from xi_trader.common import LoggerConfig
+from xi_trader.common import MessageBusConfig
+from xi_trader.core import UUID4
+from xi_trader.live import DataClientConfig
+from xi_trader.live import ExecutionClientConfig
+from xi_trader.live import InstrumentProviderConfig
+from xi_trader.live import LiveDataEngineConfig
+from xi_trader.live import LiveExecutionEngineConfig
+from xi_trader.live import LiveNodeConfig
+from xi_trader.live import LiveRiskEngineConfig
+from xi_trader.live import PluginConfig
+from xi_trader.live import PortfolioConfig
+from xi_trader.live import QueueMonitorConfig
+from xi_trader.live import RoutingConfig
+from xi_trader.live import SubmissionRecoveryPolicy
+from xi_trader.model import BarIntervalType
+from xi_trader.model import ClientId
+from xi_trader.model import Venue
 
 
 def test_instrument_provider_config_defaults() -> None:

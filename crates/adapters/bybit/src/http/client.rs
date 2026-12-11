@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -53,7 +53,7 @@ use xi_model::{
     types::{Price, Quantity},
 };
 use xi_network::{
-    http::{HttpClient, HttpRedirectPolicy, Method, create_standard_nautilus_headers},
+    http::{HttpClient, HttpRedirectPolicy, Method, create_standard_xi_headers},
     ratelimiter::quota::Quota,
     retry::{RetryConfig, RetryError, RetryManager},
 };
@@ -266,11 +266,11 @@ impl MakerRebates {
 /// returning venue-specific response types. It does not parse to Nautilus domain types.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.bybit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
 #[derive(Clone)]
 pub struct BybitRawHttpClient {
@@ -501,7 +501,7 @@ impl BybitRawHttpClient {
 
     fn default_headers() -> HashMap<String, String> {
         let mut headers: HashMap<String, String> =
-            create_standard_nautilus_headers().into_iter().collect();
+            create_standard_xi_headers().into_iter().collect();
         headers.insert("X-Referer".to_string(), BYBIT_XI_BROKER_ID.to_string());
         headers
     }
@@ -546,7 +546,7 @@ impl BybitRawHttpClient {
         HttpClient::builder()
             .redirect_policy(HttpRedirectPolicy::Reject)
             .headers(
-                create_standard_nautilus_headers()
+                create_standard_xi_headers()
                     .into_iter()
                     .collect::<HashMap<_, _>>(),
             )
@@ -2005,11 +2005,11 @@ impl BybitRawHttpClient {
 /// Provides a HTTP client for connecting to the [Bybit](https://bybit.com) REST API.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.bybit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
 /// High-level HTTP client that wraps the raw client and provides Nautilus domain types.
 ///

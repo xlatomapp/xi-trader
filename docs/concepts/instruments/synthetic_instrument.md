@@ -54,9 +54,9 @@ let synthetic = SyntheticInstrument::builder()
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import Symbol
-from xi_trading.model import SyntheticInstrument
+from xi_trader.model import InstrumentId
+from xi_trader.model import Symbol
+from xi_trader.model import SyntheticInstrument
 
 synthetic = SyntheticInstrument(
     symbol=Symbol("BTC-LTC"),

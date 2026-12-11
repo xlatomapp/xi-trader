@@ -67,7 +67,7 @@ flowchart LR
 ## Prerequisites
 
 - A working Rust toolchain ([rustup.rs](https://rustup.rs)).
-- The XiTrading repository cloned and building.
+- The XiTrader repository cloned and building.
 - A Betfair historical `.gz` file containing MCM (Market Change Message)
   data. Source it from
   [Betfair historic data](https://historicdata.betfair.com/), a third-party
@@ -154,7 +154,7 @@ in the replay when testing order placement.
 
 ## The strategy
 
-XiTrading ships `OrderBookImbalance` and `OrderBookImbalanceConfig` in
+XiTrader ships `OrderBookImbalance` and `OrderBookImbalanceConfig` in
 [`crates/trading/src/examples/strategies/orderbook_imbalance`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/trading/src/examples/strategies/orderbook_imbalance).
 Its runtime state lives in `state.rs`.
 

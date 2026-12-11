@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -37,7 +37,7 @@ use xi_common::{
     live::get_runtime,
     log_warn,
     logging::log_info,
-    nautilus_actor,
+    xi_actor,
 };
 use xi_core::env::get_env_var;
 use xi_infrastructure::sql::pg::PostgresConnectOptions;
@@ -116,7 +116,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", from_py_object)
 )]
 pub struct BlockchainSubscriberActorConfig {
     /// Base data actor configuration.
@@ -186,7 +186,7 @@ impl BlockchainSubscriberActorConfig {
 #[derive(Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", unsendable)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", unsendable)
 )]
 pub struct BlockchainSubscriberActor {
     core: DataActorCore,
@@ -197,7 +197,7 @@ pub struct BlockchainSubscriberActor {
     pub received_pools: Vec<Pool>,
 }
 
-nautilus_actor!(BlockchainSubscriberActor);
+xi_actor!(BlockchainSubscriberActor);
 
 impl DataActor for BlockchainSubscriberActor {
     fn on_start(&mut self) -> anyhow::Result<()> {

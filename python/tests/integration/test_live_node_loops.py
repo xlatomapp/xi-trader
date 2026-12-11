@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -27,14 +27,14 @@ from collections.abc import Callable
 
 import pytest
 
-from xi_trading.common import DataActor
-from xi_trading.common import Environment
-from xi_trading.live import LiveExecutionEngineConfig
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveNodeConfig
-from xi_trading.live import NodeState
-from xi_trading.model import TraderId
-from xi_trading.testkit.functions import eventually
+from xi_trader.common import DataActor
+from xi_trader.common import Environment
+from xi_trader.live import LiveExecutionEngineConfig
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveNodeConfig
+from xi_trader.live import NodeState
+from xi_trader.model import TraderId
+from xi_trader.testkit.functions import eventually
 
 
 pytestmark = pytest.mark.usefixtures("collect_node_cycles")

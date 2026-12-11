@@ -1,4 +1,4 @@
-# XiTrading-specific version pins for tools without a native manifest.
+# XiTrader-specific version pins for tools without a native manifest.
 #
 # Shared tools:      .nautilus-engineering/tools.toml
 # Shared source:     https://github.com/nautechsystems/nautilus_engineering

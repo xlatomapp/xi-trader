@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,7 +30,7 @@ use pyo3::{exceptions::PyIOError, prelude::*};
 use xi_common::{
     clock::Clock,
     enums::Environment,
-    live::block_on_nautilus_with,
+    live::block_on_xi_with,
     python::{cache::PyCache, clock::PyClock},
 };
 use xi_core::python::to_pyvalue_err;
@@ -76,10 +76,10 @@ type ClockBridge = (Rc<RefCell<dyn Clock>>, Arc<AtomicU64>);
 ///
 /// This provides a streaming writer of Nautilus objects into feather files with rotation
 /// capabilities, matching the interface of Python's `StreamingFeatherWriter`.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.persistence")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.persistence")]
 #[pyclass(
     name = "StreamingFeatherWriter",
-    module = "xi_trading.persistence",
+    module = "xi_trader.persistence",
     unsendable
 )]
 pub struct PyStreamingFeatherWriter {
@@ -161,7 +161,7 @@ impl PyStreamingFeatherWriter {
         {
             let manifest_storage = storage.clone();
             let manifest_instance_id = instance_id.clone();
-            block_on_nautilus_with(move || async move {
+            block_on_xi_with(move || async move {
                 manifest_storage
                     .write_current_run_manifest(
                         environment,
@@ -458,7 +458,7 @@ impl PyStreamingFeatherWriter {
         let storage = storage.clone();
         let environment = *environment;
         let instance_id = instance_id.clone();
-        block_on_nautilus_with(move || async move {
+        block_on_xi_with(move || async move {
             storage
                 .write_current_run_manifest(environment, &instance_id, status, empty)
                 .await

@@ -8,5 +8,5 @@ raise. No method returns a partial mixed-currency total. The authoritative updat
 commands remain internal to the Rust engine.
 
 ```{eval-rst}
-.. automodule:: xi_trading.portfolio
+.. automodule:: xi_trader.portfolio
 ```

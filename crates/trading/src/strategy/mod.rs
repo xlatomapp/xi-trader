@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -78,7 +78,7 @@ pub type BatchModifyOrder = (
     Option<Price>,
 );
 
-/// Core trait for implementing trading strategies in XiTrading.
+/// Core trait for implementing trading strategies in XiTrader.
 ///
 /// Strategies are specialized [`DataActor`]s that combine data ingestion capabilities with
 /// order and position management functionality. By implementing this trait,
@@ -95,7 +95,7 @@ pub type BatchModifyOrder = (
 ///
 /// # Implementation
 ///
-/// Use the `nautilus_strategy!` macro to generate the native runtime wiring
+/// Use the `xi_strategy!` macro to generate the native runtime wiring
 /// and `Strategy` implementations. Normal strategy logic should call facade
 /// methods such as `strategy_id()`, `clock()`, `cache()`, `order()`, and
 /// `portfolio()`. Native runtime code that needs the internal core should use
@@ -103,7 +103,7 @@ pub type BatchModifyOrder = (
 /// pass them in a block:
 ///
 /// ```ignore
-/// nautilus_strategy!(MyStrategy, {
+/// xi_strategy!(MyStrategy, {
 ///     fn on_order_rejected(&mut self, event: OrderRejected) {
 ///         // custom handling
 ///     }
@@ -2836,7 +2836,7 @@ mod tests {
     use xi_portfolio::portfolio::Portfolio;
 
     use super::{stubs::run_with_queued_order_events, *};
-    use crate::{cache_database::FailNthAddOrderDatabase, nautilus_strategy};
+    use crate::{cache_database::FailNthAddOrderDatabase, xi_strategy};
 
     #[derive(Debug)]
     struct TestStrategy {
@@ -2882,7 +2882,7 @@ mod tests {
 
     impl DataActor for ModifyRejectionStrategy {}
 
-    nautilus_strategy!(ModifyRejectionStrategy, {
+    xi_strategy!(ModifyRejectionStrategy, {
         fn on_order_modify_rejected(&mut self, event: OrderModifyRejected) {
             let order = self.cache().order(&event.client_order_id).unwrap();
             self.rejections.push((event, order));
@@ -2900,7 +2900,7 @@ mod tests {
 
     impl DataActor for InitializedModifyStrategy {}
 
-    nautilus_strategy!(InitializedModifyStrategy, {
+    xi_strategy!(InitializedModifyStrategy, {
         fn on_order_initialized(&mut self, event: OrderInitialized) {
             self.modify_order(
                 event.client_order_id,
@@ -2920,7 +2920,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(TimerOverrideStrategy, {
+    xi_strategy!(TimerOverrideStrategy, {
         fn check_market_exit(&mut self, _event: TimeEvent) {
             self.market_exit_checks += 1;
         }
@@ -2958,7 +2958,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(TestStrategy, {
+    xi_strategy!(TestStrategy, {
         fn on_order_canceled(&mut self, _event: &OrderCanceled) {
             self.on_order_canceled_called = true;
         }
@@ -7774,7 +7774,7 @@ mod tests {
 
     impl DataActor for MarketExitHookTrackingStrategy {}
 
-    nautilus_strategy!(MarketExitHookTrackingStrategy, {
+    xi_strategy!(MarketExitHookTrackingStrategy, {
         fn on_market_exit(&mut self) {
             self.on_market_exit_called = true;
 
@@ -7991,7 +7991,7 @@ mod tests {
 
     impl DataActor for FailingPostExitStrategy {}
 
-    nautilus_strategy!(FailingPostExitStrategy, {
+    xi_strategy!(FailingPostExitStrategy, {
         fn post_market_exit(&mut self) {
             panic!("Simulated error in post_market_exit");
         }
@@ -9144,7 +9144,7 @@ mod tests {
         core: StrategyCore,
     }
 
-    nautilus_strategy!(MacroTestSimple);
+    xi_strategy!(MacroTestSimple);
 
     impl DataActor for MacroTestSimple {}
 
@@ -9155,7 +9155,7 @@ mod tests {
         start_fails: bool,
     }
 
-    nautilus_strategy!(MacroTestWithHooks, {
+    xi_strategy!(MacroTestWithHooks, {
         fn on_start(&mut self) -> anyhow::Result<()> {
             self.start_trace.push("strategy");
             anyhow::ensure!(!self.start_fails, "Strategy start failed");
@@ -9202,7 +9202,7 @@ mod tests {
         inner: StrategyCore,
     }
 
-    nautilus_strategy!(MacroTestCustomField, inner, {
+    xi_strategy!(MacroTestCustomField, inner, {
         fn external_order_instrument_ids(&self) -> Option<Vec<InstrumentId>> {
             None
         }

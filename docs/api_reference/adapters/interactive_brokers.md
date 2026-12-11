@@ -1,7 +1,7 @@
 # Interactive Brokers
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.interactive_brokers
+.. automodule:: xi_trader.adapters.interactive_brokers
    :show-inheritance:
    :inherited-members:
    :members:

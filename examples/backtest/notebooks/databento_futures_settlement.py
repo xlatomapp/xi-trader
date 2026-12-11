@@ -31,22 +31,22 @@ from pathlib import Path
 
 import pandas as pd
 
-from xi_trading.adapters.databento import DatabentoDataLoader
-from xi_trading.backtest import BacktestEngine
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import OrderSide
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
+from xi_trader.adapters.databento import DatabentoDataLoader
+from xi_trader.backtest import BacktestEngine
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import OrderSide
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
 
 
 class FuturesSettlementConfig(StrategyConfig):

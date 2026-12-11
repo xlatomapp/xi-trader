@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,7 +23,7 @@ use crate::common::{
     urls::{get_http_base_url, get_ws_url},
 };
 
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.deribit")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.deribit")]
 #[pyfunction]
 #[pyo3(name = "get_deribit_http_base_url")]
 #[must_use]
@@ -31,7 +31,7 @@ pub fn py_get_deribit_http_base_url(environment: DeribitEnvironment) -> String {
     get_http_base_url(environment).to_string()
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.deribit")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.deribit")]
 #[pyfunction]
 #[pyo3(name = "get_deribit_ws_url")]
 #[must_use]

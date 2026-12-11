@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,7 +28,7 @@ use crate::execution::encoder::ClientOrderIdEncoder;
 ///
 /// Provides bidirectional encoding of Nautilus `ClientOrderId` strings to
 /// dYdX's (`client_id`, `client_metadata`) u32 pair.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.dydx")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.dydx")]
 #[pyclass(name = "DydxClientOrderIdEncoder")]
 #[derive(Debug)]
 pub struct PyDydxClientOrderIdEncoder {

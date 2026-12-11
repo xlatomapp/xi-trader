@@ -58,8 +58,8 @@ let greeks = OptionGreeks {
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import OptionGreeks
+from xi_trader.model import InstrumentId
+from xi_trader.model import OptionGreeks
 
 greeks = OptionGreeks(
     instrument_id=InstrumentId.from_str("BTC-20240628-65000-C.DERIBIT"),

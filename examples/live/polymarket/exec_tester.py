@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -29,22 +29,22 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from xi_trading.adapters.polymarket import PolymarketDataClientConfig
-from xi_trading.adapters.polymarket import PolymarketDataClientFactory
-from xi_trading.adapters.polymarket import PolymarketExecutionClientConfig
-from xi_trading.adapters.polymarket import PolymarketExecutionClientFactory
-from xi_trading.adapters.polymarket import PolymarketInstrumentProviderConfig
-from xi_trading.adapters.polymarket import PolymarketSignatureType
-from xi_trading.common import Environment
-from xi_trading.config import LiveExecutionEngineConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import ClientId
-from xi_trading.model import InstrumentId
-from xi_trading.model import Quantity
-from xi_trading.model import StrategyId
-from xi_trading.model import TimeInForce
-from xi_trading.model import TraderId
-from xi_trading.testkit import ExecTesterConfig
+from xi_trader.adapters.polymarket import PolymarketDataClientConfig
+from xi_trader.adapters.polymarket import PolymarketDataClientFactory
+from xi_trader.adapters.polymarket import PolymarketExecutionClientConfig
+from xi_trader.adapters.polymarket import PolymarketExecutionClientFactory
+from xi_trader.adapters.polymarket import PolymarketInstrumentProviderConfig
+from xi_trader.adapters.polymarket import PolymarketSignatureType
+from xi_trader.common import Environment
+from xi_trader.config import LiveExecutionEngineConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import ClientId
+from xi_trader.model import InstrumentId
+from xi_trader.model import Quantity
+from xi_trader.model import StrategyId
+from xi_trader.model import TimeInForce
+from xi_trader.model import TraderId
+from xi_trader.testkit import ExecTesterConfig
 
 
 # WARNING: With DRY_RUN = False, this tester submits orders to the configured

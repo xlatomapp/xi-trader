@@ -20,8 +20,8 @@ printf '%s\n' \
 chmod +x "$fake_bin/docker"
 
 saved_digest="sha256:$(printf '%064d' 1)"
-RUNNER_TEMP="$case_root/runner" bash "$save_script" xi_trading "$saved_digest"
-test -f "$case_root/runner/digests/xi_trading/${saved_digest#sha256:}"
+RUNNER_TEMP="$case_root/runner" bash "$save_script" xi_trader "$saved_digest"
+test -f "$case_root/runner/digests/xi_trader/${saved_digest#sha256:}"
 
 status=0
 diagnostic=$(RUNNER_TEMP="$case_root/runner" bash "$save_script" '../invalid' "$saved_digest" 2>&1) || status=$?
@@ -45,7 +45,7 @@ mkdir -p "$manifest_dir"
 digest_one=$(printf '%064d' 1)
 digest_two=$(printf '%064d' 2)
 touch "$manifest_dir/$digest_one" "$manifest_dir/$digest_two"
-metadata='{"tags":["ghcr.io/nautechsystems/xi_trading:nightly","ghcr.io/nautechsystems/xi_trading:latest"]}'
+metadata='{"tags":["ghcr.io/nautechsystems/xi_trader:nightly","ghcr.io/nautechsystems/xi_trader:latest"]}'
 output="$case_root/github-output"
 docker_log="$case_root/docker-log"
 (
@@ -54,12 +54,12 @@ docker_log="$case_root/docker-log"
     DOCKER_LOG="$docker_log" \
     DOCKER_METADATA_OUTPUT_JSON="$metadata" \
     GITHUB_OUTPUT="$output" \
-    bash "$create_script" ghcr.io/nautechsystems/xi_trading
+    bash "$create_script" ghcr.io/nautechsystems/xi_trader
 )
 
 grep -Fxq "digest=sha256:$(printf '%064d' 3)" "$output"
 grep -Fxq "digest_hex=$(printf '%064d' 3)" "$output"
-grep -Fq -- "-t ghcr.io/nautechsystems/xi_trading:nightly" "$docker_log"
+grep -Fq -- "-t ghcr.io/nautechsystems/xi_trader:nightly" "$docker_log"
 grep -Fq "ghcr.io/nautechsystems/xi_trading@sha256:$digest_one" "$docker_log"
 grep -Fq "ghcr.io/nautechsystems/xi_trading@sha256:$digest_two" "$docker_log"
 
@@ -74,7 +74,7 @@ diagnostic=$(
     DOCKER_LOG="$docker_log" \
     DOCKER_METADATA_OUTPUT_JSON="$metadata" \
     GITHUB_OUTPUT="$output" \
-    bash "$create_script" ghcr.io/nautechsystems/xi_trading
+    bash "$create_script" ghcr.io/nautechsystems/xi_trader
 ) || status=$?
 expected='::error::Invalid image digest file: not-a-digest'
 if [ "$status" -ne 1 ] || [ "$diagnostic" != "$expected" ]; then
@@ -92,16 +92,16 @@ diagnostic=$(
     DOCKER_LOG="$docker_log" \
     DOCKER_METADATA_OUTPUT_JSON="$mismatched_metadata" \
     GITHUB_OUTPUT="$output" \
-    bash "$create_script" ghcr.io/nautechsystems/xi_trading
+    bash "$create_script" ghcr.io/nautechsystems/xi_trader
 ) || status=$?
-expected='::error::Invalid Docker metadata tag for ghcr.io/nautechsystems/xi_trading: ghcr.io/other/image:nightly'
+expected='::error::Invalid Docker metadata tag for ghcr.io/nautechsystems/xi_trader: ghcr.io/other/image:nightly'
 if [ "$status" -ne 1 ] || [ "$diagnostic" != "$expected" ]; then
   printf 'Expected status 1 and diagnostic: %s\n' "$expected" >&2
   printf 'Actual status %s and diagnostic: %s\n' "$status" "$diagnostic" >&2
   exit 1
 fi
 
-malformed_metadata='{"tags":["ghcr.io/nautechsystems/xi_trading:bad tag"]}'
+malformed_metadata='{"tags":["ghcr.io/nautechsystems/xi_trader:bad tag"]}'
 : > "$docker_log"
 status=0
 diagnostic=$(
@@ -111,9 +111,9 @@ diagnostic=$(
     DOCKER_LOG="$docker_log" \
     DOCKER_METADATA_OUTPUT_JSON="$malformed_metadata" \
     GITHUB_OUTPUT="$output" \
-    bash "$create_script" ghcr.io/nautechsystems/xi_trading
+    bash "$create_script" ghcr.io/nautechsystems/xi_trader
 ) || status=$?
-expected='::error::Invalid Docker metadata tag for ghcr.io/nautechsystems/xi_trading: ghcr.io/nautechsystems/xi_trading:bad tag'
+expected='::error::Invalid Docker metadata tag for ghcr.io/nautechsystems/xi_trader: ghcr.io/nautechsystems/xi_trader:bad tag'
 if [ "$status" -ne 1 ] || [ "$diagnostic" != "$expected" ]; then
   printf 'Expected status 1 and diagnostic: %s\n' "$expected" >&2
   printf 'Actual status %s and diagnostic: %s\n' "$status" "$diagnostic" >&2
@@ -134,7 +134,7 @@ diagnostic=$(
     DOCKER_LOG="$docker_log" \
     DOCKER_METADATA_OUTPUT_JSON="$metadata" \
     GITHUB_OUTPUT="$output" \
-    bash "$create_script" ghcr.io/nautechsystems/xi_trading
+    bash "$create_script" ghcr.io/nautechsystems/xi_trader
 ) || status=$?
 expected='::error::No image digest files found'
 if [ "$status" -ne 1 ] || [ "$diagnostic" != "$expected" ]; then

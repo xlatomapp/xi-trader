@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,15 +19,15 @@ Test okx urls behavior.
 
 import pytest
 
-from xi_trading.adapters.okx import OKXDataClientConfig
-from xi_trading.adapters.okx import OKXEnvironment
-from xi_trading.adapters.okx import OKXExecutionClientConfig
-from xi_trading.adapters.okx import OKXRegion
-from xi_trading.adapters.okx import get_okx_http_base_url
-from xi_trading.adapters.okx import get_okx_ws_url_business
-from xi_trading.adapters.okx import get_okx_ws_url_private
-from xi_trading.adapters.okx import get_okx_ws_url_public
-from xi_trading.model import AccountId
+from xi_trader.adapters.okx import OKXDataClientConfig
+from xi_trader.adapters.okx import OKXEnvironment
+from xi_trader.adapters.okx import OKXExecutionClientConfig
+from xi_trader.adapters.okx import OKXRegion
+from xi_trader.adapters.okx import get_okx_http_base_url
+from xi_trader.adapters.okx import get_okx_ws_url_business
+from xi_trader.adapters.okx import get_okx_ws_url_private
+from xi_trader.adapters.okx import get_okx_ws_url_public
+from xi_trader.model import AccountId
 
 
 @pytest.mark.parametrize(

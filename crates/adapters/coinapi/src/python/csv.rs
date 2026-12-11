@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,7 +25,7 @@ use xi_model::data::{OrderBookDelta, QuoteTick, TradeTick};
 macro_rules! impl_coinapi_stream_iterator {
     ($struct_name:ident, $data_type:ty) => {
         #[pyclass(unsendable)]
-        #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.coinapi")]
+        #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.coinapi")]
         pub struct $struct_name {
             pub(crate) stream: Box<dyn Iterator<Item = anyhow::Result<Vec<$data_type>>>>,
         }

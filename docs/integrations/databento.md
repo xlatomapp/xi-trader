@@ -1,6 +1,6 @@
 # Databento
 
-XiTrading includes an adapter for the [Databento](https://databento.com/) API and for data in
+XiTrader includes an adapter for the [Databento](https://databento.com/) API and for data in
 [Databento Binary Encoding (DBN)](https://databento.com/docs/conventions/databento-binary-encoding).
 Databento is a market data provider only, so the adapter does not include an execution client. For execution
 or signal use, you can:
@@ -80,7 +80,7 @@ The adapter decodes DBN data to Nautilus objects. The same Rust decoder handles:
 
 ## Supported schemas
 
-The following Databento schemas are supported by XiTrading:
+The following Databento schemas are supported by XiTrader:
 
 | Databento schema                                                                         | Nautilus data type            | Description                      |
 | :--------------------------------------------------------------------------------------- | :---------------------------- | :------------------------------- |
@@ -283,11 +283,11 @@ The examples below assume a `Strategy` or `DataActor` context where `self` has
 subscription methods.
 
 ```python
-from xi_trading.model import BarType
-from xi_trading.model import BookType
-from xi_trading.model import ClientId
-from xi_trading.model import DataType
-from xi_trading.model import InstrumentId
+from xi_trader.model import BarType
+from xi_trader.model import BookType
+from xi_trader.model import ClientId
+from xi_trader.model import DataType
+from xi_trader.model import InstrumentId
 
 
 DATABENTO_CLIENT_ID = ClientId.from_str("DATABENTO")
@@ -855,7 +855,7 @@ config or direct live client, or `timestamp_on_close=False` on `get_range_bars()
 
 The `imbalance` and `statistics` schemas have no built-in Nautilus equivalents.
 The adapter defines `DatabentoImbalance` and `DatabentoStatistics` in Rust, and
-Python bindings expose both types from `xi_trading.adapters.databento`.
+Python bindings expose both types from `xi_trader.adapters.databento`.
 
 Subscribe to live records with `subscribe_data()` and a `DataType` named `DatabentoStatistics` or
 `DatabentoImbalance` whose identifier is the instrument ID. Historical requests and files use:
@@ -875,9 +875,9 @@ endpoint before real historical pulls:
 ```python
 import os
 
-from xi_trading.adapters.databento import DatabentoHistoricalClient
-from xi_trading.core import dt_to_unix_nanos
-from xi_trading.model import InstrumentId
+from xi_trader.adapters.databento import DatabentoHistoricalClient
+from xi_trader.core import dt_to_unix_nanos
+from xi_trader.model import InstrumentId
 
 
 client = DatabentoHistoricalClient(
@@ -973,8 +973,8 @@ a method for each supported output type, including `load_instruments`, `load_ord
 Pass the publisher metadata file when it is not available beside the running executable:
 
 ```python
-from xi_trading.adapters.databento import DatabentoDataLoader
-from xi_trading.model import InstrumentId
+from xi_trader.adapters.databento import DatabentoDataLoader
+from xi_trader.model import InstrumentId
 
 
 loader = DatabentoDataLoader(publishers_filepath="publishers.json")
@@ -993,7 +993,7 @@ Store the definitions alongside market data in a `ParquetDataCatalog` so a backt
 instruments.
 
 ```python
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.persistence import ParquetDataCatalog
 
 
 catalog = ParquetDataCatalog(base_path="catalog")
@@ -1056,7 +1056,7 @@ Create `DatabentoDataClientConfig` from the adapter's public Python module. The 
 import os
 from pathlib import Path
 
-from xi_trading.adapters.databento import DatabentoDataClientConfig
+from xi_trader.adapters.databento import DatabentoDataClientConfig
 
 
 config = DatabentoDataClientConfig(
@@ -1155,7 +1155,7 @@ All reconnections include:
   at least 60 seconds after the connection attempt began.
 - **Command buffering**: Commands received during backoff are applied to the next session.
 
-Databento supports [granular unsubscribe](https://databento.com/docs/api-live/client/unsubscribe). XiTrading's
+Databento supports [granular unsubscribe](https://databento.com/docs/api-live/client/unsubscribe). XiTrader's
 adapter logs individual unsubscribe requests at debug level and keeps the gateway subscriptions active.
 Stop the session to remove its subscriptions from the gateway.
 

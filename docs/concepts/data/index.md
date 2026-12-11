@@ -1,6 +1,6 @@
 # Data
 
-XiTrading supports granular order book data, quotes, trades, bars, reference prices, and
+XiTrader supports granular order book data, quotes, trades, bars, reference prices, and
 custom data. This overview links to the built-in types and explains the concepts shared across
 backtesting, sandbox, and live environments.
 
@@ -32,7 +32,7 @@ See [Message Bus](../message_bus.md#topic-hierarchy) for the topic hierarchy.
 
 ## Order books
 
-A Rust `OrderBook` maintains state for one instrument in backtesting and live trading. XiTrading
+A Rust `OrderBook` maintains state for one instrument in backtesting and live trading. XiTrader
 supports these book types:
 
 - `L3_MBO`: Level 3 market-by-order (MBO) data, keyed by order ID at each price level.
@@ -83,7 +83,7 @@ A **bar**, also known as a candle, candlestick, or kline, summarizes price and v
 - Closing price
 - Traded volume (or ticks as a volume proxy)
 
-An **aggregation method** defines how XiTrading groups input data into bars.
+An **aggregation method** defines how XiTrader groups input data into bars.
 
 ### Purpose of data aggregation
 
@@ -95,7 +95,7 @@ Aggregation converts granular market data into bars that:
 
 ### Aggregation methods
 
-XiTrading supports these aggregation methods:
+XiTrader supports these aggregation methods:
 
 | Name               | Description                                               | Category    |
 | :----------------- | :-------------------------------------------------------- | :---------- |
@@ -150,7 +150,7 @@ classify each trade. They cannot be aggregated from `QuoteTick` data alone.
 
 ### Types of aggregation
 
-XiTrading supports three aggregation inputs:
+XiTrader supports three aggregation inputs:
 
 | Input         | Result                                    | Price type             | Syntax requirement  |
 | ------------- | ----------------------------------------- | ---------------------- | ------------------- |
@@ -167,7 +167,7 @@ XiTrading supports three aggregation inputs:
   - `step`: The interval or frequency.
   - `aggregation`: The aggregation method.
   - `price_type`: The price basis, such as bid, ask, mid, or last.
-- **Aggregation source** (`AggregationSource`): Whether XiTrading or an external venue or data
+- **Aggregation source** (`AggregationSource`): Whether XiTrader or an external venue or data
   provider aggregated the bar.
 
 The Rust/PyO3 `BarSpecification` validates fixed-subunit time aggregations so bars align cleanly
@@ -195,7 +195,7 @@ Bar types can also be classified as either *standard* or *composite*:
 
 Bar data aggregation can be either *internal* or *external*:
 
-- `INTERNAL`: XiTrading aggregates the bar.
+- `INTERNAL`: XiTrader aggregates the bar.
 - `EXTERNAL`: A venue or data provider aggregates the bar.
 
 For bar-to-bar aggregation, the target is always `INTERNAL`. The source can be `INTERNAL` or
@@ -209,7 +209,7 @@ Define a standard bar type with:
 
 `{instrument_id}-{step}-{aggregation}-{price_type}-{INTERNAL | EXTERNAL}`
 
-This example defines 5-minute AAPL trade bars that XiTrading aggregates locally:
+This example defines 5-minute AAPL trade bars that XiTrader aggregates locally:
 
 ```python
 bar_type = BarType.from_str("AAPL.XNAS-5-MINUTE-LAST-INTERNAL")
@@ -297,7 +297,7 @@ def on_start(self) -> None:
 
 #### Advanced bar-to-bar example
 
-Build longer aggregation chains from bars that XiTrading has already aggregated:
+Build longer aggregation chains from bars that XiTrader has already aggregated:
 
 ```python
 # Create 1-minute bars from TradeTick objects
@@ -312,7 +312,7 @@ hourly_bar_type = BarType.from_str("6EH4.XCME-1-HOUR-LAST-INTERNAL@5-MINUTE-INTE
 
 ### Working with bars: request vs. subscribe
 
-XiTrading provides two operations for working with bars:
+XiTrader provides two operations for working with bars:
 
 | Method             | Purpose                 | Delivery handler       |
 | ------------------ | ----------------------- | ---------------------- |
@@ -403,7 +403,7 @@ For example, an offset of `34_200_000_000_000` nanoseconds for `BarAggregation.D
 bar boundaries to 09:30 UTC.
 
 ```python
-from xi_trading.config import DataEngineConfig
+from xi_trader.config import DataEngineConfig
 
 config = DataEngineConfig(
     time_bars_timestamp_on_close=True,
@@ -416,8 +416,8 @@ Set `time_bars_time_zone` to align daily, weekly, monthly, and yearly bars to a 
 For example, this configuration closes daily bars at 09:30 in New York across DST changes:
 
 ```python
-from xi_trading.config import DataEngineConfig
-from xi_trading.model import BarAggregation
+from xi_trader.config import DataEngineConfig
+from xi_trader.model import BarAggregation
 
 config = DataEngineConfig(
     time_bars_time_zone="America/New_York",
@@ -495,7 +495,7 @@ scheduled grid. Overdue calendar bars can carry off-grid timestamps.
 Many market data, order, and event objects carry two timestamps:
 
 - `ts_event`: UNIX timestamp in nanoseconds when the event occurred.
-- `ts_init`: UNIX timestamp in nanoseconds when XiTrading initialized the object.
+- `ts_init`: UNIX timestamp in nanoseconds when XiTrader initialized the object.
 
 ### Typical meanings
 
@@ -513,7 +513,7 @@ Many market data, order, and event objects carry two timestamps:
 
 :::note
 `ts_init` means initialization time, not always receipt time. Commands and internally generated
-events also use it even though XiTrading does not receive them from an external source.
+events also use it even though XiTrader does not receive them from an external source.
 :::
 
 ### Latency analysis
@@ -540,7 +540,7 @@ event time, while `ts_init` usually records local object initialization after re
 
 - For data from external sources, `ts_init` is usually the local receipt or normalization time. Clock skew
   means that `ts_init` is not guaranteed to be greater than or equal to `ts_event`.
-- For data created within XiTrading, `ts_init` and `ts_event` can match.
+- For data created within XiTrader, `ts_init` and `ts_event` can match.
 - Some types with `ts_init` do not have `ts_event` because:
   - The initialization of an object happens at the same time as the event itself.
   - The concept of an external event time does not apply.
@@ -568,12 +568,12 @@ See [Custom data](#custom-data) to define and publish another data type.
 
 ## Loading data
 
-Convert external records into XiTrading model objects before adding them to a backtest or
+Convert external records into XiTrader model objects before adding them to a backtest or
 writing them to a catalog. The conversion path depends on the source:
 
 - Use an adapter loader when the repository provides one for that source format.
 - Construct the target model type directly when working from normalized rows or a DataFrame.
-- Use the PyO3 data wranglers for Arrow IPC streams that already follow the XiTrading schema.
+- Use the PyO3 data wranglers for Arrow IPC streams that already follow the XiTrader schema.
 
 ### Data loaders
 
@@ -602,7 +602,7 @@ Each constructor takes the identity as a string, followed by `price_precision` a
 
 ### Fixed-point precision and raw values
 
-XiTrading uses fixed-point arithmetic for `Price` and `Quantity`. Raw values must match their
+XiTrader uses fixed-point arithmetic for `Price` and `Quantity`. Raw values must match their
 declared precision.
 
 #### Raw value requirements
@@ -610,7 +610,7 @@ declared precision.
 When constructing `Price` or `Quantity` with `from_raw()`, use a raw value from:
 
 - The `.raw` field of an existing value, such as `price.raw`.
-- XiTrading fixed-point conversion functions.
+- XiTrader fixed-point conversion functions.
 
 Catalog price and size columns for fixed-point market data use `Decimal128(38, 16)`. Decoded values are
 decimals: use `Price.from_decimal` or `Quantity.from_decimal`. Physical mantissas use the storage scale,
@@ -650,7 +650,7 @@ extra digits fail. Regenerate affected data or correct its precision or scaling 
 
 1. A source-specific loader reads raw data.
 1. The conversion normalizes field names, timestamps, enums, and precision.
-1. Model constructors validate and create XiTrading data objects.
+1. Model constructors validate and create XiTrader data objects.
 1. The application passes those objects to a backtest or catalog writer.
 
 ```mermaid
@@ -658,7 +658,7 @@ flowchart LR
     raw["Raw source data"]
     loader["Source loader"]
     normalize["Normalize fields and precision"]
-    model["XiTrading model objects"]
+    model["XiTrader model objects"]
     consumer["Backtest or catalog"]
 
     raw --> loader
@@ -672,13 +672,13 @@ decimal or string input rather than routing discrete values through binary float
 
 ## Data catalog
 
-The data catalog stores XiTrading data in [Parquet](https://parquet.apache.org) files for
+The data catalog stores XiTrader data in [Parquet](https://parquet.apache.org) files for
 backtesting, live trading, and research. See the [data catalog guide](catalog.md) for
 initialization, storage options, writing, querying, and file operations.
 
 ## Data migrations
 
-The `xi_model` crate defines the internal data format. XiTrading serializes these models
+The `xi_model` crate defines the internal data format. XiTrader serializes these models
 as Arrow record batches and stores them in Parquet files.
 
 Use `xi catalog migrate-parquet` to rewrite a catalog written with an earlier schema or
@@ -710,12 +710,12 @@ fields.
 Register the class once during startup:
 
 ```python
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import XiDataType
-from xi_trading.model import register_custom_data_class
-from xi_trading.model.custom import customdataclass
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import XiDataType
+from xi_trader.model import register_custom_data_class
+from xi_trader.model.custom import customdataclass
+from xi_trader.persistence import ParquetDataCatalog
 
 
 @customdataclass()
@@ -773,8 +773,8 @@ already in the required replay order.
 Actors and strategies publish and receive the `CustomData` wrapper:
 
 ```python
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
 
 
 data_type = DataType("MarketTickPython", metadata={"exchange": "NASDAQ"})

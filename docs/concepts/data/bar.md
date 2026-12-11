@@ -1,7 +1,7 @@
 # Bar
 
 `Bar` represents OHLCV price and volume data for a specific `BarType`. A venue or data provider
-can supply bars, or XiTrading can aggregate them from quote ticks, trade ticks, or smaller bars.
+can supply bars, or XiTrader can aggregate them from quote ticks, trade ticks, or smaller bars.
 
 ## Fields
 
@@ -51,10 +51,10 @@ let bar = Bar::new(
 ```
 
 ```python tab="Python"
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import Price
-from xi_trading.model import Quantity
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import Price
+from xi_trader.model import Quantity
 
 bar = Bar(
     bar_type=BarType.from_str("AUD/USD.SIM-1-MINUTE-LAST-EXTERNAL"),

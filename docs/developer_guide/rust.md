@@ -1,8 +1,8 @@
 # Rust
 
-This page defines XiTrading conventions for Rust source, Cargo manifests, PyO3 bindings, and tests.
+This page defines XiTrader conventions for Rust source, Cargo manifests, PyO3 bindings, and tests.
 
-XiTrading uses Rust for its mission-critical core because the language combines a strong type
+XiTrader uses Rust for its mission-critical core because the language combines a strong type
 system, an ownership model, and predictable performance. Safe Rust prevents data races and many
 memory errors at compile time. `unsafe` code must make explicit the invariants that the compiler
 cannot check.
@@ -198,7 +198,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Example crate for XiTrading"
+description = "Example crate for XiTrader"
 categories.workspace = true
 keywords.workspace = true
 documentation.workspace = true
@@ -315,11 +315,11 @@ rejects `fetch_update`.
 | Tokio time, sync, and tasks.  | Fully qualify the path. Use `std::time::Duration`.                          |
 | `Debug` and `Display`.        | Import the trait.                                                           |
 | `Formatter` and `fmt::Result` | Use `std::fmt::Formatter` and `std::fmt::Result` at the implementation.     |
-| Nautilus macros.              | Import `nautilus_actor!` or `nautilus_strategy!`, then call it unqualified. |
+| Nautilus macros.              | Import `xi_actor!` or `xi_strategy!`, then call it unqualified. |
 
 Use `debug_struct(stringify!(TypeName))` in manual `Debug` implementations.
 
-Use `// nautilus-import-ok` only where a macro, generated path, or conditional import requires a
+Use `// xi-import-ok` only where a macro, generated path, or conditional import requires a
 fully qualified Nautilus type. Put the marker on the affected line or directly above the narrow
 block.
 
@@ -422,7 +422,7 @@ let later = timestamp.checked_add(duration_ns); // Returns None on overflow.
 ```
 
 This policy is implemented throughout the core types (`UnixNanos`, `Price`, `Quantity`, etc.)
-and helps XiTrading maintain strong data correctness for production trading.
+and helps XiTrader maintain strong data correctness for production trading.
 
 The repository release profile sets `panic = "abort"`, so a panic terminates the process for a
 supervisor or orchestration system to handle. Downstream Rust binaries control their own release
@@ -579,7 +579,7 @@ String interning stores one shared copy of each distinct string in a central cac
 refer to the same cached bytes instead of allocating another copy. Small handles make the values
 cheap to copy and compare, while a cached hash avoids reading the full string again during hashing.
 
-XiTrading uses `Ustr` for its interned identifier components. Each `Ustr` is a pointer-sized
+XiTrader uses `Ustr` for its interned identifier components. Each `Ustr` is a pointer-sized
 `Copy` handle with a precomputed hash and stable direct string access. Composite types such as
 `InstrumentId` preserve the same cheap copy semantics by storing these handles.
 
@@ -632,7 +632,7 @@ instrument objects, descriptions, maps, and other metadata. The estimate assumes
 and token IDs and includes capacity reserved by the cache's geometric allocator, so it is not an
 exact resident-set measurement.
 
-XiTrading accepts this bounded cost to preserve `Copy`, stable direct access, and global
+XiTrader accepts this bounded cost to preserve `Copy`, stable direct access, and global
 deduplication across the instrument universe. Unbounded streams of unique external IDs remain
 outside this storage model.
 
@@ -767,8 +767,8 @@ cannot import the item they document.
 - Prefix a Rust function renamed with `#[pyo3(name = "...")]` with `py_`.
 - When a binding needs a Rust-only wrapper type, prefix it with `Py` and expose the Python name
   without that prefix.
-- Use `xi_trading.adapters.<adapter_name>` for public adapter stub metadata. Runtime module
-  paths use `xi_trading._libxi.<adapter_name>`.
+- Use `xi_trader.adapters.<adapter_name>` for public adapter stub metadata. Runtime module
+  paths use `xi_trader._libxi.<adapter_name>`.
 - Convert standard Python exceptions with `to_pyvalue_err`, `to_pytype_err`, `to_pyruntime_err`,
   `to_pykey_err`, `to_pyexception`, or `to_pynotimplemented_err` from
   `xi_core::python`.
@@ -821,7 +821,7 @@ Every Python-exposed type and function needs the matching `pyo3-stub-gen` annota
 
 See [Python Stub Generation](spec_python_stubs.md) for the generator requirements.
 
-The Python surface commits generated `.pyi` files under `python/xi_trading/` and generated
+The Python surface commits generated `.pyi` files under `python/xi_trader/` and generated
 wrapper doc comments under `crates/**/src/python/`. Regenerate both with:
 
 ```bash

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,23 +22,23 @@ from decimal import Decimal
 
 import pytest
 
-from xi_trading.common import BusMessage
-from xi_trading.common import Cache
-from xi_trading.common import Clock
-from xi_trading.common import ComponentState
-from xi_trading.common import ComponentTrigger
-from xi_trading.common import CustomData
-from xi_trading.common import Environment
-from xi_trading.common import GreeksCalculator
-from xi_trading.common import LogColor
-from xi_trading.common import LogFormat
-from xi_trading.common import LogLevel
-from xi_trading.common import MessageBusListener
-from xi_trading.common import Signal
-from xi_trading.common import get_exchange_rate
-from xi_trading.model import DataType
-from xi_trading.model import PriceType
-from xi_trading.testkit.functions import eventually
+from xi_trader.common import BusMessage
+from xi_trader.common import Cache
+from xi_trader.common import Clock
+from xi_trader.common import ComponentState
+from xi_trader.common import ComponentTrigger
+from xi_trader.common import CustomData
+from xi_trader.common import Environment
+from xi_trader.common import GreeksCalculator
+from xi_trader.common import LogColor
+from xi_trader.common import LogFormat
+from xi_trader.common import LogLevel
+from xi_trader.common import MessageBusListener
+from xi_trader.common import Signal
+from xi_trader.common import get_exchange_rate
+from xi_trader.model import DataType
+from xi_trader.model import PriceType
+from xi_trader.testkit.functions import eventually
 
 
 @pytest.mark.parametrize(

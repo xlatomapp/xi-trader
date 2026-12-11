@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,18 +22,18 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
-from xi_trading.common import LogColor
-from xi_trading.config import StrategyConfig
-from xi_trading.indicators import BollingerBands
-from xi_trading.indicators import RelativeStrengthIndex
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderSide
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import TimeInForce
-from xi_trading.trading import Strategy
+from xi_trader.common import LogColor
+from xi_trader.config import StrategyConfig
+from xi_trader.indicators import BollingerBands
+from xi_trader.indicators import RelativeStrengthIndex
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderSide
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import TimeInForce
+from xi_trader.trading import Strategy
 
 
 class BBMeanReversionConfig(StrategyConfig):

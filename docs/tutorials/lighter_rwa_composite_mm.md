@@ -104,7 +104,7 @@ running the example.
 ## Project setup
 
 The strategy, node, and adapters ship as crates that your own Cargo project can use. You do not need to work
-inside a XiTrading checkout. Add the following to your `Cargo.toml`. Point every Nautilus dependency at
+inside a XiTrader checkout. Add the following to your `Cargo.toml`. Point every Nautilus dependency at
 the same `develop` git source so the crates resolve to one consistent version:
 
 ```toml
@@ -178,7 +178,7 @@ shipped strategy, so this operating constraint remains explicit.
 
 You can run the example in two ways:
 
-- From a XiTrading checkout, use the shipped [Lighter NVDA composite market maker binary][example-script].
+- From a XiTrader checkout, use the shipped [Lighter NVDA composite market maker binary][example-script].
 - In your own project, copy the node setup below into `main` with the crates from [Project setup](#project-setup).
 
 The Python example at [`examples/live/lighter/nvda_composite_mm.py`][python-example-script] uses the same Rust
@@ -377,7 +377,7 @@ Equities cash-session signal, with signal age after the regular session.*
 
 ## Regenerate the panels
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
 ```bash
 make sync

@@ -11,8 +11,8 @@
 # %% [markdown]
 # ## Prerequisites
 # - Python 3.13-3.15
-# - [XiTrading](https://pypi.org/project/nautilus_trader/) 2.x installed
-#   (`pip install -U --pre xi_trading`). The `--pre` flag is required while 2.x
+# - [XiTrader](https://pypi.org/project/nautilus_trader/) 2.x installed
+#   (`pip install -U --pre xi_trader`). The `--pre` flag is required while 2.x
 #   ships as `2.0.0rcN`.
 # - pandas (`pip install pandas`), used by the reports at the end. The wheel
 #   declares no runtime dependencies.
@@ -20,28 +20,28 @@
 # %%
 from decimal import Decimal
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.common import LogLevel
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import ExecutionAlgorithmConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.config import StrategyConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.indicators import ExponentialMovingAverage
-from xi_trading.model import AccountType
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import Currency
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import OrderSide
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.testkit.providers import TestDataProvider
-from xi_trading.testkit.providers import TestInstrumentProvider
-from xi_trading.trading import Strategy
+from xi_trader.backtest import BacktestEngine
+from xi_trader.common import LogLevel
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import ExecutionAlgorithmConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.config import StrategyConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.indicators import ExponentialMovingAverage
+from xi_trader.model import AccountType
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import Currency
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import OrderSide
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.testkit.providers import TestDataProvider
+from xi_trader.testkit.providers import TestInstrumentProvider
+from xi_trader.trading import Strategy
 
 
 # %% [markdown]

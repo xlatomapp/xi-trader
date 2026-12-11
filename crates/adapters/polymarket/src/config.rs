@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -69,11 +69,11 @@ fn default_updown_assets() -> Vec<String> {
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.polymarket", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.polymarket", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.polymarket")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.polymarket")
 )]
 pub struct PolymarketUpDownEventSlugConfig {
     /// Asset codes used in the slug prefix.
@@ -199,11 +199,11 @@ impl PolymarketUpDownEventSlugConfig {
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.polymarket", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.polymarket", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.polymarket")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.polymarket")
 )]
 pub struct PolymarketInstrumentProviderConfig {
     /// Whether all venue instruments should be loaded on startup.
@@ -366,11 +366,11 @@ impl PolymarketInstrumentProviderConfig {
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.polymarket", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.polymarket", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.polymarket")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.polymarket")
 )]
 pub struct PolymarketDataClientConfig {
     pub instrument_config: Option<PolymarketInstrumentProviderConfig>,
@@ -675,11 +675,11 @@ impl PolymarketDataClientConfig {
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.polymarket", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.polymarket", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.polymarket")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.polymarket")
 )]
 pub struct PolymarketExecutionClientConfig {
     #[builder(default = AccountId::from("POLYMARKET-001"))]

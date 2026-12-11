@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -84,7 +84,7 @@ pub fn currency_lookup_error_to_pyvalue_err(e: CurrencyLookupError) -> PyErr {
     to_pyvalue_err(e)
 }
 
-/// Exposed through `xi_trading.model`.
+/// Exposed through `xi_trader.model`.
 ///
 /// # Errors
 ///
@@ -107,7 +107,7 @@ pub fn model(_: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
 
     // Types
     register_pyo3_constants!(
-        "xi_trading.model",
+        "xi_trader.model",
         m,
         HIGH_PRECISION = HIGH_PRECISION_MODE,
         FIXED_SCALAR,

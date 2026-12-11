@@ -37,9 +37,9 @@ uv run --project "$project_dir_native" --no-sync python -c '
 import pathlib
 import sys
 
-import xi_trading
+import xi_trader
 
-package_dir = pathlib.Path(xi_trading.__file__).resolve().parent
+package_dir = pathlib.Path(xi_trader.__file__).resolve().parent
 environment_dir = pathlib.Path(sys.prefix).resolve()
 if not package_dir.is_relative_to(environment_dir):
     sys.exit(f"Expected the package installed in {environment_dir}, imported {package_dir}")

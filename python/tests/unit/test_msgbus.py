@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,9 +19,9 @@ Test msgbus behavior.
 
 import pytest
 
-from xi_trading.common import MessageBus
-from xi_trading.core import UUID4
-from xi_trading.model import TraderId
+from xi_trader.common import MessageBus
+from xi_trader.core import UUID4
+from xi_trader.model import TraderId
 
 
 @pytest.fixture

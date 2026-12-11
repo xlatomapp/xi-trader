@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,7 +25,7 @@ use xi_model::{
 /// A subscription receives no market data within its configured interval.
 ///
 /// This is an inactivity signal, not evidence that the connection or market is closed.
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.interactive_brokers")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.interactive_brokers")]
 pub struct InteractiveBrokersSubscriptionIdle {
     /// The Nautilus data client identifier.
     pub client_id: ClientId,

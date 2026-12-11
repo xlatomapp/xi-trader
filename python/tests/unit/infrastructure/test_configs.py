@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,10 +19,10 @@ Test configs behavior.
 
 import pytest
 
-from xi_trading import infrastructure
-from xi_trading.infrastructure import PostgresCacheConfig
-from xi_trading.infrastructure import RedisCacheConfig
-from xi_trading.infrastructure import RedisMessageBusConfig
+from xi_trader import infrastructure
+from xi_trader.infrastructure import PostgresCacheConfig
+from xi_trader.infrastructure import RedisCacheConfig
+from xi_trader.infrastructure import RedisMessageBusConfig
 
 
 @pytest.mark.parametrize("config_type", [RedisCacheConfig, RedisMessageBusConfig])

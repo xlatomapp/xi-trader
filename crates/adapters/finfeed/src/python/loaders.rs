@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -36,10 +36,10 @@ use crate::{instruments::FinFeedInstrumentSelection, loaders::FinFeedDataLoader}
 /// History bounds are timezone-aware datetimes; naive bounds raise `TypeError` and pre-epoch bounds
 /// raise `ValueError` before any request. Limits must be positive.
 #[derive(Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedDataLoader",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen
 )]
 pub struct PyFinFeedDataLoader {
@@ -111,7 +111,7 @@ impl PyFinFeedDataLoader {
     }
 
     /// Retrieves and retains a fresh definition for one outcome.
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[xi_trading.model.BinaryOption]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[xi_trader.model.BinaryOption]", imports = ("typing", "xi_trader.model")))]
     fn request_instrument<'py>(
         &self,
         py: Python<'py>,
@@ -127,7 +127,7 @@ impl PyFinFeedDataLoader {
     }
 
     /// Retrieves and retains the supplied outcome selections.
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.BinaryOption]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.BinaryOption]]", imports = ("typing", "xi_trader.model")))]
     fn request_instruments<'py>(
         &self,
         py: Python<'py>,
@@ -147,7 +147,7 @@ impl PyFinFeedDataLoader {
     /// Bounds are timezone-aware datetimes, inclusive on the adapter's ordering clock.
     /// Conversion or retrieval failures raise without partial results.
     #[pyo3(signature = (instrument_id, start, end, limit=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.OrderBookDelta]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.OrderBookDelta]]", imports = ("typing", "xi_trader.model")))]
     fn request_book_deltas<'py>(
         &self,
         py: Python<'py>,
@@ -177,7 +177,7 @@ impl PyFinFeedDataLoader {
     /// Bounds are timezone-aware datetimes, inclusive on the adapter's ordering clock.
     /// Conversion or retrieval failures raise without partial results.
     #[pyo3(signature = (instrument_id, start, end, limit=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.QuoteTick]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.QuoteTick]]", imports = ("typing", "xi_trader.model")))]
     fn request_quotes<'py>(
         &self,
         py: Python<'py>,
@@ -207,7 +207,7 @@ impl PyFinFeedDataLoader {
     /// Bounds are timezone-aware datetimes, inclusive on the adapter's ordering clock.
     /// Conversion or retrieval failures raise without partial results.
     #[pyo3(signature = (instrument_id, start, end, limit=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.TradeTick]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.TradeTick]]", imports = ("typing", "xi_trader.model")))]
     fn request_trades<'py>(
         &self,
         py: Python<'py>,
@@ -237,7 +237,7 @@ impl PyFinFeedDataLoader {
     /// Bounds are timezone-aware datetimes, inclusive on the adapter's ordering clock.
     /// Conversion or retrieval failures raise without partial results.
     #[pyo3(signature = (bar_type, start, end, limit=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.Bar]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.Bar]]", imports = ("typing", "xi_trader.model")))]
     fn request_bars<'py>(
         &self,
         py: Python<'py>,

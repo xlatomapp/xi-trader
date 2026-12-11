@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,12 +22,12 @@ import re
 
 import pytest
 
-from xi_trading.model import AggressorSide
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import TradeId
-from xi_trading.model import TradeTick
+from xi_trader.model import AggressorSide
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import TradeId
+from xi_trader.model import TradeTick
 
 
 @pytest.fixture
@@ -50,8 +50,8 @@ def test_trade_fully_qualified_name() -> None:
     """
     Test trade fully qualified name.
     """
-    assert TradeTick.fully_qualified_name() == "xi_trading.model:TradeTick"
-    assert TradeTick.__module__ == "xi_trading.model"
+    assert TradeTick.fully_qualified_name() == "xi_trader.model:TradeTick"
+    assert TradeTick.__module__ == "xi_trader.model"
 
 
 def test_trade_construction(trade: object, audusd_id: InstrumentId) -> None:

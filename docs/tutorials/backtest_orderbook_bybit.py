@@ -52,8 +52,8 @@
 # ## Prerequisites
 #
 # - Python 3.13+
-# - [XiTrading](https://pypi.org/project/nautilus_trader/) 2.x installed
-#   (`pip install -U --pre xi_trading`)
+# - [XiTrader](https://pypi.org/project/nautilus_trader/) 2.x installed
+#   (`pip install -U --pre xi_trader`)
 # - pandas (`pip install pandas`). The wheel declares no runtime dependencies.
 # - The sibling
 #   [`orderbook_data.py`](https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/tutorials/orderbook_data.py)
@@ -62,7 +62,7 @@
 # - Optionally, a daily Bybit `ob500` ZIP, e.g.
 #   [`2024-12-01_XRPUSDT_ob500.data.zip`](https://quote-saver.bycsi.com/orderbook/linear/XRPUSDT/2024-12-01_XRPUSDT_ob500.data.zip)
 #   (~377 MB) from Bybit's data CDN. Without one the tutorial falls back to a
-#   50-message sample of that archive from the XiTrading test data,
+#   50-message sample of that archive from the XiTrader test data,
 #   downloaded from GitHub on first run outside a source checkout. The sample
 #   runs end to end over a few seconds of the book.
 
@@ -73,9 +73,9 @@ from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
-from xi_trading.backtest import BacktestNode
-from xi_trading.common import LogLevel
-from xi_trading.config import (
+from xi_trader.backtest import BacktestNode
+from xi_trader.common import LogLevel
+from xi_trader.config import (
     BacktestDataConfig,
     BacktestEngineConfig,
     BacktestRunConfig,
@@ -83,9 +83,9 @@ from xi_trading.config import (
     DataCatalogConfig,
     LoggerConfig,
 )
-from xi_trading.core.datetime import dt_to_unix_nanos
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import (
+from xi_trader.core.datetime import dt_to_unix_nanos
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import (
     AccountType,
     BookType,
     CryptoPerpetual,
@@ -98,8 +98,8 @@ from xi_trading.model import (
     Symbol,
     Venue,
 )
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.trading import OrderBookImbalanceConfig
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.trading import OrderBookImbalanceConfig
 
 from orderbook_data import (
     deltas_from_frame,
@@ -297,7 +297,7 @@ node.generate_account_report(config.id, venue=Venue("BYBIT"))
 # captures top of book once per second, then writes PNG panels to the asset
 # directory using the shared `nautilus_dark` tearsheet theme.
 #
-# After building XiTrading from source, run these commands from the repository root:
+# After building XiTrader from source, run these commands from the repository root:
 #
 # ```bash
 # make sync

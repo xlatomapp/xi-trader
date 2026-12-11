@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -29,7 +29,7 @@ use pyo3_stub_gen::derive::gen_stub_pyfunction;
 /// assert_eq!(mask_api_key("abcdefghijklmnop"), "abcd...mnop");
 /// assert_eq!(mask_api_key("short"), "*****");
 /// ```
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "mask_api_key")]
 #[must_use]
 #[expect(

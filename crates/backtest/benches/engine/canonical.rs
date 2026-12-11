@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -52,7 +52,7 @@ use xi_model::{
     instruments::{Instrument, InstrumentAny, stubs::crypto_perpetual_ethusdt},
     types::{Currency, Money, Price, Quantity, fixed::HIGH_PRECISION_MODE},
 };
-use xi_trading::{Strategy, StrategyConfig, StrategyCore, nautilus_strategy};
+use xi_trading::{Strategy, StrategyConfig, StrategyCore, xi_strategy};
 
 const DATA_FILE: &str = "btc-perp-20211231-20220201_1m.csv";
 const DATA_ROWS: usize = 10_000;
@@ -710,7 +710,7 @@ impl ScheduledOrders {
     }
 }
 
-nautilus_strategy!(ScheduledOrders);
+xi_strategy!(ScheduledOrders);
 
 impl Debug for ScheduledOrders {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -786,7 +786,7 @@ impl BarEmaCross {
     }
 }
 
-nautilus_strategy!(BarEmaCross);
+xi_strategy!(BarEmaCross);
 
 impl Debug for BarEmaCross {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

@@ -37,7 +37,7 @@ simulation may not reproduce. See
 See the [`Strategy` API Reference](/docs/python-api-latest/trading.html) for all available methods.
 
 :::info[Rust implementation]
-Rust strategy authors implement the `DataActor` callbacks they need and use `nautilus_strategy!` to generate
+Rust strategy authors implement the `DataActor` callbacks they need and use `xi_strategy!` to generate
 the `Strategy` implementation. They then call facade methods such as `clock()`, `cache()`, `order()`, and
 `portfolio()` on `self`.
 
@@ -52,7 +52,7 @@ A trading strategy inherits from `Strategy`, so you must define a constructor.
 At minimum, initialize the base class:
 
 ```python
-from xi_trading.trading import Strategy
+from xi_trader.trading import Strategy
 
 
 class MyStrategy(Strategy):
@@ -116,22 +116,22 @@ These handlers receive data updates, including built-in market data and custom u
 from collections.abc import Sequence
 from typing import Any
 
-from xi_trading.common import Signal
-from xi_trading.model import Bar
-from xi_trading.model import CustomData
-from xi_trading.model import FundingRateUpdate
-from xi_trading.model import IndexPriceUpdate
-from xi_trading.model import InstrumentClose
-from xi_trading.model import InstrumentStatus
-from xi_trading.model import MarkPriceUpdate
-from xi_trading.model import OptionChainSlice
-from xi_trading.model import OptionGreeks
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderBookDepth
-from xi_trading.model import QuoteTick
-from xi_trading.model import TradeTick
+from xi_trader.common import Signal
+from xi_trader.model import Bar
+from xi_trader.model import CustomData
+from xi_trader.model import FundingRateUpdate
+from xi_trader.model import IndexPriceUpdate
+from xi_trader.model import InstrumentClose
+from xi_trader.model import InstrumentStatus
+from xi_trader.model import MarkPriceUpdate
+from xi_trader.model import OptionChainSlice
+from xi_trader.model import OptionGreeks
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderBookDepth
+from xi_trader.model import QuoteTick
+from xi_trader.model import TradeTick
 
 def on_book_deltas(self, deltas: OrderBookDeltas) -> None:
 def on_book_depth(self, depth: OrderBookDepth) -> None:
@@ -174,25 +174,25 @@ These handlers receive events related to orders.
 ```python
 from typing import Any
 
-from xi_trading.model import OrderAccepted
-from xi_trading.model import OrderCanceled
-from xi_trading.model import OrderCancelDenied
-from xi_trading.model import OrderCancelRejected
-from xi_trading.model import OrderDenied
-from xi_trading.model import OrderEmulated
-from xi_trading.model import OrderExpired
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderFillVoided
-from xi_trading.model import OrderInitialized
-from xi_trading.model import OrderModifyDenied
-from xi_trading.model import OrderModifyRejected
-from xi_trading.model import OrderPendingCancel
-from xi_trading.model import OrderPendingUpdate
-from xi_trading.model import OrderRejected
-from xi_trading.model import OrderReleased
-from xi_trading.model import OrderSubmitted
-from xi_trading.model import OrderTriggered
-from xi_trading.model import OrderUpdated
+from xi_trader.model import OrderAccepted
+from xi_trader.model import OrderCanceled
+from xi_trader.model import OrderCancelDenied
+from xi_trader.model import OrderCancelRejected
+from xi_trader.model import OrderDenied
+from xi_trader.model import OrderEmulated
+from xi_trader.model import OrderExpired
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderFillVoided
+from xi_trader.model import OrderInitialized
+from xi_trader.model import OrderModifyDenied
+from xi_trader.model import OrderModifyRejected
+from xi_trader.model import OrderPendingCancel
+from xi_trader.model import OrderPendingUpdate
+from xi_trader.model import OrderRejected
+from xi_trader.model import OrderReleased
+from xi_trader.model import OrderSubmitted
+from xi_trader.model import OrderTriggered
+from xi_trader.model import OrderUpdated
 
 def on_order_initialized(self, event: OrderInitialized) -> None:
 def on_order_denied(self, event: OrderDenied) -> None:
@@ -232,9 +232,9 @@ These handlers receive events related to positions.
 ```python
 from typing import Any
 
-from xi_trading.model import PositionChanged
-from xi_trading.model import PositionClosed
-from xi_trading.model import PositionOpened
+from xi_trader.model import PositionChanged
+from xi_trader.model import PositionClosed
+from xi_trader.model import PositionOpened
 
 def on_position_opened(self, event: PositionOpened) -> None:
 def on_position_changed(self, event: PositionChanged) -> None:
@@ -432,12 +432,12 @@ The following shows a general outline of available methods.
 import decimal
 import typing
 
-from xi_trading.model import AccountId
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import Price
-from xi_trading.model import Venue
+from xi_trader.model import AccountId
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import Price
+from xi_trader.model import Venue
 
 def account(
     self,
@@ -557,9 +557,9 @@ A `SubmitOrder` or `SubmitOrderList` command is first routed as follows:
 This example submits a `LIMIT` BUY order for emulation (see [Emulated Orders](orders/emulated.md)):
 
 ```python
-from xi_trading.model import LimitOrder
-from xi_trading.model import OrderSide
-from xi_trading.model import TriggerType
+from xi_trader.model import LimitOrder
+from xi_trader.model import OrderSide
+from xi_trader.model import TriggerType
 
 
 def buy(self) -> None:
@@ -585,10 +585,10 @@ first sent to the `OrderEmulator`, and upon release is then routed to the `Execu
 This example submits a `MARKET` BUY order to a TWAP execution algorithm:
 
 ```python
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import MarketOrder
-from xi_trading.model import OrderSide
-from xi_trading.model import TimeInForce
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import MarketOrder
+from xi_trader.model import OrderSide
+from xi_trader.model import TimeInForce
 
 
 def buy(self) -> None:
@@ -642,7 +642,7 @@ The following shows how to cancel a batch of orders. Each order in the batch mus
 and the batch must not include emulated or local orders:
 
 ```python
-from xi_trading.model import ClientOrderId
+from xi_trader.model import ClientOrderId
 
 
 client_order_ids: list[ClientOrderId] = [
@@ -698,7 +698,7 @@ the modification in place would break that state. The primary order is left unch
 This example modifies the size of a `LIMIT` BUY order that is *open* on a venue:
 
 ```python
-from xi_trading.model import Quantity
+from xi_trader.model import Quantity
 
 
 new_quantity: Quantity = Quantity.from_int(5)
@@ -825,12 +825,12 @@ Here is an example configuration:
 ```python
 from decimal import Decimal
 
-from xi_trading.config import StrategyConfig
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import InstrumentId
-from xi_trading.model import StrategyId
-from xi_trading.trading import Strategy
+from xi_trader.config import StrategyConfig
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import InstrumentId
+from xi_trader.model import StrategyId
+from xi_trader.trading import Strategy
 
 
 # Configuration definition
@@ -908,16 +908,16 @@ it can work with.
 
 ### Claiming external orders
 
-Live adapters can report venue orders that a strategy did not submit or that XiTrading has not
-yet observed locally. XiTrading creates these as external orders and assigns them to the
+Live adapters can report venue orders that a strategy did not submit or that XiTrader has not
+yet observed locally. XiTrader creates these as external orders and assigns them to the
 `EXTERNAL` strategy unless an active claim identifies another strategy as their owner.
 
 Set `external_order_instrument_ids` to list the instruments a strategy intends to claim for
 external orders, fills, and materialized reconciliation activity:
 
 ```python
-from xi_trading.config import StrategyConfig
-from xi_trading.model import InstrumentId
+from xi_trader.config import StrategyConfig
+from xi_trader.model import InstrumentId
 
 
 config = StrategyConfig(

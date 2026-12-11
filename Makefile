@@ -1,11 +1,11 @@
 # Variables
-PROJECT?=xi-trading
+PROJECT?=xi-trader
 REGISTRY?=
 IMAGE?=$(REGISTRY)$(PROJECT)
 GIT_TAG:=$(shell git rev-parse --abbrev-ref HEAD 2>/dev/null || echo local)
 IMAGE_FULL?=$(IMAGE):$(GIT_TAG)
 
-# Shared and XiTrading-specific Cargo tool versions
+# Shared and XiTrader-specific Cargo tool versions
 CARGO_AUDIT_VERSION = $(shell bash scripts/cargo-tool-version.sh cargo-audit)
 CARGO_BINSTALL_VERSION = $(shell bash scripts/cargo-tool-version.sh cargo-binstall)
 CARGO_CODSPEED_VERSION = $(shell bash scripts/cargo-tool-version.sh cargo-codspeed)
@@ -22,7 +22,7 @@ CBINDGEN_VERSION = $(shell bash scripts/cargo-tool-version.sh cbindgen)
 FLAMEGRAPH_VERSION = $(shell bash scripts/cargo-tool-version.sh flamegraph)
 LYCHEE_VERSION = $(shell bash scripts/cargo-tool-version.sh lychee)
 
-# Shared and XiTrading-specific tool versions
+# Shared and XiTrader-specific tool versions
 PREK_VERSION = $(shell bash scripts/tool-version.sh prek)
 NIGHTLY_TOOLCHAIN = $(shell bash scripts/tool-version.sh miri)
 DOCSRS_TOOLCHAIN = $(shell bash scripts/tool-version.sh nightly)
@@ -139,8 +139,8 @@ endif
 CARGO_CI_PROFILE ?= nextest
 
 PYTHON_EXTENSION_PATH := $(firstword $(wildcard \
-	python/xi_trading/_libxi*.so \
-	python/xi_trading/_libxi*.pyd))
+	python/xi_trader/_libxi*.so \
+	python/xi_trader/_libxi*.pyd))
 PY_STUB_STAMP := $(TARGET_DIR)/.py-stubs.stamp
 # Track input paths separately so additions and deletions also invalidate the stamp.
 PY_STUB_INPUT_LIST := $(TARGET_DIR)/.py-stubs.inputs
@@ -148,7 +148,7 @@ PY_STUB_INPUT_LIST_COMMAND = { \
 	printf '%s\n' .cargo/config.toml Cargo.lock Cargo.toml Makefile rust-toolchain.toml \
 		python/generate_docstrings.py python/generate_stubs.py python/pyproject.toml python/uv.lock; \
 	find crates -type f \( -name '*.rs' -o -name Cargo.toml \); \
-	find python/xi_trading -type f \( -name '*.py' -o -name '*.pyi' \); \
+	find python/xi_trader -type f \( -name '*.py' -o -name '*.pyi' \); \
 }
 # Collect stub prerequisites only when Make can reach the stamp
 ifneq ($(filter $(abspath py-stubs $(PY_STUB_STAMP)),$(abspath $(MAKECMDGOALS))),)
@@ -732,7 +732,7 @@ socket-scan:  #-- Scan dependency manifests with Socket and report alerts withou
 		printf "$(YELLOW)Skipping Socket scan: socket CLI is not installed$(RESET)\n"; \
 		printf "Install with: $(CYAN)npm install -g @socketsecurity/cli@%s$(RESET), then run $(CYAN)socket login$(RESET)\n" \
 			"$(SOCKET_CLI_VERSION)"; \
-	elif ! socket scan create . --repo=xi_trading --branch=local --exclude-paths=target \
+	elif ! socket scan create . --repo=xi_trader --branch=local --exclude-paths=target \
 		--no-interactive --report --markdown; then \
 		printf "$(YELLOW)Socket scan found error-level alerts or could not run; see the output above$(RESET)\n"; \
 	fi
@@ -1414,15 +1414,15 @@ check-cargo-cooldown: | clean
 endif
 
 .PHONY: docker-build
-docker-build: check-cargo-cooldown clean  #-- Build Docker image for XiTrading
+docker-build: check-cargo-cooldown clean  #-- Build Docker image for XiTrader
 	bash scripts/ci/docker-pull-retry.sh $(IMAGE_FULL) || bash scripts/ci/docker-pull-retry.sh $(IMAGE):nightly || true
-	bash scripts/ci/docker-pull-retry.sh --from-dockerfile .docker/xi_trading.dockerfile
-	docker build -f .docker/xi_trading.dockerfile --platform linux/x86_64 -t $(IMAGE_FULL) .
+	bash scripts/ci/docker-pull-retry.sh --from-dockerfile .docker/xi_trader.dockerfile
+	docker build -f .docker/xi_trader.dockerfile --platform linux/x86_64 -t $(IMAGE_FULL) .
 
 .PHONY: docker-build-force
 docker-build-force: check-cargo-cooldown  #-- Force rebuild Docker image without cache
-	bash scripts/ci/docker-pull-retry.sh --from-dockerfile .docker/xi_trading.dockerfile
-	docker build --no-cache -f .docker/xi_trading.dockerfile -t $(IMAGE_FULL) .
+	bash scripts/ci/docker-pull-retry.sh --from-dockerfile .docker/xi_trader.dockerfile
+	docker build --no-cache -f .docker/xi_trader.dockerfile -t $(IMAGE_FULL) .
 
 .PHONY: docker-push
 docker-push:  #-- Push Docker image to registry
@@ -1532,7 +1532,7 @@ install-cli: check-cargo-cooldown  #-- Install Nautilus CLI tool from source
 
 .PHONY: help
 help:  #-- Show this help message and exit
-	@printf "XiTrading Makefile\n\n"
+	@printf "XiTrader Makefile\n\n"
 	@printf "$(GRAY)Requires GNU Make. Windows users can install it via MSYS2 or WSL.$(RESET)\n\n"
 	@printf "$(GREEN)Usage:$(RESET) make $(CYAN)<target>$(RESET)\n\n"
 	@printf "$(GRAY)Tips: Use $(CYAN)make <target> V=1$(GRAY) for verbose output$(RESET)\n"

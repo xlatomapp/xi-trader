@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -21,24 +21,24 @@ import operator
 
 import pytest
 
-from xi_trading.model import AmmType
-from xi_trading.model import Block
-from xi_trading.model import Blockchain
-from xi_trading.model import Chain
-from xi_trading.model import DefiData
-from xi_trading.model import Dex
-from xi_trading.model import DexType
-from xi_trading.model import Pool
-from xi_trading.model import PoolFeeCollect
-from xi_trading.model import PoolFeeProtocolCollect
-from xi_trading.model import PoolFeeProtocolUpdate
-from xi_trading.model import PoolFlash
-from xi_trading.model import PoolLiquidityUpdate
-from xi_trading.model import PoolLiquidityUpdateType
-from xi_trading.model import PoolProfiler
-from xi_trading.model import PoolSwap
-from xi_trading.model import Token
-from xi_trading.model import Transaction
+from xi_trader.model import AmmType
+from xi_trader.model import Block
+from xi_trader.model import Blockchain
+from xi_trader.model import Chain
+from xi_trader.model import DefiData
+from xi_trader.model import Dex
+from xi_trader.model import DexType
+from xi_trader.model import Pool
+from xi_trader.model import PoolFeeCollect
+from xi_trader.model import PoolFeeProtocolCollect
+from xi_trader.model import PoolFeeProtocolUpdate
+from xi_trader.model import PoolFlash
+from xi_trader.model import PoolLiquidityUpdate
+from xi_trader.model import PoolLiquidityUpdateType
+from xi_trader.model import PoolProfiler
+from xi_trader.model import PoolSwap
+from xi_trader.model import Token
+from xi_trader.model import Transaction
 
 
 def test_chain_construction_and_lookup() -> None:
@@ -71,10 +71,10 @@ def test_defi_public_module_names() -> None:
     """
     Test defi public module names.
     """
-    assert Blockchain.__module__ == "xi_trading.model"
-    assert Chain.__module__ == "xi_trading.model"
-    assert Dex.__module__ == "xi_trading.model"
-    assert DexType.__module__ == "xi_trading.model"
+    assert Blockchain.__module__ == "xi_trader.model"
+    assert Chain.__module__ == "xi_trader.model"
+    assert Dex.__module__ == "xi_trader.model"
+    assert DexType.__module__ == "xi_trader.model"
 
 
 @pytest.mark.parametrize(

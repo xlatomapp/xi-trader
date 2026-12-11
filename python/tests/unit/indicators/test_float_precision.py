@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,59 +22,59 @@ from typing import Any
 
 import pytest
 
-from xi_trading.indicators import AdaptiveMovingAverage
-from xi_trading.indicators import ArcherMovingAveragesTrends
-from xi_trading.indicators import AroonOscillator
-from xi_trading.indicators import AverageTrueRange
-from xi_trading.indicators import Bias
-from xi_trading.indicators import BollingerBands
-from xi_trading.indicators import BookImbalanceRatio
-from xi_trading.indicators import ChandeMomentumOscillator
-from xi_trading.indicators import CommodityChannelIndex
-from xi_trading.indicators import DirectionalMovement
-from xi_trading.indicators import DonchianChannel
-from xi_trading.indicators import DoubleExponentialMovingAverage
-from xi_trading.indicators import EfficiencyRatio
-from xi_trading.indicators import ExponentialMovingAverage
-from xi_trading.indicators import FuzzyCandlesticks
-from xi_trading.indicators import HullMovingAverage
-from xi_trading.indicators import IchimokuCloud
-from xi_trading.indicators import KeltnerChannel
-from xi_trading.indicators import KeltnerPosition
-from xi_trading.indicators import KlingerVolumeOscillator
-from xi_trading.indicators import LinearRegression
-from xi_trading.indicators import MovingAverageConvergenceDivergence
-from xi_trading.indicators import OnBalanceVolume
-from xi_trading.indicators import Pressure
-from xi_trading.indicators import PsychologicalLine
-from xi_trading.indicators import RateOfChange
-from xi_trading.indicators import RelativeStrengthIndex
-from xi_trading.indicators import RelativeVolatilityIndex
-from xi_trading.indicators import SimpleMovingAverage
-from xi_trading.indicators import SpreadAnalyzer
-from xi_trading.indicators import Stochastics
-from xi_trading.indicators import Swings
-from xi_trading.indicators import VariableIndexDynamicAverage
-from xi_trading.indicators import VerticalHorizontalFilter
-from xi_trading.indicators import VolatilityRatio
-from xi_trading.indicators import VolumeWeightedAveragePrice
-from xi_trading.indicators import WeightedMovingAverage
-from xi_trading.indicators import WilderMovingAverage
-from xi_trading.indicators import ZScore
-from xi_trading.model import AggressorSide
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import BookOrder
-from xi_trading.model import BookType
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import PriceType
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import TradeId
-from xi_trading.model import TradeTick
+from xi_trader.indicators import AdaptiveMovingAverage
+from xi_trader.indicators import ArcherMovingAveragesTrends
+from xi_trader.indicators import AroonOscillator
+from xi_trader.indicators import AverageTrueRange
+from xi_trader.indicators import Bias
+from xi_trader.indicators import BollingerBands
+from xi_trader.indicators import BookImbalanceRatio
+from xi_trader.indicators import ChandeMomentumOscillator
+from xi_trader.indicators import CommodityChannelIndex
+from xi_trader.indicators import DirectionalMovement
+from xi_trader.indicators import DonchianChannel
+from xi_trader.indicators import DoubleExponentialMovingAverage
+from xi_trader.indicators import EfficiencyRatio
+from xi_trader.indicators import ExponentialMovingAverage
+from xi_trader.indicators import FuzzyCandlesticks
+from xi_trader.indicators import HullMovingAverage
+from xi_trader.indicators import IchimokuCloud
+from xi_trader.indicators import KeltnerChannel
+from xi_trader.indicators import KeltnerPosition
+from xi_trader.indicators import KlingerVolumeOscillator
+from xi_trader.indicators import LinearRegression
+from xi_trader.indicators import MovingAverageConvergenceDivergence
+from xi_trader.indicators import OnBalanceVolume
+from xi_trader.indicators import Pressure
+from xi_trader.indicators import PsychologicalLine
+from xi_trader.indicators import RateOfChange
+from xi_trader.indicators import RelativeStrengthIndex
+from xi_trader.indicators import RelativeVolatilityIndex
+from xi_trader.indicators import SimpleMovingAverage
+from xi_trader.indicators import SpreadAnalyzer
+from xi_trader.indicators import Stochastics
+from xi_trader.indicators import Swings
+from xi_trader.indicators import VariableIndexDynamicAverage
+from xi_trader.indicators import VerticalHorizontalFilter
+from xi_trader.indicators import VolatilityRatio
+from xi_trader.indicators import VolumeWeightedAveragePrice
+from xi_trader.indicators import WeightedMovingAverage
+from xi_trader.indicators import WilderMovingAverage
+from xi_trader.indicators import ZScore
+from xi_trader.model import AggressorSide
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import BookOrder
+from xi_trader.model import BookType
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import PriceType
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import TradeId
+from xi_trader.model import TradeTick
 
 
 INSTRUMENT_ID = InstrumentId.from_str("AUD/USD.SIM")

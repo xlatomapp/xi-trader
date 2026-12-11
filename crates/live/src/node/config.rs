@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -77,11 +77,11 @@ pub(crate) fn validate_live_environment(environment: Environment) -> anyhow::Res
 /// Configuration for live data engines.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", from_py_object)
+    pyo3::pyclass(module = "xi_trader.live", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 #[expect(
     clippy::struct_excessive_bools,
@@ -180,11 +180,11 @@ impl From<LiveDataEngineConfig> for DataEngineConfig {
 /// Configuration for live risk engines.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", from_py_object)
+    pyo3::pyclass(module = "xi_trader.live", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, bon::Builder)]
 #[serde(default, deny_unknown_fields)]
@@ -393,11 +393,11 @@ pub(crate) fn duration_from_secs_f64(field: &str, value: f64) -> ConfigResult<Du
 /// Configuration for live execution engines.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", from_py_object)
+    pyo3::pyclass(module = "xi_trader.live", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 #[expect(
     clippy::struct_excessive_bools,
@@ -619,11 +619,11 @@ impl From<&LiveExecutionEngineConfig> for ExecutionManagerConfig {
 /// Configuration for live client message routing.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", from_py_object)
+    pyo3::pyclass(module = "xi_trader.live", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize, bon::Builder)]
 #[serde(default, deny_unknown_fields)]
@@ -638,11 +638,11 @@ pub struct RoutingConfig {
 /// Configuration for instrument providers.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", from_py_object)
+    pyo3::pyclass(module = "xi_trader.live", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[serde(default, deny_unknown_fields)]
@@ -671,11 +671,11 @@ impl Default for InstrumentProviderConfig {
 /// Shared configuration for data clients registered with a live node.
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", subclass, from_py_object)
+    pyo3::pyclass(module = "xi_trader.live", subclass, from_py_object)
 )]
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[serde(default, deny_unknown_fields)]
@@ -694,11 +694,11 @@ pub struct DataClientConfig {
 /// Shared configuration for execution clients registered with a live node.
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", subclass, from_py_object)
+    pyo3::pyclass(module = "xi_trader.live", subclass, from_py_object)
 )]
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[serde(default, deny_unknown_fields)]
@@ -714,11 +714,11 @@ pub struct ExecutionClientConfig {
 /// Configuration for one Rust-native plug-in instance loaded by a live node.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", from_py_object)
+    pyo3::pyclass(module = "xi_trader.live", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[serde(default, deny_unknown_fields)]
@@ -749,11 +749,11 @@ impl Default for PluginConfig {
 /// 64-bit nanosecond count and in the platform's monotonic timer range.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", dict, from_py_object)
+    pyo3::pyclass(module = "xi_trader.live", dict, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 #[expect(
     clippy::struct_excessive_bools,

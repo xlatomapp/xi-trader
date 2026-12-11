@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -36,7 +36,7 @@ use xi_live::{
 use xi_model::instruments::{Instrument, InstrumentAny};
 use xi_network::{
     ConnectionUrl,
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     mode::ConnectionMode,
     websocket::{
         PingHandler, SubscriptionState, TransportBackend, WebSocketClient, WebSocketConfig,
@@ -491,7 +491,7 @@ impl BinanceSpotPublicJsonWebSocketClient {
 
         let (raw_handler, raw_rx) = channel_message_handler();
         let ping_handler: PingHandler = Arc::new(move |_| {});
-        let headers = create_standard_nautilus_headers();
+        let headers = create_standard_xi_headers();
 
         let config = WebSocketConfig {
             url: self.url.expose().to_owned(),

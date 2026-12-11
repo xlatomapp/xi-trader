@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -35,7 +35,7 @@ use crate::{
 /// # Errors
 ///
 /// Returns an error if the class name is not recognized.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.binance")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.binance")]
 #[pyfunction]
 pub fn get_binance_arrow_schema_map(
     py: Python<'_>,

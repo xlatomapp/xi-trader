@@ -2,7 +2,7 @@
 
 <!-- Keep this title as "DST"; longer titles do not render well in the left navigation. -->
 
-Deterministic simulation testing (DST) runs XiTrading under a seed-controlled runtime. This
+Deterministic simulation testing (DST) runs XiTrader under a seed-controlled runtime. This
 guide defines:
 
 - The reproducibility guarantees for seed-controlled execution.
@@ -14,8 +14,8 @@ Source locations accompany each claim so users and auditors can check the contra
 code.
 
 :::note
-A downstream harness that depends on XiTrading's determinism consumes the version of this
-document at its pinned XiTrading commit. A change to this document is a contract change for
+A downstream harness that depends on XiTrader's determinism consumes the version of this
+document at its pinned XiTrader commit. A change to this document is a contract change for
 those consumers and should be reviewed as one.
 :::
 
@@ -609,7 +609,7 @@ excludes:
 
 - PyO3 bindings under `crates/*/src/python/`.
 - Rust FFI modules under `crates/core/src/ffi/` and `crates/model/src/ffi/`.
-- The Python package under `python/xi_trading/`.
+- The Python package under `python/xi_trader/`.
 
 Code reachable only through these bindings is out of scope. Any Rust path reachable from the native
 DST harness must satisfy the contract, even when the same type is also exported through a binding.

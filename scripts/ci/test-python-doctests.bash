@@ -16,10 +16,10 @@ temp_root="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
 neutral_dir="$(mktemp -d "$temp_root/nautilus-python-doctests.XXXXXX")"
 trap 'rm -rf "$neutral_dir"' EXIT
 
-distribution_probe='import importlib.util; assert importlib.util.find_spec("xi_trading.backtest.engine") is None'
+distribution_probe='import importlib.util; assert importlib.util.find_spec("xi_trader.backtest.engine") is None'
 set -- \
-  xi_trading.analysis.tearsheet \
-  xi_trading.analysis.themes
+  xi_trader.analysis.tearsheet \
+  xi_trader.analysis.themes
 
 unset PYTHONPATH
 unset VIRTUAL_ENV

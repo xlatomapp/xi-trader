@@ -92,13 +92,13 @@ let btcusdt_future = CryptoFuture::builder()
 ```python tab="Python"
 import pandas as pd
 
-from xi_trading.model import CryptoFuture
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
+from xi_trader.model import CryptoFuture
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
 
 BTC = Currency.from_str("BTC")
 USDT = Currency.from_str("USDT")

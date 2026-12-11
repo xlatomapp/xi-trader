@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,8 +19,8 @@ Test constructor validation for indicators composed from ATR and Keltner channel
 
 import pytest
 
-from xi_trading.indicators import KeltnerPosition
-from xi_trading.indicators import Pressure
+from xi_trader.indicators import KeltnerPosition
+from xi_trader.indicators import Pressure
 
 
 def test_pressure_negative_atr_floor_raises_value_error() -> None:

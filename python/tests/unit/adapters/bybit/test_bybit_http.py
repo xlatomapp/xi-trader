@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,13 +26,13 @@ from threading import Thread
 
 import pytest
 
-from xi_trading.adapters.bybit import BybitHttpClient
-from xi_trading.adapters.bybit import BybitProductType
-from xi_trading.model import AccountId
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import VenueOrderId
+from xi_trader.adapters.bybit import BybitHttpClient
+from xi_trader.adapters.bybit import BybitProductType
+from xi_trader.model import AccountId
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import VenueOrderId
 
 
 @pytest.fixture

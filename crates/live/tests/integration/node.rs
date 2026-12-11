@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -73,7 +73,7 @@ use xi_common::{
         self, BusMessage, InstrumentSubscription, MessageBusExternalIngress, MessagingSwitchboard,
         ShareableMessageHandler, TypedHandler, switchboard, switchboard::get_instruments_pattern,
     },
-    nautilus_actor,
+    xi_actor,
     runner::{TimeEventMessage, TimeEventSender, get_time_event_sender},
     testing::{wait_until, wait_until_async},
     timer::{TimeEvent, TimeEventCallback},
@@ -109,8 +109,8 @@ use xi_model::{
     types::{AccountBalance, Currency, MarginBalance, Money, Price, Quantity},
 };
 use xi_trading::{
-    ExecutionAlgorithmConfig, ExecutionAlgorithmCore, nautilus_execution_algorithm,
-    nautilus_strategy,
+    ExecutionAlgorithmConfig, ExecutionAlgorithmCore, xi_execution_algorithm,
+    xi_strategy,
     strategy::{Strategy, StrategyConfig, StrategyCore},
 };
 
@@ -134,7 +134,7 @@ impl TestActor {
 
 impl DataActor for TestActor {}
 
-nautilus_actor!(TestActor);
+xi_actor!(TestActor);
 
 #[derive(Debug)]
 struct TestStrategy {
@@ -158,7 +158,7 @@ impl DataActor for TestStrategy {
     }
 }
 
-nautilus_strategy!(TestStrategy);
+xi_strategy!(TestStrategy);
 
 #[derive(Debug)]
 struct PositionStartupStrategy {
@@ -181,7 +181,7 @@ impl DataActor for PositionStartupStrategy {
     }
 }
 
-nautilus_strategy!(PositionStartupStrategy);
+xi_strategy!(PositionStartupStrategy);
 
 #[derive(Debug)]
 struct FailingStartStrategy {
@@ -202,7 +202,7 @@ impl DataActor for FailingStartStrategy {
     }
 }
 
-nautilus_strategy!(FailingStartStrategy);
+xi_strategy!(FailingStartStrategy);
 
 #[derive(Debug)]
 struct StopOnStartStrategy {
@@ -240,7 +240,7 @@ impl DataActor for StopOnStartStrategy {
     }
 }
 
-nautilus_strategy!(StopOnStartStrategy);
+xi_strategy!(StopOnStartStrategy);
 
 #[derive(Debug)]
 struct ClaimingTestStrategy {
@@ -265,7 +265,7 @@ impl ClaimingTestStrategy {
 
 impl DataActor for ClaimingTestStrategy {}
 
-nautilus_strategy!(ClaimingTestStrategy, {
+xi_strategy!(ClaimingTestStrategy, {
     fn external_order_instrument_ids(&self) -> Option<Vec<InstrumentId>> {
         Some(self.external_order_instrument_ids.clone())
     }
@@ -318,7 +318,7 @@ impl DataActor for StartupTraceStrategy {
     }
 }
 
-nautilus_strategy!(StartupTraceStrategy, {
+xi_strategy!(StartupTraceStrategy, {
     fn external_order_instrument_ids(&self) -> Option<Vec<InstrumentId>> {
         Some(self.external_order_instrument_ids.clone())
     }
@@ -345,7 +345,7 @@ impl DataActor for StartupDeliveryStrategy {
     }
 }
 
-nautilus_strategy!(StartupDeliveryStrategy, {
+xi_strategy!(StartupDeliveryStrategy, {
     fn external_order_instrument_ids(&self) -> Option<Vec<InstrumentId>> {
         Some(self.external_order_instrument_ids.clone())
     }
@@ -404,7 +404,7 @@ impl DataActor for StartupResponseActor {
     }
 }
 
-nautilus_actor!(StartupResponseActor);
+xi_actor!(StartupResponseActor);
 
 #[derive(Debug)]
 struct TestExecutionAlgorithm {
@@ -421,7 +421,7 @@ impl TestExecutionAlgorithm {
 
 impl DataActor for TestExecutionAlgorithm {}
 
-nautilus_execution_algorithm!(TestExecutionAlgorithm, {
+xi_execution_algorithm!(TestExecutionAlgorithm, {
     fn on_order(&mut self, _order: OrderAny) -> anyhow::Result<()> {
         Ok(())
     }

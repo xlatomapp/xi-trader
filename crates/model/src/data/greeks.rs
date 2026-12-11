@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -75,11 +75,11 @@ pub enum OptionValuationError {
 #[derive(Clone, Copy, Debug, Default, PartialEq, PartialOrd, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 pub struct OptionGreekValues {
     pub delta: f64,
@@ -154,11 +154,11 @@ fn norm_pdf(x: f64) -> f64 {
 #[derive(Clone, Copy, Debug, PartialEq, PartialOrd)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 pub struct BlackScholesGreeksResult {
     pub price: f64,
@@ -559,11 +559,11 @@ fn check_valuation_result(
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 pub struct GreeksData {
     pub instrument_id: InstrumentId,
@@ -778,11 +778,11 @@ impl HasTsInit for GreeksData {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 pub struct PortfolioGreeks {
     pub pnl: f64,
@@ -919,11 +919,11 @@ impl HasGreeks for BlackScholesGreeksResult {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 pub struct YieldCurve {
     pub curve_name: String,

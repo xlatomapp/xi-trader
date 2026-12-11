@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -40,7 +40,7 @@ pub const DYDX_TESTNET_CHAIN_ID: &str = "dydx-testnet-4";
 /// Cosmos SDK bech32 address prefix for dYdX.
 pub const DYDX_BECH32_PREFIX: &str = "dydx";
 
-/// Order router address for the XiTrading order attribution.
+/// Order router address for the XiTrader order attribution.
 /// Defined by dYdX governance proposal 381 (<https://mintscan.io/dydx/proposals/381>).
 pub const DYDX_XI_ORDER_ROUTER_ADDRESS: &str = "dydx1pahjv32ex740hahnp5dc4hnmlchkeea6ndqat5";
 

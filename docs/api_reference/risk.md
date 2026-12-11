@@ -1,5 +1,5 @@
 # Risk
 
 ```{eval-rst}
-.. automodule:: xi_trading.risk
+.. automodule:: xi_trader.risk
 ```

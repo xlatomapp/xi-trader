@@ -1,7 +1,7 @@
 # Tardis
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.tardis
+.. automodule:: xi_trader.adapters.tardis
    :show-inheritance:
    :inherited-members:
    :members:

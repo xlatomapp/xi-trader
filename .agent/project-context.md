@@ -8,7 +8,7 @@ record_schema_version: 1
 status: current
 ---
 
-# Project Context: Xi Trading
+# Project Context: Xi Trader
 
 ## Purpose
 

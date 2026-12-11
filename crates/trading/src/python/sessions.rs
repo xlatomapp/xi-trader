@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -83,7 +83,7 @@ impl ForexSession {
 }
 
 /// Converts a UTC timestamp to the local time for the given Forex session.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.trading")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.trading")]
 #[pyfunction]
 #[pyo3(name = "fx_local_from_utc")]
 pub fn py_fx_local_from_utc(session: ForexSession, time_now: Timestamp) -> PyResult<String> {
@@ -95,7 +95,7 @@ pub fn py_fx_local_from_utc(session: ForexSession, time_now: Timestamp) -> PyRes
 }
 
 /// Returns the next session start time in UTC.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.trading")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.trading")]
 #[pyfunction]
 #[pyo3(name = "fx_next_start")]
 pub fn py_fx_next_start(session: ForexSession, time_now: Timestamp) -> PyResult<Timestamp> {
@@ -103,7 +103,7 @@ pub fn py_fx_next_start(session: ForexSession, time_now: Timestamp) -> PyResult<
 }
 
 /// Returns the next session end time in UTC.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.trading")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.trading")]
 #[pyfunction]
 #[pyo3(name = "fx_next_end")]
 pub fn py_fx_next_end(session: ForexSession, time_now: Timestamp) -> PyResult<Timestamp> {
@@ -111,7 +111,7 @@ pub fn py_fx_next_end(session: ForexSession, time_now: Timestamp) -> PyResult<Ti
 }
 
 /// Returns the previous session start time in UTC.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.trading")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.trading")]
 #[pyfunction]
 #[pyo3(name = "fx_prev_start")]
 pub fn py_fx_prev_start(session: ForexSession, time_now: Timestamp) -> PyResult<Timestamp> {
@@ -119,7 +119,7 @@ pub fn py_fx_prev_start(session: ForexSession, time_now: Timestamp) -> PyResult<
 }
 
 /// Returns the previous session end time in UTC.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.trading")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.trading")]
 #[pyfunction]
 #[pyo3(name = "fx_prev_end")]
 pub fn py_fx_prev_end(session: ForexSession, time_now: Timestamp) -> PyResult<Timestamp> {

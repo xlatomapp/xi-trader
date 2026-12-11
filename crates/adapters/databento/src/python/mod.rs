@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -76,7 +76,7 @@ fn extract_databento_data_config(
 
 /// Databento Python module.
 ///
-/// The module is exposed as `xi_trading._libxi.databento`.
+/// The module is exposed as `xi_trader._libxi.databento`.
 ///
 /// # Errors
 ///

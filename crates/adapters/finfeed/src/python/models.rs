@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -31,10 +31,10 @@ use crate::http::{
 
 /// Provider exchange identity and metadata, retaining nullable fields.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedExchange",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -72,10 +72,10 @@ impl From<Exchange> for PyFinFeedExchange {
 
 /// Provider outcome metadata, with exact decimals and a separate checked Nautilus mapping.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedMarket",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -194,10 +194,10 @@ impl From<Market> for PyFinFeedMarket {
 
 /// A cursor listing envelope; a missing next cursor establishes termination.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedMarketsPage",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -232,10 +232,10 @@ impl From<MarketsPage> for PyFinFeedMarketsPage {
 
 /// A provider trade with exact price and quantity, without aggressor-side inference.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedTrade",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -315,10 +315,10 @@ impl From<Trade> for PyFinFeedTrade {
 
 /// Exact quote prices and sizes, retaining both provider timestamps.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedQuote",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -374,10 +374,10 @@ impl From<Quote> for PyFinFeedQuote {
 
 /// The latest trade and quote, each independently optional.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedActivityCurrent",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -409,10 +409,10 @@ impl From<ActivityCurrent> for PyFinFeedActivityCurrent {
 
 /// Latest activity lists, retaining the distinction between absent and empty lists.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedActivityBatch",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -450,10 +450,10 @@ impl From<ActivityBatch> for PyFinFeedActivityBatch {
 
 /// A snapshot price level with exact size.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedBookLevel",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -485,10 +485,10 @@ impl From<BookLevel> for PyFinFeedBookLevel {
 
 /// A raw current snapshot with nullable sides, without continuity or recovery inference.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedBook",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -550,10 +550,10 @@ impl From<Book> for PyFinFeedBook {
 
 /// A raw historical book event with uninterpreted numeric actions and provider ordering.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedBookEvent",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -621,10 +621,10 @@ impl From<BookEvent> for PyFinFeedBookEvent {
 
 /// A provider OHLCV period definition.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedOhlcvPeriod",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -680,10 +680,10 @@ impl From<OhlcvPeriod> for PyFinFeedOhlcvPeriod {
 
 /// A provider bar with nullable prices, exact aggregate volume, and an optional raw market identifier.
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
     name = "FinFeedOhlcv",
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object
 )]
@@ -769,9 +769,9 @@ impl From<Ohlcv> for PyFinFeedOhlcv {
 
 /// Provider lifecycle labels, without settlement inference.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object,
     eq,
@@ -804,9 +804,9 @@ impl From<MarketStatus> for FinFeedMarketStatus {
 
 /// Provider outcome classifications, independent of Nautilus mapping support.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object,
     eq,
@@ -836,9 +836,9 @@ impl From<OutcomeType> for FinFeedOutcomeType {
 
 /// Provider trade-side labels, without aggressor-side inference.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
-    module = "xi_trading.adapters.finfeed",
+    module = "xi_trader.adapters.finfeed",
     frozen,
     from_py_object,
     eq,

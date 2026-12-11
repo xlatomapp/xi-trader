@@ -91,12 +91,12 @@ let btc_spread = CryptoFuturesSpread::builder()
 ```python tab="Python"
 import pandas as pd
 
-from xi_trading.model import CryptoFuturesSpread
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
+from xi_trader.model import CryptoFuturesSpread
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
 
 BTC = Currency.from_str("BTC")
 USD = Currency.from_str("USD")

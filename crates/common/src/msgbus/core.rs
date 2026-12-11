@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -261,19 +261,19 @@ pub struct MessageBus {
     pub(crate) option_chain_owners: AHashMap<UUID4, TypedHandler<OptionChainSlice>>,
     pub(crate) router_instruments: TopicRouter<InstrumentAny>,
     #[cfg(feature = "defi")]
-    pub(crate) router_defi_blocks: TopicRouter<xi_model::defi::Block>, // nautilus-import-ok
+    pub(crate) router_defi_blocks: TopicRouter<xi_model::defi::Block>, // xi-import-ok
     #[cfg(feature = "defi")]
-    pub(crate) router_defi_pools: TopicRouter<xi_model::defi::Pool>, // nautilus-import-ok
+    pub(crate) router_defi_pools: TopicRouter<xi_model::defi::Pool>, // xi-import-ok
     #[cfg(feature = "defi")]
-    pub(crate) router_defi_swaps: TopicRouter<xi_model::defi::PoolSwap>, // nautilus-import-ok
+    pub(crate) router_defi_swaps: TopicRouter<xi_model::defi::PoolSwap>, // xi-import-ok
     #[cfg(feature = "defi")]
-    pub(crate) router_defi_liquidity: TopicRouter<xi_model::defi::PoolLiquidityUpdate>, // nautilus-import-ok
+    pub(crate) router_defi_liquidity: TopicRouter<xi_model::defi::PoolLiquidityUpdate>, // xi-import-ok
     #[cfg(feature = "defi")]
-    pub(crate) router_defi_collects: TopicRouter<xi_model::defi::PoolFeeCollect>, // nautilus-import-ok
+    pub(crate) router_defi_collects: TopicRouter<xi_model::defi::PoolFeeCollect>, // xi-import-ok
     #[cfg(feature = "defi")]
-    pub(crate) router_defi_flash: TopicRouter<xi_model::defi::PoolFlash>, // nautilus-import-ok
+    pub(crate) router_defi_flash: TopicRouter<xi_model::defi::PoolFlash>, // xi-import-ok
     #[cfg(feature = "defi")]
-    pub(crate) endpoints_defi_data: IntoEndpointMap<xi_model::defi::DefiData>, // nautilus-import-ok
+    pub(crate) endpoints_defi_data: IntoEndpointMap<xi_model::defi::DefiData>, // xi-import-ok
     pub(crate) endpoints_quotes: EndpointMap<QuoteTick>,
     pub(crate) endpoints_trades: EndpointMap<TradeTick>,
     pub(crate) endpoints_bars: EndpointMap<Bar>,

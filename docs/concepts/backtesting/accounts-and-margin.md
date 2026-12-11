@@ -43,13 +43,13 @@ accepts model types directly:
 ```python
 from decimal import Decimal
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import Venue
+from xi_trader.backtest import BacktestEngine
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import Venue
 
 engine = BacktestEngine(BacktestEngineConfig())
 engine.add_venue(
@@ -69,11 +69,11 @@ The high-level API accepts the same enum values but represents starting balances
 ```python
 from decimal import Decimal
 
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import OmsType
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import OmsType
 
 venue = BacktestVenueConfig(
     name="SIM",
@@ -94,8 +94,8 @@ Backtests retain every account state event by default. To limit this history, co
 engine through `BacktestEngineConfig.exec_engine`:
 
 ```python
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import ExecutionEngineConfig
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import ExecutionEngineConfig
 
 config = BacktestEngineConfig(
     exec_engine=ExecutionEngineConfig(
@@ -139,12 +139,12 @@ maintenance margin percentages without account leverage reductions, pass `Standa
 ```python
 from decimal import Decimal
 
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import OmsType
-from xi_trading.model import StandardMarginModel
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import OmsType
+from xi_trader.model import StandardMarginModel
 
 venue = BacktestVenueConfig(
     name="SIM",

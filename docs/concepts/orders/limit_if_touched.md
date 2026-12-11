@@ -50,13 +50,13 @@ let order = self.order().limit_if_touched(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import LimitIfTouchedOrder
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import TimeInForce
-from xi_trading.model import TriggerType
+from xi_trader.model import InstrumentId
+from xi_trader.model import LimitIfTouchedOrder
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import TimeInForce
+from xi_trader.model import TriggerType
 
 order: LimitIfTouchedOrder = self.order_factory.limit_if_touched(
     instrument_id=InstrumentId.from_str("BTCUSDT-PERP.BINANCE"),
@@ -74,7 +74,7 @@ order: LimitIfTouchedOrder = self.order_factory.limit_if_touched(
 ```
 
 See the
-[`LimitIfTouchedOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trading.model.LimitIfTouchedOrder)
+[`LimitIfTouchedOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trader.model.LimitIfTouchedOrder)
 for further details.
 
 ## Related guides

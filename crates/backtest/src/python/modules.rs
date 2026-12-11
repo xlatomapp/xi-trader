@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -81,8 +81,8 @@ pub fn register_simulation_module_extractor<T: PyClass>(
     Ok(())
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")]
-#[pyclass(module = "xi_trading.backtest", name = "SimulationModule", subclass)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")]
+#[pyclass(module = "xi_trader.backtest", name = "SimulationModule", subclass)]
 #[derive(Debug)]
 pub struct PySimulationModule;
 
@@ -120,9 +120,9 @@ impl PySimulationModule {
 }
 
 /// Read-only owned snapshot of the exchange state exposed to Python simulation modules.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")]
 #[pyclass(
-    module = "xi_trading.backtest",
+    module = "xi_trader.backtest",
     name = "SimulationModuleContext",
     frozen,
     unsendable
@@ -200,9 +200,9 @@ impl PySimulationModuleContext {
 }
 
 /// Read-only account adjustment result passed to Python module acknowledgements.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")]
 #[pyclass(
-    module = "xi_trading.backtest",
+    module = "xi_trader.backtest",
     name = "AccountAdjustmentOutcome",
     frozen
 )]

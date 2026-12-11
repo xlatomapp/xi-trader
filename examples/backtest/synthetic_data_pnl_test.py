@@ -8,29 +8,29 @@ from decimal import Decimal
 from typing import Any
 from typing import Self
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import StrategyConfig
-from xi_trading.core.datetime import dt_to_unix_nanos
-from xi_trading.core.datetime import unix_nanos_to_dt
-from xi_trading.execution import PerContractFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import AssetClass
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import Currency
-from xi_trading.model import FuturesContract
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
-from xi_trading.model import TimeInForce
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.trading import Strategy
+from xi_trader.backtest import BacktestEngine
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import StrategyConfig
+from xi_trader.core.datetime import dt_to_unix_nanos
+from xi_trader.core.datetime import unix_nanos_to_dt
+from xi_trader.execution import PerContractFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import AssetClass
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import Currency
+from xi_trader.model import FuturesContract
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
+from xi_trader.model import TimeInForce
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.trading import Strategy
 
 
 USD = Currency.from_str("USD")

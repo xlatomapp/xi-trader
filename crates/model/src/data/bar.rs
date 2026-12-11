@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -483,11 +483,11 @@ fn step_to_i64(step: NonZeroUsize) -> i64 {
 #[serde(try_from = "BarSpecificationFields")]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 pub struct BarSpecification {
     /// The step for binning samples for bar aggregation.
@@ -715,11 +715,11 @@ impl Display for BarSpecification {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 pub enum BarType {
     Standard {
@@ -1119,11 +1119,11 @@ impl<'de> Deserialize<'de> for BarType {
 #[serde(tag = "type", try_from = "BarFields")]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 pub struct Bar {
     /// The bar type for this bar.

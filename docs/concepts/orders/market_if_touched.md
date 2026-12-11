@@ -47,13 +47,13 @@ let order = self.order().market_if_touched(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import MarketIfTouchedOrder
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import TimeInForce
-from xi_trading.model import TriggerType
+from xi_trader.model import InstrumentId
+from xi_trader.model import MarketIfTouchedOrder
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import TimeInForce
+from xi_trader.model import TriggerType
 
 order: MarketIfTouchedOrder = self.order_factory.market_if_touched(
     instrument_id=InstrumentId.from_str("ETHUSDT-PERP.BINANCE"),
@@ -69,7 +69,7 @@ order: MarketIfTouchedOrder = self.order_factory.market_if_touched(
 ```
 
 See the
-[`MarketIfTouchedOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trading.model.MarketIfTouchedOrder)
+[`MarketIfTouchedOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trader.model.MarketIfTouchedOrder)
 for further details.
 
 ## Related guides

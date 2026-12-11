@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -16,7 +16,7 @@
 
 //! NASDAQ TotalView-ITCH 5.0 parsing utilities for test data curation.
 //!
-//! Converts raw ITCH binary data into XiTrading
+//! Converts raw ITCH binary data into XiTrader
 //! [`OrderBookDelta`](xi_model::data::delta::OrderBookDelta) events
 //! for use in order book and matching engine tests.
 

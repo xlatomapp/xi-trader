@@ -1,7 +1,7 @@
 # xi-portfolio
 
 
-Portfolio management and risk analysis for [XiTrading](https://nautilustrader.io).
+Portfolio management and risk analysis for [XiTrader](https://nautilustrader.io).
 
 The `xi-portfolio` crate provides portfolio management capabilities including
 real-time position tracking, performance calculations, and risk management. This includes
@@ -17,9 +17,9 @@ sophisticated portfolio analytics and multi-currency support:
 The crate handles complex portfolio scenarios including multi-venue trading, currency conversions,
 and sophisticated margin calculations for both live trading and backtesting environments.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -38,11 +38,11 @@ See [the docs](https://docs.rs/nautilus-portfolio) for more detailed usage.
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

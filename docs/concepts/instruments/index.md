@@ -4,8 +4,8 @@ An instrument represents the specification for a tradable asset, contract, or lo
 synthetic market. Market data, orders, positions, accounting, portfolio calculations,
 and adapter symbology all refer back to an `InstrumentId` and its instrument definition.
 
-XiTrading exposes the same instrument model to Rust and Python users. Rust examples use `xi_model`.
-Python examples use `xi_trading.model`.
+XiTrader exposes the same instrument model to Rust and Python users. Rust examples use `xi_model`.
+Python examples use `xi_trader.model`.
 
 ## Instrument types
 
@@ -33,7 +33,7 @@ Python examples use `xi_trading.model`.
 
 ## Taxonomy
 
-**Market structure**: XiTrading groups instruments by the market structure they represent.
+**Market structure**: XiTrader groups instruments by the market structure they represent.
 
 ```mermaid
 flowchart TD
@@ -134,7 +134,7 @@ assert_eq!(scheme.next_ask_price(1.13, 0, 2), Some(Price::from("1.15")));
 ```
 
 ```python tab="Python"
-from xi_trading.model import FixedTickScheme, Price, get_tick_scheme, register_tick_scheme
+from xi_trader.model import FixedTickScheme, Price, get_tick_scheme, register_tick_scheme
 
 register_tick_scheme(
     FixedTickScheme("FIVE_CENT", price_precision=2, increment=Price.from_str("0.05"))
@@ -158,7 +158,7 @@ register_tick_scheme("OPTION_GRID", TickScheme::Tiered(scheme)).unwrap();
 ```
 
 ```python tab="Python"
-from xi_trading.model import TieredTickScheme, register_tick_scheme
+from xi_trader.model import TieredTickScheme, register_tick_scheme
 
 register_tick_scheme(
     TieredTickScheme(
@@ -217,10 +217,10 @@ backtest accept prices a live venue would reject.
 use xi_model::instruments::{CurrencyPair, InstrumentAny};
 ```
 
-**Python**: normally use instrument classes from `xi_trading.model`.
+**Python**: normally use instrument classes from `xi_trader.model`.
 
 ```python
-from xi_trading.model import CurrencyPair
+from xi_trader.model import CurrencyPair
 ```
 
 Both surfaces represent the same instrument contract: identity, precision, increments,
@@ -231,7 +231,7 @@ currencies, limits, margins, fees, metadata, and timestamps.
 **Test instruments**: instantiate generic instruments through the `TestInstrumentProvider`.
 
 ```python
-from xi_trading.testkit.providers import TestInstrumentProvider
+from xi_trader.testkit.providers import TestInstrumentProvider
 
 audusd = TestInstrumentProvider.default_fx_ccy("AUD/USD")
 ```
@@ -253,7 +253,7 @@ let instrument = cache.instrument(&instrument_id);
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
+from xi_trader.model import InstrumentId
 
 instrument_id = InstrumentId.from_str("ETHUSDT-PERP.BINANCE")
 instrument = self.cache.instrument(instrument_id)

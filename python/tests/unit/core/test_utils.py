@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,10 +19,10 @@ Test utils behavior.
 
 import pytest
 
-from xi_trading.core import XI_USER_AGENT
-from xi_trading.core import XI_VERSION
-from xi_trading.core import convert_to_snake_case
-from xi_trading.core import mask_api_key
+from xi_trader.core import XI_USER_AGENT
+from xi_trader.core import XI_VERSION
+from xi_trader.core import convert_to_snake_case
+from xi_trader.core import mask_api_key
 
 
 def test_version_constants_are_consistent() -> None:
@@ -30,7 +30,7 @@ def test_version_constants_are_consistent() -> None:
     Test version constants are consistent.
     """
     assert XI_VERSION
-    assert f"XiTrading/{XI_VERSION}" == XI_USER_AGENT
+    assert f"XiTrader/{XI_VERSION}" == XI_USER_AGENT
 
 
 @pytest.mark.parametrize(

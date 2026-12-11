@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Portfolio analysis and performance metrics for [XiTrading](https://nautilustrader.io).
+//! Portfolio analysis and performance metrics for [XiTrader](https://nautilustrader.io).
 //!
 //! The `xi-analysis` crate provides portfolio analysis tools and performance
 //! statistics for evaluating trading strategies and portfolios. This includes return-based metrics,
@@ -25,9 +25,9 @@
 //! - Flexible statistic calculation framework supporting different data sources.
 //! - Support for multi-currency portfolios and unrealized PnL calculations.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -37,7 +37,7 @@
 //!
 //! This crate provides feature flags to control source code inclusion during compilation,
 //! depending on the intended use case, i.e. whether to provide Python bindings
-//! for the [xi_trading](https://pypi.org/project/nautilus_trader) Python package,
+//! for the [xi_trader](https://pypi.org/project/nautilus_trader) Python package,
 //! or as part of a Rust only build.
 //!
 //! - `extension-module`: Builds as a Python extension module.

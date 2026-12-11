@@ -17,7 +17,7 @@ name = "xi_infrastructure"
 crate-type = ["rlib"]
 
 [features]
-default = ["redis"] # redis needed by `xi_trading` by default for now
+default = ["redis"] # redis needed by `xi_trader` by default for now
 defi = ["xi-common/defi", "xi-model/defi"]
 extension-module = [
   "xi-common/extension-module",

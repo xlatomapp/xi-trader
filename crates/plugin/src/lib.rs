@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -15,7 +15,7 @@
 // -------------------------------------------------------------------------------------------------
 
 //! Plug-in artifact identity and boundary primitives for
-//! [XiTrading](https://nautilustrader.io).
+//! [XiTrader](https://nautilustrader.io).
 //!
 //! This crate provides the public contract that lets an independently compiled
 //! Rust cdylib identify itself to a Nautilus host. It defines versioned build

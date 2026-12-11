@@ -1,14 +1,14 @@
-# Xi Trading
+# Xi Trader
 
 **Unvalidated M0 migration baseline — not ready for live trading.**
 
-Xi Trading is an independently maintained LGPL-3.0 derivative of NautilusTrader, intended to become a full-stack quantitative trading and institutional execution platform. It is not affiliated with or endorsed by Nautech Systems. The supplied upstream source snapshot is preserved by provenance in `upstream/PROVENANCE.json`; this repository is not a GitHub fork.
+Xi Trader is an independently maintained LGPL-3.0 derivative of NautilusTrader, intended to become a full-stack quantitative trading and institutional execution platform. It is not affiliated with or endorsed by Nautech Systems. The supplied upstream source snapshot is preserved by provenance in `upstream/PROVENANCE.json`; this repository is not a GitHub fork.
 
 ## Baseline
 
 - Source: uploaded `nautilus_trader-develop.zip`, archive commit comment `163e3df71ddc28b79b516b57b68e852bf09eb025` (develop-labelled, not verified against master).
 - Inherited Rust workspace version: 0.70.0; Python version: 2.0.0rc11. These versions identify the inherited baseline, not a Xi release.
-- Python distribution: `xi-trading`; import: `xi_trading`; extension: `xi_trading._libxi`.
+- Python distribution: `xi-trader`; import: `xi_trader`; extension: `xi_trader._libxi`.
 - Rust crates: `xi-*` (the facade is `xi-trader`, the algorithm crate is `xi-trading`). CLI: `xi`.
 - License: LGPL-3.0-only. Original copyright and license notices remain. The upstream source is attributed in `upstream/PROVENANCE.json`. Historical upstream governance and publishing documents are available in the original snapshot, not the active Xi repository.
 
@@ -30,4 +30,4 @@ The GetDone state under `.agent/` governs ongoing work. Complete the M0 build an
 
 ## Attribution
 
-Based on [NautilusTrader](https://github.com/nautechsystems/nautilus_trader), originally developed by Nautech Systems Pty Ltd. Copyright (C) 2015–2026 Nautech Systems Pty Ltd. See [LICENSE](LICENSE), [TRADEMARK.md](TRADEMARK.md) (upstream policy), and [upstream/PROVENANCE.json](upstream/PROVENANCE.json). Modified for Xi Trading on 2026-12-11. Links to upstream documentation identify upstream reference material, not a Xi service or publication.
+Based on [NautilusTrader](https://github.com/nautechsystems/nautilus_trader), originally developed by Nautech Systems Pty Ltd. Copyright (C) 2015–2026 Nautech Systems Pty Ltd. See [LICENSE](LICENSE), [TRADEMARK.md](TRADEMARK.md) (upstream policy), and [upstream/PROVENANCE.json](upstream/PROVENANCE.json). Modified for Xi Trader on 2026-12-11. Links to upstream documentation identify upstream reference material, not a Xi service or publication.

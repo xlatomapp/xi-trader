@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -48,11 +48,11 @@ pub(crate) fn socket_endpoint(endpoint: &str) -> anyhow::Result<Ustr> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.common", from_py_object)
+    pyo3::pyclass(module = "xi_trader.common", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.common")
 )]
 pub struct ReconnectSocket {
     pub trader_id: TraderId,
@@ -97,7 +97,7 @@ impl Display for ReconnectSocket {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.common")
 )]
 #[cfg_attr(
     feature = "python",
@@ -105,7 +105,7 @@ impl Display for ReconnectSocket {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.common",
+        module = "xi_trader.common",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -167,11 +167,11 @@ impl Display for SocketStateChange {
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.common", from_py_object)
+    pyo3::pyclass(module = "xi_trader.common", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.common")
 )]
 pub struct SocketStateChanged {
     /// The trader ID associated with the event.

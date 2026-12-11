@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -361,7 +361,7 @@ The exact implementation is used when the fast result is nonfinite or inconsiste
 Returns an error if:
 - Model inputs are invalid.
 - Valuation results are nonfinite or inconsistent."]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 #[pyo3(name = "black_scholes_greeks", signature = (s, r, b, vol, is_call, k, t, db_dr=0.0))]
 #[expect(clippy::too_many_arguments)]
@@ -383,7 +383,7 @@ pub fn py_black_scholes_greeks(
 /// # Errors
 ///
 /// Returns an error if implied volatility calculation fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 #[pyo3(name = "imply_vol")]
 pub fn py_imply_vol(
@@ -413,7 +413,7 @@ Returns an error if:
 - Model inputs or the premium are invalid.
 - The premium has no finite positive implied volatility.
 - Results are nonfinite, inconsistent, or fail the 0.01 percent repricing tolerance."]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 #[pyo3(name = "imply_vol_and_greeks", signature = (s, r, b, is_call, k, t, price, db_dr=0.0))]
 #[expect(clippy::too_many_arguments)]
@@ -449,7 +449,7 @@ Returns an error if:
 - Model inputs or the premium are invalid.
 - The premium has no finite positive implied volatility.
 - Results are nonfinite, inconsistent, or fail the 0.01 percent repricing tolerance."]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 #[pyo3(name = "refine_vol_and_greeks", signature = (s, r, b, is_call, k, t, target_price, initial_vol, db_dr=0.0))]
 #[expect(clippy::too_many_arguments)]

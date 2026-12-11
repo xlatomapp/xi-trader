@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,22 +19,22 @@ Test custom data behavior.
 
 from pathlib import Path
 
-from xi_trading.model import AccountId
-from xi_trading.model import BarType
-from xi_trading.model import Currency
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import XiDataType
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import register_custom_data_class
-from xi_trading.persistence import MacroYieldCurveData
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.persistence import RustTestParamsCustomData
-from xi_trading.persistence import RustTestPriceMapCustomData
-from xi_trading.persistence import RustTestTypedMapCustomData
+from xi_trader.model import AccountId
+from xi_trader.model import BarType
+from xi_trader.model import Currency
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import XiDataType
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import register_custom_data_class
+from xi_trader.persistence import MacroYieldCurveData
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.persistence import RustTestParamsCustomData
+from xi_trader.persistence import RustTestPriceMapCustomData
+from xi_trader.persistence import RustTestTypedMapCustomData
 
 
 def test_yield_curve_custom_data_catalog_and_json_roundtrip(tmp_path: Path) -> None:

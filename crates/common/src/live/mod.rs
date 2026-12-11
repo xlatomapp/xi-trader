@@ -37,7 +37,7 @@ pub use runner::{
     try_get_exec_event_sender, try_get_system_command_sender, try_get_system_event_sender,
 };
 pub use runtime::{
-    block_in_place_on_nautilus, block_on_nautilus, block_on_nautilus_with, get_runtime,
+    block_in_place_on_xi, block_on_xi, block_on_xi_with, get_runtime,
     set_runtime, shutdown_runtime,
 };
 pub use timer::LiveTimer;

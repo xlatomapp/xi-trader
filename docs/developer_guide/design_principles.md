@@ -1,6 +1,6 @@
 # Design Principles
 
-This page defines the principles, policies, and trade-offs that guide XiTrading design,
+This page defines the principles, policies, and trade-offs that guide XiTrader design,
 implementation, and review. [Architecture](../concepts/architecture.md) describes the components and runtime structure.
 
 These policies do not establish that every existing path already conforms. Specific guides describe
@@ -24,7 +24,7 @@ priority order does not make these qualities optional.
 
 ## Data integrity and failure
 
-XiTrading prioritizes data integrity over availability for trading operations. Arithmetic and
+XiTrader prioritizes data integrity over availability for trading operations. Arithmetic and
 data-handling boundaries return errors or panic rather than silently accepting invalid values that
 could affect trading decisions.
 
@@ -74,7 +74,7 @@ venue state before deciding which further actions are safe.
 
 ## Executable invariants
 
-XiTrading incrementally applies high-assurance practices to critical paths. Executable
+XiTrader incrementally applies high-assurance practices to critical paths. Executable
 invariants verify that behavior matches the business requirements:
 
 - Identify high-impact components, including core domain types and risk and execution flows, and

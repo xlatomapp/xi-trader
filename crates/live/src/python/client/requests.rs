@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -40,8 +40,8 @@ use xi_model::{
 macro_rules! request {
     ($wrapper:ident, $request:ident, $name:tt, $client_id:ty, {$($field:ident: $ty:ty = $convert:expr),* $(,)?}) => {
         #[doc = concat!("An owned ", $name, " request.")]
-        #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
-        #[pyclass(name = $name, module = "xi_trading.live", frozen)]
+        #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
+        #[pyclass(name = $name, module = "xi_trader.live", frozen)]
         #[derive(Debug)]
         pub struct $wrapper {
             pub(crate) request: $request,

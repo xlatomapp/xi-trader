@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -3206,7 +3206,7 @@ mod tests {
             stubs::{TypedIntoMessageSavingHandler, get_typed_into_message_saving_handler},
             switchboard::{get_event_order_topic, get_quotes_topic},
         },
-        nautilus_actor,
+        xi_actor,
         runner::{DataCommandSender, TradingCommandMessage, TradingCommandSender},
     };
     #[cfg(feature = "streaming")]
@@ -3258,7 +3258,7 @@ mod tests {
     use xi_trading::python::strategy::PyStrategy;
     use xi_trading::{
         algorithm::{ExecutionAlgorithmConfig, ExecutionAlgorithmCore},
-        nautilus_execution_algorithm, nautilus_strategy,
+        xi_execution_algorithm, xi_strategy,
         strategy::{config::StrategyConfig, core::StrategyCore},
     };
 
@@ -3345,7 +3345,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(TestStrategy);
+    xi_strategy!(TestStrategy);
 
     #[derive(Clone, Copy, Debug, PartialEq, Eq)]
     enum ClockCreation {
@@ -3463,7 +3463,7 @@ mod tests {
         }
     }
 
-    nautilus_actor!(DynamicClockActor);
+    xi_actor!(DynamicClockActor);
 
     #[rstest]
     #[case::incomplete(None, None, false, false, false, CanonicalRunOutcome::Incomplete)]
@@ -3846,7 +3846,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(DeferredAcceptanceCancelStrategy);
+    xi_strategy!(DeferredAcceptanceCancelStrategy);
 
     struct TestSimulationModule {
         process_count: Rc<Cell<u32>>,
@@ -5340,7 +5340,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(CancelParkedChildStrategy);
+    xi_strategy!(CancelParkedChildStrategy);
 
     #[rstest]
     fn test_cancel_parked_oto_child_stays_canceled_after_entry_fills(
@@ -5447,7 +5447,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(RejectedEntryExitStrategy, {
+    xi_strategy!(RejectedEntryExitStrategy, {
         fn post_market_exit(&mut self) {
             self.exits.set(self.exits.get() + 1);
         }
@@ -5539,7 +5539,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(MultiStepEntryStrategy);
+    xi_strategy!(MultiStepEntryStrategy);
 
     #[rstest]
     fn test_full_trigger_market_entry_filling_in_steps_releases_children(
@@ -7349,7 +7349,7 @@ mod tests {
             order_list_ids: Rc<RefCell<Vec<OrderListId>>>,
         }
 
-        nautilus_strategy!(GtdStrategy);
+        xi_strategy!(GtdStrategy);
 
         impl DataActor for GtdStrategy {
             fn on_start(&mut self) -> anyhow::Result<()> {
@@ -7456,7 +7456,7 @@ mod tests {
             received: Rc<RefCell<Vec<Ustr>>>,
         }
 
-        nautilus_actor!(TimerActor);
+        xi_actor!(TimerActor);
 
         impl DataActor for TimerActor {
             fn on_time_event(&mut self, event: &TimeEvent) -> anyhow::Result<()> {
@@ -7686,7 +7686,7 @@ mod tests {
             engine: Weak<RefCell<BacktestEngine>>,
         }
 
-        nautilus_strategy!(ResetStrategy);
+        xi_strategy!(ResetStrategy);
 
         impl DataActor for ResetStrategy {
             fn on_reset(&mut self) -> anyhow::Result<()> {
@@ -7861,7 +7861,7 @@ mod tests {
 
         impl DataActor for SpawnAlgorithm {}
 
-        nautilus_execution_algorithm!(SpawnAlgorithm, {
+        xi_execution_algorithm!(SpawnAlgorithm, {
             fn on_order(&mut self, mut order: OrderAny) -> anyhow::Result<()> {
                 let child = self.spawn_market(
                     &mut order,
@@ -7883,7 +7883,7 @@ mod tests {
             algorithm_id: ExecAlgorithmId,
         }
 
-        nautilus_strategy!(AlgorithmStrategy);
+        xi_strategy!(AlgorithmStrategy);
 
         impl DataActor for AlgorithmStrategy {
             fn on_start(&mut self) -> anyhow::Result<()> {
@@ -8249,7 +8249,7 @@ instance = ResetStrategy(config)
         core: DataActorCore,
     }
 
-    nautilus_actor!(ResetFailureActor);
+    xi_actor!(ResetFailureActor);
 
     impl DataActor for ResetFailureActor {
         fn on_reset(&mut self) -> anyhow::Result<()> {

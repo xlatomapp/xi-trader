@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautilustrader.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,7 +26,7 @@ use object_store::{
     path::Path as ObjectPath,
 };
 use serde::{Deserialize, Serialize};
-use xi_common::live::block_on_nautilus_with;
+use xi_common::live::block_on_xi_with;
 
 use super::catalog::ParquetDataCatalog;
 use crate::{
@@ -460,7 +460,7 @@ impl ParquetRunState {
         }
 
         // The writer and promotion workers hold this run's state lock through publication
-        block_on_nautilus_with(|| {
+        block_on_xi_with(|| {
             self.storage.write_current_run_manifest(
                 source.environment,
                 &source.instance_id,
@@ -505,7 +505,7 @@ impl ParquetPromotionBackend {
         }
 
         let path = self.manifest_path();
-        block_on_nautilus_with(|| async {
+        block_on_xi_with(|| async {
             let result = match self.catalog.object_store.get(&path).await {
                 Ok(result) => result,
                 Err(ObjectStoreError::NotFound { .. }) => {
@@ -536,7 +536,7 @@ impl ParquetPromotionBackend {
     fn identity_recorded(&self, identity: &str) -> anyhow::Result<bool> {
         let path = self.marker_path(identity);
 
-        let marker_exists = block_on_nautilus_with(|| async {
+        let marker_exists = block_on_xi_with(|| async {
             match self.catalog.object_store.head(&path).await {
                 Ok(_) => Ok::<bool, anyhow::Error>(true),
                 Err(ObjectStoreError::NotFound { .. }) => Ok(false),
@@ -555,7 +555,7 @@ impl ParquetPromotionBackend {
     fn record_identity(&self, identity: &str) -> anyhow::Result<()> {
         let bytes = serde_json::to_vec(identity)?;
         let path = self.marker_path(identity);
-        block_on_nautilus_with(|| async {
+        block_on_xi_with(|| async {
             match self
                 .catalog
                 .object_store
@@ -590,7 +590,7 @@ impl PromotionBackend for ParquetPromotionBackend {
     ) -> anyhow::Result<Option<FeatherConversionSummary>> {
         let object_path = ObjectPath::parse(file)?;
 
-        let read = block_on_nautilus_with(|| {
+        let read = block_on_xi_with(|| {
             read_feather_record_batches_with_identity(
                 source.storage.object_store.clone(),
                 &object_path,
@@ -649,7 +649,7 @@ impl PromotionBackend for ParquetPromotionBackend {
 
     fn delete_file(&mut self, source: &Self::Source, file: &str) -> anyhow::Result<()> {
         let object_path = ObjectPath::parse(file)?;
-        block_on_nautilus_with(|| async {
+        block_on_xi_with(|| async {
             source.storage.object_store.delete(&object_path).await?;
             Ok::<(), anyhow::Error>(())
         })
@@ -834,7 +834,7 @@ mod tests {
             .query_batch(&CatalogQuery::new(XiDataType::QuoteTick))
             .unwrap();
         let storage = create_storage_backend_from_path(staging.to_str().unwrap(), None).unwrap();
-        let staged = block_on_nautilus_with(|| storage.list_files("", None))
+        let staged = block_on_xi_with(|| storage.list_files("", None))
             .unwrap()
             .into_iter()
             .filter(|path| path.ends_with(".feather"))
@@ -1257,7 +1257,7 @@ mod tests {
 
         let path = ObjectPath::from(files[0].as_str());
 
-        let (_, schema) = block_on_nautilus_with(|| {
+        let (_, schema) = block_on_xi_with(|| {
             read_parquet_from_object_store(catalog.object_store.clone(), &path)
         })
         .unwrap();
@@ -2265,11 +2265,11 @@ mod tests {
             .build()
             .unwrap();
         let storage = create_storage_backend_from_path(staging.to_str().unwrap(), None).unwrap();
-        let staged = block_on_nautilus_with(|| storage.list_files("", Some(".feather"))).unwrap();
+        let staged = block_on_xi_with(|| storage.list_files("", Some(".feather"))).unwrap();
         let mut originals = Vec::new();
 
         for path in &staged {
-            let bytes = block_on_nautilus_with(|| async {
+            let bytes = block_on_xi_with(|| async {
                 storage
                     .object_store
                     .get(&object_store::path::Path::from(path.as_str()))
@@ -2324,7 +2324,7 @@ mod tests {
         }
 
         for (path, original) in staged.iter().zip(originals) {
-            let bytes = block_on_nautilus_with(|| async {
+            let bytes = block_on_xi_with(|| async {
                 storage
                     .object_store
                     .get(&object_store::path::Path::from(path.as_str()))
@@ -2504,7 +2504,7 @@ mod tests {
         assert_eq!(rows, vec![empty, populated]);
 
         let storage = create_storage_backend_from_path(staging.to_str().unwrap(), None).unwrap();
-        let staged = block_on_nautilus_with(|| storage.list_files("", Some(".feather"))).unwrap();
+        let staged = block_on_xi_with(|| storage.list_files("", Some(".feather"))).unwrap();
         assert_eq!(staged.len(), usize::from(!automatic));
     }
 

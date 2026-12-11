@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,7 +20,7 @@ use std::collections::HashMap;
 
 use serde::Deserialize;
 use xi_core::{string::secret::SecretString, time::get_atomic_clock_realtime};
-use xi_network::http::{HttpClient, HttpRedirectPolicy, Method, create_standard_nautilus_headers};
+use xi_network::http::{HttpClient, HttpRedirectPolicy, Method, create_standard_xi_headers};
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
 use crate::{
@@ -111,7 +111,7 @@ fn prepare_l1_request(
     let headers = l1_headers(&address, &signature, &timestamp, nonce);
     let client = HttpClient::builder()
         .redirect_policy(HttpRedirectPolicy::Reject)
-        .headers(create_standard_nautilus_headers().into_iter().collect())
+        .headers(create_standard_xi_headers().into_iter().collect())
         .build()
         .map_err(Error::from_http_client)?;
     Ok((client, headers, base))

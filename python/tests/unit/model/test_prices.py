@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,10 +19,10 @@ Test prices behavior.
 
 import pickle
 
-from xi_trading.model import IndexPriceUpdate
-from xi_trading.model import InstrumentId
-from xi_trading.model import MarkPriceUpdate
-from xi_trading.model import Price
+from xi_trader.model import IndexPriceUpdate
+from xi_trader.model import InstrumentId
+from xi_trader.model import MarkPriceUpdate
+from xi_trader.model import Price
 
 
 def test_mark_price_update_construction(audusd_id: InstrumentId) -> None:
@@ -94,7 +94,7 @@ def test_mark_price_update_fully_qualified_name() -> None:
     """
     Test mark price update fully qualified name.
     """
-    assert MarkPriceUpdate.fully_qualified_name() == "xi_trading.model:MarkPriceUpdate"
+    assert MarkPriceUpdate.fully_qualified_name() == "xi_trader.model:MarkPriceUpdate"
 
 
 def test_mark_price_update_pickle_roundtrip(audusd_id: InstrumentId) -> None:
@@ -222,7 +222,7 @@ def test_index_price_update_fully_qualified_name() -> None:
     """
     Test index price update fully qualified name.
     """
-    assert IndexPriceUpdate.fully_qualified_name() == "xi_trading.model:IndexPriceUpdate"
+    assert IndexPriceUpdate.fully_qualified_name() == "xi_trader.model:IndexPriceUpdate"
 
 
 def test_index_price_update_pickle_roundtrip(audusd_id: InstrumentId) -> None:

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -65,7 +65,7 @@ use xi_common::{
         },
         system::SocketState,
     },
-    nautilus_actor,
+    xi_actor,
     testing::wait_until_async,
 };
 use xi_core::{Params, UUID4, UnixNanos};
@@ -4001,7 +4001,7 @@ struct InstrumentRequestActor {
     responses: Rc<RefCell<Vec<DataResponseEnvelope>>>,
 }
 
-nautilus_actor!(InstrumentRequestActor);
+xi_actor!(InstrumentRequestActor);
 
 impl DataActor for InstrumentRequestActor {
     fn on_start(&mut self) -> anyhow::Result<()> {
@@ -4897,7 +4897,7 @@ struct BarRequestActor {
     bars: Rc<RefCell<Vec<Bar>>>,
 }
 
-nautilus_actor!(BarRequestActor);
+xi_actor!(BarRequestActor);
 
 impl DataActor for BarRequestActor {
     fn on_start(&mut self) -> anyhow::Result<()> {

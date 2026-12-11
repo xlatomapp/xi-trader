@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,18 +30,18 @@ Run from the repository root:
 
 import asyncio
 
-from xi_trading.adapters.finfeed import FINFEED_CLIENT_ID
-from xi_trading.adapters.finfeed import FinFeedActiveQuery
-from xi_trading.adapters.finfeed import FinFeedDataClientConfig
-from xi_trading.adapters.finfeed import FinFeedDataClientFactory
-from xi_trading.adapters.finfeed import FinFeedHttpClient
-from xi_trading.adapters.finfeed import FinFeedInstrumentSelection
-from xi_trading.adapters.finfeed import FinFeedMarketStatus
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import BinaryOption
-from xi_trading.model import TraderId
-from xi_trading.testkit import DataTesterConfig
+from xi_trader.adapters.finfeed import FINFEED_CLIENT_ID
+from xi_trader.adapters.finfeed import FinFeedActiveQuery
+from xi_trader.adapters.finfeed import FinFeedDataClientConfig
+from xi_trader.adapters.finfeed import FinFeedDataClientFactory
+from xi_trader.adapters.finfeed import FinFeedHttpClient
+from xi_trader.adapters.finfeed import FinFeedInstrumentSelection
+from xi_trader.adapters.finfeed import FinFeedMarketStatus
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import BinaryOption
+from xi_trader.model import TraderId
+from xi_trader.testkit import DataTesterConfig
 
 
 DISCOVERY_LIMIT = 3

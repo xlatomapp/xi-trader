@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -34,10 +34,10 @@ use crate::{
 };
 
 #[derive(Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.aperiodic")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.aperiodic")]
 #[pyclass(
     name = "AperiodicDataLoader",
-    module = "xi_trading.adapters.aperiodic",
+    module = "xi_trader.adapters.aperiodic",
     frozen
 )]
 struct PyAperiodicDataLoader {
@@ -126,7 +126,7 @@ impl PyAperiodicDataLoader {
     ///
     /// Returns an error if the bounds, listing, or file contents are invalid, or retrieval fails.
     #[pyo3(name = "request_series", signature = (series, start, end, limit=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.CustomData]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.CustomData]]", imports = ("typing", "xi_trader.model")))]
     fn py_request_series<'py>(
         &self,
         py: Python<'py>,
@@ -196,7 +196,7 @@ impl PyAperiodicDataLoader {
     /// Returns an error if bounds are invalid, retrieval or conversion fails,
     /// or the 60-second deadline expires.
     #[pyo3(name = "request_history", signature = (dataset, instrument_id, start, end, limit=None))]
-    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trading.model.CustomData]]", imports = ("typing", "xi_trading.model")))]
+    #[gen_stub(override_return_type(type_repr = "typing.Awaitable[list[xi_trader.model.CustomData]]", imports = ("typing", "xi_trader.model")))]
     fn py_request_history<'py>(
         &self,
         py: Python<'py>,

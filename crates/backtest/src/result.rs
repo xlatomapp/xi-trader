@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -84,10 +84,10 @@ impl IdentityClass {
 
 /// Results from a completed backtest run.
 #[derive(Debug, Serialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.backtest"))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.backtest"))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")
 )]
 pub struct BacktestResult {
     pub trader_id: String,
@@ -177,7 +177,7 @@ impl CanonicalBacktestResult {
     /// Decodes canonical result bytes and verifies their envelope, normalization, and exact
     /// encoding.
     ///
-    /// Inner records retain their XiTrading model serialization and are compared as semantic
+    /// Inner records retain their XiTrader model serialization and are compared as semantic
     /// content. Producers must use the version 1 writer rather than construct records independently.
     ///
     /// # Errors

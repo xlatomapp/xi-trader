@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,19 +14,19 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrading](https://nautilustrader.io) adapter for
+//! [XiTrader](https://nautilustrader.io) adapter for
 //! [Interactive Brokers](https://www.interactivebrokers.com).
 //!
 //! The `xi-interactive-brokers` crate wraps the [`ibapi`](https://crates.io/crates/ibapi)
-//! client and connects it to XiTrading's live data, execution, historical data, and
+//! client and connects it to XiTrader's live data, execution, historical data, and
 //! instrument loading infrastructure.
 //!
 //! The official Interactive Brokers TWS API reference can be found at
 //! <https://ibkrcampus.com/campus/ibkr-api-page/twsapi-doc/>.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -38,7 +38,7 @@
 //! - `examples`: Enables the crate's example binaries.
 //! - `execution` (default): Enables order execution and networking support.
 //! - `extension-module`: Builds the crate as a Python extension module. This is the feature used by
-//!   the `xi_trading` package and includes `python` and `gateway`.
+//!   the `xi_trader` package and includes `python` and `gateway`.
 //! - `gateway`: Enables the Dockerized IB Gateway manager via
 //!   [`bollard`](https://crates.io/crates/bollard), including its PyO3 bindings when combined with
 //!   `python`.

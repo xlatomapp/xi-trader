@@ -11,7 +11,7 @@ APIs for market data and account state.
 
 :::note
 No additional installation extras are required. The adapter is implemented in Rust and
-compiled into the core `xi_trading` package automatically during the build.
+compiled into the core `xi_trader` package automatically during the build.
 :::
 
 ## Examples
@@ -631,8 +631,8 @@ and risk management within a single wallet.
 Specify the subaccount number in the execution client config:
 
 ```python
-from xi_trading.adapters.dydx import DydxExecutionClientConfig
-from xi_trading.model import AccountId
+from xi_trader.adapters.dydx import DydxExecutionClientConfig
+from xi_trader.model import AccountId
 
 
 exec_config = DydxExecutionClientConfig(
@@ -701,10 +701,10 @@ export DYDX_TESTNET_PRIVATE_KEY="0x..."  # hex-encoded, 0x prefix optional
 Set `network=DydxNetwork.TESTNET` on both data and execution clients:
 
 ```python
-from xi_trading.adapters.dydx import DydxDataClientConfig
-from xi_trading.adapters.dydx import DydxExecutionClientConfig
-from xi_trading.adapters.dydx import DydxNetwork
-from xi_trading.model import AccountId
+from xi_trader.adapters.dydx import DydxDataClientConfig
+from xi_trader.adapters.dydx import DydxExecutionClientConfig
+from xi_trader.adapters.dydx import DydxNetwork
+from xi_trader.model import AccountId
 
 
 data_config = DydxDataClientConfig(network=DydxNetwork.TESTNET)
@@ -820,8 +820,8 @@ owner's wallet address as `DYDX_WALLET_ADDRESS`. The adapter detects the mismatc
 and automatically queries the chain for matching authenticator IDs.
 
 ```python
-from xi_trading.adapters.dydx import DydxExecutionClientConfig
-from xi_trading.model import AccountId
+from xi_trader.adapters.dydx import DydxExecutionClientConfig
+from xi_trader.model import AccountId
 
 
 config = DydxExecutionClientConfig(

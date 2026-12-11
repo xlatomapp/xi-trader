@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -17,12 +17,12 @@
 Test status behavior.
 """
 
-from xi_trading.model import InstrumentClose
-from xi_trading.model import InstrumentCloseType
-from xi_trading.model import InstrumentId
-from xi_trading.model import InstrumentStatus
-from xi_trading.model import MarketStatusAction
-from xi_trading.model import Price
+from xi_trader.model import InstrumentClose
+from xi_trader.model import InstrumentCloseType
+from xi_trader.model import InstrumentId
+from xi_trader.model import InstrumentStatus
+from xi_trader.model import MarketStatusAction
+from xi_trader.model import Price
 
 
 def test_instrument_status_construction(audusd_id: InstrumentId) -> None:
@@ -101,7 +101,7 @@ def test_instrument_status_fully_qualified_name() -> None:
     """
     Test instrument status fully qualified name.
     """
-    assert InstrumentStatus.fully_qualified_name() == "xi_trading.model:InstrumentStatus"
+    assert InstrumentStatus.fully_qualified_name() == "xi_trader.model:InstrumentStatus"
 
 
 def test_instrument_status_json_roundtrip(audusd_id: InstrumentId) -> None:
@@ -220,7 +220,7 @@ def test_instrument_close_fully_qualified_name() -> None:
     """
     Test instrument close fully qualified name.
     """
-    assert InstrumentClose.fully_qualified_name() == "xi_trading.model:InstrumentClose"
+    assert InstrumentClose.fully_qualified_name() == "xi_trader.model:InstrumentClose"
 
 
 def test_instrument_close_json_roundtrip(audusd_id: InstrumentId) -> None:

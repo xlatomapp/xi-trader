@@ -1,6 +1,6 @@
 # Interactive Brokers
 
-The Interactive Brokers adapter connects XiTrading to Trader Workstation (TWS) or IB Gateway
+The Interactive Brokers adapter connects XiTrader to Trader Workstation (TWS) or IB Gateway
 through the [TWS API](https://ibkrcampus.com/campus/ibkr-api-page/twsapi-doc/). It provides live
 market data, execution, instrument discovery, historical requests, and optional management of a
 Dockerized IB Gateway.
@@ -43,10 +43,10 @@ an ID it used before that period.
 The data and execution clients can share one provider configuration:
 
 ```python
-from xi_trading.adapters import interactive_brokers as ib
-from xi_trading.model import AccountId
-from xi_trading.model import InstrumentId
-from xi_trading.model import TraderId
+from xi_trader.adapters import interactive_brokers as ib
+from xi_trader.model import AccountId
+from xi_trader.model import InstrumentId
+from xi_trader.model import TraderId
 
 
 trader_id = TraderId.from_str("TRADER-001")
@@ -100,7 +100,7 @@ data can support paper-account checks outside market hours, but it does not prov
 the config or set `TWS_USERNAME` and `TWS_PASSWORD`:
 
 ```python
-from xi_trading.adapters import interactive_brokers as ib
+from xi_trader.adapters import interactive_brokers as ib
 
 
 gateway = ib.DockerizedIBGateway(
@@ -364,7 +364,7 @@ client config. Constructing this Python client connects immediately, so keep it 
 explicit run gate as the request:
 
 ```python
-from xi_trading.adapters import interactive_brokers as ib
+from xi_trader.adapters import interactive_brokers as ib
 
 
 provider_config = ib.InteractiveBrokersInstrumentProviderConfig()
@@ -743,7 +743,7 @@ instrument cannot be resolved.
 Contract dictionaries use IB field names. Chain bounds are days from the request date:
 
 ```python
-from xi_trading.adapters import interactive_brokers as ib
+from xi_trader.adapters import interactive_brokers as ib
 
 
 provider_config = ib.InteractiveBrokersInstrumentProviderConfig(
@@ -778,7 +778,7 @@ Build spread IDs with `new_generic_spread_id`. Do not format their leg grammar b
 same venue, and the ratio sign selects the IB leg action:
 
 ```python
-from xi_trading.model import new_generic_spread_id
+from xi_trader.model import new_generic_spread_id
 
 
 spread_id = new_generic_spread_id(

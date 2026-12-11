@@ -146,11 +146,11 @@ only the **inbound leg**. Without a latency model, client behavior is unchanged.
 ```python
 from decimal import Decimal
 
-from xi_trading.adapters.sandbox import SandboxExecutionClientConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.execution import StaticLatencyModel
-from xi_trading.model import Money
-from xi_trading.model import Venue
+from xi_trader.adapters.sandbox import SandboxExecutionClientConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.execution import StaticLatencyModel
+from xi_trader.model import Money
+from xi_trader.model import Venue
 
 config = SandboxExecutionClientConfig(
     venue=Venue("BINANCE"),
