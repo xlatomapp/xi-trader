@@ -1,0 +1,71 @@
+name: M1 wheel builder entry point check
+on:
+  push:
+    branches: [m1/local-install]
+    paths: [.github/workflows/m1-builder-check.yml]
+permissions:
+  contents: read
+jobs:
+  entrypoint:
+    runs-on: ubuntu-24.04
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check wheel builder path and stale wheel rejection
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n scripts/build-local-wheels.bash
+          mkdir -p "$RUNNER_TEMP/stale wheelhouse"
+          touch "$RUNNER_TEMP/stale wheelhouse/stale.whl"
+          if bash scripts/build-local-wheels.bash "$RUNNER_TEMP/stale wheelhouse"; then
+            echo "Unexpected stale wheel acceptance"; exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/bin"
+          cat > "$RUNNER_TEMP/bin/maturin" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          test "$(basename "$PWD")" = python
+          test "$1" = build
+          test "$2" = --locked
+          while (($#)); do
+            if [[ "$1" == --out ]]; then
+              test -d "$2"
+              printf 'mock reference wheel' > "$2/reference.whl"
+              exit 0
+            fi
+            shift
+          done
+          exit 1
+          EOF
+          chmod +x "$RUNNER_TEMP/bin/maturin"
+          export REAL_PYTHON="$(command -v python)"
+          cat > "$RUNNER_TEMP/bin/python" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          if [[ "$1" == -m && "$2" == pip && "$3" == wheel ]]; then
+            while (($#)); do
+              if [[ "$1" == --wheel-dir ]]; then
+                test -f "$2/reference.whl"
+                printf 'mock facade wheel' > "$2/facade.whl"
+                exit 0
+              fi
+              shift
+            done
+            exit 1
+          fi
+          exec "$REAL_PYTHON" "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/bin/python"
+          export PATH="$RUNNER_TEMP/bin:$PATH"
+          bash scripts/build-local-wheels.bash "$RUNNER_TEMP/new wheelhouse"
+          test -f "$RUNNER_TEMP/new wheelhouse/reference.whl"
+          test -f "$RUNNER_TEMP/new wheelhouse/facade.whl"
+          echo "Builder orchestration and stale-wheel guard passed; actual native build separately verified in M1 acceptance."
