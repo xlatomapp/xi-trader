@@ -48,7 +48,7 @@ use self::{
 /// # Errors
 ///
 /// Returns an error if the transformation fails.
-pub fn nautilus_order_to_ib_order(
+pub fn xi_order_to_ib_order(
     order: &OrderAny,
     instrument_provider: &InteractiveBrokersInstrumentProvider,
     order_id: i32,
@@ -286,7 +286,7 @@ mod tests {
             None,
         );
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("cash quantity is valid for an inverse MARKET BUY");
 
         assert_eq!(ib_order.cash_qty, Some(20.0));
@@ -354,7 +354,7 @@ mod tests {
         let (order, provider) =
             create_quote_quantity_order(side, order_type, time_in_force, tags_json);
 
-        let err = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let err = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect_err("the quote quantity order must be denied");
 
         let message = format!("{err:#}");
@@ -375,7 +375,7 @@ mod tests {
             .quote_quantity(true)
             .build();
 
-        let err = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let err = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect_err("quote quantity needs an inverse instrument");
 
         assert_eq!(
@@ -399,7 +399,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("an action within the order side is valid");
 
         assert_eq!(ib_order.action, expected);
@@ -458,7 +458,7 @@ mod tests {
         )
         .unwrap();
 
-        let err = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let err = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect_err("the tag must be rejected");
 
         let message = format!("{err:#}");
@@ -497,7 +497,7 @@ mod tests {
         let config = InteractiveBrokersInstrumentProviderConfig::default();
         let provider = InteractiveBrokersInstrumentProvider::new(config).unwrap();
 
-        let result = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001");
+        let result = xi_order_to_ib_order(&order, &provider, 1, "TEST-001");
         assert!(result.is_ok());
         let ib_order = result.unwrap();
 
@@ -511,7 +511,7 @@ mod tests {
         let config = InteractiveBrokersInstrumentProviderConfig::default();
         let provider = InteractiveBrokersInstrumentProvider::new(config).unwrap();
 
-        let result = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001");
+        let result = xi_order_to_ib_order(&order, &provider, 1, "TEST-001");
         assert!(result.is_ok());
         let ib_order = result.unwrap();
 
@@ -525,7 +525,7 @@ mod tests {
         let config = InteractiveBrokersInstrumentProviderConfig::default();
         let provider = InteractiveBrokersInstrumentProvider::new(config).unwrap();
 
-        let result = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001");
+        let result = xi_order_to_ib_order(&order, &provider, 1, "TEST-001");
         assert!(result.is_ok());
         let ib_order = result.unwrap();
 
@@ -550,7 +550,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.tif, TimeInForce::OnOpen);
@@ -566,7 +566,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.order_type, "MKT");
@@ -585,7 +585,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.tif, expected);
@@ -601,7 +601,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.order_type, "MTL");
@@ -626,7 +626,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.order_type, "LMT");
@@ -647,7 +647,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.order_type, "REL");
@@ -707,7 +707,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.display_size, Some(25));
@@ -787,7 +787,7 @@ mod tests {
         )
         .unwrap();
 
-        let result = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001");
+        let result = xi_order_to_ib_order(&order, &provider, 1, "TEST-001");
 
         assert!(result.is_err());
         assert!(
@@ -808,7 +808,7 @@ mod tests {
         )
         .unwrap();
 
-        let result = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001");
+        let result = xi_order_to_ib_order(&order, &provider, 1, "TEST-001");
 
         assert!(result.is_err());
         assert!(
@@ -843,7 +843,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.tif, TimeInForce::GoodTillDate);
@@ -869,7 +869,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.aux_price, Some(0.5));
@@ -896,7 +896,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.aux_price, None);
@@ -923,7 +923,7 @@ mod tests {
         )
         .unwrap();
 
-        let err = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let err = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect_err("unsupported trailing offset type should fail");
 
         assert_eq!(
@@ -963,7 +963,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert!(ib_order.outside_rth);
@@ -1010,7 +1010,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert!(ib_order.oca_group.is_empty());
@@ -1037,7 +1037,7 @@ mod tests {
         )
         .unwrap();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.oca_group, "CUSTOM-GROUP");
@@ -1098,7 +1098,7 @@ mod tests {
             .price(Price::from("4.2525"))
             .build();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &magnified_provider(100), 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &magnified_provider(100), 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.limit_price, Some(425.25));
@@ -1114,7 +1114,7 @@ mod tests {
             .trigger_price(Price::from("4.3025"))
             .build();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &magnified_provider(100), 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &magnified_provider(100), 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.limit_price, Some(425.25));
@@ -1139,7 +1139,7 @@ mod tests {
             .trailing_offset_type(offset_type)
             .build();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &magnified_provider(100), 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &magnified_provider(100), 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(ib_order.aux_price, expected_aux);
@@ -1163,7 +1163,7 @@ mod tests {
             .price(bar_close)
             .build();
 
-        let ib_order = nautilus_order_to_ib_order(&order, &provider, 1, "TEST-001")
+        let ib_order = xi_order_to_ib_order(&order, &provider, 1, "TEST-001")
             .expect("order transform should succeed");
 
         assert_eq!(bar_close, Price::from("4.2525"));
