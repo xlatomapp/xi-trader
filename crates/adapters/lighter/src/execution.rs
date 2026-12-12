@@ -157,8 +157,8 @@ use crate::{
             PendingOrderAction, PendingSendTx, PendingSendTxKind, PendingTerminal,
             TradeDedupSource, WsDispatchState, cache_instruments_for_reports, collect_order,
             collect_order_while_pending, derive_market_order_price_ticks, evict_terminal_mappings,
-            fills_for_order, lookup_create_order_status_report, nautilus_to_lighter_order_type,
-            nautilus_to_lighter_tif, order_expiry_for, parse_http_order_to_report, price_to_ticks,
+            fills_for_order, lookup_create_order_status_report, xi_to_lighter_order_type,
+            xi_to_lighter_tif, order_expiry_for, parse_http_order_to_report, price_to_ticks,
             quantity_to_ticks, tx_hash_matches, validate_day_order_expiry,
         },
         messages::{
@@ -1897,9 +1897,9 @@ impl LighterExecutionClient {
 
         let instrument = self.core.cache().try_instrument(&instrument_id)?.clone();
 
-        let order_kind = nautilus_to_lighter_order_type(order.order_type())?;
+        let order_kind = xi_to_lighter_order_type(order.order_type())?;
 
-        let tif = nautilus_to_lighter_tif(
+        let tif = xi_to_lighter_tif(
             order.order_type(),
             order.time_in_force(),
             order.is_post_only(),
@@ -10162,7 +10162,7 @@ fn local_submit_denial_reason(
         ));
     }
 
-    nautilus_to_lighter_tif(
+    xi_to_lighter_tif(
         order.order_type(),
         order.time_in_force(),
         order.is_post_only(),
