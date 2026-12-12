@@ -75,7 +75,7 @@ for caller_locale in all categories; do
   grep -Fq 'WARNING: space path.py: Missing copyright header' "$CASE_ROOT/copyright-output"
   grep -Fq 'All copyright years are current' "$CASE_ROOT/copyright-output"
   grep -Fq 'Python submodule registrations are unchanged' "$CASE_ROOT/conventions-output"
-  grep -Fq 'All Nautilus conventions are valid' "$CASE_ROOT/conventions-output"
+  grep -Fq 'All Xi Trader conventions are valid' "$CASE_ROOT/conventions-output"
 done
 
 echo 'Comparison locale tests passed'
