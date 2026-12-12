@@ -71,8 +71,8 @@ def _read_arrow_bytes(data: bytes) -> pa.Table:
 
 def _legacy_table(staged: pa.Table) -> pa.Table:
     # Legacy files carry the schema metadata a staged file keeps per row
-    [metadata_json] = set(staged.column("nautilus_metadata_json").to_pylist())
-    table = staged.drop_columns(["identifier", "nautilus_metadata_id", "nautilus_metadata_json"])
+    [metadata_json] = set(staged.column("xi_metadata_json").to_pylist())
+    table = staged.drop_columns(["identifier", "xi_metadata_id", "xi_metadata_json"])
     return table.replace_schema_metadata(json.loads(metadata_json)["schema_metadata"])
 
 
