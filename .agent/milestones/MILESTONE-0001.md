@@ -13,63 +13,61 @@ status: active
 
 ## Intended outcome
 
-An independently named, buildable and test-validated source baseline.
+Independent Xi interfaces over an exact locally vendored reference engine.
 
 ## Why this milestone matters
 
-All future development depends on verified inherited behavior. No higher-priority unfinished work precedes M0.
+M0 remains the highest-priority unfinished milestone. The full-source rename is superseded by the user's vendor integration decision.
 
 ## Scope
 
-- Source acquisition, provenance, renaming, static and executable verification, packaging.
+Pinned source retention, separate Xi Rust and Python facades, original licensing, reproducible builds, functional independence and executable validation.
 
 ## Non-goals
 
-- New trading behavior, live execution and publishing.
+Cosmetic rebranding, new trading behavior, public release, strategy migration tooling.
 
 ## Deliverables
 
-- Xi source archive, migration report, evidence and GetDone records.
+Verified vendor tree, Xi facade workspace, source archive, provenance, explicit patch policy and executable acceptance evidence.
 
 ## Dependencies
 
-- Complete locked Cargo registry and compatible uv/maturin/Python environment.
+Pinned local source and compatible toolchain and locked third-party dependencies.
 
 ## Risks
 
-- Renaming effects may remain after static validation; resolve via unchanged inherited tests.
+Workspace feature unification, dependency lock resolution, Python native class identity and wheel distribution, binary licensing and upstream snapshot retrieval. No duplicate active engine.
 
 ## Ordered implementation sequence
 
-1. Preserve source and rename.
-2. Verify static graph, syntax and licensing.
-3. Compile and run Rust/Python tests and deterministic backtest.
-4. Package and verify acceptance.
+1. Verify exact source and stage vendor plus facade.
+2. Validate graph and lockfiles; replace superseded root.
+3. Compile and test inherited native engine and Xi facade.
+4. Build local native wheel; test Python facade and deterministic backtest.
+5. Verify packaging, source replacement and acceptance before squash merge.
 
 ## Exit criteria
 
-- [x] EC-001: Uploaded source provenance and license preserved.
-- [x] EC-002: Independent Rust/Python/CLI namespaces and source tree established.
-- [x] EC-003: Static manifest, feature, lock and syntax gates pass.
-- [ ] EC-004: Rust workspace compilation and executable native test gates pass.
-- [ ] EC-005: Python native extension build, tests and deterministic backtest pass.
-- [x] EC-006: Verified source archive and continuation records delivered.
-- [ ] EC-007: Upstream-only migration, branding, documentation and publication tooling removed; retained build/test dependencies audited.
+- [ ] EC-001: Local and remote vendored tree matches supplied snapshot including modes, licensing and provenance.
+- [ ] EC-002: Separate Xi public interfaces and buildable local dependency graph.
+- [ ] EC-003: Locked dependency resolution and static acceptance.
+- [ ] EC-004: Original Rust and Xi tests pass.
+- [ ] EC-005: Local native Python wheel, facade tests and deterministic simulation pass.
+- [ ] EC-006: Offline source retention, patch/update procedure and source archive validated.
+- [ ] EC-007: Superseded active engine removed; functional independence and licensing packaging acceptance.
 
 ## Evidence
 
-- EC-001, EC-002, EC-003, EC-006: docs/XI_BASELINE_MIGRATION.md and validation logs.
-- EC-004, EC-005: blocked, see cargo and Python build logs.
-
-- EC-007: partial; docs/XI_M0_CLEANUP.md and validation/m0-cleanup-removed.json.
+Local prototype verifies 5,895 source entries and passes TOML/Python syntax and three negative-path checks. Remote import and executable validation pending. See docs/XI_VENDORED_FOUNDATION.md. Earlier rename evidence is historical, not current acceptance.
 
 ## Implementation progress estimate
 
-Weighted engineering estimate (not acceptance evidence): EC-001 100% × 10%; EC-002 95% × 20%; EC-003 95% × 10%; EC-004 55% × 20%; EC-005 25% × 15%; EC-006 100% × 10%; EC-007 98% × 15%. Total 77.95%, rounded to 78%. Verified exit criteria remain 4/7. Local tool catalog and resolver tests passed (36 general pins, 10 Cargo pins, 4 rejection checks); matching committed blob hashes verified. Strict repository-wide namespace audit, current branch compilation and executable baseline validation remain pending. Cleanup estimate is subjective pending fresh inventory.
+Rebaselined after architecture change: 0/7 revised acceptance criteria verified end-to-end; do not carry over prior percentages. Local prototype and remote bootstrap are substantial implementation evidence, but current source graph and executable validation are unverified.
 
 ## Remaining work
 
-- EC-004, EC-005 and EC-007.
+Complete revised criteria; no merge until milestone completion.
 
 ## Next milestone
 
