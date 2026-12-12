@@ -398,7 +398,7 @@ impl HostWakePump {
         let control_for_thread = control.clone();
 
         let thread = thread::Builder::new()
-            .name("nautilus-host-wake".to_string())
+            .name("xi-host-wake".to_string())
             .spawn(move || {
                 while let Ok(signal) = receiver.recv() {
                     match signal {
