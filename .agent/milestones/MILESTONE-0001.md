@@ -49,7 +49,7 @@ Workspace feature unification, dependency lock resolution, Python native class i
 
 ## Exit criteria
 
-- [ ] EC-001: Local and remote vendored tree matches supplied snapshot including modes, licensing and provenance.
+- [x] EC-001: Local and remote vendored tree matches supplied snapshot including modes, licensing and provenance.
 - [ ] EC-002: Separate Xi public interfaces and buildable local dependency graph.
 - [ ] EC-003: Locked dependency resolution and static acceptance.
 - [ ] EC-004: Original Rust and Xi tests pass.
@@ -59,11 +59,11 @@ Workspace feature unification, dependency lock resolution, Python native class i
 
 ## Evidence
 
-Local prototype verifies 5,895 source entries and passes TOML/Python syntax and three negative-path checks. Remote import and executable validation pending. See docs/XI_VENDORED_FOUNDATION.md. Earlier rename evidence is historical, not current acceptance.
+Local prototype verifies 5,895 source entries and passes TOML/Python syntax and three negative-path checks. Remote import passed: run 48949257751, commit 204db6d, 5,895 exact staged file entries. Executable validation pending. See docs/XI_VENDORED_FOUNDATION.md. Earlier rename evidence is historical, not current acceptance.
 
 ## Implementation progress estimate
 
-Rebaselined after architecture change: 0/7 revised acceptance criteria verified end-to-end; do not carry over prior percentages. Local prototype and remote bootstrap are substantial implementation evidence, but current source graph and executable validation are unverified.
+Rebaselined after architecture change: 1/7 revised acceptance criteria verified; do not carry over prior percentages. Local prototype and remote bootstrap are substantial implementation evidence, but current source graph and executable validation are unverified.
 
 ## Remaining work
 
