@@ -29,9 +29,9 @@ pub(crate) mod status;
 pub mod testing;
 
 pub use converters::{
-    determine_tpsl_type, hyperliquid_conditional_to_nautilus, hyperliquid_order_type_to_nautilus,
-    hyperliquid_time_in_force_to_nautilus, nautilus_order_type_to_hyperliquid,
-    nautilus_time_in_force_to_hyperliquid, nautilus_to_hyperliquid_conditional,
+    determine_tpsl_type, hyperliquid_conditional_to_xi, hyperliquid_order_type_to_xi,
+    hyperliquid_time_in_force_to_xi, xi_order_type_to_hyperliquid,
+    xi_time_in_force_to_hyperliquid, xi_to_hyperliquid_conditional,
     outcome_asset_id_from_instrument_id, outcome_asset_id_to_coin,
     outcome_asset_id_to_instrument_id, outcome_asset_id_to_token,
 };
