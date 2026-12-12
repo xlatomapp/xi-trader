@@ -6,66 +6,56 @@ project_owned: true
 record_contract: milestone-plan
 record_schema_version: 1
 id: MILESTONE-0001
-status: active
+status: completed
 ---
 
-# Milestone: M0 — Source migration and validated baseline
+# Milestone: M0 — Verified vendored foundation
 
 ## Intended outcome
 
-An independently named, buildable and test-validated source baseline.
+Clean independent Xi workspace over the exact pinned original engine.
 
 ## Why this milestone matters
 
-All future development depends on verified inherited behavior. No higher-priority unfinished work precedes M0.
+User approved streamlined M0 to enable feature delivery.
 
 ## Scope
 
-- Source acquisition, provenance, renaming, static and executable verification, packaging.
+Original source retention, working Rust/Python facades, clean active workspace.
 
 ## Non-goals
 
-- New trading behavior, live execution and publishing.
+Upstream recertification, advanced packaging, upgrade automation, performance benchmarks.
 
 ## Deliverables
 
-- Xi source archive, migration report, evidence and GetDone records.
+Local vendor tree, Xi crates and Python package in xi/, lockfile, smoke CI.
 
 ## Dependencies
 
-- Complete locked Cargo registry and compatible uv/maturin/Python environment.
+Pinned toolchain and third-party dependencies.
 
 ## Risks
 
-- Renaming effects may remain after static validation; resolve via unchanged inherited tests.
+Full inherited regression and distribution compliance deferred; not a live-trading release.
 
 ## Ordered implementation sequence
 
-1. Preserve source and rename.
-2. Verify static graph, syntax and licensing.
-3. Compile and run Rust/Python tests and deterministic backtest.
-4. Package and verify acceptance.
+Preserve vendor; promote facades; smoke test.
 
 ## Exit criteria
 
-- [x] EC-001: Uploaded source provenance and license preserved.
-- [x] EC-002: Independent Rust/Python/CLI namespaces and source tree established.
-- [x] EC-003: Static manifest, feature, lock and syntax gates pass.
-- [ ] EC-004: Rust workspace compilation and executable native test gates pass.
-- [ ] EC-005: Python native extension build, tests and deterministic backtest pass.
-- [x] EC-006: Verified source archive and continuation records delivered.
-- [ ] EC-007: Upstream-only migration, branding, documentation and publication tooling removed; retained build/test dependencies audited.
+- [x] EC-001: Exact pinned local original source retained.
+- [x] EC-002: Rust and Python facades build and pass identity smoke tests.
+- [x] EC-003: Clean separate workspace, obsolete rebranding removed, CI corrected.
 
 ## Evidence
 
-- EC-001, EC-002, EC-003, EC-006: docs/XI_BASELINE_MIGRATION.md and validation logs.
-- EC-004, EC-005: blocked, see cargo and Python build logs.
-
-- EC-007: partial; docs/XI_M0_CLEANUP.md and validation/m0-cleanup-removed.json.
+Source import 48949257751; lock 48957925576; Rust 48963309162; Python 48963812440; clean-tree verification and push passed in run 48981180412, commit 5e3d748. CI cleanup completed through commit 9dd7f54.
 
 ## Remaining work
 
-- EC-004, EC-005 and EC-007.
+M1 packaging; M2 extension contracts; full regression and performance validation at appropriate milestone boundaries; upstream upgrade automation when needed.
 
 ## Next milestone
 

@@ -12,41 +12,39 @@ status: current
 
 ## Current state
 
-M0 migration source and static checks are delivered; the engine has not compiled or run tests in this environment. M0 remains active with 4/7 exit criteria satisfied on verified archive delivery; 0/17 proposed/active roadmap milestones complete.
+M0 all three streamlined technical acceptance criteria satisfied; squash merge pending. 1/17 technically accepted, 0/17 merged. Original vendor unchanged. No live readiness.
 
 ## Current milestone
 
-MILESTONE-0001 — M0, active. EC-004 native compilation/test and EC-007 cleanup audit are unmet criteria.
+MILESTONE-0001 active; M1 next after M0 merge.
 
 ## Recently completed
 
-- Source migration and static graph verification; docs/XI_BASELINE_MIGRATION.md.
-- Iteration 2 removed obsolete migration/release/governance copies and publishing tools; docs/XI_M0_CLEANUP.md.
+Pinned vendor and native facade, local Python wheel and clean workspace consolidation.
 
 ## In progress
 
-- TASK-0001 — executable validation and upstream-only cleanup.
+M0 merge pending.
 
 ## Blocked
 
-- BLOCKER-0001: missing Cargo registry/cache and network.
-- BLOCKER-0002: uv version and native extension build dependencies.
+None confirmed.
 
 ## Key decisions
 
-- Independent derivative of supplied develop snapshot; no GitHub fork; retain LGPL and original attribution.
+Retain original source; selective progressive replacement; feature delivery first.
 
 ## Project health
 
-- Static checks pass; native build and test gates blocked; not ready for internal or live testing.
+Development smoke baseline only.
 
 ## Risks
 
-- Rename and upstream runtime semantics untested; review all real-venue operations before any live deployment.
+Full regression and distribution compliance deferred.
 
 ## Remaining milestones
 
-1. MILESTONE-0001 (active)
+1. MILESTONE-0001 (completed)
 2. MILESTONE-0002 (proposed)
 3. MILESTONE-0003 (proposed)
 4. MILESTONE-0004 (proposed)
@@ -66,4 +64,4 @@ MILESTONE-0001 — M0, active. EC-004 native compilation/test and EC-007 cleanup
 
 ## Next deterministic step
 
-NEXT-0001 — Resolve locked dependencies and execute full baseline validation.
+Squash merge M0, then M1 packaging.
