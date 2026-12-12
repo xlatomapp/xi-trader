@@ -1,0 +1,54 @@
+name: Xi pinned lock acceptance
+on:
+  push:
+    branches: [m0/vendored-foundation]
+    paths: [.github/vendor-lock-request.json]
+permissions:
+  contents: write
+jobs:
+  lock:
+    if: github.repository == 'xlatomapp/xi-trader' && github.ref == 'refs/heads/m0/vendored-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Resolve and verify lock without upstream package fallback
+        run: |
+          set -euo pipefail
+          python3 scripts/bootstrap-vendor.py --verify
+          rustup toolchain install 1.100.1 --profile minimal
+          cp vendor/nautilus/Cargo.lock xi/Cargo.lock
+          cargo +1.100.1 metadata --manifest-path xi/Cargo.toml --format-version 1 > /tmp/xi-graph.json
+          cargo +1.100.1 metadata --manifest-path xi/Cargo.toml --locked --format-version 1 > /tmp/xi-locked.json
+          python3 - <<'PY'
+          import json,tomllib
+          from pathlib import Path
+          root=Path.cwd().resolve()
+          graph=json.loads(Path('/tmp/xi-locked.json').read_text())
+          original=tomllib.loads(Path('vendor/nautilus/Cargo.lock').read_text())
+          candidate=tomllib.loads(Path('xi/Cargo.lock').read_text())
+          original_registry={(p['name'],p['version'],p.get('source'),p.get('checksum')) for p in original['package'] if 'source' in p}
+          candidate_registry={(p['name'],p['version'],p.get('source'),p.get('checksum')) for p in candidate['package'] if 'source' in p}
+          added=candidate_registry-original_registry
+          assert not added, sorted(added)
+          local=[p for p in graph['packages'] if p['name'].startswith('nautilus-')]
+          assert len(local)>=12
+          assert all(p['source'] is None and Path(p['manifest_path']).resolve().is_relative_to(root/'vendor/nautilus') for p in local)
+          print('Locked local crates:',len(local),'registry records retained:',len(candidate_registry),'new registry records:',len(added))
+          PY
+          git add -f xi/Cargo.lock
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m 'build: lock Xi facade to verified vendor dependency graph'
+            git push origin HEAD:refs/heads/m0/vendored-foundation
+          fi
