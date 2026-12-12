@@ -377,14 +377,14 @@ mod tests {
     }
 
     #[rstest]
-    fn block_on_nautilus_with_works_without_current_runtime() {
+    fn block_on_xi_with_works_without_current_runtime() {
         let value = block_on_xi_with(|| async { 42 });
 
         assert_eq!(value, 42);
     }
 
     #[rstest]
-    fn block_on_nautilus_with_works_inside_multi_thread_runtime() {
+    fn block_on_xi_with_works_inside_multi_thread_runtime() {
         let runtime = tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2)
             .enable_all()
@@ -402,7 +402,7 @@ mod tests {
     }
 
     #[rstest]
-    fn block_on_nautilus_with_works_inside_current_thread_runtime() {
+    fn block_on_xi_with_works_inside_current_thread_runtime() {
         let runtime = tokio::runtime::Builder::new_current_thread()
             .enable_all()
             .build()
@@ -419,7 +419,7 @@ mod tests {
     }
 
     #[rstest]
-    fn block_on_nautilus_with_works_inside_multi_thread_local_set() {
+    fn block_on_xi_with_works_inside_multi_thread_local_set() {
         let runtime = tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2)
             .enable_all()
@@ -438,7 +438,7 @@ mod tests {
     }
 
     #[rstest]
-    fn block_on_nautilus_works_inside_foreign_multi_thread_runtime() {
+    fn block_on_xi_works_inside_foreign_multi_thread_runtime() {
         let runtime = tokio::runtime::Builder::new_multi_thread()
             .worker_threads(2)
             .enable_all()
@@ -451,7 +451,7 @@ mod tests {
 
     #[rstest]
     #[should_panic(expected = "block_on_xi cannot run inside a current-thread Tokio runtime")]
-    fn block_on_nautilus_rejects_current_thread_runtime() {
+    fn block_on_xi_rejects_current_thread_runtime() {
         let runtime = tokio::runtime::Builder::new_current_thread()
             .enable_all()
             .build()
@@ -461,7 +461,7 @@ mod tests {
     }
 
     #[rstest]
-    fn block_on_nautilus_with_works_inside_nautilus_worker() {
+    fn block_on_xi_with_works_inside_xi_worker() {
         let (caller_thread, factory_thread, value) = get_runtime().block_on(async {
             get_runtime()
                 .spawn(async {
@@ -484,7 +484,7 @@ mod tests {
     }
 
     #[rstest]
-    fn block_on_nautilus_with_works_inside_nautilus_blocking_thread() {
+    fn block_on_xi_with_works_inside_xi_blocking_thread() {
         let value = get_runtime().block_on(async {
             get_runtime()
                 .spawn_blocking(|| {
@@ -501,7 +501,7 @@ mod tests {
     }
 
     #[rstest]
-    fn block_in_place_on_nautilus_works_inside_nautilus_local_set() {
+    fn block_in_place_on_xi_works_inside_xi_local_set() {
         let local_set = tokio::task::LocalSet::new();
         let value = get_runtime()
             .block_on(local_set.run_until(async { block_in_place_on_xi(|| 42) }));
