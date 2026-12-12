@@ -41,8 +41,8 @@ use crate::{
         is_supported_stat_type, skip_glbx_outright_without_multiplier,
     },
     symbology::{
-        MetadataCache, check_consistent_symbology, decode_nautilus_instrument_id,
-        infer_symbology_type, nautilus_symbol, raw_symbol,
+        MetadataCache, check_consistent_symbology, decode_xi_instrument_id,
+        infer_symbology_type, xi_symbol, raw_symbol,
     },
     types::{DatabentoImbalance, DatabentoPublisher, DatabentoStatistics, PublisherId},
 };
@@ -338,7 +338,7 @@ impl DatabentoHistoricalClient {
 
             let record = dbn::RecordRef::from(msg);
             let sym_map = self.symbol_venue_map.load();
-            let mut instrument_id = decode_nautilus_instrument_id(
+            let mut instrument_id = decode_xi_instrument_id(
                 &record,
                 &mut metadata_cache,
                 &self.publisher_venue_map,
@@ -360,7 +360,7 @@ impl DatabentoHistoricalClient {
 
             match decode_instrument_def_msg(msg, instrument_id, None, None) {
                 Ok(Some(instrument)) => {
-                    if nautilus_symbol(instrument.raw_symbol().as_str(), self.share_class_space)
+                    if xi_symbol(instrument.raw_symbol().as_str(), self.share_class_space)
                         != instrument.id().symbol
                     {
                         let date = time::OffsetDateTime::from_unix_timestamp_nanos(i128::from(
@@ -1067,7 +1067,7 @@ impl DatabentoHistoricalClient {
         metadata: &mut MetadataCache,
         requested_symbols: &AHashSet<Symbol>,
     ) -> anyhow::Result<InstrumentId> {
-        decode_nautilus_instrument_id(
+        decode_xi_instrument_id(
             record,
             metadata,
             &self.publisher_venue_map,
