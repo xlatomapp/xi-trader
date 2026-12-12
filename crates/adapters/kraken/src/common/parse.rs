@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Converters that translate Kraken API schemas into Nautilus domain models.
+//! Converters that translate Kraken API schemas into Xi Trader domain models.
 
 use std::{fmt::Display, str::FromStr};
 
@@ -162,7 +162,7 @@ pub fn parse_decimal_opt(value: Option<&str>) -> anyhow::Result<Option<Decimal>>
     }
 }
 
-/// Parse Kraken spot trigger to Nautilus `TriggerType`.
+/// Parse Kraken spot trigger to Xi Trader `TriggerType`.
 pub(crate) fn parse_trigger_type(
     order_type: OrderType,
     trigger: Option<KrakenSpotTrigger>,
@@ -186,7 +186,7 @@ pub(crate) fn parse_trigger_type(
     }
 }
 
-/// Parse Kraken futures trigger signal to Nautilus `TriggerType`.
+/// Parse Kraken futures trigger signal to Xi Trader `TriggerType`.
 fn parse_futures_trigger_type(
     order_type: OrderType,
     trigger_signal: Option<KrakenTriggerSignal>,
@@ -217,7 +217,7 @@ fn parse_futures_trigger_type(
     }
 }
 
-/// Parses a Kraken asset pair definition into a Nautilus currency pair instrument.
+/// Parses a Kraken asset pair definition into a Xi Trader currency pair instrument.
 ///
 /// # Errors
 ///
@@ -279,7 +279,7 @@ pub fn parse_spot_instrument(
     Ok(InstrumentAny::CurrencyPair(instrument))
 }
 
-/// Parses a Kraken tokenized asset pair into a Nautilus tokenized asset instrument.
+/// Parses a Kraken tokenized asset pair into a Xi Trader tokenized asset instrument.
 ///
 /// Tokenized assets (xStocks) use the same API schema as spot pairs but represent
 /// real-world equities, ETFs, or other tokenized securities.
@@ -341,7 +341,7 @@ pub fn parse_tokenized_instrument(
     Ok(InstrumentAny::TokenizedAsset(instrument))
 }
 
-/// Parses a Kraken futures instrument definition into a Nautilus crypto perpetual instrument.
+/// Parses a Kraken futures instrument definition into a Xi Trader crypto perpetual instrument.
 ///
 /// # Errors
 ///
@@ -517,7 +517,7 @@ pub fn get_currency(code: &str) -> Currency {
     Currency::get_or_create_crypto(normalize_currency_code(code))
 }
 
-/// Parses a Kraken trade array into a Nautilus trade tick.
+/// Parses a Kraken trade array into a Xi Trader trade tick.
 ///
 /// The Kraken API returns trades as arrays: [price, volume, time, side, type, misc, `trade_id`]
 ///
@@ -581,7 +581,7 @@ pub fn parse_trade_tick_from_array(
     .context("Failed to construct TradeTick from Kraken trade")
 }
 
-/// Parses a Kraken Futures public execution into a Nautilus trade tick.
+/// Parses a Kraken Futures public execution into a Xi Trader trade tick.
 ///
 /// # Errors
 ///
@@ -625,7 +625,7 @@ pub fn parse_futures_public_execution(
     .context("Failed to construct TradeTick from Kraken futures execution")
 }
 
-/// Parses a Kraken OHLC entry into a Nautilus bar.
+/// Parses a Kraken OHLC entry into a Xi Trader bar.
 ///
 /// # Errors
 ///
@@ -750,7 +750,7 @@ pub(crate) fn parse_venue_order_id(
         .with_context(|| format!("Invalid order_id '{order_id}' in Kraken {payload}"))
 }
 
-/// Parses a Kraken spot order into a Nautilus `OrderStatusReport`.
+/// Parses a Kraken spot order into a Xi Trader `OrderStatusReport`.
 ///
 /// # Errors
 ///
@@ -850,7 +850,7 @@ pub fn parse_order_status_report(
     };
 
     // A LimitIfTouched row with its trigger on the wrong side of its limit states an order
-    // Nautilus cannot represent, so fail it with both prices instead of an anonymous drop.
+    // Xi Trader cannot represent, so fail it with both prices instead of an anonymous drop.
     if order_type == OrderType::LimitIfTouched
         && let (Some(limit), Some(trigger)) = (price, trigger_price)
     {
@@ -965,7 +965,7 @@ fn compute_avg_px(order: &SpotOrder) -> Option<Decimal> {
     }
 }
 
-/// Parses a Kraken spot trade into a Nautilus `FillReport`.
+/// Parses a Kraken spot trade into a Xi Trader `FillReport`.
 ///
 /// # Errors
 ///
@@ -1047,7 +1047,7 @@ pub(crate) fn parse_futures_order_type_time_in_force(
     }
 }
 
-/// Parses a Kraken futures open order into a Nautilus `OrderStatusReport`.
+/// Parses a Kraken futures open order into a Xi Trader `OrderStatusReport`.
 ///
 /// # Errors
 ///
@@ -1133,7 +1133,7 @@ pub fn parse_futures_order_status_report(
     })
 }
 
-/// Parses a Kraken futures order event (historical order) into a Nautilus `OrderStatusReport`.
+/// Parses a Kraken futures order event (historical order) into a Xi Trader `OrderStatusReport`.
 ///
 /// # Errors
 ///
@@ -1223,7 +1223,7 @@ pub(crate) fn echoed_client_order_id(echoed: Option<&str>) -> Option<ClientOrder
         .and_then(|id| ClientOrderId::new_checked(id).ok())
 }
 
-/// Parses a Kraken futures `/orders/status` entry into a Nautilus
+/// Parses a Kraken futures `/orders/status` entry into a Xi Trader
 /// `OrderStatusReport`.
 ///
 /// The endpoint reports orders which are open or were filled/cancelled in the
@@ -1367,7 +1367,7 @@ fn parse_futures_order_event_status(
     }
 }
 
-/// Parses a Kraken futures fill into a Nautilus `FillReport`.
+/// Parses a Kraken futures fill into a Xi Trader `FillReport`.
 ///
 /// # Errors
 ///
@@ -1427,7 +1427,7 @@ pub fn parse_futures_fill_report(
     })
 }
 
-/// Parses a Kraken futures position into a Nautilus `PositionStatusReport`.
+/// Parses a Kraken futures position into a Xi Trader `PositionStatusReport`.
 ///
 /// # Errors
 ///
@@ -1471,7 +1471,7 @@ pub fn parse_futures_position_status_report(
     })
 }
 
-/// Converts a Nautilus `BarType` to Kraken Spot API interval (in minutes).
+/// Converts a Xi Trader `BarType` to Kraken Spot API interval (in minutes).
 ///
 /// # Errors
 ///
@@ -1491,7 +1491,7 @@ pub fn bar_type_to_spot_interval(bar_type: BarType) -> anyhow::Result<u32> {
     Ok(base_interval * step)
 }
 
-/// Converts a Nautilus `BarType` to Kraken Futures API resolution string.
+/// Converts a Xi Trader `BarType` to Kraken Futures API resolution string.
 ///
 /// Supported resolutions: 1m, 5m, 15m, 1h, 4h, 12h, 1d, 1w
 ///
@@ -2338,7 +2338,7 @@ mod tests {
     }
 
     /// An untriggered trailing-stop-limit carries no price whatever its `descr.price2` holds, so an
-    /// unsigned offset, the form Nautilus submits, never reads as its limit. The input is
+    /// unsigned offset, the form Xi Trader submits, never reads as its limit. The input is
     /// synthetic: a captured untriggered row with its offset written unsigned.
     #[rstest]
     fn test_parse_order_status_report_prices_no_untriggered_trailing_stop_limit() {
