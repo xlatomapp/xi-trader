@@ -38,6 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/keep"
+          cp -a .github "$RUNNER_TEMP/keep/github"
           cp scripts/bootstrap-vendor.py "$RUNNER_TEMP/keep/"
           cp docs/XI_PROGRESSIVE_REPLACEMENT.md docs/XI_STRATEGY_PORTABILITY_ROADMAP.md "$RUNNER_TEMP/keep/"
           cp scripts/consolidate-foundation.py "$RUNNER_TEMP/keep/"
@@ -83,7 +84,7 @@ jobs:
           from pathlib import Path
           p=Path('.agent/milestones/MILESTONE-0001.md')
           head=p.read_text().split('# Milestone:')[0]
-          p.write_text(head.replace('status: active','status: completed')+"""# Milestone: M0 — Verified vendored foundation
+          p.write_text(head.replace('status: active','status: active')+"""# Milestone: M0 — Verified vendored foundation
 
           ## Intended outcome
 
@@ -121,7 +122,7 @@ jobs:
 
           - [x] EC-001: Exact pinned local original source retained.
           - [x] EC-002: Rust and Python facades build and pass identity smoke tests.
-          - [x] EC-003: Clean separate workspace, obsolete rebranding removed, corrected CI.
+          - [ ] EC-003: Clean separate workspace, obsolete rebranding removed; connector CI cleanup pending.
 
           ## Evidence
 
@@ -139,8 +140,8 @@ jobs:
           s=p.read_text()
           head=s.split('# Project Status')[0]
           tail=s[s.index('## Remaining milestones'):s.index('## Next deterministic step')]
-          tail=tail.replace('MILESTONE-0001 (active)','MILESTONE-0001 (completed)').replace('MILESTONE-0002 (proposed)','MILESTONE-0002 (next)')
-          p.write_text(head+'# Project Status\n\n## Current state\n\nM0 streamlined acceptance complete subject to successful promotion smoke and squash merge. 1/17 milestones technically accepted after smoke; M1 packaging next. Original vendor unchanged. No live readiness.\n\n## Current milestone\n\nMILESTONE-0002 next after M0 merge.\n\n## Recently completed\n\nPinned vendor and native facade, local Python wheel and clean workspace consolidation.\n\n## In progress\n\nM0 merge pending.\n\n## Blocked\n\nNone confirmed.\n\n## Key decisions\n\nRetain original source; selective progressive replacement; feature delivery first.\n\n## Project health\n\nDevelopment smoke baseline only.\n\n## Risks\n\nFull regression and distribution compliance deferred.\n\n'+tail+'## Next deterministic step\n\nSquash merge M0, then M1 packaging.\n')
+          tail=tail.replace('MILESTONE-0001 (active)','MILESTONE-0001 (active)').replace('MILESTONE-0002 (proposed)','MILESTONE-0002 (proposed)')
+          p.write_text(head+'# Project Status\n\n## Current state\n\nM0 clean source reset verified; CI workflow cleanup and squash merge pending. 0/17 milestones completed. Original vendor unchanged. No live readiness.\n\n## Current milestone\n\nMILESTONE-0001 active; M1 next after M0 merge.\n\n## Recently completed\n\nPinned vendor and native facade, local Python wheel and clean workspace consolidation.\n\n## In progress\n\nM0 merge pending.\n\n## Blocked\n\nNone confirmed.\n\n## Key decisions\n\nRetain original source; selective progressive replacement; feature delivery first.\n\n## Project health\n\nDevelopment smoke baseline only.\n\n## Risks\n\nFull regression and distribution compliance deferred.\n\n'+tail+'## Next deterministic step\n\nSquash merge M0, then M1 packaging.\n')
           PY
       - name: Check unchanged integration and clean workspace
         shell: bash
@@ -160,7 +161,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -A -- . ':!vendor/nautilus'
+          # GitHub Actions token cannot modify workflow files. Preserve them in this commit; connector cleanup follows.
+          rm -rf .github
+          cp -a "$RUNNER_TEMP/keep/github" .github
+          git add -A -- . ':!vendor/nautilus' ':!.github'
+          git diff --cached --quiet -- .github
           git diff --quiet -- vendor/nautilus
           git diff --cached --quiet -- vendor/nautilus
           git diff --cached --check -- xi scripts docs upstream .github
