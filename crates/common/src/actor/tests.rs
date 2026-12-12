@@ -801,7 +801,7 @@ fn test_data_actor_facade_behavior_does_not_require_native_core_access() {
 }
 
 #[rstest]
-fn test_nautilus_actor_macro_custom_field_generates_native_core_access() {
+fn test_xi_actor_macro_custom_field_generates_native_core_access() {
     let actor_id = ActorId::from("MACRO-ACTOR-001");
 
     let mut actor = MacroTestCustomFieldActor {
