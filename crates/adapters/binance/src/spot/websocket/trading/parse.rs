@@ -66,7 +66,7 @@ pub fn parse_spot_exec_report_to_order_status(
 
     let order_status = parse_order_status(msg.order_status, treat_expired_as_canceled)?;
     let order_type = parse_spot_order_type(&msg.order_type)?;
-    let time_in_force = msg.time_in_force.to_nautilus_time_in_force()?;
+    let time_in_force = msg.time_in_force.to_xi_time_in_force()?;
 
     let quantity =
         parse_required_quantity_at_precision(&msg.original_qty, size_precision, "original_qty")?;
