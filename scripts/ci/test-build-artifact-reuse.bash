@@ -5,7 +5,7 @@
 set -euo pipefail
 
 REPO_ROOT=$(git rev-parse --show-toplevel)
-CASE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/nautilus-artifact-reuse.XXXXXX")
+CASE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/xi-artifact-reuse.XXXXXX")
 trap 'rm -rf "$CASE_ROOT"' EXIT
 
 MOCK_BIN="$CASE_ROOT/bin"
@@ -285,11 +285,11 @@ run_workspace_tests() (
 
 (
   unset XI_WORKER_THREADS
-  [[ "$(run_workspace_tests)" == 2 ]] || fail "Workspace tests did not cap the Nautilus runtime workers"
+  [[ "$(run_workspace_tests)" == 2 ]] || fail "Workspace tests did not cap the Xi Trader runtime workers"
   [[ "$(XI_WORKER_THREADS=3 run_workspace_tests)" == 3 ]] ||
-    fail "Workspace tests ignored the environment's Nautilus worker count"
+    fail "Workspace tests ignored the environment's Xi Trader worker count"
   [[ "$(run_workspace_tests XI_WORKER_THREADS=4)" == 4 ]] ||
-    fail "Workspace tests ignored the Make override for the Nautilus worker count"
+    fail "Workspace tests ignored the Make override for the Xi Trader worker count"
 )
 
 : > "$CARGO_LOG"
@@ -539,7 +539,6 @@ grep -Fq '            crates/network/Cargo\.toml|' "$REPO_ROOT/.pre-commit-confi
 for config in \
   .config/nextest.toml \
   .cargo/audit.toml \
-  .nautilus-engineering/tools.toml \
   deny.toml \
   tools.toml \
   crates/model/cbindgen.toml; do
