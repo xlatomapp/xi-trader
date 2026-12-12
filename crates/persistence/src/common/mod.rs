@@ -15,20 +15,20 @@
 
 //! Shared persistence primitives used by catalog and writer backends.
 
-pub const TABLE_PATH_COLUMN: &str = "_nautilus_table_path";
-pub const DATA_TYPE_COLUMN: &str = "_nautilus_data_type";
-pub const START_TS_COLUMN: &str = "_nautilus_start_ts";
-pub const END_TS_COLUMN: &str = "_nautilus_end_ts";
-pub const STATUS_COLUMN: &str = "_nautilus_status";
-pub const ROW_COUNT_COLUMN: &str = "_nautilus_row_count";
-pub const DATA_VERSION_COLUMN: &str = "_nautilus_data_version";
-pub const SOURCE_COLUMN: &str = "_nautilus_source";
-pub const CREATED_TS_COLUMN: &str = "_nautilus_created_ts";
-pub const SCHEMA_VERSION_COLUMN: &str = "_nautilus_schema_version";
-pub const METADATA_ID_COLUMN: &str = "_nautilus_metadata_id";
-pub const METADATA_JSON_COLUMN: &str = "_nautilus_metadata_json";
-pub const FORMAT_VERSION_COLUMN: &str = "_nautilus_format_version";
-pub const CLUSTER_KEY_COLUMN: &str = "_nautilus_cluster_key";
+pub const TABLE_PATH_COLUMN: &str = "_xi_table_path";
+pub const DATA_TYPE_COLUMN: &str = "_xi_data_type";
+pub const START_TS_COLUMN: &str = "_xi_start_ts";
+pub const END_TS_COLUMN: &str = "_xi_end_ts";
+pub const STATUS_COLUMN: &str = "_xi_status";
+pub const ROW_COUNT_COLUMN: &str = "_xi_row_count";
+pub const DATA_VERSION_COLUMN: &str = "_xi_data_version";
+pub const SOURCE_COLUMN: &str = "_xi_source";
+pub const CREATED_TS_COLUMN: &str = "_xi_created_ts";
+pub const SCHEMA_VERSION_COLUMN: &str = "_xi_schema_version";
+pub const METADATA_ID_COLUMN: &str = "_xi_metadata_id";
+pub const METADATA_JSON_COLUMN: &str = "_xi_metadata_json";
+pub const FORMAT_VERSION_COLUMN: &str = "_xi_format_version";
+pub const CLUSTER_KEY_COLUMN: &str = "_xi_cluster_key";
 
 pub mod conversion;
 pub mod coverage;
