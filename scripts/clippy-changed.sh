@@ -85,13 +85,13 @@ seen_list=()
 
 for file in $changed_files; do
   if [[ "$file" =~ ^crates/adapters/([^/]+)/ ]]; then
-    pkg="nautilus-${BASH_REMATCH[1]}"
+    pkg="xi-${BASH_REMATCH[1]}"
     pkg="${pkg//_/-}"
 
   elif [[ "$file" =~ ^crates/([^/]+)/ ]]; then
     name="${BASH_REMATCH[1]}"
     [[ "$name" == "adapters" ]] && continue
-    pkg="nautilus-${name}"
+    pkg="xi-${name}"
     pkg="${pkg//_/-}"
   elif [[ "$file" =~ ^crates/Cargo\.toml$ ]] || [[ "$file" =~ ^crates/lib\.rs$ ]]; then
     pkg="xi-trader"
