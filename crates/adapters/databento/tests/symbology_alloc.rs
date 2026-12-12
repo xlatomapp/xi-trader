@@ -16,7 +16,7 @@
 
 //! Allocation probe for Databento symbol spelling.
 //!
-//! Historical requests and DBN loading call `nautilus_symbol` once per record. With share-class
+//! Historical requests and DBN loading call `xi_symbol` once per record. With share-class
 //! spacing left on, a symbol that needs no conversion must not allocate.
 
 use std::{
@@ -26,7 +26,7 @@ use std::{
 };
 
 use rstest::rstest;
-use xi_databento::symbology::nautilus_symbol;
+use xi_databento::symbology::xi_symbol;
 
 static COUNTING: AtomicBool = AtomicBool::new(false);
 static ALLOCATIONS: AtomicUsize = AtomicUsize::new(0);
@@ -69,11 +69,11 @@ static GLOBAL: CountingAllocator = CountingAllocator;
 
 fn allocations_while_repeating(raw: &str) -> usize {
     // Intern the symbol first. A repeated record must not allocate again.
-    black_box(nautilus_symbol(black_box(raw), true));
+    black_box(xi_symbol(black_box(raw), true));
 
     ALLOCATIONS.store(0, Ordering::SeqCst);
     COUNTING.store(true, Ordering::SeqCst);
-    let symbol = black_box(nautilus_symbol(black_box(raw), true));
+    let symbol = black_box(xi_symbol(black_box(raw), true));
     COUNTING.store(false, Ordering::SeqCst);
 
     assert_eq!(symbol.as_str(), raw);
