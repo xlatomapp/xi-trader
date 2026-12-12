@@ -10,7 +10,7 @@ main() {
   command -v rg > /dev/null
   TEST_REAL_COMM=$(command -v comm)
   TEST_REAL_SORT=$(command -v sort)
-  CASE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/nautilus-module-comparison.XXXXXX")
+  CASE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/xi-module-comparison.XXXXXX")
   trap 'rm -rf "$CASE_ROOT"' EXIT
 
   mkdir -p "$CASE_ROOT/repo/crates/pyo3/src" "$CASE_ROOT/repo/examples" \
@@ -24,12 +24,12 @@ main() {
   reset_fixture
   run_hook
   grep -Fq 'Python submodule registrations are unchanged' "$CASE_ROOT/output"
-  grep -Fq 'All Nautilus conventions are valid' "$CASE_ROOT/output"
+  grep -Fq 'All Xi Trader conventions are valid' "$CASE_ROOT/output"
 
   reset_fixture
   printf '%s\n' \
     'let n = "sample_extra";' \
-    'let submodule = pyo3::wrap_pymodule!(nautilus_sample_extra::python::sample_extra);' \
+    'let submodule = pyo3::wrap_pymodule!(xi_sample_extra::python::sample_extra);' \
     >> "$CASE_ROOT/repo/crates/pyo3/src/lib.rs"
   expect_registration_failure 'Unexpected Python submodule registration'
 
@@ -74,7 +74,7 @@ main() {
     assert_no_module_result
   done
 
-  echo 'Nautilus module-comparison tests passed'
+  echo 'Xi Trader module-comparison tests passed'
 }
 
 write_fault_tools() {
@@ -84,7 +84,7 @@ set -euo pipefail
 printf '%s\n' "$1" >> "$TEST_COMM_CALLS"
 if [[ "$1" == "$TEST_COMM_FAIL_MODE" ]]; then
   if [[ "$TEST_COMM_PARTIAL" -eq 1 ]]; then
-    printf '%s\n' 'sample_extra nautilus_sample_extra::python::sample_extra'
+    printf '%s\n' 'sample_extra xi_sample_extra::python::sample_extra'
   fi
   echo "Injected comm $1 failure" >&2
   exit "$TEST_COMM_STATUS"
@@ -131,7 +131,7 @@ expect_registration_failure() {
   fi
   grep -Fq "$expected" "$CASE_ROOT/output"
   if grep -Fq 'Python submodule registrations are unchanged' "$CASE_ROOT/output"; then
-    echo 'Nautilus hook reported unchanged registrations after a violation'
+    echo 'Xi Trader hook reported unchanged registrations after a violation'
     exit 1
   fi
 }
@@ -139,10 +139,10 @@ expect_registration_failure() {
 assert_no_module_result() {
   local results='Python submodule registrations are unchanged'
   results+='|Unexpected Python submodule registration|Python submodule registration missing'
-  results+='|All Nautilus conventions are valid'
+  results+='|All Xi Trader conventions are valid'
   if grep -Eq "$results" "$CASE_ROOT/output"; then
     cat "$CASE_ROOT/output"
-    echo 'Nautilus hook interpreted an incomplete comparison as a module result'
+    echo 'Xi Trader hook interpreted an incomplete comparison as a module result'
     exit 1
   fi
 }
