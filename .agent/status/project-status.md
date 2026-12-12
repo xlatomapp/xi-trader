@@ -12,11 +12,11 @@ status: current
 
 ## Current state
 
-M0 complete and squash-merged at eb4ee719. M1 technically accepted on m1/local-install; squash merge pending. Original vendor unchanged. No live readiness.
+M0 complete and squash-merged at eb4ee719. M1 complete and squash-merged at f18261bc. 2/17 milestones completed. M2 active on m2/trading-workflow. Original vendor unchanged. No live readiness.
 
 ## Current milestone
 
-MILESTONE-0002 technical acceptance complete; M2 next.
+MILESTONE-0003 — executable strategy workflow and extension boundaries.
 
 ## Recently completed
 
@@ -25,6 +25,8 @@ Pinned vendor and native facade, local Python wheel and clean workspace consolid
 ## In progress
 
 M1 acceptance passed in runs 48981765352 and 48983513364. Main Rust and Python validation passed in runs 48981516024 and 48981515966.
+
+Roadmap revised for feature-first progressive replacement; M2 implementation not yet started.
 
 ## Blocked
 
@@ -46,7 +48,7 @@ Full regression and distribution compliance deferred.
 
 1. MILESTONE-0001 (completed)
 2. MILESTONE-0002 (completed)
-3. MILESTONE-0003 (proposed)
+3. MILESTONE-0003 (active)
 4. MILESTONE-0004 (proposed)
 5. MILESTONE-0005 (proposed)
 6. MILESTONE-0006 (proposed)
@@ -64,4 +66,4 @@ Full regression and distribution compliance deferred.
 
 ## Next deterministic step
 
-Squash merge accepted M1, then implement M2 component contracts.
+Implement a local deterministic strategy backtest through Xi public interfaces; document ownership boundaries and add only needed extension contracts.
