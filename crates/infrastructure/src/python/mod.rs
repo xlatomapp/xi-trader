@@ -133,7 +133,7 @@ mod tests {
             let config = module
                 .getattr("PostgresCacheConfig")
                 .unwrap()
-                .call1(("postgres.example.com", 5433, "user", "secret", "nautilus"))
+                .call1(("postgres.example.com", 5433, "user", "secret", "xi_trader"))
                 .unwrap();
             {
                 let config = config
@@ -144,7 +144,7 @@ mod tests {
                 assert_eq!(config.port, Some(5433));
                 assert_eq!(config.username.as_deref(), Some("user"));
                 assert_eq!(config.password.as_deref(), Some("secret"));
-                assert_eq!(config.database.as_deref(), Some("nautilus"));
+                assert_eq!(config.database.as_deref(), Some("xi_trader"));
             }
             let factory = get_global_cache_database_factory_registry()
                 .extract(py, config.unbind())
