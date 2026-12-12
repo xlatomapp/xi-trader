@@ -325,7 +325,7 @@ mod tests {
     #[case("é123DEf", "é123_d_ef")]
     #[case("\u{4E2D}XMLParser", "\u{4E2D}xml_parser")]
     #[case("é--x", "é_x")]
-    #[case("xi_model::data::bar::Bar", "nautilus_model_data_bar_bar")] // xi-import-ok
+    #[case("xi_model::data::bar::Bar", "xi_model_data_bar_bar")] // xi-import-ok
     fn test_to_snake_case(#[case] input: &str, #[case] expected: &str) {
         assert_eq!(to_snake_case(input), expected);
     }
