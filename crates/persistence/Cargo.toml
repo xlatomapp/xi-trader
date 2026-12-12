@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Data persistence and storage for the Nautilus trading engine"
+description = "Data persistence and storage for the Xi Trader engine"
 categories.workspace = true
 keywords.workspace = true
 
