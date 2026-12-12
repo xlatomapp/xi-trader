@@ -76,7 +76,7 @@ pub(crate) fn catalog_record_type_from_py(
 /// # Errors
 ///
 /// Returns an error if `data_type` is not a `XiDataType`.
-pub fn nautilus_data_type_from_py(data_type: &Bound<'_, PyAny>) -> PyResult<XiDataType> {
+pub fn xi_data_type_from_py(data_type: &Bound<'_, PyAny>) -> PyResult<XiDataType> {
     data_type
         .extract::<PyRef<'_, PyXiDataType>>()
         .map(|data_type| data_type.inner())
