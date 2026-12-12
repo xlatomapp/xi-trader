@@ -1,21 +1,21 @@
 # Dockerfile to reproduce locally an environment similar to what is run on the github runner
 #
-# From nautilus project's root folder:
+# From xi-trader project's root folder:
 #
 # Pull base images with bounded retry:
 # bash scripts/ci/docker-pull-retry.sh --from-dockerfile .docker/DockerfileUbuntu
 #
 # Build the image:
-# docker build -f .docker/DockerfileUbuntu -t nautilus-dev .
+# docker build -f .docker/DockerfileUbuntu -t xi-trader-dev .
 #
 # Run interactively with local directory mounted:
-# docker run --rm -itv "$(pwd)":/workspace nautilus-dev bash
+# docker run --rm -itv "$(pwd)":/workspace xi-trader-dev bash
 #
 # Or run the default entrypoint:
-# docker run --rm -itv "$(pwd)":/workspace nautilus-dev
+# docker run --rm -itv "$(pwd)":/workspace xi-trader-dev
 #
 # Remove the image
-# docker image rm nautilus-dev
+# docker image rm xi-trader-dev
 
 FROM public.ecr.aws/docker/library/rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc AS rust-toolchain
 
