@@ -313,7 +313,7 @@ The local Postgres defaults are:
 Check that the schema exists:
 
 ```bash
-docker exec nautilus-database psql -U nautilus -d nautilus -Atc \
+docker exec xi-trader-database psql -U xi_trader -d xi_trader -Atc \
     "select count(*) from information_schema.tables where table_schema='public'"
 ```
 
