@@ -133,8 +133,8 @@ macro_rules! define_builtin_data_batch_dispatch {
 
 xi_model::for_each_data_type!(define_builtin_data_batch_dispatch);
 
-pub(crate) const XI_ARROW_METADATA_ID_COLUMN: &str = "nautilus_metadata_id";
-pub(crate) const XI_ARROW_METADATA_JSON_COLUMN: &str = "nautilus_metadata_json";
+pub(crate) const XI_ARROW_METADATA_ID_COLUMN: &str = "xi_metadata_id";
+pub(crate) const XI_ARROW_METADATA_JSON_COLUMN: &str = "xi_metadata_json";
 
 /// Arrow type of the staged metadata columns; rows of one flush share a few distinct values.
 pub(crate) fn staged_metadata_data_type() -> DataType {
