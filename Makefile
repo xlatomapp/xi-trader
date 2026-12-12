@@ -1021,7 +1021,7 @@ test-scripts:  #-- Run repository script tests
 .PHONY: test-scripts-quiet
 test-scripts-quiet:
 	$(call checking,repository scripts)
-	@test_scripts_log="$$(mktemp "$${TMPDIR:-/tmp}/nautilus-script-tests.XXXXXX")" || exit $$?; \
+	@test_scripts_log="$$(mktemp "$${TMPDIR:-/tmp}/xi-script-tests.XXXXXX")" || exit $$?; \
 	trap 'rm -f "$$test_scripts_log"' EXIT; \
 	status=0; \
 	$(MAKE) --no-print-directory test-scripts SCRIPT_TEST_PROGRESS=1 9>&1 > "$$test_scripts_log" 2>&1 || status=$$?; \
@@ -1079,7 +1079,7 @@ cargo-test-postgres-changed:  #-- Run PostgreSQL bootstrap tests when related st
 cargo-test-doc: export RUST_BACKTRACE=1
 cargo-test-doc: check-cargo-cooldown  #-- Run Rust doctests (examples in `///` and `//!` comments)
 	$(info $(M) Running Rust doctests...)
-	@doctest_log="$$(mktemp "$${TMPDIR:-/tmp}/nautilus-doctest.XXXXXX")"; \
+	@doctest_log="$$(mktemp "$${TMPDIR:-/tmp}/xi-doctest.XXXXXX")"; \
 	trap 'rm -f "$$doctest_log"' EXIT; \
 	if $(TEST_ENV) cargo test --locked --quiet --doc --workspace --features "$(CARGO_FEATURES)" --profile $(CARGO_CI_PROFILE) $(FAIL_FAST_FLAG) $(DOCTEST_HARNESS_ARGS) >"$$doctest_log" 2>&1; then \
 		:; \
@@ -1198,8 +1198,8 @@ cargo-test-coverage:  #-- Run Rust tests with coverage reporting
 # Invoke as:
 #   make cargo-test-crate-<crate_name>
 # Examples:
-#   make cargo-test-crate-nautilus-model
-#   make cargo-test-crate-nautilus-live
+#   make cargo-test-crate-xi-model
+#   make cargo-test-crate-xi-live
 #
 # Enables all crate features except extension-module (which requires a Python
 # interpreter at link time). Feature list is resolved by crate-test-features.sh.
@@ -1467,7 +1467,7 @@ purge-services:  #-- Purge all development services (stop containers and remove 
 .PHONY: init-db
 init-db:  #-- Initialize PostgreSQL database schema
 	$(info $(M) Initializing PostgreSQL database schema...)
-	cat schema/sql/types.sql schema/sql/tables.sql schema/sql/functions.sql schema/sql/partitions.sql | docker exec -i nautilus-database psql -U nautilus -d nautilus
+	cat schema/sql/types.sql schema/sql/tables.sql schema/sql/functions.sql schema/sql/partitions.sql | docker exec -i xi-trader-database psql -U xi_trader -d xi_trader
 
 #== Python Testing
 
@@ -1525,7 +1525,7 @@ ty: build-debug  #-- Type-check Python examples
 #== CLI Tools
 
 .PHONY: install-cli
-install-cli: check-cargo-cooldown  #-- Install Nautilus CLI tool from source
+install-cli: check-cargo-cooldown  #-- Install Xi Trader CLI tool from source
 	cargo install --path crates/cli --bin xi --locked --force
 
 #== Internal
