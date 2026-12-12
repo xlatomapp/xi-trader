@@ -14,7 +14,7 @@
 #  limitations under the License.
 # -------------------------------------------------------------------------------------------------
 """
-DataFrame conversion for queries through Rust-backed Nautilus catalogs.
+DataFrame conversion for queries through Rust-backed Xi Trader catalogs.
 """
 
 from __future__ import annotations
@@ -80,7 +80,7 @@ def query_catalog(
     catalog : ParquetDataCatalog
         The Rust-backed catalog instance to query.
     data_type : XiDataType, XiRecordType, or XiInstrumentType
-        The typed Nautilus catalog family to query. The Instrument data type reads every
+        The typed Xi Trader catalog family to query. The Instrument data type reads every
         instrument class; XiInstrumentType reads one class.
     output : CatalogOutput, default CatalogOutput.PANDAS
         The Python result representation. Polars is imported lazily.
