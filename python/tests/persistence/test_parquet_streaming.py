@@ -84,7 +84,7 @@ def test_streaming_manifest_with_url_syntax_in_root(
     path.mkdir(parents=True)
     writer_path = f"file:///{path.as_posix().lstrip('/')}" if file_uri else str(path)
     writer = StreamingFeatherWriter(path=writer_path, cache=Cache(), clock=Clock.new_test())
-    manifest_path = path / "_nautilus_run_manifest.json"
+    manifest_path = path / "_xi_run_manifest.json"
     running = json.loads(manifest_path.read_text(encoding="utf-8"))
     writer.close()
     completed = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -129,7 +129,7 @@ def test_streaming_feather_writer_option_greeks_marks_run_non_empty(tmp_path: Pa
     writer.write(greeks)
     writer.flush()
 
-    manifest_path = path / "_nautilus_run_manifest.json"
+    manifest_path = path / "_xi_run_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert {
         key: manifest[key] for key in ["schema_version", "kind", "instance_id", "status", "empty"]
