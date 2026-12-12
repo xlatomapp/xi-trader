@@ -12,43 +12,43 @@ status: current
 
 ## Current state
 
-M0 is active on m0/identity-completion. Estimated weighted implementation progress: 78% (previous reported 77%); verified exit criteria 4/7, completed milestones 0/17. The estimate is not acceptance evidence. Latest main CI run 48914407645 failed on a pinned historical fixture import audit; branch correction is committed but unverified. Earlier native compilation reached backtest tests; complete native and Python acceptance remains pending.
+M0 active on m0/vendored-foundation. Revised acceptance 2/7 (28.6%); project 0/17 completed. Previous rename approach superseded; historical branch m0/identity-completion preserved. No intermediate merge.
 
 ## Current milestone
 
-MILESTONE-0001 — M0, active. EC-004 native compilation/test, EC-005 Python and deterministic backtest, and EC-007 cleanup audit are unmet criteria.
+MILESTONE-0001 — pinned local reference engine with Xi-owned integration interfaces.
 
 ## Recently completed
 
-- Source migration and static graph verification; docs/XI_BASELINE_MIGRATION.md.
-- Iteration 2 removed obsolete migration/release/governance copies and publishing tools; docs/XI_M0_CLEANUP.md.
-
-- Namespace migration run 48900350982 succeeded; main squash commit 11b6fa8621daa388062cf64dd8c3faaba8a14990.
-- M0 branch implements Xi result schema, catalog metadata, streaming and promotion names, visualization and runtime API cleanup. See docs/XI_IDENTITY_COMPATIBILITY.md.
-
-- Consolidated 36 tool pins into Xi-owned tools.toml, removed inherited engineering catalog and validated matching resolver/catalog Git blobs locally: 36 general, 10 Cargo and 4 rejection checks passed.
-- Strategy portability is deferred: docs/XI_STRATEGY_PORTABILITY_ROADMAP.md.
+- Exact 5,895-file vendor source import, run 48949257751.
+- Independent workspace graph, run 48950919341.
+- Locked resolution: 12 local engine crates, 163 retained registry records, zero additions, run 48957925576.
+- Native Xi facade compilation and test command passed, run 48963309162.
+- Candidate source staging utility and eight regression tests implemented, execution pending.
 
 ## In progress
 
-- TASK-0001 — executable validation and upstream-only cleanup.
+- TASK-0001 — executable vendor integration acceptance. Python wheel build run 48963812440; no final result yet.
 
 ## Blocked
 
-- BLOCKER-0001: missing Cargo registry/cache and network.
-- BLOCKER-0002: uv version and native extension build dependencies.
+- No confirmed current runner dependency blocker. Python native wheel and full inherited suite still need acceptance. Earlier local dependency blockers and rename failures are historical.
 
 ## Key decisions
 
-- Independent derivative of supplied develop snapshot; no GitHub fork; retain LGPL and original attribution.
+- Exact vendored source retained; no cosmetic internal renaming; use re-exports and explicit patches.
+- Build reference wheel locally; no registry fallback in acceptance installation.
+- Future strategy portability remains deferred.
+- No milestone merge until revised acceptance criteria pass.
 
 ## Project health
 
-- Historical static checks passed; current branch static and executable gates not yet verified. No internal or live testing readiness.
+- Rust facade runnable in CI; complete inherited suite and Python native integration not yet verified. Not ready for internal testing.
 
 ## Risks
 
-- Rename and upstream runtime semantics untested; review all real-venue operations before any live deployment.
+- Local wheel packaging, full-suite resource requirements, and superseded root workspace removal remain open.
+- Earlier rename estimates and unverified local tool checks are not current acceptance evidence.
 
 ## Remaining milestones
 
@@ -72,4 +72,4 @@ MILESTONE-0001 — M0, active. EC-004 native compilation/test, EC-005 Python and
 
 ## Next deterministic step
 
-NEXT-0001 — Complete repository-wide identity audit, reconcile callers and documentation, then validate the milestone batch. No intermediate merges.
+NEXT-0001 — inspect Python run and candidate staging checks, validate original inherited tests, finish source replacement and final workspace consolidation; no intermediate merge.
