@@ -80,7 +80,7 @@ impl PyXiDataType {
     }
 }
 
-macro_rules! define_nautilus_data_type_class_attrs {
+macro_rules! define_xi_data_type_class_attrs {
     (
         $(($variant:ident, $type:ident, $data:ident, $batch:ident, $prefix:literal)),+ $(,)?
     ) => {
@@ -101,7 +101,7 @@ macro_rules! define_nautilus_data_type_class_attrs {
     };
 }
 
-crate::for_each_data_type!(define_nautilus_data_type_class_attrs);
+crate::for_each_data_type!(define_xi_data_type_class_attrs);
 
 #[pyo3_stub_gen::derive::gen_stub_pymethods]
 #[pymethods]
