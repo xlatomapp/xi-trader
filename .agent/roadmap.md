@@ -6,514 +6,487 @@ project_owned: true
 record_contract: roadmap
 record_schema_version: 1
 status: current
-current_milestone: MILESTONE-0001
+current_milestone: MILESTONE-0003
 ---
 
 # Project Roadmap
 
 ## Product outcome
 
-An independent Rust-native, Python-friendly full-stack quantitative trading and execution platform, derived from the user-supplied upstream snapshot.
+Independent Rust-native, Python-friendly quantitative trading and institutional execution platform on a pinned local reference engine, with Xi-owned differentiated functionality and selective progressive replacement.
 
 ## Ordering principles
 
-1. Validate M0 before changing trading behavior.
-2. Preserve existing Xi Execution business contracts and reuse inherited infrastructure.
-3. Keep optional infrastructure optional; focus on user-facing execution and research capabilities.
+- Deliver runnable workflows and differentiated features before standalone infrastructure or hardening.
+- Reuse the original engine, data model, runtime, adapters, simulation and accounting unless a concrete requirement justifies extension or replacement.
+- Introduce Xi-owned contracts at real substitution boundaries; use static dispatch on hot paths, explicit ports and dependency injection where beneficial. No duplicate authoritative engine or gratuitous wrappers.
+- Each execution feature includes essential correctness, risk, replay and accounting checks; broader performance, packaging and release validation is deferred. Live trading requires appropriate safety and deployment acceptance.
+- Milestone-only squash merges. Keep optional infrastructure optional. Preserve applicable existing Xi Execution business contracts.
 
 ## Milestones
 
+### MILESTONE-0001 — M0 — Verified vendored foundation
 
-### MILESTONE-0001 — M0 — Source migration and validated baseline
-
-- **Status:** active
-- **Outcome:** Establish independent, buildable and tested Xi baseline.
-- **Why now:** Required before any feature work.
+- **Status:** completed
+- **Outcome:** Exact local source and working Rust/Python facades; clean workspace.
+- **Why now:** Completed prerequisite.
 - **Depends on:** none
 
 #### Scope
 
-- Establish independent, buildable and tested Xi baseline.
+Preserve original engine, no rebranding.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [x] EC-001: Uploaded source provenance and license preserved.
-- [x] EC-002: Independent Rust/Python/CLI namespaces and source tree established.
-- [x] EC-003: Static manifest, feature, lock and syntax gates pass.
-- [ ] EC-004: Rust workspace compilation and executable native test gates pass.
-- [ ] EC-005: Python native extension build, tests and deterministic backtest pass.
-- [x] EC-006: Verified source archive and continuation records delivered.
-- [ ] EC-007: Upstream-only migration, branding, documentation and publication tooling removed; retained build/test dependencies audited.
+- [x] EC-001: Source fingerprint, locked graph, native/Python smoke and clean-tree promotion passed.
 
 #### Evidence
 
-- EC-001: docs/XI_BASELINE_MIGRATION.md; validation logs and archive
-- EC-002: docs/XI_BASELINE_MIGRATION.md; validation logs and archive
-- EC-003: docs/XI_BASELINE_MIGRATION.md; validation logs and archive
-- EC-004: not available
-- EC-005: not available
-- EC-006: docs/XI_BASELINE_MIGRATION.md; validation logs and archive
-
-- EC-007: partial; docs/XI_M0_CLEANUP.md and validation/m0-cleanup-removed.json.
+Runs 48949257751, 48957925576, 48963309162, 48963812440, 48981180412; squash eb4ee719.
 
 #### Next milestone
 
 MILESTONE-0002
 
+### MILESTONE-0002 — M1 — Local packaging and installation
 
-### MILESTONE-0002 — M1 — Build and packaging integration
-
-- **Status:** proposed
-- **Outcome:** Reproducible Rust/Python packages and Xi-owned CI.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Status:** completed
+- **Outcome:** Developer can build and install locally and run example.
+- **Why now:** Completed prerequisite.
 - **Depends on:** MILESTONE-0001
 
 #### Scope
 
-- Reproducible Rust/Python packages and Xi-owned CI.
+No public distribution infrastructure.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Reproducible Rust/Python packages and Xi-owned CI..
+- [x] EC-001: Local wheel installation, example and builder checks passed.
 
 #### Evidence
 
-- EC-001: not available
+Runs 48981765352, 48983513364; squash f18261bc.
 
 #### Next milestone
 
 MILESTONE-0003
 
+### MILESTONE-0003 — M2 — Executable strategy workflow and extension boundaries
 
-### MILESTONE-0003 — M2 — Architecture and scope review
-
-- **Status:** proposed
-- **Outcome:** Identify authoritative ownership boundaries and remove redundant infrastructure.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Status:** active
+- **Outcome:** Run representative historical strategy through Xi API, with deterministic order/fill/position/PnL output and documented extension points.
+- **Why now:** Highest-priority next step: establish usable strategy workflow before institutional extensions.
 - **Depends on:** MILESTONE-0002
 
 #### Scope
 
-- Identify authoritative ownership boundaries and remove redundant infrastructure.
+Reuse native strategy, clock, bus, cache, simulation and accounting. Add only contracts required by the workflow; custom data adapter example. No duplicate runtime.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Identify authoritative ownership boundaries and remove redundant infrastructure..
+- [ ] EC-001: 1. Runnable Python strategy/backtest example using pinned engine and local fixture. 2. Repeat runs compare normalized results. 3. Document ownership and demonstrate one meaningful custom data or strategy extension, with targeted tests. 4. Document Rust/Python usage and limitations.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0004
 
-
-### MILESTONE-0004 — M3 — Parent order management
+### MILESTONE-0004 — M3 — Institutional parent-child order management
 
 - **Status:** proposed
-- **Outcome:** Migrate Xi parent lifecycle and quantity conservation contracts.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Xi-owned institutional parent lifecycle integrated with inherited child execution.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0003
 
 #### Scope
 
-- Migrate Xi parent lifecycle and quantity conservation contracts.
+Port applicable Xi Execution contracts, not old runtime; authoritative parent state, quantity conservation, cancel/replace, fill corrections/busts, idempotency, recovery.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Migrate Xi parent lifecycle and quantity conservation contracts..
+- [ ] EC-001: Parent-child workflow through simulated gateway; invariant tests and replay; no double counting of inherited child state.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0005
 
-
-### MILESTONE-0005 — M4 — Allocations, netting and coordination
+### MILESTONE-0005 — M4 — Allocation, netting and coordination
 
 - **Status:** proposed
-- **Outcome:** Implement deterministic shared-order accounting.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Shared order coordination across accounts, strategies and clients.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0004
 
 #### Scope
 
-- Implement deterministic shared-order accounting.
+Allocation policies, deterministic rounding, netting, attribution, corrections, audit trail; extend existing execution state.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Implement deterministic shared-order accounting..
+- [ ] EC-001: Conservation and deterministic allocation across partial fills, corrections and replay.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0006
 
-
 ### MILESTONE-0006 — M5 — Advanced execution algorithms
 
 - **Status:** proposed
-- **Outcome:** VWAP, POV, adaptive execution and extensibility.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Usable institutional execution policies.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0005
 
 #### Scope
 
-- VWAP, POV, adaptive execution and extensibility.
+Reuse inherited algorithm hooks; deliver TWAP/VWAP/POV/adaptive scheduling only where absent or insufficient; configurable urgency and limits.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: VWAP, POV, adaptive execution and extensibility..
+- [ ] EC-001: Deterministic simulation comparing algorithms, participation/scheduling and cancellation contracts.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0007
 
-
-### MILESTONE-0007 — M6 — Smart order routing
+### MILESTONE-0007 — M6 — Liquidity-aware smart order routing
 
 - **Status:** proposed
-- **Outcome:** Venue selection and liquidity-aware routing.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Multi-venue execution decisions.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0006
 
 #### Scope
 
-- Venue selection and liquidity-aware routing.
+Reuse venue connectors and books; routing policy, fees, liquidity, availability, constraints and child lifecycle.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Venue selection and liquidity-aware routing..
+- [ ] EC-001: Simulated multi-venue routing under partial fills, rejects, stale quotes and venue outages.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0008
 
-
 ### MILESTONE-0008 — M7 — Execution analytics and TCA
 
 - **Status:** proposed
-- **Outcome:** Execution quality and cost measurements.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Measure and explain execution quality.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0007
 
 #### Scope
 
-- Execution quality and cost measurements.
+Parent/child attribution, arrival/VWAP benchmarks, implementation shortfall, fees, slippage, reporting APIs.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Execution quality and cost measurements..
+- [ ] EC-001: Reproducible calculations on known fixtures and execution reports.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0009
 
-
-### MILESTONE-0009 — M8 — Market microstructure
+### MILESTONE-0009 — M8 — Market microstructure analytics
 
 - **Status:** proposed
-- **Outcome:** Reusable liquidity and order-flow analytics.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Reusable order-flow and liquidity features for execution/research.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0008
 
 #### Scope
 
-- Reusable liquidity and order-flow analytics.
+Spread, depth, imbalance, trade flow, impact and time-bucket metrics; consume inherited market data.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Reusable liquidity and order-flow analytics..
+- [ ] EC-001: Causal features, deterministic replay, known-value tests, execution/research example.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0010
 
-
-### MILESTONE-0010 — M9 — Quantitative research
+### MILESTONE-0010 — M9 — Quantitative research workflows
 
 - **Status:** proposed
-- **Outcome:** Reusable data and research interfaces.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Practical research-to-backtest workflow.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0009
 
 #### Scope
 
-- Reusable data and research interfaces.
+Parameterized experiments, data access, point-in-time features, result comparison, reproducible datasets; reuse simulation.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Reusable data and research interfaces..
+- [ ] EC-001: Representative research experiment with temporal leakage protection and reproducible results.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0011
 
-
-### MILESTONE-0011 — M10 — Portfolio optimization
+### MILESTONE-0011 — M10 — Portfolio construction and optimization
 
 - **Status:** proposed
-- **Outcome:** Portfolio constraints and construction.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Target portfolios and executable rebalancing.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0010
 
 #### Scope
 
-- Portfolio constraints and construction.
+Constraints, objectives, target weights, turnover and cost controls; reuse existing portfolio accounting.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Portfolio constraints and construction..
+- [ ] EC-001: Known optimization cases, constrained rebalance with execution integration.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0012
 
-
-### MILESTONE-0012 — M11 — Machine learning
+### MILESTONE-0012 — M11 — Optional machine learning integration
 
 - **Status:** proposed
-- **Outcome:** Optional model and tracker interfaces.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Pluggable model training and inference.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0011
 
 #### Scope
 
-- Optional model and tracker interfaces.
+Optional trackers including MLflow, local/no tracker supported; model artifacts and time-aware evaluation.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Optional model and tracker interfaces..
+- [ ] EC-001: Reproducible example with no tracker and optional tracker adapter; no mandatory service.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0013
 
-
-### MILESTONE-0013 — M12 — Advanced risk
+### MILESTONE-0013 — M12 — Advanced risk policy and scenarios
 
 - **Status:** proposed
-- **Outcome:** Risk policy and scenarios.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Xi-specific cross-strategy/portfolio risk and scenarios.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0012
 
 #### Scope
 
-- Risk policy and scenarios.
+Reuse existing pre-trade checks; add aggregate exposures, scenarios, limits and kill controls; essential risk gates already required in earlier execution milestones.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Risk policy and scenarios..
+- [ ] EC-001: Limit enforcement, stress scenarios, fail-closed behavior and audited decisions.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0014
 
-
-### MILESTONE-0014 — M13 — Data sources and gateways
+### MILESTONE-0014 — M13 — Additional data sources and venue gateways
 
 - **Status:** proposed
-- **Outcome:** Custom repositories and venue integrations.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Fill concrete integration gaps.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0013
 
 #### Scope
 
-- Custom repositories and venue integrations.
+Existing adapters first; custom repository/feed/gateway contracts only as needed; historical/live parity and reconciliation.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Custom repositories and venue integrations..
+- [ ] EC-001: Representative custom data source and requested venue integration with mock/paper acceptance; no real orders required.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0015
 
-
-### MILESTONE-0015 — M14 — Standalone execution service
+### MILESTONE-0015 — M14 — Standalone institutional execution service
 
 - **Status:** proposed
-- **Outcome:** EMS interface for external systems.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** External clients can use Xi EMS independently of strategy runtime.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0014
 
 #### Scope
 
-- EMS interface for external systems.
+Versioned API, idempotent commands, subscriptions, authentication and recovery; keep network outside hot path.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: EMS interface for external systems..
+- [ ] EC-001: External client submits and observes simulated parent lifecycle; failure/reconnect tests.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0016
 
-
-### MILESTONE-0016 — M15 — GUI and operations
+### MILESTONE-0016 — M15 — GUI and operator workflows
 
 - **Status:** proposed
-- **Outcome:** Monitoring and operator controls.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Usable monitoring and operator control.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0015
 
 #### Scope
 
-- Monitoring and operator controls.
+Orders, allocations, executions, risk, TCA and research results; safe controls and audit.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Monitoring and operator controls..
+- [ ] EC-001: Operator completes representative paper workflow, including stop/cancel and status monitoring.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 MILESTONE-0017
 
-
-### MILESTONE-0017 — M16 — Performance and release acceptance
+### MILESTONE-0017 — M16 — Performance, deployment and release acceptance
 
 - **Status:** proposed
-- **Outcome:** Measured correctness, performance and packaging readiness.
-- **Why now:** Proposed sequence; finalize after baseline acceptance.
+- **Outcome:** Measured production readiness for intended supported modes.
+- **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0016
 
 #### Scope
 
-- Measured correctness, performance and packaging readiness.
+Benchmarks, regression, recovery drills, deployment/platform packaging, LGPL distribution materials, safety review; no unmeasured latency claims.
 
 #### Non-goals
 
-- Unrelated feature work or live trading before acceptance.
+No speculative rewrite of inherited functionality; no unrelated infrastructure expansion.
 
 #### Exit criteria
 
-- [ ] EC-001: Measured correctness, performance and packaging readiness..
+- [ ] EC-001: Defined workloads and measured latency/throughput; supported platform smoke; recovery and release evidence; explicit live readiness decision.
 
 #### Evidence
 
-- EC-001: not available
+Pending implementation and acceptance.
 
 #### Next milestone
 
 none
 
+## Deferred or conditional work
 
-## Deferred work
-
-- All new trading features — await M0 acceptance.
-- Live deployment and distribution — await appropriate safety, license and release reviews.
+- Upstream upgrade automation only when a concrete upgrade is needed.
+- Strategy portability: retain upstream-compatible APIs while vendor is present; deterministic conversion and behavioral parity tooling when meaningful API divergence requires it. No fake upstream package or automatic rewrite mandate.
+- In-house replacements triggered by demonstrated functional, architectural, performance or maintenance needs, not a percentage target.
+- Public distribution and comprehensive release validation in M16; essential safety and correctness remain within feature milestones.
