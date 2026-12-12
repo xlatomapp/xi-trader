@@ -1,5 +1,9 @@
 name: Xi Trader namespace audit
 on:
+  # Explicit audit requests only: ordinary implementation pushes do not match.
+  push:
+    branches: [m0/identity-completion]
+    paths: [.github/namespace-audit-request.json]
   workflow_dispatch:
     inputs:
       strict:
@@ -33,7 +37,7 @@ jobs:
         if: always() && !cancelled()
         shell: bash
         env:
-          STRICT: ${{ inputs.strict }}
+          STRICT: ${{ github.event_name == 'push' || inputs.strict }}
         run: |
           mkdir -p ci-evidence
           set -o pipefail
@@ -46,7 +50,7 @@ jobs:
         run: |
           {
             echo '## Namespace audit'
-            echo "Commit: `$GITHUB_SHA`"
+            printf 'Commit: `%s`\n' "$GITHUB_SHA"
             if [[ -f ci-evidence/namespace-summary.json ]]; then
               echo '~~~json'
               cat ci-evidence/namespace-summary.json
