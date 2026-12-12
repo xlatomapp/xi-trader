@@ -131,7 +131,7 @@ impl Debug for DockerizedIBGateway {
 #[cfg(feature = "gateway")]
 impl DockerizedIBGateway {
     /// Base container name.
-    pub const CONTAINER_NAME: &'static str = "nautilus-ib-gateway";
+    pub const CONTAINER_NAME: &'static str = "xi-trader-ib-gateway";
 
     /// Host API ports by trading mode.
     pub const HOST_PORTS: &'static [(&'static str, u16)] = &[("Paper", 4002), ("Live", 4001)];
