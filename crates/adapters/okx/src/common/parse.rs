@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing utilities that convert OKX payloads into Nautilus domain models.
+//! Parsing utilities that convert OKX payloads into Xi Trader domain models.
 
 use std::str::FromStr;
 
@@ -130,7 +130,7 @@ pub fn is_market_price(px: &str) -> bool {
 ///
 /// # Errors
 ///
-/// Returns an error if the OKX order type has no Nautilus equivalent.
+/// Returns an error if the OKX order type has no Xi Trader equivalent.
 pub fn determine_order_type(okx_ord_type: OKXOrderType, px: &str) -> anyhow::Result<OrderType> {
     determine_order_type_with_alt(okx_ord_type, px, "", "")
 }
@@ -143,7 +143,7 @@ pub fn determine_order_type(okx_ord_type: OKXOrderType, px: &str) -> anyhow::Res
 ///
 /// # Errors
 ///
-/// Returns an error if the OKX order type has no Nautilus equivalent.
+/// Returns an error if the OKX order type has no Xi Trader equivalent.
 pub fn determine_order_type_with_alt(
     okx_ord_type: OKXOrderType,
     px: &str,
@@ -336,7 +336,7 @@ pub fn extract_inst_family(symbol: &str) -> anyhow::Result<Ustr> {
     Ok(Ustr::from(&format!("{base}-{quote}")))
 }
 
-/// Maps an [`OKXInstrumentStatus`] to a Nautilus [`MarketStatusAction`].
+/// Maps an [`OKXInstrumentStatus`] to a Xi Trader [`MarketStatusAction`].
 #[must_use]
 pub fn okx_status_to_market_action(status: OKXInstrumentStatus) -> MarketStatusAction {
     match status {
@@ -351,13 +351,13 @@ pub fn okx_status_to_market_action(status: OKXInstrumentStatus) -> MarketStatusA
     }
 }
 
-/// Parses a Nautilus instrument ID from the given OKX `symbol` value.
+/// Parses a Xi Trader instrument ID from the given OKX `symbol` value.
 #[must_use]
 pub fn parse_instrument_id(symbol: Ustr) -> InstrumentId {
     InstrumentId::new(Symbol::from_ustr_unchecked(symbol), *OKX_VENUE)
 }
 
-/// Parses a Nautilus client order ID from the given OKX `clOrdId` value.
+/// Parses a Xi Trader client order ID from the given OKX `clOrdId` value.
 #[must_use]
 pub fn parse_client_order_id(value: &str) -> Option<ClientOrderId> {
     if value.is_empty() {
@@ -462,7 +462,7 @@ pub fn parse_quantity(value: &str, precision: u8) -> anyhow::Result<Quantity> {
 /// `Decimal`, or fails internal validation in [`Money::from_decimal`].
 pub fn parse_fee(value: Option<&str>, currency: Currency) -> anyhow::Result<Money> {
     // OKX uses opposite sign convention: negative = cost, positive = rebate.
-    // Negate to match Nautilus convention: positive = cost, negative = rebate.
+    // Negate to match Xi Trader convention: positive = cost, negative = rebate.
     let decimal = required_fee_amount(value)?;
     Money::from_decimal(-decimal, currency).map_err(Into::into)
 }
@@ -501,7 +501,7 @@ pub fn parse_fee_currency(
     Currency::get_or_create_crypto(trimmed)
 }
 
-/// Parses OKX side to Nautilus aggressor side.
+/// Parses OKX side to Xi Trader aggressor side.
 pub fn parse_aggressor_side(side: &Option<OKXSide>) -> AggressorSide {
     match side {
         Some(OKXSide::Buy) => AggressorSide::Buy,
@@ -510,7 +510,7 @@ pub fn parse_aggressor_side(side: &Option<OKXSide>) -> AggressorSide {
     }
 }
 
-/// Parses OKX execution type to Nautilus liquidity side.
+/// Parses OKX execution type to Xi Trader liquidity side.
 pub fn parse_execution_type(liquidity: &Option<OKXExecType>) -> LiquiditySide {
     match liquidity {
         Some(OKXExecType::Maker) => LiquiditySide::Maker,
@@ -519,7 +519,7 @@ pub fn parse_execution_type(liquidity: &Option<OKXExecType>) -> LiquiditySide {
     }
 }
 
-/// Parses quantity to Nautilus position side.
+/// Parses quantity to Xi Trader position side.
 pub fn parse_position_side(current_qty: Option<i64>) -> PositionSide {
     match current_qty {
         Some(qty) if qty > 0 => PositionSide::Long,
@@ -528,7 +528,7 @@ pub fn parse_position_side(current_qty: Option<i64>) -> PositionSide {
     }
 }
 
-/// Parses an OKX mark price record into a Nautilus [`MarkPriceUpdate`].
+/// Parses an OKX mark price record into a Xi Trader [`MarkPriceUpdate`].
 ///
 /// # Errors
 ///
@@ -550,7 +550,7 @@ pub fn parse_mark_price_update(
     ))
 }
 
-/// Parses an OKX index ticker record into a Nautilus [`IndexPriceUpdate`].
+/// Parses an OKX index ticker record into a Xi Trader [`IndexPriceUpdate`].
 ///
 /// # Errors
 ///
@@ -639,7 +639,7 @@ pub fn parse_funding_rate(
     ))
 }
 
-/// Parses an OKX trade record into a Nautilus [`TradeTick`].
+/// Parses an OKX trade record into a Xi Trader [`TradeTick`].
 ///
 /// # Errors
 ///
@@ -669,7 +669,7 @@ pub fn parse_trade_tick(
     )
 }
 
-/// Parses an OKX historical candlestick record into a Nautilus [`Bar`].
+/// Parses an OKX historical candlestick record into a Xi Trader [`Bar`].
 ///
 /// # Errors
 ///
@@ -694,7 +694,7 @@ pub fn parse_candlestick(
     ))
 }
 
-/// Parses an OKX order history record into a Nautilus [`OrderStatusReport`].
+/// Parses an OKX order history record into a Xi Trader [`OrderStatusReport`].
 ///
 /// # Errors
 ///
@@ -1026,7 +1026,7 @@ pub fn parse_spot_position_quantity(
     Ok((position_side, quantity))
 }
 
-/// Parses an OKX position into a Nautilus [`PositionStatusReport`].
+/// Parses an OKX position into a Xi Trader [`PositionStatusReport`].
 ///
 /// # Position Mode Handling
 ///
@@ -1129,7 +1129,7 @@ pub fn parse_position_status_report(
         (side, pos_dec.abs())
     };
 
-    // Convert to absolute quantity (positions are always positive in Nautilus)
+    // Convert to absolute quantity (positions are always positive in Xi Trader)
     let quantity = Quantity::from_decimal_dp(quantity_dec, size_precision)?;
 
     let venue_position_id = venue_position_id(instrument_id, position.pos_side);
@@ -1154,7 +1154,7 @@ pub fn parse_position_status_report(
     ))
 }
 
-/// Parses an OKX transaction detail into a Nautilus `FillReport`.
+/// Parses an OKX transaction detail into a Xi Trader `FillReport`.
 ///
 /// # Errors
 ///
@@ -1228,7 +1228,7 @@ pub(crate) fn venue_position_id(
     Some(PositionId::new(format!("{instrument_id}-{suffix}")))
 }
 
-/// Parses an OKX spread order record into a Nautilus [`OrderStatusReport`].
+/// Parses an OKX spread order record into a Xi Trader [`OrderStatusReport`].
 ///
 /// # Errors
 ///
@@ -1307,7 +1307,7 @@ pub fn parse_spread_order_status_report(
     Ok(report)
 }
 
-/// Parses an OKX spread trade into a Nautilus [`FillReport`].
+/// Parses an OKX spread trade into a Xi Trader [`FillReport`].
 ///
 /// # Errors
 ///
@@ -1361,7 +1361,7 @@ pub fn parse_spread_fill_report(
 /// Parses vector messages from OKX WebSocket data.
 ///
 /// Reduces code duplication by providing a common pattern for deserializing JSON arrays,
-/// parsing each message, and wrapping results in Nautilus Data enum variants.
+/// parsing each message, and wrapping results in Xi Trader Data enum variants.
 ///
 /// # Errors
 ///
@@ -1401,7 +1401,7 @@ pub(crate) fn parse_decoded_messages<T, R>(
     Ok(results)
 }
 
-/// Converts a Nautilus bar specification into the matching OKX candle channel.
+/// Converts a Xi Trader bar specification into the matching OKX candle channel.
 ///
 /// # Errors
 ///
@@ -1434,7 +1434,7 @@ pub fn bar_spec_as_okx_channel(bar_spec: BarSpecification) -> anyhow::Result<OKX
     Ok(channel)
 }
 
-/// Converts Nautilus bar specification to OKX mark price channel.
+/// Converts Xi Trader bar specification to OKX mark price channel.
 ///
 /// # Errors
 ///
@@ -1467,7 +1467,7 @@ pub fn bar_spec_as_okx_mark_price_channel(
     Ok(channel)
 }
 
-/// Converts Nautilus bar specification to OKX timeframe string.
+/// Converts Xi Trader bar specification to OKX timeframe string.
 ///
 /// # Errors
 ///
@@ -1500,7 +1500,7 @@ pub fn bar_spec_as_okx_timeframe(bar_spec: BarSpecification) -> anyhow::Result<&
     Ok(timeframe)
 }
 
-/// Converts OKX timeframe string to Nautilus bar specification.
+/// Converts OKX timeframe string to Xi Trader bar specification.
 ///
 /// # Errors
 ///
@@ -1533,7 +1533,7 @@ pub fn okx_timeframe_as_bar_spec(timeframe: &str) -> anyhow::Result<BarSpecifica
 }
 
 /// Constructs a properly formatted `BarType` from OKX instrument ID and timeframe string.
-/// This ensures the `BarType` uses canonical Nautilus format instead of raw OKX strings.
+/// This ensures the `BarType` uses canonical Xi Trader format instead of raw OKX strings.
 ///
 /// # Errors
 ///
@@ -1584,7 +1584,7 @@ pub fn okx_channel_to_bar_spec(channel: &OKXWsChannel) -> Option<BarSpecificatio
     }
 }
 
-/// Parses an OKX instrument definition into a Nautilus instrument.
+/// Parses an OKX instrument definition into a Xi Trader instrument.
 ///
 /// # Errors
 ///
@@ -1619,7 +1619,7 @@ pub fn parse_instrument_any(
     }
 }
 
-/// Parses an OKX spread definition into a Nautilus crypto spread.
+/// Parses an OKX spread definition into a Xi Trader crypto spread.
 ///
 /// # Errors
 ///
@@ -2066,7 +2066,7 @@ impl InstrumentParser for SpotInstrumentParser {
     }
 }
 
-/// Parses an OKX spot instrument definition into a Nautilus currency pair.
+/// Parses an OKX spot instrument definition into a Xi Trader currency pair.
 ///
 /// # Errors
 ///
@@ -2101,7 +2101,7 @@ fn validate_underlying(inst_id: Ustr, uly: Ustr) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// Parses an OKX swap instrument definition into a Nautilus crypto perpetual.
+/// Parses an OKX swap instrument definition into a Xi Trader crypto perpetual.
 ///
 /// # Errors
 ///
@@ -2229,7 +2229,7 @@ pub fn parse_swap_instrument(
     Ok(InstrumentAny::CryptoPerpetual(instrument))
 }
 
-/// Parses an OKX futures instrument definition into a Nautilus crypto future.
+/// Parses an OKX futures instrument definition into a Xi Trader crypto future.
 ///
 /// # Errors
 ///
@@ -2447,7 +2447,7 @@ fn insert_non_empty_info(info: &mut IndexMap<String, serde_json::Value>, key: &s
     }
 }
 
-/// Parses an OKX option instrument definition into a Nautilus option contract.
+/// Parses an OKX option instrument definition into a Xi Trader option contract.
 ///
 /// # Errors
 ///
@@ -2483,7 +2483,7 @@ pub fn parse_option_instrument(
     let underlying = Currency::get_or_create_crypto_with_context(underlying_str, Some(&context));
     let option_kind: OptionKind = OptionKind::try_from(definition.opt_type).map_err(|kind| {
         anyhow::anyhow!(
-            "Unsupported `optType` '{kind:?}' for {}: cannot map to Nautilus OptionKind",
+            "Unsupported `optType` '{kind:?}' for {}: cannot map to Xi Trader OptionKind",
             definition.inst_id
         )
     })?;
@@ -2680,7 +2680,7 @@ fn build_event_contract_info(definition: &OKXInstrument) -> anyhow::Result<Param
     Ok(serde_json::from_value(serde_json::Value::Object(map))?)
 }
 
-/// Parses an OKX event contract instrument definition into a Nautilus binary option.
+/// Parses an OKX event contract instrument definition into a Xi Trader binary option.
 ///
 /// # Errors
 ///
@@ -2731,7 +2731,7 @@ pub fn parse_event_contract_instrument(
     Ok(InstrumentAny::BinaryOption(instrument))
 }
 
-/// Parses an OKX account into a Nautilus account state.
+/// Parses an OKX account into a Xi Trader account state.
 fn parse_balance_field(value_str: &str, field_name: &str, ccy_str: &str) -> Option<Decimal> {
     match Decimal::from_str(value_str) {
         Ok(decimal) => Some(decimal),
@@ -2744,7 +2744,7 @@ fn parse_balance_field(value_str: &str, field_name: &str, ccy_str: &str) -> Opti
     }
 }
 
-/// Parses an OKX balance snapshot into a Nautilus [`AccountState`].
+/// Parses an OKX balance snapshot into a Xi Trader [`AccountState`].
 ///
 /// Pass the execution client's configured account type: the OKX balance payload carries no
 /// account-mode field, and the emitted type decides which account the engine materializes for
@@ -2800,7 +2800,7 @@ pub(crate) fn parse_account_state_with_completeness(
 
     let balances_complete = balances.len() == okx_account.details.len();
 
-    // Ensure at least one balance exists (Nautilus requires non-empty balances)
+    // Ensure at least one balance exists (Xi Trader requires non-empty balances)
     // OKX may return empty details for certain account configurations
     if balances.is_empty() {
         let zero_currency = Currency::USD();
