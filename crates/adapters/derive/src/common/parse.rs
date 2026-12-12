@@ -232,7 +232,7 @@ pub fn time_in_force_to_derive(
 
 /// Maps a Derive order side back to Nautilus.
 #[must_use]
-pub fn derive_order_side_to_nautilus(side: DeriveOrderSide) -> OrderSide {
+pub fn derive_order_side_to_xi(side: DeriveOrderSide) -> OrderSide {
     match side {
         DeriveOrderSide::Buy => OrderSide::Buy,
         DeriveOrderSide::Sell => OrderSide::Sell,
@@ -244,7 +244,7 @@ pub fn derive_order_side_to_nautilus(side: DeriveOrderSide) -> OrderSide {
 /// # Errors
 ///
 /// Returns an error if the order type is unmodeled.
-pub fn derive_order_type_to_nautilus(order_type: DeriveOrderType) -> anyhow::Result<OrderType> {
+pub fn derive_order_type_to_xi(order_type: DeriveOrderType) -> anyhow::Result<OrderType> {
     match order_type {
         DeriveOrderType::Limit => Ok(OrderType::Limit),
         DeriveOrderType::Market => Ok(OrderType::Market),
@@ -257,7 +257,7 @@ pub fn derive_order_type_to_nautilus(order_type: DeriveOrderType) -> anyhow::Res
 /// # Errors
 ///
 /// Returns an error if the order or trigger type is unmodeled.
-pub fn derive_order_type_to_nautilus_for_order(
+pub fn derive_order_type_to_xi_for_order(
     order_type: DeriveOrderType,
     trigger_type: Option<DeriveTriggerType>,
 ) -> anyhow::Result<OrderType> {
@@ -271,7 +271,7 @@ pub fn derive_order_type_to_nautilus_for_order(
             Ok(OrderType::LimitIfTouched)
         }
         (_, Some(DeriveTriggerType::Unknown)) => anyhow::bail!("unmodeled Derive trigger type"),
-        (order_type, _) => derive_order_type_to_nautilus(order_type),
+        (order_type, _) => derive_order_type_to_xi(order_type),
     }
 }
 
@@ -280,7 +280,7 @@ pub fn derive_order_type_to_nautilus_for_order(
 /// # Errors
 ///
 /// Returns an error if the trigger price source is unmodeled.
-pub fn derive_trigger_price_type_to_nautilus(
+pub fn derive_trigger_price_type_to_xi(
     trigger_price_type: DeriveTriggerPriceType,
 ) -> anyhow::Result<TriggerType> {
     match trigger_price_type {
@@ -295,7 +295,7 @@ pub fn derive_trigger_price_type_to_nautilus(
 /// # Errors
 ///
 /// Returns an error if the time-in-force flag is unmodeled.
-pub fn derive_tif_to_nautilus(tif: DeriveTimeInForce) -> anyhow::Result<TimeInForce> {
+pub fn derive_tif_to_xi(tif: DeriveTimeInForce) -> anyhow::Result<TimeInForce> {
     match tif {
         DeriveTimeInForce::Gtc | DeriveTimeInForce::PostOnly => Ok(TimeInForce::Gtc),
         DeriveTimeInForce::Ioc => Ok(TimeInForce::Ioc),
@@ -310,7 +310,7 @@ pub fn derive_tif_to_nautilus(tif: DeriveTimeInForce) -> anyhow::Result<TimeInFo
 /// # Errors
 ///
 /// Returns an error if the order status is unmodeled.
-pub fn derive_status_to_nautilus(
+pub fn derive_status_to_xi(
     status: DeriveOrderStatus,
     filled_qty: Decimal,
     quantity: Decimal,
@@ -745,30 +745,30 @@ mod tests {
         OrderType::LimitIfTouched
     )]
     #[case(DeriveOrderType::Limit, None, OrderType::Limit)]
-    fn test_derive_order_type_to_nautilus_for_order(
+    fn test_derive_order_type_to_xi_for_order(
         #[case] order_type: DeriveOrderType,
         #[case] trigger_type: Option<DeriveTriggerType>,
         #[case] expected: OrderType,
     ) {
         assert_eq!(
-            derive_order_type_to_nautilus_for_order(order_type, trigger_type).unwrap(),
+            derive_order_type_to_xi_for_order(order_type, trigger_type).unwrap(),
             expected,
         );
     }
 
     #[rstest]
     fn test_unknown_wire_variants_reject_domain_conversion() {
-        assert!(derive_order_type_to_nautilus(DeriveOrderType::Unknown).is_err());
+        assert!(derive_order_type_to_xi(DeriveOrderType::Unknown).is_err());
         assert!(
-            derive_order_type_to_nautilus_for_order(
+            derive_order_type_to_xi_for_order(
                 DeriveOrderType::Limit,
                 Some(DeriveTriggerType::Unknown)
             )
             .is_err()
         );
-        assert!(derive_tif_to_nautilus(DeriveTimeInForce::Unknown).is_err());
-        assert!(derive_trigger_price_type_to_nautilus(DeriveTriggerPriceType::Unknown).is_err());
-        assert!(derive_status_to_nautilus(DeriveOrderStatus::Unknown, dec!(0), dec!(1)).is_err());
+        assert!(derive_tif_to_xi(DeriveTimeInForce::Unknown).is_err());
+        assert!(derive_trigger_price_type_to_xi(DeriveTriggerPriceType::Unknown).is_err());
+        assert!(derive_status_to_xi(DeriveOrderStatus::Unknown, dec!(0), dec!(1)).is_err());
     }
 
     #[rstest]
@@ -781,9 +781,9 @@ mod tests {
     }
 
     #[rstest]
-    fn test_derive_status_to_nautilus_maps_untriggered_to_accepted() {
+    fn test_derive_status_to_xi_maps_untriggered_to_accepted() {
         assert_eq!(
-            derive_status_to_nautilus(DeriveOrderStatus::Untriggered, dec!(0), dec!(1)).unwrap(),
+            derive_status_to_xi(DeriveOrderStatus::Untriggered, dec!(0), dec!(1)).unwrap(),
             OrderStatus::Accepted,
         );
     }
