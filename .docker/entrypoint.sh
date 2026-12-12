@@ -14,7 +14,7 @@ echo
 
 echo "=== Development environment ready! ==="
 echo "You can now run for example:"
-echo "  make install-debug                                            # Install nautilus in debug mode"
+echo "  make install-debug                                            # Install Xi Trader in debug mode"
 echo "  make cargo-test                                               # Test Rust code"
 echo "  make pytest                                                   # Run Python tests"
 echo "  uv run --project python python -c \"from xi_trader.core import UUID4; print(UUID4())\""
@@ -28,7 +28,7 @@ if [ $# -eq 0 ]; then
   else
     echo "No TTY detected. Use docker run -it for interactive mode."
     echo "Container ready for commands. Example:"
-    echo "  docker run --rm -itv \"\$(pwd)\":/workspace nautilus-dev"
+    echo "  docker run --rm -itv \"\$(pwd)\":/workspace xi-trader-dev"
   fi
 else
   exec "$@"
