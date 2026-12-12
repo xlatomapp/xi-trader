@@ -42,6 +42,10 @@ EC-004, EC-005 and EC-007 are the remaining M0 exit criteria; no higher-priority
 5. Consolidated tools.toml and removed inherited engineering catalog; local focused checks passed. Complete remaining retained-tooling and documentation audit (EC-007); reconcile catalog metadata readers/writers, plugin ABI, remaining adapter callers, and documentation against the inventory from run 48914407645. Follow docs/XI_IDENTITY_COMPATIBILITY.md; do not delete functional tests or protocol compatibility.
 6. Record evidence and update criteria after CI succeeds. Failed validation blocks verified milestone acceptance and release. Corrections stay on the milestone branch until a coherent milestone-completion batch is ready.
 
+## Lightweight audit
+
+Use `.github/workflows/xi-namespace-audit.yml` manually with strict mode enabled against the milestone branch. It performs standard-library checks only, with no Rust compilation or project dependency installation. Retrieve namespace-evidence artifacts and exact commit SHA before further cleanup. New workflow dispatch requires the workflow to exist on the default branch; do not merge an incomplete milestone merely to register it. Until registered, use local static checks or an explicitly approved alternative. The connector currently exposes run inspection but not workflow dispatch. Full CI policy remains unchanged.
+
 ## Expected outputs
 
 - Actual compile and test logs, deterministic simulation evidence, source archive.
