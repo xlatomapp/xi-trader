@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Conversion functions that translate Bybit API schemas into Nautilus instruments.
+//! Conversion functions that translate Bybit API schemas into Xi Trader instruments.
 
 use std::{convert::TryFrom, str::FromStr};
 
@@ -285,7 +285,7 @@ pub fn make_bybit_symbol<S: AsRef<str>>(raw_symbol: S, product_type: BybitProduc
     Ustr::from(&format!("{raw}{}", product_type.suffix()))
 }
 
-/// Converts a Bybit kline interval string to a Nautilus bar aggregation and step.
+/// Converts a Bybit kline interval string to a Xi Trader bar aggregation and step.
 ///
 /// Bybit interval strings: 1, 3, 5, 15, 30, 60, 120, 240, 360, 720 (minutes/hours), D, W, M
 #[must_use]
@@ -308,7 +308,7 @@ pub fn bybit_interval_to_bar_spec(interval: &str) -> Option<(usize, BarAggregati
     }
 }
 
-/// Converts a Nautilus bar aggregation and step to a Bybit kline interval.
+/// Converts a Xi Trader bar aggregation and step to a Bybit kline interval.
 ///
 /// Bybit supported intervals: 1, 3, 5, 15, 30, 60, 120, 240, 360, 720 (minutes), D, W, M
 ///
@@ -368,7 +368,7 @@ fn default_margin() -> Decimal {
     Decimal::new(1, 1)
 }
 
-/// Parses a spot instrument definition returned by Bybit into a Nautilus currency pair, or a
+/// Parses a spot instrument definition returned by Bybit into a Xi Trader currency pair, or a
 /// tokenized asset for tokenized real-world assets (such as xStocks).
 ///
 /// # Panics
@@ -480,7 +480,7 @@ pub fn parse_spot_instrument(
     Ok(InstrumentAny::CurrencyPair(instrument))
 }
 
-/// Parses a linear contract definition (perpetual or dated future) into a Nautilus instrument.
+/// Parses a linear contract definition (perpetual or dated future) into a Xi Trader instrument.
 ///
 /// # Panics
 ///
@@ -671,7 +671,7 @@ fn parse_optional_notional(
     Ok(Some(notional))
 }
 
-/// Parses an inverse contract definition into a Nautilus instrument.
+/// Parses an inverse contract definition into a Xi Trader instrument.
 ///
 /// # Panics
 ///
@@ -834,7 +834,7 @@ fn build_instrument_info(
     Some(info)
 }
 
-/// Parses a Bybit option contract definition into a Nautilus [`CryptoOption`].
+/// Parses a Bybit option contract definition into a Xi Trader [`CryptoOption`].
 ///
 /// # Panics
 ///
@@ -1150,7 +1150,7 @@ pub fn resolve_position_idx(
 #[error(transparent)]
 pub(crate) struct BybitFillCommissionError(anyhow::Error);
 
-/// Parses a Bybit execution into a Nautilus `FillReport`.
+/// Parses a Bybit execution into a Xi Trader `FillReport`.
 ///
 /// # Errors
 ///
@@ -1246,7 +1246,7 @@ pub(crate) fn parse_execution_commission(
         .with_context(|| format!("Failed to create commission from execFee='{exec_fee}'"))
 }
 
-/// Parses a Bybit position into a Nautilus `PositionStatusReport`.
+/// Parses a Bybit position into a Xi Trader `PositionStatusReport`.
 ///
 /// # Errors
 ///
@@ -1319,7 +1319,7 @@ pub fn parse_position_status_report(
     ))
 }
 
-/// Parses a Bybit wallet balance into a Nautilus account state.
+/// Parses a Bybit wallet balance into a Xi Trader account state.
 ///
 /// # Errors
 ///
@@ -1581,11 +1581,11 @@ fn extract_strike_from_symbol(symbol: &str) -> anyhow::Result<Price> {
     parse_price(strike, "option strike")
 }
 
-/// Resolves a Nautilus [`OrderType`] from Bybit order classification fields.
+/// Resolves a Xi Trader [`OrderType`] from Bybit order classification fields.
 ///
 /// Bybit represents conditional orders using a combination of `orderType` (Market/Limit),
 /// `stopOrderType` (Stop, `TakeProfit`, `StopLoss`, etc.), `triggerDirection` (RisesTo/FallsTo),
-/// and `side` (Buy/Sell). This function maps all combinations to the appropriate Nautilus
+/// and `side` (Buy/Sell). This function maps all combinations to the appropriate Xi Trader
 /// conditional order types.
 ///
 /// When `triggerDirection` is `None`, the stop order type is informational only (a parent
@@ -1650,7 +1650,7 @@ pub fn parse_bybit_order_type(
     }
 }
 
-/// Parses a Bybit order into a Nautilus `OrderStatusReport`.
+/// Parses a Bybit order into a Xi Trader `OrderStatusReport`.
 ///
 /// Copies a venue `rejectReason` into `cancel_reason`, except `EC_NoError`. When the mapped
 /// status is `Rejected` and `rejectReason` is empty or `EC_NoError`, the reason is
@@ -1693,7 +1693,7 @@ pub fn parse_order_status_report(
         filled_qty,
     )?;
 
-    // Map Bybit order status to Nautilus order status
+    // Map Bybit order status to Xi Trader order status
     // Special case: if Bybit reports "Rejected" but the order has fills, treat it as Canceled.
     // This handles the case where the exchange partially fills an order then rejects the
     // remaining quantity (e.g., due to margin, risk limits, or liquidity constraints).
@@ -1890,7 +1890,7 @@ pub fn trigger_direction(
     }
 }
 
-/// Maps Nautilus time-in-force to Bybit's TIF.
+/// Maps Xi Trader time-in-force to Bybit's TIF.
 ///
 /// GTD maps to GTC. Market orders omit TIF; post-only limit orders use `PostOnly`.
 ///
@@ -3077,7 +3077,7 @@ mod tests {
     }
 
     #[rstest]
-    fn test_extract_base_coin_from_nautilus_option_symbol() {
+    fn test_extract_base_coin_from_xi_option_symbol() {
         // After extract_raw_symbol strips the "-OPTION" suffix
         let raw = extract_raw_symbol("BTC-27MAR26-70000-P-USDT-OPTION");
         assert_eq!(extract_base_coin(raw), "BTC");
