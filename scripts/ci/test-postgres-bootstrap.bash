@@ -7,7 +7,7 @@ if [[ "$(uname -s)" != "Linux" ]]; then
   exit 0
 fi
 
-container="nautilus-postgres-preflight-$$"
+container="xi-postgres-preflight-$$"
 postgres_directory=""
 export POSTGRES_PASSWORD=pass
 
@@ -36,7 +36,7 @@ if command -v docker > /dev/null 2>&1; then
     --publish 127.0.0.1::5432 \
     --env POSTGRES_USER=postgres \
     --env "POSTGRES_PASSWORD=$POSTGRES_PASSWORD" \
-    --env POSTGRES_DB=nautilus \
+    --env POSTGRES_DB=xi_trader \
     "$postgres_image" > /dev/null
 
   port_mapping="$(docker port "$container" 5432/tcp)"
@@ -53,7 +53,7 @@ if command -v docker > /dev/null 2>&1; then
     --host 127.0.0.1 \
     --port 5432 \
     --username postgres \
-    --dbname nautilus > /dev/null 2>&1; do
+    --dbname xi_trader > /dev/null 2>&1; do
     if [[ "$attempt" -ge 30 ]]; then
       docker logs "$container" >&2
       echo "ERROR: PostgreSQL did not become ready within 30 seconds." >&2
@@ -74,7 +74,7 @@ else
     echo "ERROR: PostgreSQL server tools are missing from $postgres_bin." >&2
     exit 1
   fi
-  postgres_directory="$(mktemp -d /tmp/nautilus-postgres-preflight.XXXXXX)"
+  postgres_directory="$(mktemp -d /tmp/xi-postgres-preflight.XXXXXX)"
   trap cleanup EXIT
   "$postgres_bin/initdb" --pgdata "$postgres_directory/data" --username postgres \
     --encoding UTF8 --no-locale --auth-local scram-sha-256 --auth-host reject \
@@ -92,22 +92,22 @@ else
     "$postgres_bin/psql" --no-psqlrc --host "$postgres_host" --port "$postgres_port"
   )
   "${psql_command[@]}" --set ON_ERROR_STOP=1 --username postgres --dbname postgres \
-    --command 'CREATE DATABASE nautilus' > /dev/null
+    --command 'CREATE DATABASE xi_trader' > /dev/null
 fi
 
 export POSTGRES_HOST="$postgres_host"
 export POSTGRES_PORT="$postgres_port"
-export POSTGRES_DATABASE=nautilus
+export POSTGRES_DATABASE=xi_trader
 
 for schema_file in types.sql tables.sql functions.sql partitions.sql; do
-  "${psql_command[@]}" --quiet --set ON_ERROR_STOP=1 --username postgres --dbname nautilus \
+  "${psql_command[@]}" --quiet --set ON_ERROR_STOP=1 --username postgres --dbname xi_trader \
     < "schema/sql/$schema_file"
 done
 
 POSTGRES_USERNAME=postgres cargo run \
   --locked \
   --package xi-cli \
-  --bin nautilus \
+  --bin xi \
   --profile "${CARGO_CI_PROFILE:-nextest}" \
   -- database init --schema "$PWD/schema/sql"
 
@@ -121,7 +121,7 @@ else
   nextest_output_args=(--status-level fail --final-status-level flaky)
 fi
 
-POSTGRES_USERNAME=nautilus cargo nextest run --locked \
+POSTGRES_USERNAME=xi_trader cargo nextest run --locked \
   --workspace \
   --lib \
   --tests \
@@ -134,7 +134,7 @@ POSTGRES_USERNAME=nautilus cargo nextest run --locked \
 POSTGRES_USERNAME=postgres cargo run \
   --locked \
   --package xi-cli \
-  --bin nautilus \
+  --bin xi \
   --profile "${CARGO_CI_PROFILE:-nextest}" \
   -- database drop
 
@@ -142,8 +142,8 @@ role_exists="$("${psql_command[@]}" \
   --tuples-only \
   --no-align \
   --username postgres \
-  --dbname nautilus \
-  --command "SELECT 1 FROM pg_roles WHERE rolname = 'nautilus'")"
+  --dbname xi_trader \
+  --command "SELECT 1 FROM pg_roles WHERE rolname = 'xi_trader'")"
 if [[ "$role_exists" == "1" ]]; then
   echo "ERROR: PostgreSQL application role still exists after database drop." >&2
   exit 1
