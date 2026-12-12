@@ -32,7 +32,7 @@ set -euo pipefail
 #                               .cargo/deny-fuzz.toml, osv-scanner.toml,
 #                               .cargo/audit.toml, .supply-chain/*
 #   - Toolchain config          .cargo/config.toml, rust-toolchain.toml,
-#                               .nautilus-engineering/tools.toml, tools.toml
+#                               tools.toml
 #   - Audit scripts             selected scripts/ci release, publication,
 #                               workflow, and validation scripts
 #   - CI config                 .pre-commit-config.yaml, .github/workflows/*
@@ -98,7 +98,7 @@ pattern+='|\.pre-commit-config\.yaml'
 pattern+='|python/(uv\.lock|pyproject\.toml)'
 pattern+='|security-audit\.toml|deny\.toml|\.cargo/deny-fuzz\.toml|osv-scanner\.toml'
 pattern+='|\.supply-chain/.*'
-pattern+='|(\.nautilus-engineering/)?tools\.toml|\.cargo/(config|audit)\.toml|rust-toolchain\.toml'
+pattern+='|tools\.toml|\.cargo/(config|audit)\.toml|rust-toolchain\.toml'
 pattern+='|scripts/(cargo-tool-version|install-osv-scanner|install-security-tools)\.sh'
 pattern+='|scripts/(rust-toolchain|tool-version|uv-version)\.sh|scripts/security-audit\.py'
 pattern+='|scripts/purge-orphan-dev-wheels\.sh'
