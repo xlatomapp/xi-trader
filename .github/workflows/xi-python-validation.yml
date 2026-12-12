@@ -1,9 +1,8 @@
 name: Xi local Python integration validation
 on:
-  workflow_dispatch:
   push:
-    branches: [m0/vendored-foundation]
-    paths: [.github/python-validation-request.json]
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -24,7 +23,7 @@ jobs:
           python-version: "3.13"
       - name: Prepare local build
         run: |
-          python3 scripts/bootstrap-vendor.py --verify
+          python3 scripts/verify-vendor.py
           rustup toolchain install 1.100.1 --profile minimal
           sudo apt-get update
           sudo apt-get install -y clang cmake pkg-config libssl-dev protobuf-compiler libclang-dev lld patchelf
