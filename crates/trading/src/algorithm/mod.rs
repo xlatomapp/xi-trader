@@ -2913,7 +2913,7 @@ mod tests {
     }
 
     #[rstest]
-    fn test_nautilus_execution_algorithm_macro_custom_field() {
+    fn test_xi_execution_algorithm_macro_custom_field() {
         let exec_algorithm_id = ExecAlgorithmId::from("MACRO-001");
         let algorithm = MacroTestCustomField {
             inner: ExecutionAlgorithmCore::new(ExecutionAlgorithmConfig {
