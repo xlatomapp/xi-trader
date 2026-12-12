@@ -17,7 +17,7 @@
 //! Declarative macros for plug-in metadata export.
 
 /// Defines a plug-in's static metadata manifest and emits the
-/// `nautilus_plugin_init` entry symbol.
+/// `xi_plugin_init` entry symbol.
 ///
 /// Use this exactly once per plug-in cdylib, at module scope.
 ///
@@ -36,7 +36,7 @@ macro_rules! xi_plugin {
         $(vendor: $vendor:expr,)?
         $(version: $version:expr,)?
     ) => {
-        $crate::__nautilus_plugin_impl! {
+        $crate::__xi_plugin_impl! {
             @parse
             name = ($($name)?),
             vendor = ($($vendor)?),
@@ -48,7 +48,7 @@ macro_rules! xi_plugin {
 /// Internal expansion of [`xi_plugin!`]. Not part of the public API.
 #[doc(hidden)]
 #[macro_export]
-macro_rules! __nautilus_plugin_impl {
+macro_rules! __xi_plugin_impl {
     (
         @parse
         name = (),
@@ -76,14 +76,14 @@ macro_rules! __nautilus_plugin_impl {
                     abi_version: $crate::XI_PLUGIN_ABI_VERSION,
                     plugin_name: $crate::boundary::BorrowedStr::from_str($name),
                     plugin_vendor: $crate::boundary::BorrowedStr::from_str(
-                        $crate::__nautilus_plugin_impl!(@opt $($vendor)?),
+                        $crate::__xi_plugin_impl!(@opt $($vendor)?),
                     ),
                     plugin_version: $crate::boundary::BorrowedStr::from_str($version),
                     build_id: $crate::manifest::PluginBuildId::current(),
                 });
 
             #[unsafe(no_mangle)]
-            pub unsafe extern "C" fn nautilus_plugin_init(
+            pub unsafe extern "C" fn xi_plugin_init(
                 host: *const $crate::host::HostVTable,
             ) -> *const $crate::manifest::PluginManifest {
                 let result = ::std::panic::catch_unwind(|| {
@@ -124,18 +124,18 @@ mod tests {
     }
 
     unsafe extern "C" {
-        fn nautilus_plugin_init(host: *const HostVTable) -> *const PluginManifest;
+        fn xi_plugin_init(host: *const HostVTable) -> *const PluginManifest;
     }
 
     #[rstest]
     fn optional_vendor_defaults_to_empty() {
-        assert_eq!(crate::__nautilus_plugin_impl!(@opt), "");
+        assert_eq!(crate::__xi_plugin_impl!(@opt), "");
     }
 
     #[rstest]
     fn plugin_init_returns_null_for_null_host() {
         // SAFETY: the generated init thunk accepts null and returns null without dereferencing it.
-        let manifest = unsafe { nautilus_plugin_init(ptr::null()) };
+        let manifest = unsafe { xi_plugin_init(ptr::null()) };
 
         assert!(manifest.is_null());
     }
@@ -145,7 +145,7 @@ mod tests {
         let host = NonNull::<HostVTable>::dangling().as_ptr();
 
         // SAFETY: the generated init thunk only checks the host pointer for null.
-        let manifest = unsafe { nautilus_plugin_init(host) };
+        let manifest = unsafe { xi_plugin_init(host) };
 
         assert!(!manifest.is_null());
         // SAFETY: the generated manifest is static for the process lifetime.
