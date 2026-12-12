@@ -8013,7 +8013,7 @@ fn instrument_cached_after_client_creation_prices_orders_with_its_magnifier() {
         .quantity(Quantity::from(1))
         .build();
     let ib_order =
-        nautilus_order_to_ib_order(&order, &client.instrument_provider, 1, "O-1").unwrap();
+        xi_order_to_ib_order(&order, &client.instrument_provider, 1, "O-1").unwrap();
     assert_eq!(ib_order.limit_price, Some(486.25));
     assert_eq!(
         client
