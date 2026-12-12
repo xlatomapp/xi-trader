@@ -69,7 +69,7 @@ use super::{
     convert::{
         BarRequest, BarRequestRange, IbPriceConverter, TickPageOutcome, bar_request_range,
         bar_type_to_ib_bar_size, extend_historical_tick_batch, historical_tick_in_range,
-        historical_tick_request_end, historical_timestamp_to_unix_nanos, ib_bar_to_nautilus_bar,
+        historical_tick_request_end, historical_timestamp_to_unix_nanos, ib_bar_to_xi_bar,
         ib_serves_historical_price_type, jiff_to_ib_datetime,
         price_type_to_ib_realtime_what_to_show_for_security,
         price_type_to_ib_what_to_show_for_security, retain_historical_ticks_in_range,
@@ -2298,7 +2298,7 @@ impl DataClient for InteractiveBrokersDataClient {
                                 .fetch()
                         },
                         |ib_bar| {
-                            ib_bar_to_nautilus_bar(ib_bar, bar_type, prices, size_precision)
+                            ib_bar_to_xi_bar(ib_bar, bar_type, prices, size_precision)
                                 .map(|bar| range.contains(bar.ts_event).then_some(bar))
                         },
                     )
@@ -4364,7 +4364,7 @@ mod tests {
                 bar_type,
                 requests,
                 |request| request.apply(ib.historical_data(&contract, size)).fetch(),
-                |bar| ib_bar_to_nautilus_bar(bar, bar_type, IbPriceConverter::new(2), 0).map(Some),
+                |bar| ib_bar_to_xi_bar(bar, bar_type, IbPriceConverter::new(2), 0).map(Some),
             )
             .await
         })
@@ -4407,7 +4407,7 @@ mod tests {
             bar_type,
             range.requests(&bar_type.spec()),
             |_| std::future::ready(Ok(download.clone())),
-            |bar| ib_bar_to_nautilus_bar(bar, bar_type, IbPriceConverter::new(2), 0).map(Some),
+            |bar| ib_bar_to_xi_bar(bar, bar_type, IbPriceConverter::new(2), 0).map(Some),
         ));
 
         let closes: Vec<_> = bars.iter().map(|bar| bar.ts_event.as_u64()).collect();
