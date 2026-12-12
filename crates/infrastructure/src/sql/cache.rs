@@ -1873,7 +1873,7 @@ mod tests {
             "port": 5432,
             "username": "user",
             "password": "pass",
-            "database": "nautilus"
+            "database": "xi_trader"
         });
 
         let config: PostgresCacheConfig = serde_json::from_value(config_json).unwrap();
@@ -1882,7 +1882,7 @@ mod tests {
         assert_eq!(config.port, Some(5432));
         assert_eq!(config.username, Some("user".to_string()));
         assert_eq!(config.password, Some("pass".to_string()));
-        assert_eq!(config.database, Some("nautilus".to_string()));
+        assert_eq!(config.database, Some("xi_trader".to_string()));
     }
 
     #[tokio::test]
