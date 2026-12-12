@@ -112,7 +112,7 @@ fi
 
 expected_ffi_dependency_manifests=crates/model/Cargo.toml
 actual_ffi_dependency_manifests=$(
-  rg_workspace -l 'nautilus-(core|model)/ffi' crates --glob Cargo.toml | sort
+  rg_workspace -l 'xi-(core|model)/ffi' crates --glob Cargo.toml | sort
 )
 if [[ "$actual_ffi_dependency_manifests" != "$expected_ffi_dependency_manifests" ]]; then
   echo "Error: only xi-model may enable another crate's ffi feature"
