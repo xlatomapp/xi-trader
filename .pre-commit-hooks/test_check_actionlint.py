@@ -75,7 +75,7 @@ def _test_workflows() -> None:
     if shutil.which("actionlint") is None or shutil.which("shellcheck") is None:
         raise RuntimeError("actionlint and shellcheck are required for compatibility tests")
 
-    with tempfile.TemporaryDirectory(prefix="nautilus-test-actionlint-") as directory:
+    with tempfile.TemporaryDirectory(prefix="xi-test-actionlint-") as directory:
         root = Path(directory)
         checker = root / ".pre-commit-hooks" / CHECKER_PATH.name
         checker.parent.mkdir()
