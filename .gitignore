@@ -164,7 +164,7 @@ superpowers/
 CODEX.md
 GEMINI.md
 
-# Nautilus specific
+# Xi Trader specific
 .ipynb_checkpoints/
 /docs/getting_started/*.ipynb
 /docs/tutorials/*.ipynb
