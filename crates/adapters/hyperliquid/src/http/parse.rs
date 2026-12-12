@@ -46,7 +46,7 @@ use super::models::{
 use crate::{
     common::{
         consts::{ASSET_INDEX_INFO_KEY, HYPERLIQUID_VENUE},
-        converters::hyperliquid_time_in_force_to_nautilus,
+        converters::hyperliquid_time_in_force_to_xi,
         enums::{
             HyperliquidFillDirection, HyperliquidOrderStatus as HyperliquidOrderStatusEnum,
             HyperliquidSide, HyperliquidTimeInForce,
@@ -1026,7 +1026,7 @@ pub fn parse_order_status_report_from_basic(
 
     let time_in_force = order
         .tif
-        .map_or(TimeInForce::Gtc, hyperliquid_time_in_force_to_nautilus);
+        .map_or(TimeInForce::Gtc, hyperliquid_time_in_force_to_xi);
     let price_precision = instrument.price_precision();
     let size_precision = instrument.size_precision();
 
