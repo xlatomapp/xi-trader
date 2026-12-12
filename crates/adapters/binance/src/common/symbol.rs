@@ -34,7 +34,7 @@ use super::{consts::BINANCE_VENUE, enums::BinanceProductType};
 /// - `("ETHUSD_PERP", CoinM)` -> `"ETHUSD_PERP.BINANCE"`
 #[must_use]
 pub fn format_instrument_id(symbol: &Ustr, product_type: BinanceProductType) -> InstrumentId {
-    let nautilus_symbol = match product_type {
+    let xi_symbol = match product_type {
         BinanceProductType::UsdM => {
             if is_delivery_symbol(symbol.as_str()) {
                 symbol.to_string()
@@ -48,7 +48,7 @@ pub fn format_instrument_id(symbol: &Ustr, product_type: BinanceProductType) -> 
         }
         _ => symbol.to_string(),
     };
-    InstrumentId::new(nautilus_symbol.into(), *BINANCE_VENUE)
+    InstrumentId::new(xi_symbol.into(), *BINANCE_VENUE)
 }
 
 /// Converts a Nautilus instrument ID to a Binance-compatible symbol.
