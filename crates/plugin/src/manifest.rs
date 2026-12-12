@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Static plug-in metadata returned from `nautilus_plugin_init`.
+//! Static plug-in metadata returned from `xi_plugin_init`.
 
 use std::{fmt::Display, slice};
 
@@ -42,7 +42,7 @@ pub struct PluginBuildId {
     pub schema_version: u32,
 
     /// Version of the `xi-plugin` crate used to build the plug-in.
-    pub nautilus_plugin_version: BorrowedStr<'static>,
+    pub xi_plugin_version: BorrowedStr<'static>,
 
     /// Rust compiler version reported by `rustc --version`, or empty when it
     /// was unavailable to the build script.
@@ -67,7 +67,7 @@ impl PluginBuildId {
     pub const fn current() -> Self {
         Self {
             schema_version: PLUGIN_BUILD_ID_VERSION,
-            nautilus_plugin_version: BorrowedStr::from_str(env!("CARGO_PKG_VERSION")),
+            xi_plugin_version: BorrowedStr::from_str(env!("CARGO_PKG_VERSION")),
             rustc_version: BorrowedStr::from_str(env!("XI_PLUGIN_BUILD_RUSTC_VERSION")),
             target_triple: BorrowedStr::from_str(env!("XI_PLUGIN_BUILD_TARGET")),
             build_profile: BorrowedStr::from_str(env!("XI_PLUGIN_BUILD_PROFILE")),
@@ -126,7 +126,7 @@ impl Display for PluginManifestValidationErrors {
 impl std::error::Error for PluginManifestValidationErrors {}
 
 /// The static, process-lifetime metadata a plug-in returns from
-/// `nautilus_plugin_init`.
+/// `xi_plugin_init`.
 ///
 /// Public OSS metadata stops here. Strategy, actor, controller, and model
 /// extension registration belongs to the host/sys layer that generates and
@@ -196,8 +196,8 @@ fn validate_build_id(build_id: &PluginBuildId, errors: &mut PluginManifestValida
     }
 
     validate_optional_str(
-        "build_id.nautilus_plugin_version",
-        build_id.nautilus_plugin_version,
+        "build_id.xi_plugin_version",
+        build_id.xi_plugin_version,
         errors,
     );
     validate_optional_str("build_id.rustc_version", build_id.rustc_version, errors);
