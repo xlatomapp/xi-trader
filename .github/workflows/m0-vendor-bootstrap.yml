@@ -1,0 +1,70 @@
+name: M0 pinned vendor bootstrap
+on:
+  push:
+    branches: [m0/vendored-foundation]
+    paths: [.github/vendor-bootstrap-request.json]
+permissions:
+  contents: write
+jobs:
+  bootstrap:
+    if: github.repository == 'xlatomapp/xi-trader' && github.ref == 'refs/heads/m0/vendored-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Retrieve exact pinned source and verify against supplied archive fingerprint
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-evidence
+          curl --fail --location --retry 2 --max-time 180 -o "$RUNNER_TEMP/reference.zip" https://codeload.github.com/nautechsystems/nautilus_trader/zip/163e3df71ddc28b79b516b57b68e852bf09eb025
+          python3 scripts/bootstrap-vendor.py "$RUNNER_TEMP/reference.zip" | tee ci-evidence/vendor-verification.json
+          python3 scripts/bootstrap-vendor.py --verify
+          python3 - <<'PY'
+          import ast, tomllib
+          from pathlib import Path
+          for p in Path('xi').rglob('*.toml'):
+              tomllib.loads(p.read_text())
+          for p in Path('xi/python').rglob('*.py'):
+              ast.parse(p.read_text(), filename=str(p))
+          print('Xi scaffold syntax checks passed')
+          PY
+      - name: Commit verified local source and facade without rewriting old branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Preserve exact upstream bytes, including files covered by upstream LFS attributes.
+          printf '\nvendor/** -filter -text -ident\n' >> .git/info/attributes
+          git add -f -- vendor/nautilus xi
+          git diff --cached --check -- xi
+          python3 - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          rows=[]
+          for record in subprocess.check_output(['git','ls-files','-s','-z','--','vendor/nautilus']).split(b'\0'):
+              if not record: continue
+              meta,path=record.split(b'\t',1)
+              mode,oid,stage=meta.decode().split()
+              data=subprocess.check_output(['git','cat-file','blob',oid])
+              rows.append([path.decode().removeprefix('vendor/nautilus/'),mode,hashlib.sha256(data).hexdigest()])
+          digest=hashlib.sha256(json.dumps(sorted(rows),separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
+          assert len(rows)==5895 and digest=='cbe4c105b48f47935d9863340da523184252e3ab37a8a3f968fd2f1f71ca5503', (len(rows),digest)
+          print('Exact staged vendor tree verified:',len(rows),digest)
+          Path('ci-evidence/staged-tree.json').write_text(json.dumps({'files':len(rows),'tree_sha256':digest,'verified':True}))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'feat: vendor verified pinned source and stage Xi integration workspace'
+          git push origin HEAD:refs/heads/m0/vendored-foundation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vendor-bootstrap-evidence
+          path: ci-evidence/
+          if-no-files-found: warn
