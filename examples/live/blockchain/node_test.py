@@ -67,9 +67,9 @@ def main() -> None:
         postgres_config = PostgresConnectOptions(
             host=os.getenv("POSTGRES_HOST", "localhost"),
             port=int(os.getenv("POSTGRES_PORT", "5432")),
-            user=os.getenv("POSTGRES_USERNAME", "nautilus"),
+            user=os.getenv("POSTGRES_USERNAME", "xi_trader"),
             password=os.getenv("POSTGRES_PASSWORD", "pass"),
-            database=os.getenv("POSTGRES_DATABASE", "nautilus"),
+            database=os.getenv("POSTGRES_DATABASE", "xi_trader"),
         )
 
         print(f"\nPostgres cache config: {postgres_config}")
