@@ -183,7 +183,7 @@ impl InteractiveBrokersExecutionClient {
         let order_ref = cmd.order_init.client_order_id.to_string();
         let submit_guard = order_submit_lock.lock().await;
         let ib_order_id = Self::reserve_next_local_order_id(next_order_id)?;
-        let mut ib_order = match nautilus_order_to_ib_order(
+        let mut ib_order = match xi_order_to_ib_order(
             &order_any,
             instrument_provider,
             ib_order_id,
@@ -805,7 +805,7 @@ impl InteractiveBrokersExecutionClient {
 
             let order_ref = order.client_order_id().to_string();
             let mut ib_order =
-                nautilus_order_to_ib_order(order, instrument_provider, ib_order_id, &order_ref)
+                xi_order_to_ib_order(order, instrument_provider, ib_order_id, &order_ref)
                     .context("Failed to transform order")?;
             Self::assign_ib_account(&mut ib_order, ib_account);
             ib_order.transmit = index == num_orders - 1;
