@@ -6,7 +6,7 @@ project_owned: true
 record_contract: milestone-plan
 record_schema_version: 1
 id: MILESTONE-0001
-status: active
+status: completed
 ---
 
 # Milestone: M0 — Verified vendored foundation
@@ -47,11 +47,11 @@ Preserve vendor; promote facades; smoke test.
 
 - [x] EC-001: Exact pinned local original source retained.
 - [x] EC-002: Rust and Python facades build and pass identity smoke tests.
-- [ ] EC-003: Clean separate workspace, obsolete rebranding removed; connector CI cleanup pending.
+- [x] EC-003: Clean separate workspace, obsolete rebranding removed, CI corrected.
 
 ## Evidence
 
-Source import 48949257751; lock 48957925576; Rust 48963309162; Python 48963812440; clean-tree workspace metadata and unchanged integration verified in promotion workflow.
+Source import 48949257751; lock 48957925576; Rust 48963309162; Python 48963812440; clean-tree verification and push passed in run 48981180412, commit 5e3d748. CI cleanup completed through commit 9dd7f54.
 
 ## Remaining work
 
