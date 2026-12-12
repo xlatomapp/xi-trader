@@ -16,7 +16,7 @@ make install-tools
 rustup toolchain install nightly
 ```
 
-`make install-tools` installs the `cargo-fuzz` version pinned in `.nautilus-engineering/tools.toml`.
+`make install-tools` installs the `cargo-fuzz` version pinned in `tools.toml`.
 `cargo-fuzz` requires a nightly toolchain because `libfuzzer-sys` uses unstable compiler flags.
 The targets are binary targets of `xi-derive` behind its `fuzz`
 feature. The workspace pins `libfuzzer-sys`, and `xi-live` owns the shared libFuzzer
