@@ -198,7 +198,7 @@ dmypy.json
 # pytype static type analyzer
 .pytype/
 
-# Nautilus
+# Xi Trader
 docs/
 test_data/
 !docs/tutorials
