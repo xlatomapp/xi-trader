@@ -37,9 +37,9 @@ use crate::{
             DeriveOrderType, DeriveTimeInForce, DeriveTriggerType,
         },
         parse::{
-            derive_order_side_to_nautilus, derive_order_type_to_nautilus_for_order,
-            derive_rejection_due_post_only, derive_status_to_nautilus, derive_tif_to_nautilus,
-            derive_trigger_price_type_to_nautilus, format_instrument_id, strategy_rejection_reason,
+            derive_order_side_to_xi, derive_order_type_to_xi_for_order,
+            derive_rejection_due_post_only, derive_status_to_xi, derive_tif_to_xi,
+            derive_trigger_price_type_to_xi, format_instrument_id, strategy_rejection_reason,
         },
     },
     http::models::{DeriveOrder, DerivePosition, DeriveSubaccount, DeriveTrade},
@@ -74,12 +74,12 @@ pub(crate) fn parse_derive_order_to_report_with_precision(
     let instrument_id = format_instrument_id(order.instrument_name)?;
     let venue_order_id =
         VenueOrderId::new_checked(order.order_id.as_str()).context("invalid Derive order_id")?;
-    let order_side = derive_order_side_to_nautilus(order.direction);
-    let order_type = derive_order_type_to_nautilus_for_report(order)?;
+    let order_side = derive_order_side_to_xi(order.direction);
+    let order_type = derive_order_type_to_xi_for_report(order)?;
     let post_only = matches!(order.time_in_force, DeriveTimeInForce::PostOnly);
-    let time_in_force = derive_tif_to_nautilus(order.time_in_force)?;
+    let time_in_force = derive_tif_to_xi(order.time_in_force)?;
     let order_status =
-        derive_status_to_nautilus(order.order_status, order.filled_amount, order.amount)?;
+        derive_status_to_xi(order.order_status, order.filled_amount, order.amount)?;
     let quantity = quantity_from_decimal(order.amount, size_precision, "amount")?;
     let filled_qty = quantity_from_decimal(order.filled_amount, size_precision, "filled_amount")?;
 
@@ -135,7 +135,7 @@ pub(crate) fn parse_derive_order_to_report_with_precision(
 
     if let Some(trigger_price_type) = order.trigger_price_type {
         report =
-            report.with_trigger_type(derive_trigger_price_type_to_nautilus(trigger_price_type)?);
+            report.with_trigger_type(derive_trigger_price_type_to_xi(trigger_price_type)?);
     }
 
     if order.average_price > Decimal::ZERO {
@@ -175,8 +175,8 @@ fn order_type_has_limit_price(order_type: OrderType) -> bool {
     )
 }
 
-fn derive_order_type_to_nautilus_for_report(order: &DeriveOrder) -> anyhow::Result<OrderType> {
-    let order_type = derive_order_type_to_nautilus_for_order(order.order_type, order.trigger_type)?;
+fn derive_order_type_to_xi_for_report(order: &DeriveOrder) -> anyhow::Result<OrderType> {
+    let order_type = derive_order_type_to_xi_for_order(order.order_type, order.trigger_type)?;
     if order_type != OrderType::LimitIfTouched {
         return Ok(order_type);
     }
@@ -259,7 +259,7 @@ pub(crate) fn parse_derive_trade_to_fill_report_with_precision(
         VenueOrderId::new_checked(trade.order_id.as_str()).context("invalid Derive order_id")?;
     let trade_id =
         TradeId::new_checked(trade.trade_id.as_str()).context("invalid Derive trade_id")?;
-    let order_side = derive_order_side_to_nautilus(trade.direction);
+    let order_side = derive_order_side_to_xi(trade.direction);
     let last_qty = quantity_from_decimal(trade.trade_amount, size_precision, "trade_amount")?;
     anyhow::ensure!(
         !last_qty.is_zero(),
@@ -573,7 +573,7 @@ mod tests {
                 DeriveTriggerType,
             },
             parse::{
-                derive_status_to_nautilus, order_side_to_derive, order_type_to_derive,
+                derive_status_to_xi, order_side_to_derive, order_type_to_derive,
                 time_in_force_to_derive,
             },
         },
@@ -747,19 +747,19 @@ mod tests {
     #[rstest]
     fn test_derive_status_partial_fill_classification() {
         assert_eq!(
-            derive_status_to_nautilus(DeriveOrderStatus::Open, dec!(0), dec!(10)).unwrap(),
+            derive_status_to_xi(DeriveOrderStatus::Open, dec!(0), dec!(10)).unwrap(),
             OrderStatus::Accepted,
         );
         assert_eq!(
-            derive_status_to_nautilus(DeriveOrderStatus::Open, dec!(4), dec!(10)).unwrap(),
+            derive_status_to_xi(DeriveOrderStatus::Open, dec!(4), dec!(10)).unwrap(),
             OrderStatus::PartiallyFilled,
         );
         assert_eq!(
-            derive_status_to_nautilus(DeriveOrderStatus::Filled, dec!(10), dec!(10)).unwrap(),
+            derive_status_to_xi(DeriveOrderStatus::Filled, dec!(10), dec!(10)).unwrap(),
             OrderStatus::Filled,
         );
         assert_eq!(
-            derive_status_to_nautilus(DeriveOrderStatus::Cancelled, dec!(0), dec!(10)).unwrap(),
+            derive_status_to_xi(DeriveOrderStatus::Cancelled, dec!(0), dec!(10)).unwrap(),
             OrderStatus::Canceled,
         );
     }
