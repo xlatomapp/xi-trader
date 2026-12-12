@@ -14,14 +14,14 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Python bindings aggregator crate for [XiTrader](https://nautilustrader.io).
+//! Python bindings aggregator crate for Xi Trader.
 //!
 //! The `xi-pyo3` crate collects the Python bindings generated across the XiTrader workspace
 //! and re-exports them through a single shared library that can be included in binary wheels.
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -103,7 +103,7 @@ fn _libxi(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
 
     let module_name = "xi_trader._libxi";
 
-    // Set pyo3_nautilus to be recognized as a subpackage
+    // Register the native extension as a subpackage
     sys_modules.set_item(module_name, m)?;
 
     // xi-import-ok: wrap_pymodule! requires fully qualified paths
