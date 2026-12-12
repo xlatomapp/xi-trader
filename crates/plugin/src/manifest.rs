@@ -30,7 +30,7 @@ pub type PluginInitFn = unsafe extern "C" fn(host: *const HostVTable) -> *const 
 
 /// Versioned build identifier carried by [`PluginManifest`].
 ///
-/// The fields identify the Nautilus plug-in crate and build environment that
+/// The fields identify the Xi Trader plug-in crate and build environment that
 /// produced the manifest. The host validates the precision mode because it
 /// changes model type layout across the plug-in boundary. Other build fields
 /// remain diagnostic.
