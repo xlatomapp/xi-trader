@@ -14,7 +14,7 @@ make init-services
 
 This starts the Postgres container (from this `docker-compose.yml`), waits for it, and applies the schema (`schema/sql/types.sql`, `tables.sql`, `functions.sql`, `partitions.sql`).
 
-Credentials (default): user `nautilus`, password `pass`, database `nautilus`, port `5432`.
+Credentials (default): user `xi_trader`, password `pass`, database `xi_trader`, port `5432`.
 
 ### Run Postgres tests
 
@@ -31,7 +31,7 @@ Run `make init-services` first to start PostgreSQL and Redis and initialize the 
 **Rust:**
 
 ```bash
-POSTGRES_HOST=localhost POSTGRES_PORT=5432 POSTGRES_USERNAME=nautilus POSTGRES_PASSWORD=pass POSTGRES_DATABASE=nautilus \
+POSTGRES_HOST=localhost POSTGRES_PORT=5432 POSTGRES_USERNAME=xi_trader POSTGRES_PASSWORD=pass POSTGRES_DATABASE=xi_trader \
   cargo test -p xi-infrastructure --features postgres -- --test-threads=1
 ```
 
