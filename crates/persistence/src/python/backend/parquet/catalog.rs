@@ -59,7 +59,7 @@ use crate::{
     python::backend::{
         PyCatalogDataType, arrow_ipc_batches, arrow_ipc_data_schema, arrow_ipc_record_schema,
         arrow_record_batches_from_pybytes, catalog_metadata_to_pydict, catalog_record_type_from_py,
-        nautilus_data_type_from_py, to_pyio_err, write_record_params_from_py,
+        xi_data_type_from_py, to_pyio_err, write_record_params_from_py,
     },
 };
 
@@ -954,7 +954,7 @@ impl PyParquetDataCatalog {
         start: Option<u64>,
         end: Option<u64>,
     ) -> PyResult<()> {
-        let data_type = nautilus_data_type_from_py(data_type)?;
+        let data_type = xi_data_type_from_py(data_type)?;
         let start_nanos = start.map(UnixNanos::from);
         let end_nanos = end.map(UnixNanos::from);
 
@@ -1104,7 +1104,7 @@ impl PyParquetDataCatalog {
         end: Option<u64>,
         where_clause: Option<&str>,
     ) -> PyResult<Py<PyDict>> {
-        let data_type = nautilus_data_type_from_py(data_type)?;
+        let data_type = xi_data_type_from_py(data_type)?;
 
         let metadata = py
             .detach(|| {
@@ -1142,7 +1142,7 @@ impl PyParquetDataCatalog {
         display: bool,
         as_of: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<Py<PyBytes>> {
-        let data_type = nautilus_data_type_from_py(data_type)?;
+        let data_type = xi_data_type_from_py(data_type)?;
         reject_parquet_as_of(as_of)?;
         let query = CatalogQuery::new(data_type.clone())
             .with_identifiers(identifiers)
@@ -1187,7 +1187,7 @@ impl PyParquetDataCatalog {
         display: bool,
         as_of: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<Py<PyAny>> {
-        let data_type = nautilus_data_type_from_py(data_type)?;
+        let data_type = xi_data_type_from_py(data_type)?;
         reject_parquet_as_of(as_of)?;
         let query = CatalogQuery::new(data_type.clone())
             .with_identifiers(identifiers)
@@ -1463,7 +1463,7 @@ impl PyParquetDataCatalog {
         files: Option<Vec<String>>,
         optimize_file_loading: bool,
     ) -> PyResult<Vec<Py<PyAny>>> {
-        let data_type = nautilus_data_type_from_py(data_type)?;
+        let data_type = xi_data_type_from_py(data_type)?;
         let start_nanos = start.map(UnixNanos::from);
         let end_nanos = end.map(UnixNanos::from);
 
@@ -2055,7 +2055,7 @@ impl PyParquetDataCatalog {
         end: Option<u64>,
         where_clause: Option<&str>,
     ) -> PyResult<Vec<Py<PyAny>>> {
-        let XiDataType::Custom { type_name } = nautilus_data_type_from_py(data_type)? else {
+        let XiDataType::Custom { type_name } = xi_data_type_from_py(data_type)? else {
             return Err(to_pytype_err("data_type must be a custom XiDataType"));
         };
 
@@ -2384,7 +2384,7 @@ mod tests {
             assert!(error.is_instance_of::<PyIOError>(py));
             assert_eq!(
                 error.value(py).str().unwrap().to_str().unwrap(),
-                "Failed to write order book deltas: nautilus_model_data_delta_order_book_delta timestamps must be in ascending order"
+                "Failed to write order book deltas: xi_model_data_delta_order_book_delta timestamps must be in ascending order"
             );
             assert_eq!(loaded, Vec::<OrderBookDelta>::new());
         });
