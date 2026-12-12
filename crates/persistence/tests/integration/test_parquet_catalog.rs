@@ -447,7 +447,7 @@ fn test_rust_write_2_bars_to_catalog() {
 }
 
 #[rstest]
-fn test_rust_query_bars_inside_nautilus_runtime() {
+fn test_rust_query_bars_inside_xi_runtime() {
     let (_temp_dir, mut catalog) = create_temp_catalog();
 
     let bars = vec![create_bar(1), create_bar(2)];
@@ -4356,7 +4356,7 @@ fn test_delete_data_range_checks_every_split_before_writing() {
 
     assert!(
         error.to_string().starts_with(
-            "Cannot write nautilus_model_data_quote_quote_tick data with mixed identities: \
+            "Cannot write xi_model_data_quote_quote_tick data with mixed identities: \
                  element 1 has metadata"
         ),
         "{error}"
@@ -4394,7 +4394,7 @@ fn test_consolidate_data_by_period_checks_every_period_before_writing() {
 
     assert!(
         error.to_string().starts_with(
-            "Cannot write nautilus_model_data_quote_quote_tick data with mixed identities: \
+            "Cannot write xi_model_data_quote_quote_tick data with mixed identities: \
              element 1 has metadata"
         ),
         "{error}"
@@ -5556,7 +5556,7 @@ fn test_delete_data_range_rejects_mixed_sources_with_existing_target(
     assert_eq!(
         message.split(" has metadata ").next(),
         Some(
-            "Cannot write nautilus_model_data_quote_quote_tick data with mixed identities: element 1"
+            "Cannot write xi_model_data_quote_quote_tick data with mixed identities: element 1"
         ),
     );
     assert_eq!(snapshot_catalog_files(&temp_dir), before);
