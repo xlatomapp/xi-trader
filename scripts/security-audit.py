@@ -444,8 +444,7 @@ def _read_policy(root: Path, config_path: Path) -> AuditPolicy:
 
 
 def _catalog_path(root: Path) -> Path:
-    shared = root / ".nautilus-engineering" / "tools.toml"
-    return shared if shared.is_file() else root / "tools.toml"
+    return root / "tools.toml"
 
 
 def _read_versions(root: Path, names: set[str]) -> dict[str, str]:
@@ -731,7 +730,7 @@ def _run_cargo_vet(context: Context, audit: CargoVet) -> None:
     if tomllib.loads(scoped_text) != expected:
         raise AuditError(f"could not preserve applicable policies from {config_path}")
 
-    with tempfile.TemporaryDirectory(prefix="nautilus-cargo-vet-") as temp:
+    with tempfile.TemporaryDirectory(prefix="xi-cargo-vet-") as temp:
         store = Path(temp) / "supply-chain"
         shutil.copytree(context.root / audit.store, store)
         (store / "config.toml").write_text(scoped_text, encoding="utf-8")
@@ -740,7 +739,7 @@ def _run_cargo_vet(context: Context, audit: CargoVet) -> None:
 
 def _run_python_audit(context: Context, audit: PythonAudit) -> None:
     uv = context.executables["uv"]
-    with tempfile.TemporaryDirectory(prefix="nautilus-security-audit-") as temp:
+    with tempfile.TemporaryDirectory(prefix="xi-security-audit-") as temp:
         temp_root = Path(temp)
         requirements = temp_root / "requirements.txt"
 
