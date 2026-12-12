@@ -68,7 +68,7 @@ use crate::{
     decode::{decode_instrument_def_msg, decode_record, skip_glbx_outright_without_multiplier},
     symbology::{
         check_consistent_symbology, dataset_uses_futures_symbology, infer_symbology_type,
-        nautilus_symbol, raw_symbol, resolve_futures_instrument_id,
+        xi_symbol, raw_symbol, resolve_futures_instrument_id,
     },
     types::PublisherId,
 };
@@ -1284,7 +1284,7 @@ fn update_instrument_id_map_with_exchange(
     let raw_symbol = symbol_map.get(raw_instrument_id).ok_or_else(|| {
         anyhow::anyhow!("Cannot resolve raw_symbol for instrument_id {raw_instrument_id}")
     })?;
-    let symbol = nautilus_symbol(raw_symbol, share_class_space);
+    let symbol = xi_symbol(raw_symbol, share_class_space);
     let venue = Venue::from_code(exchange)
         .map_err(|e| anyhow::anyhow!("Invalid venue code '{exchange}': {e}"))?;
     let instrument_id = InstrumentId::new(symbol, venue);
@@ -1321,7 +1321,7 @@ fn update_instrument_id_map(
         )
     })?;
 
-    let symbol = nautilus_symbol(raw_symbol, share_class_space);
+    let symbol = xi_symbol(raw_symbol, share_class_space);
 
     let publisher_id = header.publisher_id;
     let venue = if let Some(venue) = symbol_venue_map.get_cloned(&symbol) {
