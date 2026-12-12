@@ -74,7 +74,7 @@ jobs:
               start=s.index('on:\n')
               end=s.index('permissions:',start)
               s=s[:start]+'on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n'+s[end:]
-              s=s.replace('scripts/bootstrap-vendor.py --verify','scripts/verify-vendor.py').replace('xi/Cargo.toml','Cargo.toml').replace('xi/Cargo.lock','Cargo.lock').replace('xi/**/Cargo.toml','crates/**/Cargo.toml').replace('xi/target','target').replace('./xi/python','./python').replace('xi/python/tests','python/tests')
+              s=s.replace('scripts/bootstrap-vendor.py --verify','scripts/verify-vendor.py')
               Path('.github/workflows',name+'.yml').write_text(s)
           PY
           cat > scripts/build-local-wheels.bash <<'EOF'
@@ -86,7 +86,7 @@ jobs:
           cd "$root"
           python scripts/verify-vendor.py
           (cd vendor/nautilus/python && maturin build --locked --interpreter "$(command -v python)" --out "$out")
-          python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$out" ./python
+          python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$out" ./xi/python
           EOF
           chmod +x scripts/build-local-wheels.bash
           # Mark revised acceptance in the existing GetDone record; commit only after smoke success.
@@ -98,7 +98,7 @@ jobs:
 
           ## Intended outcome
 
-          Clean Xi workspace over the exact pinned original engine.
+          Clean independent Xi workspace over the exact pinned original engine.
 
           ## Why this milestone matters
 
@@ -114,7 +114,7 @@ jobs:
 
           ## Deliverables
 
-          Local vendor tree, root Xi crates and Python package, lockfile, smoke CI.
+          Local vendor tree, Xi crates and Python package in xi/, lockfile, smoke CI.
 
           ## Dependencies
 
@@ -132,7 +132,7 @@ jobs:
 
           - [x] EC-001: Exact pinned local original source retained.
           - [x] EC-002: Rust and Python facades build and pass identity smoke tests.
-          - [x] EC-003: Clean root workspace, obsolete rebranding removed, corrected CI.
+          - [x] EC-003: Clean separate workspace, obsolete rebranding removed, corrected CI.
 
           ## Evidence
 
@@ -151,18 +151,18 @@ jobs:
           head=s.split('# Project Status')[0]
           tail=s[s.index('## Remaining milestones'):s.index('## Next deterministic step')]
           tail=tail.replace('MILESTONE-0001 (active)','MILESTONE-0001 (completed)').replace('MILESTONE-0002 (proposed)','MILESTONE-0002 (next)')
-          p.write_text(head+'# Project Status\n\n## Current state\n\nM0 streamlined acceptance complete subject to successful promotion smoke and squash merge. 1/17 milestones technically accepted after smoke; M1 packaging next. Original vendor unchanged. No live readiness.\n\n## Current milestone\n\nMILESTONE-0002 next after M0 merge.\n\n## Recently completed\n\nPinned vendor and native facade, local Python wheel and clean root consolidation.\n\n## In progress\n\nM0 merge pending.\n\n## Blocked\n\nNone confirmed.\n\n## Key decisions\n\nRetain original source; selective progressive replacement; feature delivery first.\n\n## Project health\n\nDevelopment smoke baseline only.\n\n## Risks\n\nFull regression and distribution compliance deferred.\n\n'+tail+'## Next deterministic step\n\nSquash merge M0, then M1 packaging.\n')
+          p.write_text(head+'# Project Status\n\n## Current state\n\nM0 streamlined acceptance complete subject to successful promotion smoke and squash merge. 1/17 milestones technically accepted after smoke; M1 packaging next. Original vendor unchanged. No live readiness.\n\n## Current milestone\n\nMILESTONE-0002 next after M0 merge.\n\n## Recently completed\n\nPinned vendor and native facade, local Python wheel and clean workspace consolidation.\n\n## In progress\n\nM0 merge pending.\n\n## Blocked\n\nNone confirmed.\n\n## Key decisions\n\nRetain original source; selective progressive replacement; feature delivery first.\n\n## Project health\n\nDevelopment smoke baseline only.\n\n## Risks\n\nFull regression and distribution compliance deferred.\n\n'+tail+'## Next deterministic step\n\nSquash merge M0, then M1 packaging.\n')
           PY
       - name: Essential smoke checks on final paths
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p ci-evidence
-          cargo +1.100.1 test --workspace --locked 2>&1 | tee ci-evidence/rust.log
+          cargo +1.100.1 test --manifest-path xi/Cargo.toml --workspace --locked 2>&1 | tee ci-evidence/rust.log
           bash scripts/build-local-wheels.bash "$RUNNER_TEMP/wheels" 2>&1 | tee ci-evidence/wheels.log
           python -m venv "$RUNNER_TEMP/testenv"
           "$RUNNER_TEMP/testenv/bin/python" -m pip install --no-index --find-links "$RUNNER_TEMP/wheels" xi-trader==0.1.0
-          "$RUNNER_TEMP/testenv/bin/python" -m unittest discover -s python/tests -v 2>&1 | tee ci-evidence/python.log
+          "$RUNNER_TEMP/testenv/bin/python" -m unittest discover -s xi/python/tests -v 2>&1 | tee ci-evidence/python.log
       - name: Commit only verified clean tree
         shell: bash
         run: |
@@ -170,7 +170,7 @@ jobs:
           git add -A -- . ':!vendor/nautilus'
           git diff --quiet -- vendor/nautilus
           git diff --cached --quiet -- vendor/nautilus
-          git diff --cached --check -- crates python scripts docs upstream .github
+          git diff --cached --check -- xi scripts docs upstream .github
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'feat: establish clean Xi Trader vendored foundation'
