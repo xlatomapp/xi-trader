@@ -15,59 +15,52 @@ advances_exit_criteria: [EC-004, EC-005, EC-007]
 
 ## Objective
 
-Run the complete native and Python build/test gates against the migrated baseline on GitHub Actions; complete the Xi Trader rename without breaking persisted identity or venue contracts.
+Validate independent Xi integration over the exact pinned local vendor. Full-source rebranding is superseded.
 
 ## Why this is next
 
-EC-004, EC-005 and EC-007 are the remaining M0 exit criteria; no higher-priority work exists. All feature milestones depend on M0.
+M0 remains highest priority. Vendor import verified by run 48949257751 and commit 204db6d. All other revised criteria remain open.
 
 ## Preconditions
 
-- Complete locked Rust/Python dependencies available, compatible uv and maturin installed.
-- No live venue credentials.
+- Preserve vendor contents and original license; changes only as documented patches.
+- No live credentials or intermediate merge.
 
 ## Inputs
 
-- docs/XI_BASELINE_MIGRATION.md
-- upstream/PROVENANCE.json
-- scripts/validate-xi-baseline.bash
-- validation/ logs
+- docs/XI_VENDORED_FOUNDATION.md
+- scripts/bootstrap-vendor.py
+- xi/Cargo.toml
+- vendor/nautilus/Cargo.lock
 
 ## Ordered actions
 
-1. Verify GetDone composition and prerequisite versions. Namespace migration run 48900350982 passed (3221 changed files); confirm resulting source and remaining naming audit. Native validation uses process-isolated nextest, not shared-process cargo test.
-2. Resolve locked dependencies without changing versions or disabling tests.
-3. Keep all implementation commits on the milestone branch. Do not merge at iteration boundaries. Open and squash merge only when the milestone implementation scope is complete; full CI runs after the milestone merge or manual dispatch. Inspect exact commit SHA and failure logs on continuation.
-4. Run deterministic backtest and compare results to inherited expectations.
-5. Consolidated tools.toml and removed inherited engineering catalog; local focused checks passed. Complete remaining retained-tooling and documentation audit (EC-007); reconcile catalog metadata readers/writers, plugin ABI, remaining adapter callers, and documentation against the inventory from run 48914407645. Follow docs/XI_IDENTITY_COMPATIBILITY.md; do not delete functional tests or protocol compatibility.
-6. Record evidence and update criteria after CI succeeds. Failed validation blocks verified milestone acceptance and release. Corrections stay on the milestone branch until a coherent milestone-completion batch is ready.
-
-## Lightweight audit
-
-Use `.github/workflows/xi-namespace-audit.yml` manually with strict mode enabled against the milestone branch. It performs standard-library checks only, with no Rust compilation or project dependency installation. Retrieve namespace-evidence artifacts and exact commit SHA before further cleanup. New workflow dispatch requires the workflow to exist on the default branch; do not merge an incomplete milestone merely to register it. Until registered, use local static checks or an explicitly approved alternative. The connector currently exposes run inspection but not workflow dispatch. Full CI policy remains unchanged.
+1. Inspect graph validation run triggered by d2af4769ac230a7101a4e4a4862cac7207d4de44.
+2. Correct workspace resolution, preserve original dependency versions where feasible, commit validated Xi lockfile.
+3. Validate native facade compilation and type identity; test original engine.
+4. Build original native Python wheel from local vendor; validate facade imports and identity without registry fallback.
+5. Remove superseded root implementation, configure final workspace and milestone CI; retain history on m0/identity-completion.
+6. Validate deterministic simulation, source replacement and licensing materials; only squash merge when M0 acceptance complete.
 
 ## Expected outputs
 
-- Actual compile and test logs, deterministic simulation evidence, source archive.
+Pinned source evidence, resolved local graph, executable tests, local wheel, deterministic simulation and release-independent source retention.
 
 ## Acceptance criteria
 
-- [ ] NS-001: Cargo build and native tests pass.
-- [ ] NS-002: Python extension builds and inherited tests pass.
-- [ ] NS-003: Deterministic simulation passes.
-- [ ] NS-004: Upstream-only cleanup audit passes.
+- [x] NS-001: Exact vendor import verified.
+- [ ] NS-002: Local dependency graph and lock validated.
+- [ ] NS-003: Rust and Python executable checks pass.
+- [ ] NS-004: Superseded active engine removed and functional independence verified.
 
 ## Validation
 
-```bash
-getdone-lock --project-root .
-bash scripts/validate-xi-baseline.bash
-```
+Use read-only vendor validation workflow via explicit request file. Full baseline CI remains reserved for milestone acceptance or main merge.
 
 ## Stop conditions
 
-- Failed CI gates block milestone acceptance and release. Never run with live credentials; investigate failed accounting tests before acceptance.
+Fail closed on source mismatch, registry fallback for reference engine, graph errors or failed tests.
 
 ## Out of scope
 
-- New execution functionality, live trading, public releases.
+Cosmetic renames, new trading features, strategy migration tooling and public distribution.
