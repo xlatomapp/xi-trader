@@ -1,0 +1,64 @@
+name: Xi Trader namespace audit
+on:
+  workflow_dispatch:
+    inputs:
+      strict:
+        description: Reject all unresolved upstream identity references
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: xi-namespace-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Namespace audit regression tests
+        shell: bash
+        run: |
+          mkdir -p ci-evidence
+          set -o pipefail
+          python3 scripts/test-audit-xi-namespace.py -v 2>&1 | tee ci-evidence/namespace-tests.log
+      - name: Audit tracked source
+        if: always() && !cancelled()
+        shell: bash
+        env:
+          STRICT: ${{ inputs.strict }}
+        run: |
+          mkdir -p ci-evidence
+          set -o pipefail
+          args=()
+          if [[ "$STRICT" == true ]]; then args+=(--strict); fi
+          python3 scripts/audit-xi-namespace.py "${args[@]}" 2>&1 | tee ci-evidence/namespace-audit.log
+      - name: Publish summary
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          {
+            echo '## Namespace audit'
+            echo "Commit: `$GITHUB_SHA`"
+            if [[ -f ci-evidence/namespace-summary.json ]]; then
+              echo '~~~json'
+              cat ci-evidence/namespace-summary.json
+              echo '~~~'
+            else
+              echo 'Audit summary missing; inspect job logs.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always() && !cancelled()
+        with:
+          name: namespace-evidence
+          path: ci-evidence/
+          if-no-files-found: error
+          retention-days: 14
