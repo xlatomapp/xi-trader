@@ -343,7 +343,7 @@ fn _validate_bar_prices(open: &mut f64, high: &mut f64, low: &mut f64, close: &f
 /// # Errors
 ///
 /// Returns an error if conversion fails.
-pub fn ib_bar_to_nautilus_bar(
+pub fn ib_bar_to_xi_bar(
     ib_bar: &ibapi::market_data::historical::Bar,
     bar_type: BarType,
     prices: IbPriceConverter,
@@ -1203,7 +1203,7 @@ mod tests {
     }
 
     #[rstest]
-    fn test_ib_bar_to_nautilus_bar() {
+    fn test_ib_bar_to_xi_bar() {
         let ib_bar = ibapi::market_data::historical::Bar {
             date: datetime!(2024-01-01 10:00:00 UTC).into(),
             open: 150.0,
@@ -1222,7 +1222,7 @@ mod tests {
             BarSpecification::new(1, BarAggregation::Minute, PriceType::Last),
             AggregationSource::External,
         );
-        let result = ib_bar_to_nautilus_bar(&ib_bar, bar_type, IbPriceConverter::new(2), 0);
+        let result = ib_bar_to_xi_bar(&ib_bar, bar_type, IbPriceConverter::new(2), 0);
         assert!(result.is_ok());
         let bar = result.unwrap();
         assert_eq!(bar.open.as_f64(), 150.0);
@@ -1236,7 +1236,7 @@ mod tests {
     }
 
     #[rstest]
-    fn test_ib_bar_to_nautilus_bar_negative_volume() {
+    fn test_ib_bar_to_xi_bar_negative_volume() {
         let ib_bar = ibapi::market_data::historical::Bar {
             date: datetime!(2024-01-01 10:00:00 UTC).into(),
             open: 150.0,
@@ -1255,7 +1255,7 @@ mod tests {
             BarSpecification::new(1, BarAggregation::Minute, PriceType::Last),
             AggregationSource::External,
         );
-        let result = ib_bar_to_nautilus_bar(&ib_bar, bar_type, IbPriceConverter::new(2), 0);
+        let result = ib_bar_to_xi_bar(&ib_bar, bar_type, IbPriceConverter::new(2), 0);
         assert!(result.is_ok());
         let bar = result.unwrap();
         // Negative volume should be converted to 0
@@ -2014,7 +2014,7 @@ mod tests {
     }
 
     #[rstest]
-    fn test_ib_bar_to_nautilus_bar_rounds_fx_prices_to_increment() {
+    fn test_ib_bar_to_xi_bar_rounds_fx_prices_to_increment() {
         let ib_bar = ibapi::market_data::historical::Bar {
             date: datetime!(2024-01-01 10:00:00 UTC).into(),
             open: 1.12097,
@@ -2032,7 +2032,7 @@ mod tests {
             AggregationSource::External,
         );
 
-        let bar = ib_bar_to_nautilus_bar(
+        let bar = ib_bar_to_xi_bar(
             &ib_bar,
             bar_type,
             IbPriceConverter::for_instrument(&instrument, 1),
@@ -2103,7 +2103,7 @@ mod tests {
     #[rstest]
     #[case(PriceType::Bid, "1.12095", "1.12105", "1.12090", "1.12095")]
     #[case(PriceType::Ask, "1.12100", "1.12110", "1.12095", "1.12100")]
-    fn test_ib_bar_to_nautilus_bar_rounds_fx_bid_and_ask_bars(
+    fn test_ib_bar_to_xi_bar_rounds_fx_bid_and_ask_bars(
         #[case] price_type: PriceType,
         #[case] open: &str,
         #[case] high: &str,
@@ -2127,7 +2127,7 @@ mod tests {
             AggregationSource::External,
         );
 
-        let bar = ib_bar_to_nautilus_bar(
+        let bar = ib_bar_to_xi_bar(
             &ib_bar,
             bar_type,
             IbPriceConverter::for_instrument(&instrument, 1),
@@ -2219,7 +2219,7 @@ mod tests {
     }
 
     #[rstest]
-    fn test_ib_bar_to_nautilus_bar_divides_magnified_prices() {
+    fn test_ib_bar_to_xi_bar_divides_magnified_prices() {
         let ib_bar = ibapi::market_data::historical::Bar {
             date: datetime!(2024-01-01 10:00:00 UTC).into(),
             open: 425.25,
@@ -2236,7 +2236,7 @@ mod tests {
             AggregationSource::External,
         );
 
-        let bar = ib_bar_to_nautilus_bar(
+        let bar = ib_bar_to_xi_bar(
             &ib_bar,
             bar_type,
             IbPriceConverter::new(4).with_price_magnifier(100),
