@@ -39,7 +39,7 @@ EC-004, EC-005 and EC-007 are the remaining M0 exit criteria; no higher-priority
 2. Resolve locked dependencies without changing versions or disabling tests.
 3. Keep all implementation commits on the milestone branch. Do not merge at iteration boundaries. Open and squash merge only when the milestone implementation scope is complete; full CI runs after the milestone merge or manual dispatch. Inspect exact commit SHA and failure logs on continuation.
 4. Run deterministic backtest and compare results to inherited expectations.
-5. Complete retained-tooling and documentation audit (EC-007); do not delete functional tests or protocol compatibility.
+5. Complete retained-tooling and documentation audit (EC-007); reconcile catalog metadata readers/writers, plugin ABI, remaining adapter callers, and documentation against the inventory from run 48914407645. Follow docs/XI_IDENTITY_COMPATIBILITY.md; do not delete functional tests or protocol compatibility.
 6. Record evidence and update criteria after CI succeeds. Failed validation blocks verified milestone acceptance and release. Corrections stay on the milestone branch until a coherent milestone-completion batch is ready.
 
 ## Expected outputs
