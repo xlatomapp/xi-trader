@@ -109,7 +109,7 @@ pub(super) use super::{
         parse_order_status_to_report,
     },
     reports::{IbReportClient, IbReportContext, OrderEvidence},
-    transform::nautilus_order_to_ib_order,
+    transform::xi_order_to_ib_order,
 };
 use super::{
     incarnations::OrderIncarnationGroup,
