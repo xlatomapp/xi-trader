@@ -54,7 +54,7 @@ use crate::{
 };
 
 /// File name used to represent run sessions, including runs that wrote no data files.
-pub const RUN_MANIFEST_FILENAME: &str = "_nautilus_run_manifest.json";
+pub const RUN_MANIFEST_FILENAME: &str = "_xi_run_manifest.json";
 
 /// Maximum size of a serialized run manifest in bytes.
 pub const MAX_RUN_MANIFEST_BYTES: u64 = 64 * 1024;
