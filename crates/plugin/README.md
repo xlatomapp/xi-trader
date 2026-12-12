@@ -28,7 +28,7 @@ This crate provides feature flags to control source code inclusion during compil
 
 ## Documentation
 
-See [the docs](https://docs.rs/nautilus-plugin) for the API reference.
+See [the local crate source](src/lib.rs) for the API reference.
 
 ## License
 
@@ -37,9 +37,9 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 ---
 
 Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
-For more information, visit <https://nautilustrader.io>.
+For project information, see the [repository](https://github.com/xlatomapp/xi-trader).
 
-Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).
+See the root LICENSE and project documentation for licensing and usage limitations.
 
 
 © 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
