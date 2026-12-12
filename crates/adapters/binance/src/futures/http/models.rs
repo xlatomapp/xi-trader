@@ -1154,11 +1154,11 @@ impl BinanceFuturesOrder {
             BinanceSide::Sell => OrderSide::Sell,
         };
 
-        let order_type = self.order_type.to_nautilus_order_type()?;
-        let time_in_force = self.time_in_force.to_nautilus_time_in_force()?;
+        let order_type = self.order_type.to_xi_order_type()?;
+        let time_in_force = self.time_in_force.to_xi_time_in_force()?;
         let order_status = self
             .status
-            .to_nautilus_order_status(treat_expired_as_canceled)?;
+            .to_xi_order_status(treat_expired_as_canceled)?;
 
         let quantity: Decimal = self.orig_qty.parse().context("invalid orig_qty")?;
         let filled_qty: Decimal = self.executed_qty.parse().context("invalid executed_qty")?;
@@ -1229,7 +1229,7 @@ impl BinanceFuturesOrderType {
     /// # Errors
     ///
     /// Returns an error if the order type is unknown.
-    pub fn to_nautilus_order_type(&self) -> anyhow::Result<OrderType> {
+    pub fn to_xi_order_type(&self) -> anyhow::Result<OrderType> {
         (*self).try_into()
     }
 }
@@ -1240,7 +1240,7 @@ impl BinanceTimeInForce {
     /// # Errors
     ///
     /// Returns an error if the time in force is unknown.
-    pub fn to_nautilus_time_in_force(&self) -> anyhow::Result<TimeInForce> {
+    pub fn to_xi_time_in_force(&self) -> anyhow::Result<TimeInForce> {
         Ok(match self {
             Self::Gtc | Self::GteGtc => TimeInForce::Gtc,
             Self::Ioc => TimeInForce::Ioc,
@@ -1259,7 +1259,7 @@ impl BinanceOrderStatus {
     /// # Errors
     ///
     /// Returns an error if the order status is unknown.
-    pub fn to_nautilus_order_status(
+    pub fn to_xi_order_status(
         &self,
         treat_expired_as_canceled: bool,
     ) -> anyhow::Result<OrderStatus> {
@@ -1516,11 +1516,11 @@ impl BinanceFuturesAlgoOrder {
             BinanceSide::Sell => OrderSide::Sell,
         };
 
-        let order_type = self.order_type.to_nautilus_order_type()?;
+        let order_type = self.order_type.to_xi_order_type()?;
         let time_in_force = self
             .time_in_force
             .as_ref()
-            .map(BinanceTimeInForce::to_nautilus_time_in_force)
+            .map(BinanceTimeInForce::to_xi_time_in_force)
             .transpose()?
             .unwrap_or(TimeInForce::Gtc);
         let order_status = self.parse_order_status()?;
@@ -1866,21 +1866,21 @@ mod tests {
     fn test_unknown_order_enums_reject_conversion() {
         assert_eq!(
             BinanceFuturesOrderType::Unknown
-                .to_nautilus_order_type()
+                .to_xi_order_type()
                 .unwrap_err()
                 .to_string(),
             "unknown Binance Futures order type",
         );
         assert_eq!(
             BinanceTimeInForce::Unknown
-                .to_nautilus_time_in_force()
+                .to_xi_time_in_force()
                 .unwrap_err()
                 .to_string(),
             "unknown Binance time in force",
         );
         assert_eq!(
             BinanceOrderStatus::Unknown
-                .to_nautilus_order_status(false)
+                .to_xi_order_status(false)
                 .unwrap_err()
                 .to_string(),
             "unknown Binance order status",
@@ -3206,13 +3206,13 @@ mod tests {
     #[case(BinanceOrderStatus::Expired, true, OrderStatus::Canceled)]
     #[case(BinanceOrderStatus::ExpiredInMatch, false, OrderStatus::Expired)]
     #[case(BinanceOrderStatus::ExpiredInMatch, true, OrderStatus::Canceled)]
-    fn test_to_nautilus_order_status_expired_respects_treat_as_canceled(
+    fn test_to_xi_order_status_expired_respects_treat_as_canceled(
         #[case] status: BinanceOrderStatus,
         #[case] treat_expired_as_canceled: bool,
         #[case] expected: OrderStatus,
     ) {
         let result = status
-            .to_nautilus_order_status(treat_expired_as_canceled)
+            .to_xi_order_status(treat_expired_as_canceled)
             .unwrap();
         assert_eq!(result, expected);
     }
