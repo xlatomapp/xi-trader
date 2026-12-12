@@ -103,13 +103,13 @@ make install-tools
 
 This installs:
 
-- **Shared Cargo CLIs** pinned in `.nautilus-engineering/tools.toml`: `cargo-audit`, `cargo-binstall`,
+- **Cargo CLIs** pinned in `tools.toml`: `cargo-audit`, `cargo-binstall`,
   `cargo-deny`, `cargo-edit`, `cargo-fuzz`, `cargo-hawk`, `cargo-llvm-cov`, `cargo-machete`,
   `cargo-nextest`, and `cargo-vet`.
 - **XiTrader Cargo CLIs** pinned in `Cargo.toml` under `[workspace.metadata.tools]`:
   `cargo-codspeed`, `cbindgen`, `flamegraph`, and `lychee`.
 - **XiTrader Cargo CLI** pinned in `tools.toml`: `tokei` (line counter).
-- **Prebuilt binaries** pinned in `.nautilus-engineering/tools.toml`: `prek` (pre-commit runner) and
+- **Prebuilt binaries** pinned in `tools.toml`: `prek` (pre-commit runner) and
   `osv-scanner` (vulnerability scanner).
 - **Clippy and rust-analyzer** for the stable toolchain pinned in `rust-toolchain.toml`.
 - **uv**, installed at the shared pinned version. The supported local uv minor series is defined in
@@ -159,7 +159,7 @@ to read current version numbers exists, do not copy them into docs, runner image
 | `Cargo.toml` `[workspace.metadata.tools]` | XiTrader-specific Cargo tools.                     |
 | `python/pyproject.toml`                   | Python dependencies and supported Python and uv ranges.  |
 | `python/uv.lock`                          | Exact Python dependency resolution.                      |
-| `.nautilus-engineering/tools.toml`        | Shared engineering tools.                                |
+| `tools.toml`        | Xi Trader tool version pins.                                |
 | `tools.toml`                              | XiTrader-specific tools without a native manifest. |
 
 The shared catalog includes uv, `prek`, `pip-audit`, `osv-scanner`, and common Cargo
@@ -271,7 +271,7 @@ Python dependencies are managed by [uv](https://docs.astral.sh/uv). The `[tool.u
 
 - **`required-version`**: local uv commands accept any patch release in the supported minor series. If your
   local uv is outside that range, `uv lock` and `uv sync` fail with a version mismatch.
-  `.nautilus-engineering/tools.toml` separately pins the exact version used by CI, Docker, pre-commit, and
+  `tools.toml` separately pins the exact version used by CI, Docker, pre-commit, and
   `make install-uv`. The stub and build targets sync development dependencies and enforce the same
   supported range. See
   [Generated Python artifacts](rust.md#generated-python-artifacts).
