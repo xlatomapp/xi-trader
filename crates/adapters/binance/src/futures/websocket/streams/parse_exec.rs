@@ -71,8 +71,8 @@ pub fn parse_futures_order_update_to_order_status(
 
     let order_side = parse_side(order.side);
     let order_status = parse_order_status(order.order_status, treat_expired_as_canceled)?;
-    let order_type = order.order_type.to_nautilus_order_type()?;
-    let time_in_force = order.time_in_force.to_nautilus_time_in_force()?;
+    let order_type = order.order_type.to_xi_order_type()?;
+    let time_in_force = order.time_in_force.to_xi_time_in_force()?;
 
     let quantity =
         parse_required_quantity_at_precision(&order.original_qty, size_precision, "original_qty")?;
@@ -310,8 +310,8 @@ pub fn parse_futures_algo_update_to_order_status(
     };
 
     let order_side = parse_side(algo_data.side);
-    let order_type = algo_data.order_type.to_nautilus_order_type()?;
-    let time_in_force = algo_data.time_in_force.to_nautilus_time_in_force()?;
+    let order_type = algo_data.order_type.to_xi_order_type()?;
+    let time_in_force = algo_data.time_in_force.to_xi_time_in_force()?;
 
     let quantity =
         parse_required_quantity_at_precision(&algo_data.quantity, size_precision, "quantity")?;
