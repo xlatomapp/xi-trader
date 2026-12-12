@@ -21,7 +21,6 @@ create_case() {
 
   mkdir -p \
     "$case_dir/.docker" \
-    "$case_dir/.nautilus-engineering" \
     "$case_dir/python" \
     "$case_dir/scripts/ci"
   cp "$CHECKER" "$case_dir/scripts/ci/check-docker-toolchain-pins.bash"
@@ -32,7 +31,7 @@ create_case() {
     "$case_dir/scripts/"
 
   printf '%s\n' '[uv]' 'version = "0.12.3"' \
-    > "$case_dir/.nautilus-engineering/tools.toml"
+    > "$case_dir/tools.toml"
   printf '%s\n' '[toolchain]' 'channel = "1.98.0"' > "$case_dir/rust-toolchain.toml"
   printf '%s\n' '[project]' 'requires-python = ">=3.12,<3.15"' > "$case_dir/python/pyproject.toml"
 
@@ -90,7 +89,7 @@ fi
 
 uv_case=$(create_case "uv-version" "0.11.0" "$DIGEST" "3.14" "3.14" "3.14")
 expect_failure "$uv_case" \
-  "expected uv 0.12.3 from .nautilus-engineering/tools.toml [uv].version"
+  "expected uv 0.12.3 from tools.toml [uv].version"
 
 digest_case=$(create_case "invalid-digest" "0.12.3" "${DIGEST%?}" "3.14" "3.14" "3.14")
 expect_failure "$digest_case" "uses an invalid uv 0.12.3 digest"
