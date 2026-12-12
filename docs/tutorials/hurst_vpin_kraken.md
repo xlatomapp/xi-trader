@@ -51,14 +51,14 @@ currency, and dollar-bar sampling frame are all USD.
 ### Why dollar bars and VPIN together
 
 VPIN is defined on *volume* buckets rather than *time* buckets. Dollar bars (`VALUE` aggregation in
-XiTrading) close after a fixed notional has traded, so the sampling frame adapts to market activity. Each
+XiTrader) close after a fixed notional has traded, so the sampling frame adapts to market activity. Each
 VPIN bucket is one dollar bar, and Hurst uses the same bars. Thus, both signals use the same clock and
 sampling frame.
 
 ## Prerequisites
 
 - A working Rust toolchain (see [rustup.rs](https://rustup.rs)).
-- The XiTrading repository cloned and building.
+- The XiTrader repository cloned and building.
 - Internet access to download a free Tardis sample (no API key required
   for the first day of each month).
 
@@ -157,12 +157,12 @@ for current rates.
 
 ## Dollar-bar sampling
 
-XiTrading ships all the information-driven bar aggregators from AFML Chapter 2: tick, volume, value
+XiTrader ships all the information-driven bar aggregators from AFML Chapter 2: tick, volume, value
 (dollar), plus imbalance and runs variants for each. This tutorial uses plain `VALUE` bars, which close after
 a fixed notional has traded on the tape.
 
 The bar type is expressed as a string. The `INTERNAL` suffix tells the
-engine to aggregate inside XiTrading from the underlying trade
+engine to aggregate inside XiTrader from the underlying trade
 stream (price type `LAST`):
 
 ```rust
@@ -411,7 +411,7 @@ The backtest strategy logs `Hurst=… VPIN=… signed=… bar_close=…` on ever
 `OrderFilled` events on entries and exits. These logs make the panels above fully reproducible from the run's
 stdout.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
 ```bash
 make sync

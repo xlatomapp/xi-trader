@@ -1,7 +1,6 @@
-# XiTrading-specific version pins for tools without a native manifest.
+# XiTrader-specific version pins for tools without a native manifest.
 #
-# Shared tools:      .nautilus-engineering/tools.toml
-# Shared source:     https://github.com/nautechsystems/nautilus_engineering
+# Tool versions are maintained locally by Xi Trader.
 # Rust toolchain:    rust-toolchain.toml
 # Nightly pins:      tools.toml [nightly], [miri]
 # Local Cargo CLIs:  Cargo.toml [workspace.metadata.tools]
@@ -24,3 +23,6 @@ version = "1.16.1"
 
 [tokei]
 version = "15.0.0"
+
+[cargo-nextest]
+version = "0.9.100"

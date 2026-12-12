@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -17,11 +17,11 @@
 Construct the adapter clients and instrument provider from node configuration.
 """
 
-from xi_trading.live.clients import DataClientFactory
-from xi_trading.live.clients import ExecutionClientFactory
-from xi_trading.model import AccountId
-from xi_trading.model import AccountType
-from xi_trading.model import OmsType
+from xi_trader.live.clients import DataClientFactory
+from xi_trader.live.clients import ExecutionClientFactory
+from xi_trader.model import AccountId
+from xi_trader.model import AccountType
+from xi_trader.model import OmsType
 
 from .constants import VENUE
 from .data import TemplateDataClient

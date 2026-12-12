@@ -7,7 +7,7 @@ callbacks. The venue's `book_type` determines which data can update the matching
 configuration must match the available data.
 
 Order book data exposes more execution detail than quotes, trades, or bars. But even a recorded book cannot
-show how a simulated order would have changed the market. XiTrading supports the following data in
+show how a simulated order would have changed the market. XiTrader supports the following data in
 descending order of detail:
 
 ```mermaid

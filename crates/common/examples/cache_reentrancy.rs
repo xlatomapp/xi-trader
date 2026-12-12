@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -35,7 +35,7 @@ use xi_common::{
     clock::VirtualClock,
     component::Component,
     logging::{config::LoggerConfig, init_logging, writer::FileWriterConfig},
-    nautilus_actor,
+    xi_actor,
     runner::{SyncDataCommandSender, set_data_cmd_sender},
     signal::Signal,
 };
@@ -103,7 +103,7 @@ struct CacheActor {
     checked: bool,
 }
 
-nautilus_actor!(CacheActor);
+xi_actor!(CacheActor);
 
 impl DataActor for CacheActor {
     fn on_start(&mut self) -> anyhow::Result<()> {

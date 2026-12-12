@@ -41,11 +41,11 @@ let order = self.order().market(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import MarketOrder
-from xi_trading.model import OrderSide
-from xi_trading.model import Quantity
-from xi_trading.model import TimeInForce
+from xi_trader.model import InstrumentId
+from xi_trader.model import MarketOrder
+from xi_trader.model import OrderSide
+from xi_trader.model import Quantity
+from xi_trader.model import TimeInForce
 
 order: MarketOrder = self.order_factory.market(
     instrument_id=InstrumentId.from_str("AUD/USD.IDEALPRO"),
@@ -57,7 +57,7 @@ order: MarketOrder = self.order_factory.market(
 )
 ```
 
-See the [`MarketOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trading.model.MarketOrder)
+See the [`MarketOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trader.model.MarketOrder)
 for further details.
 
 ## Related guides

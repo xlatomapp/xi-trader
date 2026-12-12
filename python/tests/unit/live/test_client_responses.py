@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,18 +19,18 @@ Verify owned response payloads and exact request metadata.
 
 import pytest
 
-from xi_trading.core import UUID4
-from xi_trading.live import CustomDataResponse
-from xi_trading.live import InstrumentResponse
-from xi_trading.live import InstrumentsResponse
-from xi_trading.live import OptionChainReferencePriceResponse
-from xi_trading.model import ClientId
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import OptionSeriesId
-from xi_trading.model import Price
-from xi_trading.model import Venue
-from xi_trading.testkit.providers import TestInstrumentProvider
+from xi_trader.core import UUID4
+from xi_trader.live import CustomDataResponse
+from xi_trader.live import InstrumentResponse
+from xi_trader.live import InstrumentsResponse
+from xi_trader.live import OptionChainReferencePriceResponse
+from xi_trader.model import ClientId
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import OptionSeriesId
+from xi_trader.model import Price
+from xi_trader.model import Venue
+from xi_trader.testkit.providers import TestInstrumentProvider
 
 
 @pytest.mark.parametrize("kind", ["instrument", "instruments", "custom"])

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -40,11 +40,11 @@ fn validate_proxy_url(value: Option<&SecretString>) -> Result<(), TransportError
 /// Configuration for the AX Exchange live data client.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.architect_ax", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.architect_ax", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.architect_ax")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.architect_ax")
 )]
 #[derive(Clone, Debug, Serialize, Deserialize, bon::Builder)]
 #[serde(default, deny_unknown_fields)]
@@ -173,11 +173,11 @@ impl AxDataClientConfig {
 /// Configuration for the AX Exchange live execution client.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.architect_ax", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.architect_ax", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.architect_ax")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.architect_ax")
 )]
 #[derive(Clone, Debug, Serialize, Deserialize, bon::Builder)]
 #[serde(default, deny_unknown_fields)]

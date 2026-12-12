@@ -51,8 +51,8 @@ With the same instrument and simulated venue registered:
 ```python
 from decimal import Decimal
 
-from xi_trading.model import BookType, InstrumentId, Quantity, TimeInForce
-from xi_trading.trading import OrderBookImbalanceConfig
+from xi_trader.model import BookType, InstrumentId, Quantity, TimeInForce
+from xi_trader.trading import OrderBookImbalanceConfig
 
 config = OrderBookImbalanceConfig(
     instrument_id=InstrumentId.from_str("BTC-USD-PERP.HYPERLIQUID"),

@@ -63,14 +63,14 @@ signals with sklearn](https://databento.com/blog/hft-sklearn-python).
 ## Prerequisites
 
 - Python 3.13+
-- [XiTrading installed](../getting_started/installation.md).
-- A clone of the XiTrading repository. The snippets read
+- [XiTrader installed](../getting_started/installation.md).
+- A clone of the XiTrader repository. The snippets read
   `crates/adapters/databento/publishers.json` and import the strategy from
   `examples/live/architect_ax`, so run them from the repository root:
 
 ```bash
 git clone https://github.com/nautechsystems/nautilus_trader
-cd xi_trading
+cd xi_trader
 ```
 
 - A Databento API key:
@@ -114,8 +114,8 @@ resolve price precision for that ID. Pass `price_precision` explicitly. It must 
 definition below.
 
 ```python
-from xi_trading.adapters.databento import DatabentoDataLoader
-from xi_trading.model import InstrumentId
+from xi_trader.adapters.databento import DatabentoDataLoader
+from xi_trader.model import InstrumentId
 
 instrument_id = InstrumentId.from_str("XAU-PERP.AX")
 
@@ -137,12 +137,12 @@ backtest assumptions. The `0.01` tick is finer than both the CME `GC` tick (`0.1
 ```python
 from decimal import Decimal
 
-from xi_trading.model import AssetClass
-from xi_trading.model import Currency
-from xi_trading.model import PerpetualContract
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
+from xi_trader.model import AssetClass
+from xi_trader.model import Currency
+from xi_trader.model import PerpetualContract
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
 
 USD = Currency.from_str("USD")
 
@@ -210,16 +210,16 @@ strategy = OrderBookImbalance(
 ```python
 from decimal import Decimal
 
-from xi_trading.common import LogLevel
-from xi_trading.backtest import BacktestEngine
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
+from xi_trader.common import LogLevel
+from xi_trader.backtest import BacktestEngine
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
 
 engine = BacktestEngine(
     BacktestEngineConfig(
@@ -297,7 +297,7 @@ dominated by spread.*
 A self-contained renderer runs the backtest again with a quote-sampling actor. It writes PNGs to the asset
 directory with the `nautilus_dark` tearsheet theme.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
 ```bash
 make sync

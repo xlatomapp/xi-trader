@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,7 +30,7 @@ use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use tokio_util::sync::CancellationToken;
 use xi_core::string::{secret::SecretString, urlencoding};
 use xi_network::{
-    http::{HttpClient, HttpRedirectPolicy, Method, create_standard_nautilus_headers},
+    http::{HttpClient, HttpRedirectPolicy, Method, create_standard_xi_headers},
     ratelimiter::quota::Quota,
     retry::{RetryConfig, RetryError, RetryManager},
 };
@@ -148,7 +148,7 @@ impl BetfairHttpClient {
         Ok(Self {
             client: HttpClient::builder()
                 .redirect_policy(HttpRedirectPolicy::Reject)
-                .headers(create_standard_nautilus_headers().into_iter().collect())
+                .headers(create_standard_xi_headers().into_iter().collect())
                 .keyed_quotas(Self::rate_limiter_quotas(
                     request_rate_per_second.unwrap_or(5),
                     order_request_rate_per_second.unwrap_or(20),

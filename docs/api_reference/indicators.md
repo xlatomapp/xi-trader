@@ -1,5 +1,5 @@
 # Indicators
 
 ```{eval-rst}
-.. automodule:: xi_trading.indicators
+.. automodule:: xi_trader.indicators
 ```

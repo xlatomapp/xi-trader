@@ -9,11 +9,11 @@ liquidity for ordinary resting orders:
 ```python
 from decimal import Decimal
 
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import OmsType
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import OmsType
 
 venue = BacktestVenueConfig(
     name="SIM",
@@ -121,7 +121,7 @@ LIMIT order:
 ```python
 from decimal import Decimal
 
-from xi_trading.execution import MakerTakerFeeModel
+from xi_trader.execution import MakerTakerFeeModel
 
 venue = BacktestVenueConfig(
     name="SIM",
@@ -146,11 +146,11 @@ Sandbox paper trading uses the same matching-engine flags. Pass them on `Sandbox
 ```python
 from decimal import Decimal
 
-from xi_trading.adapters.sandbox import SandboxExecutionClientConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import BookType
-from xi_trading.model import Money
-from xi_trading.model import Venue
+from xi_trader.adapters.sandbox import SandboxExecutionClientConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import BookType
+from xi_trader.model import Money
+from xi_trader.model import Venue
 
 config = SandboxExecutionClientConfig(
     venue=Venue("BINANCE"),
@@ -210,7 +210,7 @@ For L3 MBO books:
 Changing a simulated order's price resets its queue position at the new level. By default, a quantity-only
 change keeps the progress already made.
 
-Pass an `OrderPriorityResetPolicy` from `xi_trading.execution` as `order_priority_reset_policy` on
+Pass an `OrderPriorityResetPolicy` from `xi_trader.execution` as `order_priority_reset_policy` on
 `BacktestVenueConfig`, `SandboxExecutionClientConfig`, or `BacktestEngine.add_venue()`:
 
 | Policy                       | Quantity-only decrease | Quantity-only increase |

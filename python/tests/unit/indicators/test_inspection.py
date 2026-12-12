@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,17 +19,17 @@ Test inspection behavior.
 
 import pytest
 
-from xi_trading.indicators import AdaptiveMovingAverage
-from xi_trading.indicators import DoubleExponentialMovingAverage
-from xi_trading.indicators import ExponentialMovingAverage
-from xi_trading.indicators import HullMovingAverage
-from xi_trading.indicators import SimpleMovingAverage
-from xi_trading.indicators import SpreadAnalyzer
-from xi_trading.indicators import VariableIndexDynamicAverage
-from xi_trading.indicators import WeightedMovingAverage
-from xi_trading.indicators import WilderMovingAverage
-from xi_trading.model import InstrumentId
-from xi_trading.model import PriceType
+from xi_trader.indicators import AdaptiveMovingAverage
+from xi_trader.indicators import DoubleExponentialMovingAverage
+from xi_trader.indicators import ExponentialMovingAverage
+from xi_trader.indicators import HullMovingAverage
+from xi_trader.indicators import SimpleMovingAverage
+from xi_trader.indicators import SpreadAnalyzer
+from xi_trader.indicators import VariableIndexDynamicAverage
+from xi_trader.indicators import WeightedMovingAverage
+from xi_trader.indicators import WilderMovingAverage
+from xi_trader.model import InstrumentId
+from xi_trader.model import PriceType
 
 
 def test_adaptive_moving_average_inspection_properties() -> None:

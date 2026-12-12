@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -76,7 +76,7 @@ mod tests {
     use xi_model::identifiers::ActorId;
 
     use super::*;
-    use crate::{ExecutionAlgorithm, nautilus_strategy, strategy::StrategyCore};
+    use crate::{ExecutionAlgorithm, xi_strategy, strategy::StrategyCore};
 
     #[rstest]
     fn canonical_facades_require_only_binding_traits() {
@@ -107,7 +107,7 @@ mod tests {
 
     impl DataActor for NativeStrategy {}
 
-    nautilus_strategy!(NativeStrategy);
+    xi_strategy!(NativeStrategy);
 
     #[rstest]
     fn behavioral_roles_do_not_require_native_cores() {

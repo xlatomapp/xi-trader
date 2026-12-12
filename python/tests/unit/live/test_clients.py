@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,27 +23,27 @@ from unittest.mock import call
 
 import pytest
 
-from xi_trading.common import Clock
-from xi_trading.config import DataClientConfig
-from xi_trading.config import ExecutionClientConfig
-from xi_trading.core import UUID4
-from xi_trading.live.clients import DataClient
-from xi_trading.live.clients import DataClientFactory
-from xi_trading.live.clients import ExecutionClient
-from xi_trading.live.clients import ExecutionClientFactory
-from xi_trading.live.clients import _create_client
-from xi_trading.model import AccountId
-from xi_trading.model import AccountType
-from xi_trading.model import ClientOrderId
-from xi_trading.model import LiquiditySide
-from xi_trading.model import OmsType
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StrategyId
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.model import VenueOrderId
-from xi_trading.testkit.providers import TestInstrumentProvider
+from xi_trader.common import Clock
+from xi_trader.config import DataClientConfig
+from xi_trader.config import ExecutionClientConfig
+from xi_trader.core import UUID4
+from xi_trader.live.clients import DataClient
+from xi_trader.live.clients import DataClientFactory
+from xi_trader.live.clients import ExecutionClient
+from xi_trader.live.clients import ExecutionClientFactory
+from xi_trader.live.clients import _create_client
+from xi_trader.model import AccountId
+from xi_trader.model import AccountType
+from xi_trader.model import ClientOrderId
+from xi_trader.model import LiquiditySide
+from xi_trader.model import OmsType
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StrategyId
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.model import VenueOrderId
+from xi_trader.testkit.providers import TestInstrumentProvider
 
 
 @pytest.fixture

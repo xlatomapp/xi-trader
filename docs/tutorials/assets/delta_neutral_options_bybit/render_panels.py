@@ -1,7 +1,7 @@
 """
 Render the Bybit delta-neutral options tutorial panels.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
     make sync
     timeout 30 ./target/release/examples/bybit-delta-neutral > /tmp/bybit_dn.log 2>&1
@@ -28,8 +28,8 @@ from pathlib import Path
 import numpy as np
 import plotly.graph_objects as go
 
-from xi_trading.analysis.tearsheet import _write_figure
-from xi_trading.analysis.themes import get_theme
+from xi_trader.analysis.tearsheet import _write_figure
+from xi_trader.analysis.themes import get_theme
 
 
 OUT = Path(__file__).resolve().parent

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -36,14 +36,14 @@
 /// # Examples
 ///
 /// ```ignore
-/// use xi_common::{nautilus_actor, actor::DataActorCore};
+/// use xi_common::{xi_actor, actor::DataActorCore};
 ///
 /// pub struct MyActor {
 ///     core: DataActorCore,
 ///     // ...
 /// }
 ///
-/// nautilus_actor!(MyActor);
+/// xi_actor!(MyActor);
 /// ```
 ///
 /// With a custom field name:
@@ -54,12 +54,12 @@
 ///     // ...
 /// }
 ///
-/// nautilus_actor!(MyActor, actor_core);
+/// xi_actor!(MyActor, actor_core);
 /// ```
 #[macro_export]
-macro_rules! nautilus_actor {
+macro_rules! xi_actor {
     ($ty:ty) => {
-        $crate::nautilus_actor!($ty, core);
+        $crate::xi_actor!($ty, core);
     };
     ($ty:ty, $field:ident) => {
         impl $crate::actor::DataActorNative for $ty {

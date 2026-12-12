@@ -1,6 +1,6 @@
 # Integrations
 
-XiTrading uses modular *adapters* to connect to trading venues and data providers. The adapters translate
+XiTrader uses modular *adapters* to connect to trading venues and data providers. The adapters translate
 raw APIs into a unified interface and normalized domain model.
 
 The following integrations are available or planned:
@@ -46,7 +46,7 @@ shared Lighter factory keeps `LIGHTER` as its compatibility default.
 
 ## Implementation goals
 
-XiTrading aims to provide a unified trading system for a variety of integrations. To support the widest
+XiTrader aims to provide a unified trading system for a variety of integrations. To support the widest
 range of trading strategies, development gives priority to *standard* functionality:
 
 - Requesting historical market data.
@@ -59,10 +59,10 @@ range of trading strategies, development gives priority to *standard* functional
 The implementation of each integration aims to meet the following criteria:
 
 - Low-level client components should match the exchange API as closely as possible.
-- The full range of an exchange's functionality (where applicable to XiTrading) should *eventually* be supported.
+- The full range of an exchange's functionality (where applicable to XiTrader) should *eventually* be supported.
 - Exchange-specific data types will support the functionality and return types that users can reasonably
   expect.
-- Actions unsupported by an exchange or XiTrading will be logged as a warning or error when invoked.
+- Actions unsupported by an exchange or XiTrader will be logged as a warning or error when invoked.
 
 ::::warning[Trace logging and credentials]
 
@@ -73,7 +73,7 @@ some venues. Use TRACE only for local debugging, and redact TRACE logs before sh
 
 ## API unification
 
-All integrations must conform to XiTrading's system API, requiring normalization and standardization:
+All integrations must conform to XiTrader's system API, requiring normalization and standardization:
 
 - Symbols should use the venue's native symbol format unless disambiguation is required (e.g., Binance Spot vs. Binance Futures).
 - Timestamps must use UNIX epoch nanoseconds. If milliseconds are used, field/property names should explicitly end with `_ms`.

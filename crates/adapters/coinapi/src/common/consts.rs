@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,7 +28,7 @@ pub const COINAPI: &str = "COINAPI";
 pub static COINAPI_CLIENT_ID: LazyLock<ClientId> =
     LazyLock::new(|| ClientId::new(Ustr::from(COINAPI)));
 
-/// Referral code sent as `X-Referrer` so API Bricks can attribute usage to XiTrading.
+/// Referral code sent as `X-Referrer` so API Bricks can attribute usage to XiTrader.
 ///
 /// <https://www.apibricks.io/platform/docs/general/referral>
 pub const COINAPI_XI_REFERRER: &str = "nautilus";

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,7 +24,7 @@ use serde::Deserialize;
 use serde_json::json;
 use xi_core::string::secret::REDACTED;
 use xi_network::{
-    http::{HttpClient, HttpRedirectPolicy, Method, create_standard_nautilus_headers},
+    http::{HttpClient, HttpRedirectPolicy, Method, create_standard_xi_headers},
     websocket::proxy::ProxyUrl,
 };
 
@@ -60,7 +60,7 @@ pub(super) struct WalletVerifier {
 impl WalletVerifier {
     pub(super) fn new(timeout_secs: u64, proxy_url: Option<ProxyUrl>) -> Result<Self> {
         let mut headers: HashMap<String, String> =
-            create_standard_nautilus_headers().into_iter().collect();
+            create_standard_xi_headers().into_iter().collect();
         headers.insert("Content-Type".into(), "application/json".into());
 
         let client = HttpClient::builder()

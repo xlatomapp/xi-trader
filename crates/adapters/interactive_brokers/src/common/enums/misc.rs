@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,13 +23,13 @@ use std::fmt::Display;
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -81,13 +81,13 @@ impl IbOrderOrigin {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -142,13 +142,13 @@ impl IbShortSaleSlot {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -200,13 +200,13 @@ impl IbVolatilityType {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -258,13 +258,13 @@ impl IbReferencePriceType {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -312,13 +312,13 @@ impl Display for IbAuctionStrategy {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -373,13 +373,13 @@ impl IbExerciseAction {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -431,13 +431,13 @@ impl IbArticleType {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -484,13 +484,13 @@ impl Display for IbAuctionType {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -534,13 +534,13 @@ impl Display for IbRule80A {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -570,13 +570,13 @@ impl Display for IbOrderOpenClose {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -610,13 +610,13 @@ impl Display for IbTwapStrategyType {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -650,13 +650,13 @@ impl Display for IbRiskAversion {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -686,13 +686,13 @@ impl Display for IbLegAction {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -724,13 +724,13 @@ impl Display for IbFundDistributionPolicyIndicator {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -775,13 +775,13 @@ impl Display for IbFundAssetType {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )

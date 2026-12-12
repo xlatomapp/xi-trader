@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Conversion functions that translate AX API schemas into Nautilus types.
+//! Conversion functions that translate AX API schemas into Xi Trader types.
 
 use std::io::{Cursor, Write};
 
@@ -83,7 +83,8 @@ pub fn ax_timestamp_ns_to_unix_nanos(nanos: i64) -> anyhow::Result<UnixNanos> {
 ///
 /// Changing this invalidates every AX `TradeId` already published or persisted, so bump the
 /// version suffix only as a deliberate decision.
-const TRADE_ID_DOMAIN: &[u8] = b"xi-architect-ax/trade-id/v1";
+// Preserve the inherited v1 digest namespace: this is persisted identity data, not branding.
+const TRADE_ID_DOMAIN: &[u8] = b"nautilus-architect-ax/trade-id/v1";
 
 /// Creates a [`TradeId`] for an AX market-data trade.
 ///
@@ -106,7 +107,7 @@ const TRADE_ID_DOMAIN: &[u8] = b"xi-architect-ax/trade-id/v1";
 /// WebSocket, and the backtest matching engine mints its own trade IDs with a per-timestamp
 /// counter. This function is called only from the two market-data `parse_trade_tick` functions, so
 /// a duplicate is a market-data fidelity limit and never an execution or position-accounting risk.
-/// Only a consumer that itself deduplicates on [`TradeId`] is affected; nothing in the Nautilus
+/// Only a consumer that itself deduplicates on [`TradeId`] is affected; nothing in the Xi Trader
 /// data path compares them.
 ///
 /// Both transports must call this so the same trade fetched historically and received live gets
@@ -170,7 +171,7 @@ pub fn create_architect_trade_id(
     TradeId::from_bytes(&buffer[..len]).context(FAILED)
 }
 
-/// Maps a Nautilus [`BarSpecification`] to an [`AxCandleWidth`].
+/// Maps a Xi Trader [`BarSpecification`] to an [`AxCandleWidth`].
 ///
 /// # Errors
 ///

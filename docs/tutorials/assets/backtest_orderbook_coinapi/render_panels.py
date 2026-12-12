@@ -25,13 +25,13 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from xi_trading.analysis.tearsheet import _hex_to_rgba
-from xi_trading.analysis.tearsheet import _write_figure
-from xi_trading.model import BookType
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import RecordFlag
+from xi_trader.analysis.tearsheet import _hex_to_rgba
+from xi_trader.analysis.tearsheet import _write_figure
+from xi_trader.model import BookType
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import RecordFlag
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

@@ -20,10 +20,10 @@ execution clients without network access. The
 describes how to implement a Rust/PyO3 adapter outside this repository.
 
 All tracked Python examples import the current public package surface. Adapter examples use
-`xi_trading.live.LiveNode`, built-in tester configs from `xi_trading.testkit`, or
+`xi_trader.live.LiveNode`, built-in tester configs from `xi_trader.testkit`, or
 self-contained actors and strategies maintained with the example.
 
-Ensure that the `xi_trading` package is either compiled from source or installed via pip before
+Ensure that the `xi_trader` package is either compiled from source or installed via pip before
 running the examples. See the [installation guide](https://nautilustrader.io/docs/latest/getting_started/installation)
 for more information.
 

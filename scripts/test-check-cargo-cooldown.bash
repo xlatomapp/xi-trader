@@ -14,7 +14,7 @@ printf '%s\n' \
   > "${test_root}/expected-locks"
 
 if ! cmp -s "${test_root}/expected-locks" "${test_root}/actual-locks"; then
-  echo "Tracked Cargo lockfiles do not match the XiTrading consumer layout" >&2
+  echo "Tracked Cargo lockfiles do not match the XiTrader consumer layout" >&2
   diff -u "${test_root}/expected-locks" "${test_root}/actual-locks" >&2 || true
   exit 1
 fi
@@ -326,7 +326,7 @@ for source in \
   .github/workflows/test.yml \
   .github/workflows/cli-binaries.yml \
   .github/workflows/nightly-tests.yml \
-  .docker/xi_trading.dockerfile; do
+  .docker/xi_trader.dockerfile; do
   if ! awk '
     BEGIN {
       build = "(build|check|test|run|clippy|doc|bench|nextest[[:space:]]+run)"

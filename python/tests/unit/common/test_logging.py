@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -21,20 +21,20 @@ import subprocess
 import sys
 import textwrap
 
-from xi_trading.common import LogColor
-from xi_trading.common import Logger
-from xi_trading.common import LogLevel
-from xi_trading.common import init_tracing
-from xi_trading.common import log_header
-from xi_trading.common import log_sysinfo
-from xi_trading.common import logger_flush
-from xi_trading.common import logger_log
-from xi_trading.common import logging_clock_set_realtime_mode
-from xi_trading.common import logging_clock_set_static_mode
-from xi_trading.common import logging_clock_set_static_time
-from xi_trading.common import tracing_is_initialized
-from xi_trading.core import UUID4
-from xi_trading.model import TraderId
+from xi_trader.common import LogColor
+from xi_trader.common import Logger
+from xi_trader.common import LogLevel
+from xi_trader.common import init_tracing
+from xi_trader.common import log_header
+from xi_trader.common import log_sysinfo
+from xi_trader.common import logger_flush
+from xi_trader.common import logger_log
+from xi_trader.common import logging_clock_set_realtime_mode
+from xi_trader.common import logging_clock_set_static_mode
+from xi_trader.common import logging_clock_set_static_time
+from xi_trader.common import tracing_is_initialized
+from xi_trader.core import UUID4
+from xi_trader.model import TraderId
 
 
 def test_logger_methods_and_name() -> None:
@@ -88,11 +88,11 @@ def test_init_tracing_before_logging_succeeds_in_fresh_process() -> None:
         """
         import tempfile
 
-        from xi_trading.common import LogLevel
-        from xi_trading.common import init_logging
-        from xi_trading.common import init_tracing
-        from xi_trading.core import UUID4
-        from xi_trading.model import TraderId
+        from xi_trader.common import LogLevel
+        from xi_trader.common import init_logging
+        from xi_trader.common import init_tracing
+        from xi_trader.core import UUID4
+        from xi_trader.model import TraderId
 
         init_tracing()
 

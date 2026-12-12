@@ -1,9 +1,9 @@
 # xi-lighter
 
 
-[XiTrading](https://nautilustrader.io) adapter for the [Lighter](https://lighter.xyz) decentralized spot and perpetuals exchange.
+[XiTrader](https://nautilustrader.io) adapter for the [Lighter](https://lighter.xyz) decentralized spot and perpetuals exchange.
 
-The `xi-lighter` crate implements the Lighter protocol adapter for XiTrading, including
+The `xi-lighter` crate implements the Lighter protocol adapter for XiTrader, including
 typed HTTP and WebSocket clients, REST and stream models, venue parsing, data and execution
 client wiring, and an in-tree L2 signer for the official **Lighter API**. It supports the Lighter
 and Robinhood Chain deployments with deployment-specific endpoints, chain IDs, settlement
@@ -19,9 +19,9 @@ and authorize trades with their own keys.
 
 The official Lighter API reference can be found at <https://docs.lighter.xyz/api>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -49,7 +49,7 @@ trait surface.
 
 ## Integrator attribution
 
-On Lighter and Robinhood mainnets, the execution client adds XiTrading's integrator account index
+On Lighter and Robinhood mainnets, the execution client adds XiTrader's integrator account index
 to create and modify transactions with zero integrator fees. At startup it attempts to approve the
 integrator and apply the `NAUTILUS` referral code. Both testnets omit attribution.
 
@@ -99,7 +99,7 @@ root with `make install-tools` and `rustup toolchain install nightly`.
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 Reference attributions for cryptographic parameter sets and reproduced test vectors
 used by the L2 transaction signer are listed in
@@ -107,7 +107,7 @@ used by the L2 transaction signer are listed in
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

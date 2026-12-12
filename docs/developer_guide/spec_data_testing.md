@@ -1,7 +1,7 @@
 # Data Testing Spec
 
 Use this test matrix to validate adapter data functionality with the Rust `DataTester` actor. Python exposes
-it as a built-in actor configured through `xi_trading.testkit.DataTesterConfig`. Rust code imports it
+it as a built-in actor configured through `xi_trader.testkit.DataTesterConfig`. Rust code imports it
 from `xi_testkit::testers`. Cases use prefixed IDs (for example, TC-D01) and are grouped by
 functionality.
 
@@ -27,15 +27,15 @@ Before running data tests:
 
 **Python node setup**:
 
-Use `xi_trading.live.LiveNode`. Call `LiveNode.builder(...)` when you need to
+Use `xi_trader.live.LiveNode`. Call `LiveNode.builder(...)` when you need to
 register adapter client factories before the node is built.
 
 ```python
-from xi_trading.common import Environment
-from xi_trading.config import LiveDataEngineConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
-from xi_trading.testkit import DataTesterConfig
+from xi_trader.common import Environment
+from xi_trader.config import LiveDataEngineConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
+from xi_trader.testkit import DataTesterConfig
 
 node = (
     LiveNode.builder("TESTER-001", TraderId("TESTER-001"), Environment.SANDBOX)

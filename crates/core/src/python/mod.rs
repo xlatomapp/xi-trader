@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,8 +26,8 @@
 )]
 //!
 //! This sub-module groups together the Rust code that is *only* required when compiling the
-//! `python` feature flag. It provides thin adapters so that XiTrading functionality can be
-//! consumed from the `xi_trading` Python package without sacrificing type-safety or
+//! `python` feature flag. It provides thin adapters so that XiTrader functionality can be
+//! consumed from the `xi_trader` Python package without sacrificing type-safety or
 //! performance.
 
 /// Implements read-only Python getters for cloneable configuration fields.
@@ -245,7 +245,7 @@ pub fn to_pynotimplemented_err(e: impl Display) -> PyErr {
     PyNotImplementedError::new_err(e.to_string())
 }
 
-/// Exposed through `xi_trading.core`.
+/// Exposed through `xi_trader.core`.
 ///
 /// # Errors
 ///
@@ -254,7 +254,7 @@ pub fn to_pynotimplemented_err(e: impl Display) -> PyErr {
 #[rustfmt::skip]
 pub fn core(_: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.core",
+        "xi_trader.core",
         m,
         XI_VERSION,
         XI_USER_AGENT,

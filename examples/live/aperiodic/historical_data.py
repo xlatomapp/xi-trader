@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,11 +26,11 @@ import argparse
 import asyncio
 from datetime import datetime
 
-from xi_trading.adapters.aperiodic import AperiodicDataClientConfig
-from xi_trading.adapters.aperiodic import AperiodicDataLoader
-from xi_trading.adapters.aperiodic import AperiodicDataset
-from xi_trading.adapters.aperiodic import AperiodicSeries
-from xi_trading.core.datetime import dt_to_unix_nanos
+from xi_trader.adapters.aperiodic import AperiodicDataClientConfig
+from xi_trader.adapters.aperiodic import AperiodicDataLoader
+from xi_trader.adapters.aperiodic import AperiodicDataset
+from xi_trader.adapters.aperiodic import AperiodicSeries
+from xi_trader.core.datetime import dt_to_unix_nanos
 
 
 ROW_LIMIT = 10

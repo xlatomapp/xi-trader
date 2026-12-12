@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,15 +19,15 @@ Test aroon behavior.
 
 import pytest
 
-from xi_trading.indicators import AroonOscillator
-from xi_trading.model import Bar
-from xi_trading.model import BarAggregation
-from xi_trading.model import BarSpecification
-from xi_trading.model import BarType
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import PriceType
-from xi_trading.model import Quantity
+from xi_trader.indicators import AroonOscillator
+from xi_trader.model import Bar
+from xi_trader.model import BarAggregation
+from xi_trader.model import BarSpecification
+from xi_trader.model import BarType
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import PriceType
+from xi_trader.model import Quantity
 from tests.stubs import TestDataProviderPyo3
 
 

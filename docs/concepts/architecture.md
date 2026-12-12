@@ -1,6 +1,6 @@
 # Architecture
 
-This page describes XiTrading's components, runtime boundaries, and data flows.
+This page describes XiTrader's components, runtime boundaries, and data flows.
 The [design principles and policies](../developer_guide/design_principles.md) guide this structure.
 
 :::note
@@ -9,7 +9,7 @@ For this guide, the **Nautilus system boundary** means the runtime of one Nautil
 
 ## Architectural style
 
-XiTrading uses these architectural techniques and design patterns:
+XiTrader uses these architectural techniques and design patterns:
 
 - [Domain-driven design (DDD)](https://en.wikipedia.org/wiki/Domain-driven_design)
 - [Event-driven architecture](https://en.wikipedia.org/wiki/Event-driven_programming)
@@ -23,7 +23,7 @@ these techniques support.
 
 ## System architecture
 
-XiTrading provides both a framework for composing trading systems and default implementations
+XiTrader provides both a framework for composing trading systems and default implementations
 for several [environment contexts](#environment-contexts).
 
 ```mermaid
@@ -501,7 +501,7 @@ instance. Channels bridge work from other threads or tasks.
 
 ## Crash-only design
 
-XiTrading draws on [crash-only design](https://en.wikipedia.org/wiki/Crash-only_software) when
+XiTrader draws on [crash-only design](https://en.wikipedia.org/wiki/Crash-only_software) when
 handling unrecoverable faults. Repository release builds abort on panic, allowing an external
 supervisor to restart the process instead of letting it continue with potentially invalid state.
 
@@ -548,7 +548,7 @@ repository release profile.
 ## Framework organization
 
 The Rust workspace groups related behavior into crates under `crates/`. The public package under
-`python/xi_trading/` provides Python facades and supporting utilities over the Rust
+`python/xi_trader/` provides Python facades and supporting utilities over the Rust
 implementation.
 
 ### Core and domain
@@ -586,7 +586,7 @@ implementation.
 ## Code structure
 
 The `crates/` directory contains the Rust implementation. PyO3 collects its Python bindings into
-the `xi_trading._libxi` extension module, and `python/xi_trading/` exposes the public
+the `xi_trader._libxi` extension module, and `python/xi_trader/` exposes the public
 Python facades.
 
 The `xi-core` and `xi-model` crates keep an optional C FFI for native consumers. Other workspace
@@ -698,7 +698,7 @@ Rust method body runs.
 
 ### Errors and exceptions
 
-API documentation describes expected errors from XiTrading and the conditions that produce
+API documentation describes expected errors from XiTrader and the conditions that produce
 them.
 
 :::warning
@@ -739,7 +739,7 @@ allocations. Compare allocators on representative workloads before choosing one 
 Record the source revision, build settings, environment, measurement method, throughput, and resident
 memory using the [benchmarking guide](../developer_guide/benchmarking.md).
 
-A Rust binary links exactly one global allocator, and libraries do not impose one, so the XiTrading
+A Rust binary links exactly one global allocator, and libraries do not impose one, so the XiTrader
 crates stay allocator-neutral. When building directly against the crates, opt in from your own binary (see the
 [Rust guide](rust.md#memory-allocator)).
 
@@ -748,7 +748,7 @@ crates stay allocator-neutral. When building directly against the crates, opt in
 - [Design principles](../developer_guide/design_principles.md): Principles, policies, and trade-offs.
 - [Identifier storage](../developer_guide/rust.md#identifier-storage): Identifier lifetimes and memory costs.
 - [Behavioral models](behavioral_models.md): Model representation and dispatch.
-- [Overview](overview.md): High-level introduction to XiTrading.
+- [Overview](overview.md): High-level introduction to XiTrader.
 - [Python](python.md): Python ownership, runtime, and public API boundaries.
 - [Rust](rust.md): Native Rust APIs and runtime use.
 - [Message Bus](message_bus.md): Core messaging infrastructure.

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -43,7 +43,7 @@ use strum::{Display, EnumIter, EnumString, FromRepr};
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.common")
 )]
 #[cfg_attr(
     feature = "python",
@@ -51,7 +51,7 @@ use strum::{Display, EnumIter, EnumString, FromRepr};
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.common",
+        module = "xi_trader.common",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -117,7 +117,7 @@ impl ComponentState {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.common")
 )]
 #[cfg_attr(
     feature = "python",
@@ -125,7 +125,7 @@ impl ComponentState {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.common",
+        module = "xi_trader.common",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -185,7 +185,7 @@ pub enum ComponentTrigger {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.common")
 )]
 #[cfg_attr(
     feature = "python",
@@ -193,7 +193,7 @@ pub enum ComponentTrigger {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.common",
+        module = "xi_trader.common",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -226,7 +226,7 @@ pub enum Environment {
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.common")
 )]
 #[cfg_attr(
     feature = "python",
@@ -234,7 +234,7 @@ pub enum Environment {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.common",
+        module = "xi_trader.common",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -288,7 +288,7 @@ pub enum LogLevel {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.common")
 )]
 #[cfg_attr(
     feature = "python",
@@ -296,7 +296,7 @@ pub enum LogLevel {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.common",
+        module = "xi_trader.common",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -374,7 +374,7 @@ impl From<Level> for LogColor {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.common")
 )]
 #[cfg_attr(
     feature = "python",
@@ -382,7 +382,7 @@ impl From<Level> for LogColor {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.common",
+        module = "xi_trader.common",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -430,7 +430,7 @@ pub enum LogFormat {
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.common")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.common")
 )]
 #[cfg_attr(
     feature = "python",
@@ -438,7 +438,7 @@ pub enum LogFormat {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.common",
+        module = "xi_trader.common",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )

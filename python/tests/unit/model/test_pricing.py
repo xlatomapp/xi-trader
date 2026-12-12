@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,21 +22,21 @@ from collections.abc import Callable
 
 import pytest
 
-from xi_trading.model import BlackScholesGreeksResult
-from xi_trading.model import InstrumentId
-from xi_trading.model import OptionChainSlice
-from xi_trading.model import OptionGreeks
-from xi_trading.model import OptionSeriesId
-from xi_trading.model import OptionStrikeData
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import StrikeRange
-from xi_trading.model import Venue
-from xi_trading.model import black_scholes_greeks
-from xi_trading.model import imply_vol
-from xi_trading.model import imply_vol_and_greeks
-from xi_trading.model import refine_vol_and_greeks
+from xi_trader.model import BlackScholesGreeksResult
+from xi_trader.model import InstrumentId
+from xi_trader.model import OptionChainSlice
+from xi_trader.model import OptionGreeks
+from xi_trader.model import OptionSeriesId
+from xi_trader.model import OptionStrikeData
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import StrikeRange
+from xi_trader.model import Venue
+from xi_trader.model import black_scholes_greeks
+from xi_trader.model import imply_vol
+from xi_trader.model import imply_vol_and_greeks
+from xi_trader.model import refine_vol_and_greeks
 
 
 def test_option_series_id_from_expiry_and_from_str() -> None:

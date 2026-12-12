@@ -21,7 +21,7 @@ state for the actor. User code normally reaches that state through the
 - Subscription methods
 
 ```rust
-use xi_common::{nautilus_actor, actor::{DataActor, DataActorConfig, DataActorCore}};
+use xi_common::{xi_actor, actor::{DataActor, DataActorConfig, DataActorCore}};
 use xi_model::{data::QuoteTick, identifiers::{ActorId, InstrumentId}};
 
 pub struct SpreadMonitor {
@@ -53,7 +53,7 @@ impl SpreadMonitor {
 
 ## Wire up the core and implement Debug
 
-The `nautilus_actor!` macro connects the actor's `DataActorCore` field to the
+The `xi_actor!` macro connects the actor's `DataActorCore` field to the
 runtime contract. By default it delegates to a field named `core`; pass a second
 argument for a different field name. Normal callbacks do not call the generated
 native accessors; use the `DataActor` facade methods on `self`.
@@ -63,7 +63,7 @@ The macro supplies the native runtime wiring; implement `Debug` manually or
 derive it.
 
 ```rust
-nautilus_actor!(SpreadMonitor);
+xi_actor!(SpreadMonitor);
 
 impl std::fmt::Debug for SpreadMonitor {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

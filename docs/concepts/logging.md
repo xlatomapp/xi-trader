@@ -69,7 +69,7 @@ flowchart TB
 - **Python and Nautilus components**: Log directly through the Nautilus Logger.
 - **External `log` crate users**: Filtered by `stdout_level`/`fileout_level` in `LoggerConfig`.
 - **External `tracing` crate users**: When enabled, output goes directly to stdout (separate from Nautilus logging), filtered by the `RUST_LOG` environment variable.
-- **Logging thread**: XiTrading sends all log events through an MPSC channel to a dedicated thread. Thus,
+- **Logging thread**: XiTrader sends all log events through an MPSC channel to a dedicated thread. Thus,
   log I/O operations do not block the main thread.
 
 ## Configuration
@@ -86,7 +86,7 @@ The following log levels are supported:
 - `WARNING` - Potential issues that do not prevent operation.
 - `ERROR` - Errors that may affect functionality.
 
-See the `LoggerConfig` [API Reference](/docs/python-api-latest/common.html#xi_trading.common.LoggerConfig) for further details.
+See the `LoggerConfig` [API Reference](/docs/python-api-latest/common.html#xi_trader.common.LoggerConfig) for further details.
 
 Logging can be configured in the following ways:
 
@@ -201,11 +201,11 @@ The input value should be a dictionary of component ID strings to log level stri
 Below is an example of a trading node logging configuration that includes some of the options mentioned above:
 
 ```python
-from xi_trading.common import LogLevel
-from xi_trading.config import FileWriterConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.config import LiveNodeConfig
-from xi_trading.model import TraderId
+from xi_trader.common import LogLevel
+from xi_trader.config import FileWriterConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.config import LiveNodeConfig
+from xi_trader.model import TraderId
 
 config_node = LiveNodeConfig(
     trader_id=TraderId.from_str("TESTER-001"),
@@ -332,11 +332,11 @@ Without an object that initializes a `XiKernel` and logging (such as `BacktestEn
 activate logging as follows:
 
 ```python
-from xi_trading.common import init_logging
-from xi_trading.common import Logger
-from xi_trading.common import LogLevel
-from xi_trading.core import UUID4
-from xi_trading.model import TraderId
+from xi_trader.common import init_logging
+from xi_trader.common import Logger
+from xi_trader.common import LogLevel
+from xi_trader.core import UUID4
+from xi_trader.model import TraderId
 
 log_guard = init_logging(
     trader_id=TraderId.from_str("TESTER-001"),
@@ -381,7 +381,7 @@ custom Rust components (such as feature extractors or adapters) compiled as sepa
 Initialize the tracing subscriber directly:
 
 ```python
-from xi_trading.common import init_tracing
+from xi_trader.common import init_tracing
 
 init_tracing()
 ```

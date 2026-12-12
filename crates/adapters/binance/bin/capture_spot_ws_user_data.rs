@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -64,7 +64,7 @@ use xi_binance::common::{
     enums::{BinanceEnvironment, BinanceProductType},
 };
 use xi_network::{
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     websocket::{
         PingHandler, TransportBackend, WebSocketClient, WebSocketConfig, channel_message_handler,
     },
@@ -176,7 +176,7 @@ async fn main() -> anyhow::Result<()> {
     let (raw_handler, mut raw_rx) = channel_message_handler();
     let ping_handler: PingHandler = Arc::new(move |_| {});
 
-    let mut headers = create_standard_nautilus_headers();
+    let mut headers = create_standard_xi_headers();
     headers.push(("X-MBX-APIKEY".to_string(), api_key));
 
     let ws_config = WebSocketConfig {

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -27,7 +27,7 @@ import weakref
 
 import pytest
 
-from xi_trading._libxi.live import _ClientRuntime as ClientRuntime
+from xi_trader._libxi.live import _ClientRuntime as ClientRuntime
 
 
 class Client:
@@ -617,7 +617,7 @@ def test_closed_loop_keeps_nonterminal_task_owned_and_reports_incomplete_cleanup
         import sys
         import weakref
         from unittest.mock import Mock, patch
-        from xi_trading._libxi.live import _ClientRuntime as ClientRuntime
+        from xi_trader._libxi.live import _ClientRuntime as ClientRuntime
 
         class Client:
             client_id = "TEST"
@@ -626,7 +626,7 @@ def test_closed_loop_keeps_nonterminal_task_owned_and_reports_incomplete_cleanup
         loop = asyncio.new_event_loop()
         client = Client()
         retained = weakref.ref(client)
-        with patch("xi_trading.common.Logger", return_value=logger):
+        with patch("xi_trader.common.Logger", return_value=logger):
             runtime = ClientRuntime(client)
 
         async def start():
@@ -977,11 +977,11 @@ def test_adapter_diagnostics_reach_native_logger_with_traceback() -> None:
     code = textwrap.dedent(
         """
         import asyncio
-        from xi_trading.common import Logger, LogLevel, init_logging, logger_flush
-        from xi_trading.core import UUID4
-        from xi_trading.model import TraderId
-        from xi_trading._libxi.live import _ClientRuntime as ClientRuntime
-        from xi_trading.live.providers import InstrumentProvider
+        from xi_trader.common import Logger, LogLevel, init_logging, logger_flush
+        from xi_trader.core import UUID4
+        from xi_trader.model import TraderId
+        from xi_trader._libxi.live import _ClientRuntime as ClientRuntime
+        from xi_trader.live.providers import InstrumentProvider
 
         guard = init_logging(
             trader_id=TraderId("TESTER-001"), instance_id=UUID4(),

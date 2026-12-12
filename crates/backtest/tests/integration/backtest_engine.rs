@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -48,7 +48,7 @@ use xi_common::{
     component::Component,
     enums::ComponentState,
     msgbus::{self, ShareableMessageHandler, TypedHandler},
-    nautilus_actor,
+    xi_actor,
     signal::Signal,
     timer::{TimeEvent, TimeEventCallback},
 };
@@ -104,8 +104,8 @@ use xi_portfolio::config::PortfolioConfig;
 use xi_system::trader::Trader;
 use xi_trading::{
     ExecutionAlgorithm, ExecutionAlgorithmConfig, ExecutionAlgorithmCore, Strategy, StrategyConfig,
-    StrategyCore, TwapAlgorithm, TwapAlgorithmConfig, nautilus_execution_algorithm,
-    nautilus_strategy,
+    StrategyCore, TwapAlgorithm, TwapAlgorithmConfig, xi_execution_algorithm,
+    xi_strategy,
 };
 struct EmptyStrategy {
     core: StrategyCore,
@@ -124,7 +124,7 @@ impl EmptyStrategy {
     }
 }
 
-nautilus_strategy!(EmptyStrategy);
+xi_strategy!(EmptyStrategy);
 
 impl Debug for EmptyStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -153,7 +153,7 @@ impl FailingStartStrategy {
     }
 }
 
-nautilus_strategy!(FailingStartStrategy);
+xi_strategy!(FailingStartStrategy);
 
 impl Debug for FailingStartStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -193,7 +193,7 @@ impl EmptyActor {
     }
 }
 
-nautilus_actor!(EmptyActor);
+xi_actor!(EmptyActor);
 
 impl Debug for EmptyActor {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -223,7 +223,7 @@ impl CustomDataRecorder {
     }
 }
 
-nautilus_actor!(CustomDataRecorder);
+xi_actor!(CustomDataRecorder);
 
 impl Debug for CustomDataRecorder {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -257,7 +257,7 @@ struct NestedSignalActor {
     trace: Rc<RefCell<Vec<(ActorId, Ustr)>>>,
 }
 
-nautilus_actor!(NestedSignalActor);
+xi_actor!(NestedSignalActor);
 
 impl DataActor for NestedSignalActor {
     fn on_start(&mut self) -> anyhow::Result<()> {
@@ -395,7 +395,7 @@ fn test_startup_panic_discards_callbacks_until_reset(
         panic_on_start: bool,
     }
 
-    nautilus_actor!(Publisher);
+    xi_actor!(Publisher);
 
     impl DataActor for Publisher {
         #[expect(
@@ -467,7 +467,7 @@ fn test_panic_discards_callbacks_during_replay_or_end(
         panic_on_stop: bool,
     }
 
-    nautilus_actor!(Publisher);
+    xi_actor!(Publisher);
 
     impl Publisher {
         fn publish_and_panic(&self) -> ! {
@@ -577,7 +577,7 @@ struct TimerSignalActor {
     trace: Rc<RefCell<Vec<(String, u64, bool)>>>,
 }
 
-nautilus_actor!(TimerSignalActor);
+xi_actor!(TimerSignalActor);
 
 impl DataActor for TimerSignalActor {
     fn on_start(&mut self) -> anyhow::Result<()> {
@@ -702,7 +702,7 @@ impl RecurringTimerShutdownActor {
     }
 }
 
-nautilus_actor!(RecurringTimerShutdownActor);
+xi_actor!(RecurringTimerShutdownActor);
 
 impl Debug for RecurringTimerShutdownActor {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -755,7 +755,7 @@ impl Debug for EmptyExecutionAlgorithm {
 
 impl DataActor for EmptyExecutionAlgorithm {}
 
-nautilus_execution_algorithm!(EmptyExecutionAlgorithm, {
+xi_execution_algorithm!(EmptyExecutionAlgorithm, {
     fn on_order(&mut self, _order: OrderAny) -> anyhow::Result<()> {
         Ok(())
     }
@@ -811,7 +811,7 @@ impl EmaCross {
     }
 }
 
-nautilus_strategy!(EmaCross);
+xi_strategy!(EmaCross);
 
 impl Debug for EmaCross {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -882,7 +882,7 @@ impl TwapOrderStrategy {
     }
 }
 
-nautilus_strategy!(TwapOrderStrategy);
+xi_strategy!(TwapOrderStrategy);
 
 impl Debug for TwapOrderStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -965,7 +965,7 @@ impl SnapshotNettingFlip {
     }
 }
 
-nautilus_strategy!(SnapshotNettingFlip);
+xi_strategy!(SnapshotNettingFlip);
 
 impl Debug for SnapshotNettingFlip {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1021,7 +1021,7 @@ impl OpenOptionOnQuote {
     }
 }
 
-nautilus_strategy!(OpenOptionOnQuote);
+xi_strategy!(OpenOptionOnQuote);
 
 impl Debug for OpenOptionOnQuote {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1106,7 +1106,7 @@ mod defi {
     use xi_backtest::{config::BacktestEngineConfig, engine::BacktestEngine};
     use xi_common::{
         actor::{DataActor, DataActorCore, data_actor::DataActorConfig},
-        nautilus_actor,
+        xi_actor,
     };
     use xi_core::UnixNanos;
     use xi_model::{
@@ -1143,7 +1143,7 @@ mod defi {
         }
     }
 
-    nautilus_actor!(DefiBlockActor);
+    xi_actor!(DefiBlockActor);
 
     impl Debug for DefiBlockActor {
         fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1185,7 +1185,7 @@ mod defi {
         }
     }
 
-    nautilus_actor!(DefiPoolActor);
+    xi_actor!(DefiPoolActor);
 
     impl Debug for DefiPoolActor {
         fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -4670,7 +4670,7 @@ impl ShutdownOnTick {
     }
 }
 
-nautilus_strategy!(ShutdownOnTick);
+xi_strategy!(ShutdownOnTick);
 
 impl Debug for ShutdownOnTick {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -4725,7 +4725,7 @@ impl ShutdownBeforeFutureTimer {
     }
 }
 
-nautilus_strategy!(ShutdownBeforeFutureTimer);
+xi_strategy!(ShutdownBeforeFutureTimer);
 
 impl Debug for ShutdownBeforeFutureTimer {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -4833,7 +4833,7 @@ impl ShutdownFromTimer {
     }
 }
 
-nautilus_strategy!(ShutdownFromTimer);
+xi_strategy!(ShutdownFromTimer);
 
 impl Debug for ShutdownFromTimer {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -4902,7 +4902,7 @@ impl ShutdownAndScheduleNewAlert {
     }
 }
 
-nautilus_strategy!(ShutdownAndScheduleNewAlert, {
+xi_strategy!(ShutdownAndScheduleNewAlert, {
     fn on_order_filled(&mut self, event: &OrderFilled) {
         self.clock()
             .set_time_alert_ns("shutdown_timer", event.ts_event, None, None)
@@ -5743,7 +5743,7 @@ impl CascadingStopStrategy {
     }
 }
 
-nautilus_strategy!(CascadingStopStrategy, {
+xi_strategy!(CascadingStopStrategy, {
     fn on_order_initialized(&mut self, event: OrderInitialized) {
         if event.order_type == OrderType::StopMarket {
             self.record_entry("stop initialized");
@@ -5879,7 +5879,7 @@ struct OrderLifecycleStrategy {
     trace: LifecycleTrace,
 }
 
-nautilus_strategy!(OrderLifecycleStrategy, {
+xi_strategy!(OrderLifecycleStrategy, {
     fn on_order_initialized(&mut self, _event: OrderInitialized) {
         self.record("on_order_initialized");
     }
@@ -5994,7 +5994,7 @@ struct LifecycleObserver {
     trace: LifecycleTrace,
 }
 
-nautilus_actor!(LifecycleObserver);
+xi_actor!(LifecycleObserver);
 
 impl DataActor for LifecycleObserver {
     fn on_start(&mut self) -> anyhow::Result<()> {
@@ -6276,7 +6276,7 @@ struct StopModifyRejection {
     rejections: Rc<RefCell<Vec<(OrderModifyRejected, OrderStatus)>>>,
 }
 
-nautilus_strategy!(StopModifyRejection, {
+xi_strategy!(StopModifyRejection, {
     fn on_order_updated(&mut self, event: OrderUpdated) {
         if self.cancel_on_update && event.client_order_id == self.stop_id {
             self.cancel_order(self.stop_id, None, None).unwrap();
@@ -6388,7 +6388,7 @@ impl EmulatedStopEntryOnQuote {
     }
 }
 
-nautilus_strategy!(EmulatedStopEntryOnQuote);
+xi_strategy!(EmulatedStopEntryOnQuote);
 
 impl Debug for EmulatedStopEntryOnQuote {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -6524,7 +6524,7 @@ impl EmulatedTrailingStopOnQuote {
     }
 }
 
-nautilus_strategy!(EmulatedTrailingStopOnQuote);
+xi_strategy!(EmulatedTrailingStopOnQuote);
 
 impl Debug for EmulatedTrailingStopOnQuote {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -6651,7 +6651,7 @@ impl EmulatedBracketOnQuote {
     }
 }
 
-nautilus_strategy!(EmulatedBracketOnQuote);
+xi_strategy!(EmulatedBracketOnQuote);
 
 impl Debug for EmulatedBracketOnQuote {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -7018,7 +7018,7 @@ impl DualTimerStrategy {
     }
 }
 
-nautilus_strategy!(DualTimerStrategy);
+xi_strategy!(DualTimerStrategy);
 
 impl Debug for DualTimerStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -7124,7 +7124,7 @@ impl SameTimestampTimerObserver {
     }
 }
 
-nautilus_strategy!(SameTimestampTimerObserver);
+xi_strategy!(SameTimestampTimerObserver);
 
 impl Debug for SameTimestampTimerObserver {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -7217,7 +7217,7 @@ impl BarSubscriberStrategy {
     }
 }
 
-nautilus_strategy!(BarSubscriberStrategy);
+xi_strategy!(BarSubscriberStrategy);
 
 impl Debug for BarSubscriberStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -8743,7 +8743,7 @@ impl CloseOnStop {
     }
 }
 
-nautilus_strategy!(CloseOnStop);
+xi_strategy!(CloseOnStop);
 
 impl Debug for CloseOnStop {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -9080,7 +9080,7 @@ impl CancelAllSeeder {
     }
 }
 
-nautilus_strategy!(CancelAllSeeder);
+xi_strategy!(CancelAllSeeder);
 
 impl Debug for CancelAllSeeder {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -9184,7 +9184,7 @@ impl CancelAllCaller {
     }
 }
 
-nautilus_strategy!(CancelAllCaller);
+xi_strategy!(CancelAllCaller);
 
 impl Debug for CancelAllCaller {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -9376,7 +9376,7 @@ impl CancelOnStop {
     }
 }
 
-nautilus_strategy!(CancelOnStop);
+xi_strategy!(CancelOnStop);
 
 impl Debug for CancelOnStop {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -9698,7 +9698,7 @@ impl OpenOnEveryQuote {
     }
 }
 
-nautilus_strategy!(OpenOnEveryQuote);
+xi_strategy!(OpenOnEveryQuote);
 
 impl Debug for OpenOnEveryQuote {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -9760,7 +9760,7 @@ impl OpenOnFirstBar {
     }
 }
 
-nautilus_strategy!(OpenOnFirstBar);
+xi_strategy!(OpenOnFirstBar);
 
 impl Debug for OpenOnFirstBar {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -10382,7 +10382,7 @@ impl MultiInstrumentCloseOnStop {
     }
 }
 
-nautilus_strategy!(MultiInstrumentCloseOnStop);
+xi_strategy!(MultiInstrumentCloseOnStop);
 
 impl Debug for MultiInstrumentCloseOnStop {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -10892,7 +10892,7 @@ impl TradeFillChain {
     }
 }
 
-nautilus_strategy!(TradeFillChain, {
+xi_strategy!(TradeFillChain, {
     fn on_order_filled(&mut self, event: &OrderFilled) {
         self.fills.borrow_mut().push(event.clone());
         let side = if event.order_side == OrderSide::Buy {
@@ -10946,7 +10946,7 @@ struct NativeMarkStop {
     submitted: bool,
 }
 
-nautilus_strategy!(NativeMarkStop);
+xi_strategy!(NativeMarkStop);
 
 impl DataActor for NativeMarkStop {
     fn on_start(&mut self) -> anyhow::Result<()> {

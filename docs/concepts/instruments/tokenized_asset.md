@@ -73,13 +73,13 @@ let aaplx = TokenizedAsset::builder()
 ```
 
 ```python tab="Python"
-from xi_trading.model import AssetClass
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
-from xi_trading.model import TokenizedAsset
+from xi_trader.model import AssetClass
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
+from xi_trader.model import TokenizedAsset
 
 aaplx = TokenizedAsset(
     instrument_id=InstrumentId.from_str("AAPLx/USD.KRAKEN"),

@@ -47,13 +47,13 @@ let order = self.order().stop_market(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StopMarketOrder
-from xi_trading.model import TimeInForce
-from xi_trading.model import TriggerType
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StopMarketOrder
+from xi_trader.model import TimeInForce
+from xi_trader.model import TriggerType
 
 order: StopMarketOrder = self.order_factory.stop_market(
     instrument_id=InstrumentId.from_str("BTCUSDT.BINANCE"),
@@ -69,7 +69,7 @@ order: StopMarketOrder = self.order_factory.stop_market(
 ```
 
 See the
-[`StopMarketOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trading.model.StopMarketOrder)
+[`StopMarketOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trader.model.StopMarketOrder)
 for further details.
 
 ## Related guides

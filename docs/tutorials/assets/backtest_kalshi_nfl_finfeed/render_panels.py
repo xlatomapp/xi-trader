@@ -14,10 +14,10 @@ from pathlib import Path
 
 import plotly.graph_objects as go
 
-from xi_trading.analysis.tearsheet import _write_figure
-from xi_trading.core import dt_to_unix_nanos
-from xi_trading.core import unix_nanos_to_iso8601
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.analysis.tearsheet import _write_figure
+from xi_trader.core import dt_to_unix_nanos
+from xi_trader.core import unix_nanos_to_iso8601
+from xi_trader.persistence import ParquetDataCatalog
 
 
 OUT = Path(__file__).resolve().parent

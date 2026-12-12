@@ -66,9 +66,9 @@ Pass it to a `BacktestEngine` or `LiveNode`, depending on the
 The same capacity settings apply in both environments:
 
 ```python
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import CacheConfig
-from xi_trading.config import LiveNodeConfig
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import CacheConfig
+from xi_trader.config import LiveNodeConfig
 
 # For backtesting
 engine_config = BacktestEngineConfig(
@@ -135,7 +135,7 @@ Native backends implement `CacheDatabaseFactory` and `CacheDatabaseAdapter` and 
 connection settings. Python passes a concrete backend config or registered native factory to
 `LiveNodeBuilder.with_cache_database_factory`.
 
-Custom backend factories must be integrated into XiTrading's native extension and use unique
+Custom backend factories must be integrated into XiTrader's native extension and use unique
 Python class names. Python does not expose a factory registration API for separately installed packages.
 
 #### Persistence failure policy
@@ -220,7 +220,7 @@ Deletions and heartbeats follow the [persistence failure policy](#persistence-fa
 - The `cache-database:` key prefix is reserved for backing data. User entries with this prefix do not restore.
 
 Run [`xi database init`](../developer_guide/environment_setup.md#database-commands) before
-connecting to a new cache database or using an existing one after upgrading XiTrading.
+connecting to a new cache database or using an existing one after upgrading XiTrader.
 The schema includes the `greeks` and `yield_curve` tables, which are required even with
 `save_market_data = false`.
 
@@ -278,7 +278,7 @@ reload and removes them on the next persisted purge. A purge replaces the list i
 transaction. If an account uses a currency that the process has yet to register, a purge also
 needs `SCAN` and `MGET` access to the stored currency definitions.
 
-Keep `purge_from_database=False` until all readers of the Redis cache run XiTrading 2.0.0
+Keep `purge_from_database=False` until all readers of the Redis cache run XiTrader 2.0.0
 or later. If the setting is already enabled, disable it before a rolling upgrade. This pauses
 all database purges while the upgrade is in progress.
 
@@ -333,10 +333,10 @@ Python passes the config to `LiveNodeBuilder.with_cache_database_factory`. The n
 the adapter when it starts:
 
 ```python
-from xi_trading.common import Environment
-from xi_trading.infrastructure import RedisCacheConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
+from xi_trader.common import Environment
+from xi_trader.infrastructure import RedisCacheConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
 
 node = (
     LiveNode.builder("LiveNode", TraderId("TRADER-001"), Environment.LIVE)
@@ -350,7 +350,7 @@ finally:
     node.dispose()
 ```
 
-Use `PostgresCacheConfig` for Postgres. Both configs come from `xi_trading.infrastructure`.
+Use `PostgresCacheConfig` for Postgres. Both configs come from `xi_trader.infrastructure`.
 
 Python configures persistence through `LiveNodeBuilder.with_cache_database_factory`.
 Concrete cache database objects and their connection, read, and write methods are not exposed to Python.
@@ -500,7 +500,7 @@ Bars newer than the cached latest are added; older bars are skipped but still de
 #### Price access
 
 ```python
-from xi_trading.model import PriceType
+from xi_trader.model import PriceType
 
 # Get the current price by type. Returns Price or None
 price = self.cache.price(
@@ -513,7 +513,7 @@ price = self.cache.price(
 #### Bar types
 
 ```python
-from xi_trading.model import AggregationSource, PriceType
+from xi_trader.model import AggregationSource, PriceType
 
 # Get all available bar types for an instrument. Returns list[BarType]
 bar_types = self.cache.bar_types(
@@ -527,8 +527,8 @@ bar_types = self.cache.bar_types(
 #### Simple example
 
 ```python
-from xi_trading.model import Bar, BarType
-from xi_trading.trading import Strategy
+from xi_trader.model import Bar, BarType
+from xi_trader.trading import Strategy
 
 
 class MarketDataStrategy(Strategy):
@@ -826,7 +826,7 @@ orders and positions, and Redis account events. This example uses the recommende
 the live-trading configuration guide and keeps purges in memory:
 
 ```python
-from xi_trading.config import LiveExecutionEngineConfig
+from xi_trader.config import LiveExecutionEngineConfig
 
 exec_engine = LiveExecutionEngineConfig(
     purge_closed_orders_interval_mins=15,
@@ -909,8 +909,8 @@ The `Cache` is not a general database. Use a dedicated store for large datasets 
 - Computes current portfolio values from cached state and market prices.
 
 ```python
-from xi_trading.model import PositionChanged
-from xi_trading.trading import Strategy
+from xi_trader.model import PositionChanged
+from xi_trader.trading import Strategy
 
 
 class MyStrategy(Strategy):
@@ -950,7 +950,7 @@ Serialize shared data before adding it to the cache:
 ```python
 import json
 
-from xi_trading.trading import Strategy
+from xi_trader.trading import Strategy
 
 
 class MyStrategy(Strategy):
@@ -967,7 +967,7 @@ Another strategy can retrieve the cached data as follows:
 ```python
 import json
 
-from xi_trading.trading import Strategy
+from xi_trader.trading import Strategy
 
 
 class AnotherStrategy(Strategy):

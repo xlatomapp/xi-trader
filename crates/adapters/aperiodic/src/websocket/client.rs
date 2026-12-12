@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -47,7 +47,7 @@ use xi_live::task::TaskGroup;
 use xi_model::data::CustomData;
 use xi_network::{
     backoff::ExponentialBackoff,
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     ratelimiter::quota::Quota,
     transport::{Message, TransportError},
     websocket::{MessageReader, TransportBackend, WebSocketClient, WebSocketConfig},
@@ -1626,7 +1626,7 @@ async fn open(url: &str, api_key: &SecretString) -> Result<(MessageReader, WebSo
         TransportBackend::Sockudo
     };
 
-    let mut headers = create_standard_nautilus_headers();
+    let mut headers = create_standard_xi_headers();
     headers.push((API_KEY_HEADER.into(), api_key.expose_secret().into()));
     let config = WebSocketConfig::builder()
         .url(url.to_string())

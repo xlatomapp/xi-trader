@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,16 +19,16 @@ Test example configs behavior.
 
 import pytest
 
-from xi_trading.model import BarType
-from xi_trading.model import ClientId
-from xi_trading.model import InstrumentId
-from xi_trading.model import Quantity
-from xi_trading.model import StrategyId
-from xi_trading.trading import CompositeMarketMakerConfig
-from xi_trading.trading import DeltaNeutralVolConfig
-from xi_trading.trading import EmaCrossConfig
-from xi_trading.trading import GridMarketMakerConfig
-from xi_trading.trading import HurstVpinDirectionalConfig
+from xi_trader.model import BarType
+from xi_trader.model import ClientId
+from xi_trader.model import InstrumentId
+from xi_trader.model import Quantity
+from xi_trader.model import StrategyId
+from xi_trader.trading import CompositeMarketMakerConfig
+from xi_trader.trading import DeltaNeutralVolConfig
+from xi_trader.trading import EmaCrossConfig
+from xi_trader.trading import GridMarketMakerConfig
+from xi_trader.trading import HurstVpinDirectionalConfig
 
 
 INSTRUMENT_ID = InstrumentId.from_str("BTCUSDT.BINANCE")

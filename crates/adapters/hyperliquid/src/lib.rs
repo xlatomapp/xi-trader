@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrading](https://nautilustrader.io) adapter for the Hyperliquid decentralized exchange.
+//! [XiTrader](https://nautilustrader.io) adapter for the Hyperliquid decentralized exchange.
 //!
 //! The `xi-hyperliquid` crate provides integration with the Hyperliquid API for
 //! market data and trading in perpetual futures, HIP-3 builder-deployed perpetuals, spot markets,
@@ -25,9 +25,9 @@
 //! The official Hyperliquid API reference can be found at
 //! <https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api>.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -46,7 +46,7 @@
 //!
 //! # Integrator Attribution
 //!
-//! Mainnet orders include XiTrading's builder address at a zero fee rate by default.
+//! Mainnet orders include XiTrader's builder address at a zero fee rate by default.
 //! These orders require a one-time builder-fee approval. Testnet and vault orders omit the builder.
 //!
 //! See [attribution details](https://nautilustrader.io/docs/nightly/integrations/hyperliquid/#builder-code-attribution).

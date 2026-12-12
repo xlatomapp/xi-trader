@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -41,7 +41,7 @@ use ustr::Ustr;
 use xi_core::string::secret::{REDACTED, SecretString};
 use xi_live::{SocketControl, task::TaskGroup};
 use xi_network::{
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     mode::ConnectionMode,
     ratelimiter::quota::Quota,
     websocket::{
@@ -219,7 +219,7 @@ impl BinanceFuturesWsTradingClient {
         let (raw_handler, raw_rx) = channel_message_handler();
         let ping_handler: PingHandler = Arc::new(move |_| {});
 
-        let mut headers = create_standard_nautilus_headers();
+        let mut headers = create_standard_xi_headers();
         headers.push((
             BINANCE_API_KEY_HEADER.to_string(),
             self.credential.api_key().to_string(),

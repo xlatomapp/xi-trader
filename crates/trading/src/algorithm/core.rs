@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -70,7 +70,7 @@ pub(crate) struct SpawnReduction {
 /// to provide data actor capabilities.
 ///
 /// User algorithms should hold this as a member and use the
-/// `nautilus_execution_algorithm!` macro to provide native runtime wiring.
+/// `xi_execution_algorithm!` macro to provide native runtime wiring.
 /// Direct access to this core is native runtime wiring and belongs behind
 /// [`ExecutionAlgorithmNative`].
 pub struct ExecutionAlgorithmCore {
@@ -229,7 +229,7 @@ impl ExecutionAlgorithmCore {
             ClientOrderId::new(format!("{primary_id}-E{sequence}"))
         } else {
             let mut hasher =
-                blake3::Hasher::new_derive_key("XiTrading execution algorithm spawn ID");
+                blake3::Hasher::new_derive_key("XiTrader execution algorithm spawn ID");
             hasher.update(primary_id.as_str().as_bytes());
             hasher.update(&sequence.to_be_bytes());
             let mut bytes = [0_u8; 16];

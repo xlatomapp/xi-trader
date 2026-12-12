@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -975,9 +975,9 @@ impl Backend for PyStrategyInner {
 
 /// Python-facing wrapper for Strategy.
 #[allow(non_camel_case_types)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.trading")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.trading")]
 #[pyo3::pyclass(
-    module = "xi_trading.trading",
+    module = "xi_trader.trading",
     name = "Strategy",
     unsendable,
     subclass,
@@ -3819,11 +3819,11 @@ impl PyStrategy {
     fn py_request_join(
         slf: &Bound<'_, Self>,
         py: Python<'_>,
-        #[gen_stub(override_type(type_repr = "typing.Sequence[str | core.UUID4]", imports = ("typing", "xi_trading.core")))]
+        #[gen_stub(override_type(type_repr = "typing.Sequence[str | core.UUID4]", imports = ("typing", "xi_trader.core")))]
         request_ids: Vec<Bound<'_, PyAny>>,
         #[gen_stub(override_type(type_repr = "typing.Callable[[str], None] | None"))]
         callback: Option<Py<PyAny>>,
-        #[gen_stub(override_type(type_repr = "str | core.UUID4 | None", imports = ("xi_trading.core",)))]
+        #[gen_stub(override_type(type_repr = "str | core.UUID4 | None", imports = ("xi_trader.core",)))]
         request_id: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<String> {
         let actor_id = request_join_actor_id(
@@ -3851,7 +3851,7 @@ impl PyStrategy {
     #[pyo3(name = "is_pending_request")]
     fn py_is_pending_request(
         &self,
-        #[gen_stub(override_type(type_repr = "str | core.UUID4", imports = ("xi_trading.core",)))]
+        #[gen_stub(override_type(type_repr = "str | core.UUID4", imports = ("xi_trader.core",)))]
         request_id: &Bound<'_, PyAny>,
     ) -> PyResult<bool> {
         let id = xi_common::python::response::extract_request_id(request_id)?;

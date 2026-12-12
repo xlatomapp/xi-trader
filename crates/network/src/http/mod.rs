@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -111,10 +111,10 @@ pub use types::{HttpMethod, HttpResponse, HttpStatus, parse_retry_after};
 pub use url::Url;
 use xi_core::consts::XI_USER_AGENT;
 
-/// Returns the standard headers every XiTrading HTTP and WebSocket client sends.
+/// Returns the standard headers every XiTrader HTTP and WebSocket client sends.
 ///
-/// Carries the XiTrading [`USER_AGENT`] with the compile-time version.
+/// Carries the XiTrader [`USER_AGENT`] with the compile-time version.
 #[must_use]
-pub fn create_standard_nautilus_headers() -> Vec<(String, String)> {
+pub fn create_standard_xi_headers() -> Vec<(String, String)> {
     vec![(USER_AGENT.to_string(), XI_USER_AGENT.to_string())]
 }

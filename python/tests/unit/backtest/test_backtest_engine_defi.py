@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,14 +19,14 @@ Test backtest engine defi behavior.
 
 from typing import ClassVar
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.common import DataActor
-from xi_trading.common import DataActorConfig
-from xi_trading.common import ImportableActorConfig
-from xi_trading.model import Block
-from xi_trading.model import Blockchain
-from xi_trading.model import DefiData
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.common import DataActor
+from xi_trader.common import DataActorConfig
+from xi_trader.common import ImportableActorConfig
+from xi_trader.model import Block
+from xi_trader.model import Blockchain
+from xi_trader.model import DefiData
 from tests.unit.model.test_defi import _make_pool
 from tests.unit.model.test_defi import _make_pool_liquidity_update
 
@@ -125,7 +125,7 @@ def test_backtest_engine_replays_defi_blocks_to_actor_subscription() -> None:
     engine.add_actor_from_config(
         ImportableActorConfig(
             actor_path="tests.unit.backtest.test_backtest_engine_defi:DefiBlockActor",
-            config_path="xi_trading.common:DataActorConfig",
+            config_path="xi_trader.common:DataActorConfig",
             config={"actor_id": "DEFI-BLOCK-ACTOR-001"},
         ),
     )

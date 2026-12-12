@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 #  limitations under the License.
 # -------------------------------------------------------------------------------------------------
 """
-Check that every `xi_trading` import in the documentation still resolves.
+Check that every `xi_trader` import in the documentation still resolves.
 
 Markdown code blocks and the panel-rendering scripts are not executed anywhere, so a
 module move or a rename can leave them importing names that no longer exist. Snippets
@@ -39,7 +39,7 @@ DOCS_DIR = Path(__file__).resolve().parents[3] / "docs"
 # Fences carry an info string in tabbed Rust/Python pairs, as in ```python tab="Python"
 _PYTHON_BLOCK = re.compile(r"^```python[^\n]*\n(.*?)^```", re.DOTALL | re.MULTILINE)
 _PYTHON_FENCE = re.compile(r"^```python", re.MULTILINE)
-_IMPORT_START = re.compile(r"^\s*(?:from\s+xi_trading|import\s+xi_trading)\b")
+_IMPORT_START = re.compile(r"^\s*(?:from\s+xi_trading|import\s+xi_trader)\b")
 
 
 def _import_statements(block: str) -> list[str]:
@@ -111,7 +111,7 @@ def _python_sources(path: Path) -> list[str]:
 )
 def test_documentation_imports_resolve(path: Path) -> None:
     """
-    Test every documented `xi_trading` import resolves against the current API.
+    Test every documented `xi_trader` import resolves against the current API.
     """
     failures = []
 

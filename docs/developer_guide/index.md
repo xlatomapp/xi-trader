@@ -1,8 +1,8 @@
 # Developer Guide
 
-Guidance on developing and extending XiTrading, or contributing back to the project.
+Guidance on developing and extending XiTrader, or contributing back to the project.
 
-XiTrading has a **Rust core with Python bindings**:
+XiTrader has a **Rust core with Python bindings**:
 
 - **Rust** handles networking, data parsing, order matching, and other performance-critical operations.
 - **Python** provides the user-facing API for strategy development, configuration, and system integration.

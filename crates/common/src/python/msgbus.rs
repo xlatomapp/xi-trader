@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -358,8 +358,8 @@ fn make_handler(py: Python<'_>, callable: Py<PyAny>) -> PyResult<ShareableMessag
 /// Publish, subscribe, and request/response calls from Python route through the
 /// single Rust bus. Python custom events travel through the Any-based dispatch
 /// path via [`PyMessage`] wrappers.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.common")]
-#[pyclass(module = "xi_trading.common", name = "MessageBus", unsendable)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.common")]
+#[pyclass(module = "xi_trader.common", name = "MessageBus", unsendable)]
 pub struct PyMessageBus {
     trader_id: TraderId,
     instance_id: UUID4,

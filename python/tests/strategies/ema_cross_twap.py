@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,12 +26,12 @@ from __future__ import annotations
 from strategies.ema_cross import EMACross
 from strategies.ema_cross import EMACrossConfig
 
-from xi_trading.core import UUID4
-from xi_trading.model import ClientOrderId
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import MarketOrder
-from xi_trading.model import OrderSide
-from xi_trading.model import TimeInForce
+from xi_trader.core import UUID4
+from xi_trader.model import ClientOrderId
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import MarketOrder
+from xi_trader.model import OrderSide
+from xi_trader.model import TimeInForce
 
 
 class EMACrossTWAPConfig(EMACrossConfig):

@@ -1,7 +1,7 @@
 #!/bin/bash
 # entrypoint script for DockerfileUbuntu
 
-echo "=== Xi Trading Development Environment ==="
+echo "=== Xi Trader Development Environment ==="
 echo "Rust version: $(rustc --version)"
 echo "UV version: $(uv --version)"
 echo "Working directory: $(pwd)"
@@ -17,7 +17,7 @@ echo "You can now run for example:"
 echo "  make install-debug                                            # Install nautilus in debug mode"
 echo "  make cargo-test                                               # Test Rust code"
 echo "  make pytest                                                   # Run Python tests"
-echo "  uv run --project python python -c \"from xi_trading.core import UUID4; print(UUID4())\""
+echo "  uv run --project python python -c \"from xi_trader.core import UUID4; print(UUID4())\""
 echo
 
 # If no command is provided, check if we have a TTY and start appropriate shell

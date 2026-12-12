@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,24 +23,24 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.adapters.tardis import stream_tardis_batched_deltas
-from xi_trading.adapters.tardis import stream_tardis_deltas
-from xi_trading.adapters.tardis import stream_tardis_depth_from_snapshot5
-from xi_trading.adapters.tardis import stream_tardis_depth_from_snapshot25
-from xi_trading.adapters.tardis import stream_tardis_funding_rates
-from xi_trading.adapters.tardis import stream_tardis_options_chain
-from xi_trading.adapters.tardis import stream_tardis_quotes
-from xi_trading.adapters.tardis import stream_tardis_trades
-from xi_trading.config import BacktestRunConfig
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.config import CacheConfig
-from xi_trading.model import AccountType
-from xi_trading.model import BarType
-from xi_trading.model import BookType
-from xi_trading.model import InstrumentId
-from xi_trading.model import OmsType
-from xi_trading.model import Quantity
-from xi_trading.trading import HurstVpinDirectionalConfig
+from xi_trader.adapters.tardis import stream_tardis_batched_deltas
+from xi_trader.adapters.tardis import stream_tardis_deltas
+from xi_trader.adapters.tardis import stream_tardis_depth_from_snapshot5
+from xi_trader.adapters.tardis import stream_tardis_depth_from_snapshot25
+from xi_trader.adapters.tardis import stream_tardis_funding_rates
+from xi_trader.adapters.tardis import stream_tardis_options_chain
+from xi_trader.adapters.tardis import stream_tardis_quotes
+from xi_trader.adapters.tardis import stream_tardis_trades
+from xi_trader.config import BacktestRunConfig
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.config import CacheConfig
+from xi_trader.model import AccountType
+from xi_trader.model import BarType
+from xi_trader.model import BookType
+from xi_trader.model import InstrumentId
+from xi_trader.model import OmsType
+from xi_trader.model import Quantity
+from xi_trader.trading import HurstVpinDirectionalConfig
 from tests.providers import TestInstrumentProvider
 
 
@@ -204,11 +204,11 @@ def test_invalid_allocation_sizes_do_not_abort_subprocess() -> None:
     """
     code = """
 import sys
-from xi_trading.adapters.tardis import stream_tardis_quotes
-from xi_trading.config import BacktestRunConfig, CacheConfig
-from xi_trading.model import BarType, InstrumentId, Quantity
-from xi_trading.testkit.providers import TestInstrumentProvider
-from xi_trading.trading import HurstVpinDirectionalConfig
+from xi_trader.adapters.tardis import stream_tardis_quotes
+from xi_trader.config import BacktestRunConfig, CacheConfig
+from xi_trader.model import BarType, InstrumentId, Quantity
+from xi_trader.testkit.providers import TestInstrumentProvider
+from xi_trader.trading import HurstVpinDirectionalConfig
 
 calls = (
     lambda: TestInstrumentProvider.audusd_sim().next_bid_prices(1.0, sys.maxsize),

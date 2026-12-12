@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -27,42 +27,42 @@ from typing import override
 import pytest
 from unit.adapters.example_modules import load_example_module
 
-from xi_trading.common import Environment
-from xi_trading.config import DataClientConfig
-from xi_trading.config import ExecutionClientConfig
-from xi_trading.config import InstrumentProviderConfig
-from xi_trading.config import LiveNodeConfig
-from xi_trading.live import LiveNode
-from xi_trading.live import QuotesResponse
-from xi_trading.live.clients import ClientRuntime
-from xi_trading.live.clients import ExecutionClientFactory
-from xi_trading.model import AccountId
-from xi_trading.model import AccountType
-from xi_trading.model import ClientId
-from xi_trading.model import Currency
-from xi_trading.model import CurrencyPair
-from xi_trading.model import ExecutionMassStatus
-from xi_trading.model import InstrumentId
-from xi_trading.model import LiquiditySide
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import OrderStatusReport
-from xi_trading.model import OrderType
-from xi_trading.model import PositionSide
-from xi_trading.model import PositionStatusReport
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import StrategyId
-from xi_trading.model import Symbol
-from xi_trading.model import TimeInForce
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.model import VenueOrderId
-from xi_trading.testkit.functions import eventually
-from xi_trading.trading import Strategy
+from xi_trader.common import Environment
+from xi_trader.config import DataClientConfig
+from xi_trader.config import ExecutionClientConfig
+from xi_trader.config import InstrumentProviderConfig
+from xi_trader.config import LiveNodeConfig
+from xi_trader.live import LiveNode
+from xi_trader.live import QuotesResponse
+from xi_trader.live.clients import ClientRuntime
+from xi_trader.live.clients import ExecutionClientFactory
+from xi_trader.model import AccountId
+from xi_trader.model import AccountType
+from xi_trader.model import ClientId
+from xi_trader.model import Currency
+from xi_trader.model import CurrencyPair
+from xi_trader.model import ExecutionMassStatus
+from xi_trader.model import InstrumentId
+from xi_trader.model import LiquiditySide
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import OrderStatusReport
+from xi_trader.model import OrderType
+from xi_trader.model import PositionSide
+from xi_trader.model import PositionStatusReport
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import StrategyId
+from xi_trader.model import Symbol
+from xi_trader.model import TimeInForce
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.model import VenueOrderId
+from xi_trader.testkit.functions import eventually
+from xi_trader.trading import Strategy
 from tests.unit.model.factories import make_fill_report
 from tests.unit.model.factories import make_order_status_report
 from tests.unit.model.factories import make_position_status_report
@@ -811,10 +811,10 @@ def test_adapter_cache_queries_follow_core_order_and_position_states(monkeypatch
     """
     Return filtered, owned cache snapshots at each order transition.
     """
-    from xi_trading.model import ClientOrderId
-    from xi_trading.model import InstrumentId
-    from xi_trading.model import OrderListId
-    from xi_trading.model import PositionId
+    from xi_trader.model import ClientOrderId
+    from xi_trader.model import InstrumentId
+    from xi_trader.model import OrderListId
+    from xi_trader.model import PositionId
 
     clients = []
     snapshots = []
@@ -1010,9 +1010,9 @@ def test_execution_output_rejects_invalid_payload_before_core_dispatch(kind) -> 
     """
     Invalid report combinations and foreign events never reach core processing.
     """
-    from xi_trading.core import UUID4
-    from xi_trading.model import ClientOrderId
-    from xi_trading.model import OrderSubmitted
+    from xi_trader.core import UUID4
+    from xi_trader.model import ClientOrderId
+    from xi_trader.model import OrderSubmitted
 
     rejected = []
 
@@ -1083,10 +1083,10 @@ def test_cancel_all_orders_preserves_filter_and_cancels_core_order(output) -> No
     """
     Bulk cancellation forwards the strategy, side, and params to the custom client.
     """
-    from xi_trading.core import UUID4
-    from xi_trading.model import OrderAccepted
-    from xi_trading.model import OrderCanceled
-    from xi_trading.model import OrderSubmitted
+    from xi_trader.core import UUID4
+    from xi_trader.model import OrderAccepted
+    from xi_trader.model import OrderCanceled
+    from xi_trader.model import OrderSubmitted
 
     commands = []
     received = []

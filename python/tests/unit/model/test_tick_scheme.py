@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,14 +22,14 @@ from uuid import uuid4
 import pytest
 from tests.providers import TestInstrumentProvider
 
-from xi_trading.model import FIXED_PRECISION
-from xi_trading.model import CurrencyPair
-from xi_trading.model import FixedTickScheme
-from xi_trading.model import Price
-from xi_trading.model import TieredTickScheme
-from xi_trading.model import get_tick_scheme
-from xi_trading.model import list_tick_schemes
-from xi_trading.model import register_tick_scheme
+from xi_trader.model import FIXED_PRECISION
+from xi_trader.model import CurrencyPair
+from xi_trader.model import FixedTickScheme
+from xi_trader.model import Price
+from xi_trader.model import TieredTickScheme
+from xi_trader.model import get_tick_scheme
+from xi_trader.model import list_tick_schemes
+from xi_trader.model import register_tick_scheme
 
 
 def test_register_fixed_tick_scheme() -> None:

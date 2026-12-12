@@ -1,7 +1,7 @@
 # Positions
 
-This guide explains how XiTrading creates and updates positions from order fills and calculates profit
-and loss (PnL). It also explains how XiTrading preserves closed cycles under `NETTING` order management
+This guide explains how XiTrader creates and updates positions from order fills and calculates profit
+and loss (PnL). It also explains how XiTrader preserves closed cycles under `NETTING` order management
 system (OMS) configurations.
 
 ## Overview
@@ -189,7 +189,7 @@ The position exposes its retained adjustments:
 
 ## OMS types and position management
 
-XiTrading supports two position management modes. A strategy configured with
+XiTrader supports two position management modes. A strategy configured with
 `OmsType.UNSPECIFIED` uses the owning execution client's OMS type. For ownership resolution and position ID rules,
 see the [Execution guide](execution/index.md#order-management-system-oms).
 
@@ -224,7 +224,7 @@ Virtual `HEDGING` positions always keep replay history across reopens, even when
 
 :::warning
 `HEDGING` can increase margin requirements when a venue maintains long and short positions
-independently. A venue with a `NETTING` OMS exposes only its net position, even when XiTrading
+independently. A venue with a `NETTING` OMS exposes only its net position, even when XiTrader
 tracks multiple virtual positions. Check the venue's position mode and margin rules.
 :::
 
@@ -290,7 +290,7 @@ This closed-cycle archive differs from optional position state snapshots:
 
 A cache with a Redis or Postgres backing also persists these snapshots. Without cache backing, both paths
 publish snapshots on the in-process message bus without persisting them. See
-[`LiveExecutionEngineConfig`](/docs/python-api-latest/live.html#xi_trading.live.LiveExecutionEngineConfig)
+[`LiveExecutionEngineConfig`](/docs/python-api-latest/live.html#xi_trader.live.LiveExecutionEngineConfig)
 for these settings.
 :::
 
@@ -469,7 +469,7 @@ stays cumulative when an unsplit fill reverses one position.
 
 :::info
 For complete type information and detailed property documentation, see the Position
-[API Reference](/docs/python-api-latest/model/position.html#xi_trading.model.Position).
+[API Reference](/docs/python-api-latest/model/position.html#xi_trader.model.Position).
 :::
 
 ## Events and tracking

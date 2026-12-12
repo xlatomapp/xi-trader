@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -38,7 +38,7 @@ use xi_network::{
     RECONNECTED,
     dst::time,
     error::SendError,
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     websocket::{
         TransportBackend, WebSocketClient, WebSocketConfig, channel_epoch_message_handler,
     },
@@ -231,7 +231,7 @@ impl CoreBlockchainRpcClient {
 
         // Most blockchain RPC nodes require a heartbeat to keep the connection alive
         let heartbeat_interval = 30;
-        let headers = create_standard_nautilus_headers();
+        let headers = create_standard_xi_headers();
 
         let config = WebSocketConfig {
             url: self.wss_rpc_url.clone(),

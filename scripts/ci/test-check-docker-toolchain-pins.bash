@@ -45,7 +45,7 @@ create_case() {
     "FROM public.ecr.aws/docker/library/python:$python_version-slim@sha256:$digest" \
     "COPY --from=ghcr.io/astral-sh/uv:$uv_version@sha256:$digest /uv /bin/uv" \
     "COPY --from=public.ecr.aws/docker/library/rust:1.98.0-slim-bookworm@sha256:$digest /usr/local/cargo /usr/local/cargo" \
-    "ENV PYTHONPATH=/opt/venv/lib/python$site_version/site-packages" > "$case_dir/.docker/xi_trading.dockerfile"
+    "ENV PYTHONPATH=/opt/venv/lib/python$site_version/site-packages" > "$case_dir/.docker/xi_trader.dockerfile"
   printf '%s\n' \
     "COPY --from=ghcr.io/astral-sh/uv:$uv_version@sha256:$digest /uv /bin/uv" \
     > "$case_dir/.docker/jupyterlab.dockerfile"

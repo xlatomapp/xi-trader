@@ -1,7 +1,7 @@
 """
 Render the Betfair book imbalance tutorial panels from a backtest log.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
     CARGO_BUILD_JOBS=8 cargo run -p xi-betfair --features examples --profile nextest \
         --example betfair-backtest -- test_data/betfair/1-166811431.bz2 > /tmp/betfair.log 2>&1
@@ -25,8 +25,8 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from xi_trading.analysis.tearsheet import _write_figure
-from xi_trading.analysis.themes import get_theme
+from xi_trader.analysis.tearsheet import _write_figure
+from xi_trader.analysis.themes import get_theme
 
 
 OUT = Path(__file__).resolve().parent

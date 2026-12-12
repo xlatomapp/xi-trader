@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,16 +14,16 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrading](https://nautilustrader.io) adapter for the [dYdX](https://dydx.trade/) decentralized derivatives exchange.
+//! [XiTrader](https://nautilustrader.io) adapter for the [dYdX](https://dydx.trade/) decentralized derivatives exchange.
 //!
 //! The `xi-dydx` crate provides client bindings (HTTP, WebSocket & gRPC) and data
 //! models for the official **dYdX v4 API**.
 //!
 //! The official dYdX API reference can be found at <https://docs.dydx.xyz/>.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -41,7 +41,7 @@
 //!
 //! # Integrator Attribution
 //!
-//! Orders built by the gRPC `OrderBuilder` set `order_router_address` to XiTrading's address.
+//! Orders built by the gRPC `OrderBuilder` set `order_router_address` to XiTrader's address.
 //!
 //! # Documentation
 //!

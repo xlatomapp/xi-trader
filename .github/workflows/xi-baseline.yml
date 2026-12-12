@@ -1,0 +1,107 @@
+name: Xi Trader baseline
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: xi-baseline-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned toolchain and system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang cmake pkg-config libssl-dev protobuf-compiler libclang-dev
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt --component clippy
+          python -m pip install 'uv>=0.13,<0.14'
+          rustc --version
+          cargo --version
+          uv --version
+      - name: Restore pinned test runner
+        id: nextest
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/cargo-nextest
+          key: ${{ runner.os }}-${{ runner.arch }}-nextest-${{ hashFiles('tools.toml', 'rust-toolchain.toml') }}
+      - name: Install pinned test runner
+        run: |
+          version="$(bash scripts/cargo-tool-version.sh cargo-nextest)"
+          if ! cargo nextest --version | grep -Fq "cargo-nextest $version"; then
+            cargo install cargo-nextest --locked --version "$version" --force
+          fi
+          cargo nextest --version
+      - name: Restore dependency downloads
+        id: deps
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/uv
+          key: ${{ runner.os }}-${{ runner.arch }}-xi-deps-v2-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'python/uv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-xi-deps-v2-
+      - name: Restore compiled Rust dependencies
+        id: rust-build
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            target/debug/deps
+            target/debug/build
+            target/debug/.fingerprint
+            target/debug/examples
+          key: ${{ runner.os }}-${{ runner.arch }}-xi-build-v1-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', '**/Cargo.toml', '.cargo/config*', 'python/pyproject.toml', 'scripts/cargo-features.bash', '.github/workflows/xi-baseline.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-xi-build-v1-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', '**/Cargo.toml', '.cargo/config*', 'python/pyproject.toml', 'scripts/cargo-features.bash', '.github/workflows/xi-baseline.yml') }}-
+      - name: Fetch locked dependencies
+        run: |
+          cargo fetch --locked
+          cd python
+          uv sync --frozen --group dev --group test --extra visualization --no-install-project
+      - name: Save dependency downloads
+        if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/uv
+          key: ${{ steps.deps.outputs.cache-primary-key }}
+      - name: Validate native and Python baseline
+        shell: bash
+        run: |
+          mkdir -p ci-evidence
+          set -o pipefail
+          bash scripts/validate-xi-baseline.bash 2>&1 | tee ci-evidence/baseline.log
+      - name: Save reusable Rust build artifacts
+        if: always() && !cancelled() && steps.rust-build.outcome == 'success'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: |
+            target/debug/deps
+            target/debug/build
+            target/debug/.fingerprint
+            target/debug/examples
+          key: ${{ steps.rust-build.outputs.cache-primary-key }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: baseline-evidence
+          path: ci-evidence/

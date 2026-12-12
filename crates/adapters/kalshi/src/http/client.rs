@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -33,7 +33,7 @@ use xi_core::{string::secret::SecretString, time::get_atomic_clock_realtime};
 use xi_network::{
     http::{
         HttpClient, HttpClientError, HttpRedirectPolicy, HttpResponse, Method, StatusCode,
-        create_standard_nautilus_headers,
+        create_standard_xi_headers,
     },
     retry::{RetryConfig, RetryError, RetryManager},
 };
@@ -1525,7 +1525,7 @@ impl KalshiHttpClient {
         config.validate()?;
         let base_url = SecretString::from(config.http_url().trim_end_matches('/'));
         let client = HttpClient::builder()
-            .headers(create_standard_nautilus_headers().into_iter().collect())
+            .headers(create_standard_xi_headers().into_iter().collect())
             .timeout_secs(config.http_timeout_secs)
             .header_keys(vec!["retry-after".into(), "x-request-id".into()])
             .maybe_proxy_url(

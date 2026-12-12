@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -66,7 +66,7 @@ use xi_common::{
         },
     },
     enums::SerializationEncoding,
-    live::{block_on_nautilus_with, get_runtime},
+    live::{block_on_xi_with, get_runtime},
     logging::{log_task_awaiting, log_task_started, log_task_stopped},
     signal::Signal,
 };
@@ -154,11 +154,11 @@ const INDEX_POSITIONS_CLOSED: &str = "index:positions_closed";
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.infrastructure", from_py_object)
+    pyo3::pyclass(module = "xi_trader.infrastructure", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.infrastructure")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.infrastructure")
 )]
 pub struct RedisCacheConfig {
     /// The Redis host address. If `None`, `127.0.0.1` is used.
@@ -820,10 +820,10 @@ fn blocking_recv<T>(rx: &mpsc::Receiver<T>) -> Result<T, mpsc::RecvError> {
 /// Both branches block the caller, so a caller that must not block, such as a live node driven by
 /// a host event loop, cannot use these paths at all and is rejected before it reaches them.
 fn block_for_redis_reply<T>(receive: impl FnOnce() -> T) -> T {
-    let on_nautilus_runtime =
+    let on_xi_runtime =
         tokio::runtime::Handle::try_current().is_ok_and(|h| h.id() == get_runtime().handle().id());
 
-    if on_nautilus_runtime {
+    if on_xi_runtime {
         tokio::task::block_in_place(receive)
     } else {
         receive()
@@ -2155,7 +2155,7 @@ impl CacheDatabaseAdapter for RedisCacheDatabaseAdapter {
         let encoding = self.encoding();
         let instrument_id = *instrument_id;
         let batch_size = self.database.bulk_read_batch_size.unwrap_or(usize::MAX);
-        block_on_nautilus_with(move || async move {
+        block_on_xi_with(move || async move {
             load_instrument(&con, &trader_key, &instrument_id, encoding, batch_size).await
         })
     }
@@ -2168,7 +2168,7 @@ impl CacheDatabaseAdapter for RedisCacheDatabaseAdapter {
         let trader_key = self.database.trader_key.clone();
         let encoding = self.encoding();
         let instrument_id = *instrument_id;
-        block_on_nautilus_with(move || async move {
+        block_on_xi_with(move || async move {
             DatabaseQueries::load_synthetic(&con, &trader_key, &instrument_id, encoding).await
         })
     }

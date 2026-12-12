@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrading](https://nautilustrader.io) adapter for [Databento](https://databento.com).
+//! [XiTrader](https://nautilustrader.io) adapter for [Databento](https://databento.com).
 //!
 //! The `xi-databento` crate provides live and historical market data across venues and asset classes
 //! through Databento's official Rust client. It loads Databento Binary Encoding (DBN) files, decodes
@@ -23,9 +23,9 @@
 //!
 //! The official Databento API reference can be found at <https://databento.com/docs>.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.

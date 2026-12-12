@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -34,11 +34,11 @@ use xi_network::websocket::TransportBackend;
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.blockchain")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.blockchain")
 )]
 pub struct DexPoolFilters {
     /// Whether to exclude pools containing tokens with empty name or symbol fields.
@@ -57,11 +57,11 @@ impl Default for DexPoolFilters {
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.blockchain")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.blockchain")
 )]
 pub struct BlockchainDataClientConfig {
     /// The blockchain chain configuration.
@@ -117,11 +117,11 @@ const fn default_multicall_calls_per_rpc_request() -> u32 {
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.blockchain")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.blockchain")
 )]
 pub struct BlockchainProviderIdentity {
     /// Stable local provider identifier.
@@ -144,11 +144,11 @@ xi_core::impl_pyo3_config_getters!(BlockchainProviderIdentity {
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.blockchain")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.blockchain")
 )]
 pub struct BlockchainVerificationProviderConfig {
     /// Stable provider and failure-domain identity.
@@ -167,11 +167,11 @@ xi_core::impl_pyo3_config_getters!(BlockchainVerificationProviderConfig {
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.blockchain")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.blockchain")
 )]
 pub struct BlockchainChainAnchorConfig {
     /// Chain ID obtained independently from the configured providers.
@@ -314,11 +314,11 @@ xi_core::impl_pyo3_config_getters!(BlockchainChainAnchorConfig {
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.blockchain")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.blockchain")
 )]
 pub struct BlockchainVerificationConfig {
     /// Identity of the authoritative provider in `http_rpc_url`.
@@ -362,11 +362,11 @@ xi_core::impl_pyo3_config_getters!(BlockchainVerificationConfig {
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.blockchain")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.blockchain")
 )]
 pub struct QuoteSpendLimit {
     /// The swap input-token address used as the directed pair key.
@@ -394,11 +394,11 @@ xi_core::impl_pyo3_config_getters!(QuoteSpendLimit {
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.blockchain", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.blockchain", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.blockchain")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.blockchain")
 )]
 pub struct BlockchainExecutionClientConfig {
     /// The account ID for the client.

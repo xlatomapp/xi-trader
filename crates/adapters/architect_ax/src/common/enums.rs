@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -52,7 +52,7 @@ use super::consts::{
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.architect_ax")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.architect_ax")
 )]
 #[cfg_attr(
     feature = "python",
@@ -61,7 +61,7 @@ use super::consts::{
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -139,7 +139,7 @@ impl AxEnvironment {
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -263,7 +263,7 @@ impl From<AxCategory> for AssetClass {
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -378,7 +378,7 @@ pub enum AxFundingSlotStatus {
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -465,7 +465,7 @@ impl TryFrom<AxOrderStatus> for OrderStatus {
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -551,7 +551,7 @@ impl TryFrom<TimeInForce> for AxTimeInForce {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.architect_ax")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.architect_ax")
 )]
 #[cfg_attr(
     feature = "python",
@@ -560,7 +560,7 @@ impl TryFrom<TimeInForce> for AxTimeInForce {
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -743,7 +743,7 @@ pub enum AxOrderRequestType {
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -804,7 +804,7 @@ pub enum AxMdWsMessageType {
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -879,7 +879,7 @@ pub enum AxOrderWsMessageType {
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -919,7 +919,7 @@ pub enum AxCancelReason {
         eq_int,
         frozen,
         hash,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -943,7 +943,7 @@ pub enum AxCancelRejectionReason {
 #[strum(serialize_all = "PascalCase")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.architect_ax")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.architect_ax")
 )]
 #[cfg_attr(
     feature = "python",
@@ -951,7 +951,7 @@ pub enum AxCancelRejectionReason {
         eq,
         eq_int,
         frozen,
-        module = "xi_trading.adapters.architect_ax",
+        module = "xi_trader.adapters.architect_ax",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )

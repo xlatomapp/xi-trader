@@ -49,9 +49,9 @@ let status = InstrumentStatus::new(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import InstrumentStatus
-from xi_trading.model import MarketStatusAction
+from xi_trader.model import InstrumentId
+from xi_trader.model import InstrumentStatus
+from xi_trader.model import MarketStatusAction
 
 status = InstrumentStatus(
     instrument_id=InstrumentId.from_str("AAPL.XNAS"),

@@ -1,7 +1,7 @@
 # xi-binance
 
 
-[XiTrading](https://nautilustrader.io) adapter for the
+[XiTrader](https://nautilustrader.io) adapter for the
 [Binance](https://www.binance.com) cryptocurrency exchange.
 
 The `xi-binance` crate provides client bindings (HTTP & WebSocket) and data models
@@ -17,9 +17,9 @@ surfaces do not have live data or execution clients in this crate.
 
 The official Binance API reference can be found at <https://developers.binance.com/en/docs/>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -67,7 +67,7 @@ Feature flags control code inclusion for Rust builds and Python bindings:
 ## Integrator attribution
 
 Spot and Futures execution clients and HTTP clients that build orders from Nautilus types encode
-supported client order IDs with XiTrading's Link and Trade integration prefix. Raw HTTP and
+supported client order IDs with XiTrader's Link and Trade integration prefix. Raw HTTP and
 WebSocket API trading clients preserve caller-supplied IDs.
 
 See [attribution details](../../../docs/integrations/binance.md#link--trade).
@@ -81,11 +81,11 @@ See [attribution details](../../../docs/integrations/binance.md#link--trade).
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

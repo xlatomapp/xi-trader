@@ -40,11 +40,11 @@ let order = self.order().market_to_limit(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import MarketToLimitOrder
-from xi_trading.model import OrderSide
-from xi_trading.model import Quantity
-from xi_trading.model import TimeInForce
+from xi_trader.model import InstrumentId
+from xi_trader.model import MarketToLimitOrder
+from xi_trader.model import OrderSide
+from xi_trader.model import Quantity
+from xi_trader.model import TimeInForce
 
 order: MarketToLimitOrder = self.order_factory.market_to_limit(
     instrument_id=InstrumentId.from_str("USD/JPY.IDEALPRO"),
@@ -58,7 +58,7 @@ order: MarketToLimitOrder = self.order_factory.market_to_limit(
 ```
 
 See the
-[`MarketToLimitOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trading.model.MarketToLimitOrder)
+[`MarketToLimitOrder` API reference](/docs/python-api-latest/model/orders.html#xi_trader.model.MarketToLimitOrder)
 for further details.
 
 ## Related guides

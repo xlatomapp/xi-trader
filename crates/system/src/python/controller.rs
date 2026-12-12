@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -35,9 +35,9 @@ use crate::{controller::Controller, trader::Trader};
 ///
 /// Subclass this to author a controller in Python. The trader reference is bound when the
 /// controller is registered, so control methods are only available from that point on.
-#[gen_stub_pyclass(module = "xi_trading.trading")]
+#[gen_stub_pyclass(module = "xi_trader.trading")]
 #[pyclass(
-    module = "xi_trading.trading",
+    module = "xi_trader.trading",
     name = "Controller",
     extends = PyDataActor,
     subclass,
@@ -207,7 +207,7 @@ pub(crate) fn bind_controller_trader(
             .bind(py)
             .extract::<PyRefMut<PyController>>()
             .map_err(|e| {
-                anyhow::anyhow!("Controller must inherit from `xi_trading.trading.Controller`: {e}")
+                anyhow::anyhow!("Controller must inherit from `xi_trader.trading.Controller`: {e}")
             })?;
 
         controller.bind_trader(trader);

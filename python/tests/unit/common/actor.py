@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,22 +24,22 @@ automatically and should not define __init__.
 from typing import ClassVar
 from typing import Never
 
-from xi_trading.common import DataActor
-from xi_trading.common import DataActorConfig
-from xi_trading.common import ImportableActorConfig
-from xi_trading.core import UUID4
-from xi_trading.model import ClientOrderId
-from xi_trading.model import InstrumentId
-from xi_trading.model import MarketOrder
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import TimeInForce
-from xi_trading.model import Venue
-from xi_trading.trading import Controller
-from xi_trading.trading import ImportableStrategyConfig
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
+from xi_trader.common import DataActor
+from xi_trader.common import DataActorConfig
+from xi_trader.common import ImportableActorConfig
+from xi_trader.core import UUID4
+from xi_trader.model import ClientOrderId
+from xi_trader.model import InstrumentId
+from xi_trader.model import MarketOrder
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import TimeInForce
+from xi_trader.model import Venue
+from xi_trader.trading import Controller
+from xi_trader.trading import ImportableStrategyConfig
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
 
 
 class TestActorConfig(DataActorConfig):
@@ -476,7 +476,7 @@ class UnsettableFieldStrategyCreatingController(Controller):
         self.create_strategy_from_config(
             ImportableStrategyConfig(
                 strategy_path="tests.unit.common.actor:ConfiguredIdProbeStrategy",
-                config_path="xi_trading.trading:StrategyConfig",
+                config_path="xi_trader.trading:StrategyConfig",
                 config={"log_events": "not_a_bool"},
             ),
         )

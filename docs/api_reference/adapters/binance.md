@@ -1,7 +1,7 @@
 # Binance
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.binance
+.. automodule:: xi_trader.adapters.binance
    :show-inheritance:
    :inherited-members:
    :members:

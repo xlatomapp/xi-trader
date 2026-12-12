@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -32,7 +32,7 @@ use crate::{
 
 #[derive(Clone, Debug)]
 #[pyo3_stub_gen::derive::gen_stub_pyclass]
-#[pyo3::pyclass(frozen, name = "FixedTickScheme", module = "xi_trading.model")]
+#[pyo3::pyclass(frozen, name = "FixedTickScheme", module = "xi_trader.model")]
 pub struct PyFixedTickScheme {
     name: String,
     scheme: FixedTickScheme,
@@ -100,7 +100,7 @@ impl PyFixedTickScheme {
 
 #[derive(Clone, Debug)]
 #[pyo3_stub_gen::derive::gen_stub_pyclass]
-#[pyo3::pyclass(frozen, name = "TieredTickScheme", module = "xi_trading.model")]
+#[pyo3::pyclass(frozen, name = "TieredTickScheme", module = "xi_trader.model")]
 pub struct PyTieredTickScheme {
     name: String,
     scheme: TieredTickScheme,
@@ -187,7 +187,7 @@ impl PyTieredTickScheme {
 #[pyo3::pyclass(
     frozen,
     name = "SignificantFiguresTickScheme",
-    module = "xi_trading.model"
+    module = "xi_trader.model"
 )]
 pub struct PySignificantFiguresTickScheme {
     name: String,
@@ -222,7 +222,7 @@ impl PySignificantFiguresTickScheme {
 /// # Errors
 ///
 /// Returns an error if the name is invalid or already registered.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction(name = "register_tick_scheme")]
 pub fn py_register_tick_scheme(
     #[gen_stub(override_type(type_repr = "FixedTickScheme | TieredTickScheme"))]
@@ -241,7 +241,7 @@ pub fn py_register_tick_scheme(
 }
 
 /// Returns a copy of a registered scheme, matching trimmed names without regard to ASCII case.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction(name = "get_tick_scheme")]
 #[gen_stub(override_return_type(
     type_repr = "FixedTickScheme | TieredTickScheme | SignificantFiguresTickScheme"
@@ -281,7 +281,7 @@ pub fn py_get_tick_scheme(py: Python<'_>, name: &str) -> PyResult<Py<PyAny>> {
 }
 
 /// Returns all registered names in uppercase, sorted lexicographically.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction(name = "list_tick_schemes")]
 #[must_use]
 pub fn py_list_tick_schemes() -> Vec<String> {

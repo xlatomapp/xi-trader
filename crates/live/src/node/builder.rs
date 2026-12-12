@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -85,7 +85,7 @@ impl Debug for ExternalMessageBusIngress {
 /// audit and replay (see [`Self::with_event_store`]).
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.live", unsendable)
+    pyo3::pyclass(module = "xi_trader.live", unsendable)
 )]
 pub struct LiveNodeBuilder {
     name: String,

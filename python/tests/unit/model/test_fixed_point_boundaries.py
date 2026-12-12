@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,7 +26,7 @@ def test_fixed_point_boundaries_do_not_abort_subprocess() -> None:
     Test fixed-point boundary errors do not abort a subprocess.
     """
     code = (
-        "from xi_trading.model import Currency, CurrencyType, Money, Price, Quantity\n"
+        "from xi_trader.model import Currency, CurrencyType, Money, Price, Quantity\n"
         "currency = Currency('TST18', 18, 0, 'Test 18dp', CurrencyType.CRYPTO)\n"
         "money = Money.zero(currency)\n"
         "assert money.raw == 0\n"
@@ -62,9 +62,9 @@ def test_float_precision_boundaries_do_not_abort_subprocess() -> None:
     Test float precision boundary errors do not abort a subprocess.
     """
     code = (
-        "from xi_trading.indicators import ExponentialMovingAverage\n"
-        "from xi_trading.model import AccountBalance, Bar, BarType, BookOrder, Currency\n"
-        "from xi_trading.model import CurrencyType, Money, OrderSide, Price, Quantity\n"
+        "from xi_trader.indicators import ExponentialMovingAverage\n"
+        "from xi_trader.model import AccountBalance, Bar, BarType, BookOrder, Currency\n"
+        "from xi_trader.model import CurrencyType, Money, OrderSide, Price, Quantity\n"
         "currency = Currency('TST18', 18, 0, 'Test 18dp', CurrencyType.CRYPTO)\n"
         "price = Price.from_str('1.500000000000000000')\n"
         "quantity = Quantity.from_str('2.000000000000000000')\n"
@@ -107,8 +107,8 @@ def test_raw_data_reconstruction_boundaries_do_not_abort_subprocess() -> None:
     Test raw data reconstruction errors do not abort a subprocess.
     """
     code = (
-        "from xi_trading.model import AggressorSide, InstrumentId, Price, Quantity\n"
-        "from xi_trading.model import QuoteTick, TradeId, TradeTick\n"
+        "from xi_trader.model import AggressorSide, InstrumentId, Price, Quantity\n"
+        "from xi_trader.model import QuoteTick, TradeId, TradeTick\n"
         "instrument_id = InstrumentId.from_str('AUD/USD.SIM')\n"
         "price = Price.from_str('1.00001')\n"
         "size = Quantity.from_int(1)\n"

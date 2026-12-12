@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -131,7 +131,7 @@ use crate::xrate::{get_exchange_rate, get_exchange_rate_with_alternates};
 /// A common in-memory `Cache` for market and execution related data.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.common", unsendable)
+    pyo3::pyclass(module = "xi_trader.common", unsendable)
 )]
 pub struct Cache {
     config: CacheConfig,

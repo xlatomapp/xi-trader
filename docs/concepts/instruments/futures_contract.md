@@ -84,13 +84,13 @@ let esz21 = FuturesContract::builder()
 ```python tab="Python"
 import pandas as pd
 
-from xi_trading.model import AssetClass
-from xi_trading.model import Currency
-from xi_trading.model import FuturesContract
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
+from xi_trader.model import AssetClass
+from xi_trader.model import Currency
+from xi_trader.model import FuturesContract
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
 
 esz21 = FuturesContract(
     instrument_id=InstrumentId.from_str("ESZ21.GLBX"),

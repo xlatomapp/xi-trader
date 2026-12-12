@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -470,7 +470,7 @@ impl HyperSyncClient {
         log::debug!("Unsubscribed from blocks");
     }
 
-    /// Constructs a HyperSync query for the block fields used by XiTrading.
+    /// Constructs a HyperSync query for the block fields used by XiTrader.
     fn construct_block_query(from_block: u64, to_block: Option<u64>) -> Query {
         Query {
             from_block,

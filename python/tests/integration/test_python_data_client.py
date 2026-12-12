@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,58 +30,58 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.common import Environment
-from xi_trading.config import DataClientConfig
-from xi_trading.config import ExecutionClientConfig
-from xi_trading.config import ImportableFactoryConfig
-from xi_trading.config import LiveNodeConfig
-from xi_trading.infrastructure import RedisCacheConfig
-from xi_trading.live import LiveExecutionEngineConfig
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveNodeBuilder
-from xi_trading.live import NodeState
-from xi_trading.live.clients import DataClientFactory
-from xi_trading.live.clients import ExecutionClient
-from xi_trading.live.clients import ExecutionClientFactory
-from xi_trading.live.clients import MarketDataClient
-from xi_trading.model import AccountBalance
-from xi_trading.model import AccountId
-from xi_trading.model import AccountType
-from xi_trading.model import AggressorSide
-from xi_trading.model import BookAction
-from xi_trading.model import BookOrder
-from xi_trading.model import BookType
-from xi_trading.model import ClientId
-from xi_trading.model import Currency
-from xi_trading.model import CurrencyPair
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import FundingRateUpdate
-from xi_trading.model import IndexPriceUpdate
-from xi_trading.model import InstrumentClose
-from xi_trading.model import InstrumentCloseType
-from xi_trading.model import InstrumentId
-from xi_trading.model import InstrumentStatus
-from xi_trading.model import LiquiditySide
-from xi_trading.model import MarketStatusAction
-from xi_trading.model import MarkPriceUpdate
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import OrderStatusReport
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import Symbol
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import TradeTick
-from xi_trading.model import Venue
-from xi_trading.model import VenueOrderId
-from xi_trading.trading import Strategy
+from xi_trader.common import Environment
+from xi_trader.config import DataClientConfig
+from xi_trader.config import ExecutionClientConfig
+from xi_trader.config import ImportableFactoryConfig
+from xi_trader.config import LiveNodeConfig
+from xi_trader.infrastructure import RedisCacheConfig
+from xi_trader.live import LiveExecutionEngineConfig
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveNodeBuilder
+from xi_trader.live import NodeState
+from xi_trader.live.clients import DataClientFactory
+from xi_trader.live.clients import ExecutionClient
+from xi_trader.live.clients import ExecutionClientFactory
+from xi_trader.live.clients import MarketDataClient
+from xi_trader.model import AccountBalance
+from xi_trader.model import AccountId
+from xi_trader.model import AccountType
+from xi_trader.model import AggressorSide
+from xi_trader.model import BookAction
+from xi_trader.model import BookOrder
+from xi_trader.model import BookType
+from xi_trader.model import ClientId
+from xi_trader.model import Currency
+from xi_trader.model import CurrencyPair
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import FundingRateUpdate
+from xi_trader.model import IndexPriceUpdate
+from xi_trader.model import InstrumentClose
+from xi_trader.model import InstrumentCloseType
+from xi_trader.model import InstrumentId
+from xi_trader.model import InstrumentStatus
+from xi_trader.model import LiquiditySide
+from xi_trader.model import MarketStatusAction
+from xi_trader.model import MarkPriceUpdate
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import OrderStatusReport
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import Symbol
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import TradeTick
+from xi_trader.model import Venue
+from xi_trader.model import VenueOrderId
+from xi_trader.trading import Strategy
 
 
 pytestmark = pytest.mark.usefixtures("collect_node_cycles")
@@ -664,7 +664,7 @@ async def test_historical_quotes_preserve_request_and_response_correlation(empty
     """
     Historical quotes preserve request and response correlation.
     """
-    from xi_trading.live import QuotesResponse
+    from xi_trader.live import QuotesResponse
 
     start = datetime(2024, 1, 2, 3, 4, 5, tzinfo=UTC)
     end = datetime(2024, 1, 2, 3, 4, 6, tzinfo=UTC)
@@ -779,7 +779,7 @@ async def test_shutdown_response_settles_before_followup_request(  # noqa: C901 
     """
     Complete a follow-up request according to the client connection state at delivery.
     """
-    from xi_trading.live import QuotesResponse
+    from xi_trader.live import QuotesResponse
 
     client_id = ClientId("PYTHON")
     trace = []
@@ -1374,7 +1374,7 @@ async def test_historical_data_families_preserve_payload_and_correlation(
     """
     Every historical sequence traverses the request bridge and core response callback.
     """
-    from xi_trading import live
+    from xi_trader import live
 
     start_ns, bar_type, values = adapter_payloads
     end_ns = start_ns + 1000000000
@@ -1506,8 +1506,8 @@ async def test_all_subscription_families_preserve_subscribe_and_unsubscribe_fiel
     """
     Each subscription family forwards both operations with owned command metadata.
     """
-    from xi_trading.model import BarType
-    from xi_trading.model import DataType
+    from xi_trader.model import BarType
+    from xi_trader.model import DataType
 
     batch = kind.endswith("_batch")
     if batch:
@@ -1687,11 +1687,11 @@ async def test_custom_instrument_and_book_requests_reach_response_callbacks(kind
     """
     Non-sequence response families retain payload and routing through the native engine.
     """
-    from xi_trading import live
-    from xi_trading.model import CustomData
-    from xi_trading.model import DataType
-    from xi_trading.model import OrderBook
-    from xi_trading.testkit.providers import TestInstrumentProvider
+    from xi_trader import live
+    from xi_trader.model import CustomData
+    from xi_trader.model import DataType
+    from xi_trader.model import OrderBook
+    from xi_trader.testkit.providers import TestInstrumentProvider
 
     instrument = TestInstrumentProvider.audusd_sim()
     data_type = DataType("HistoricalAdapterData", metadata={"source": "external"})
@@ -1831,9 +1831,9 @@ def adapter_payloads() -> tuple[int, object, dict[str, object]]:
     """
     Provide distinct live and historical payload fields for conversion tests.
     """
-    from xi_trading.model import Bar
-    from xi_trading.model import BarType
-    from xi_trading.model import OrderBookDepth
+    from xi_trader.model import Bar
+    from xi_trader.model import BarType
+    from xi_trader.model import OrderBookDepth
 
     start_ns = 1704164645000000000
     bar_type = BarType.from_str("EUR/USD.PYTHON-1-MINUTE-LAST-EXTERNAL")
@@ -1901,9 +1901,9 @@ async def test_additional_live_payloads_reach_strategy_without_losing_fields(
     """
     Live output conversion preserves every field of structured and custom data.
     """
-    from xi_trading.model import CustomData
-    from xi_trading.model import DataType
-    from xi_trading.model import OptionGreeks
+    from xi_trader.model import CustomData
+    from xi_trader.model import DataType
+    from xi_trader.model import OptionGreeks
 
     _, bar_type, values = adapter_payloads
     data_type = DataType("LiveAdapterData", metadata={"source": "external"})
@@ -2223,8 +2223,8 @@ async def test_bar_lists_validate_before_effects_and_preserve_keyword(
     """
     Validate lists before subscription effects and retain the scalar keyword.
     """
-    from xi_trading.common import DataActor
-    from xi_trading.model import BarType
+    from xi_trader.common import DataActor
+    from xi_trader.model import BarType
 
     first = BarType.from_str("EUR/USD.PYTHON-1-MINUTE-LAST-EXTERNAL")
     second = BarType.from_str(

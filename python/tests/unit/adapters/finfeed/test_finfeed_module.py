@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -21,17 +21,17 @@ from importlib import import_module
 
 import pytest
 
-from xi_trading import _libxi
-from xi_trading.adapters.finfeed import finfeed_instrument_id
-from xi_trading.model import ClientId
-from xi_trading.model import InstrumentId
+from xi_trader import _libxi
+from xi_trader.adapters.finfeed import finfeed_instrument_id
+from xi_trader.model import ClientId
+from xi_trader.model import InstrumentId
 
 
 def test_module_registration() -> None:
     """
     Test the extension registers FinFeed for dotted imports.
     """
-    module = import_module("xi_trading._libxi.finfeed")
+    module = import_module("xi_trader._libxi.finfeed")
     client_id = module.FINFEED_CLIENT_ID
 
     assert module is _libxi.finfeed

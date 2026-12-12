@@ -14,7 +14,7 @@ chain snapshots with ATM-relative strike filtering.
 ## Introduction
 
 Bybit publishes Greeks (delta, gamma, vega, theta) and implied volatility
-alongside every option ticker update. XiTrading exposes this data at
+alongside every option ticker update. XiTrader exposes this data at
 two levels:
 
 - **Per-instrument Greeks**: subscribe to a single option contract and
@@ -51,7 +51,7 @@ flowchart LR
 ## Prerequisites
 
 - A working Rust toolchain ([rustup.rs](https://rustup.rs)).
-- The XiTrading repository cloned and building.
+- The XiTrader repository cloned and building.
 
 The examples need no Bybit API key. They leave `api_key` and `api_secret` unset. The data client then uses
 Bybit's public market data endpoints. It does not read credentials from the environment.
@@ -67,7 +67,7 @@ Public option market data uses the mainnet public stream
 A Rust `DataActor` needs three pieces:
 
 1. A struct with a `core: DataActorCore` field plus your own state.
-1. The `nautilus_actor!(YourType)` macro plus a `Debug` implementation.
+1. The `xi_actor!(YourType)` macro plus a `Debug` implementation.
 1. A `DataActor` trait implementation with your callbacks.
 
 The macro supplies the native runtime connections that the blanket `Actor` and `Component` implementations
@@ -88,7 +88,7 @@ struct GreeksTester {
     subscribed_instruments: Vec<InstrumentId>,
 }
 
-nautilus_actor!(GreeksTester);
+xi_actor!(GreeksTester);
 
 impl GreeksTester {
     fn new(client_id: ClientId) -> Self {
@@ -246,7 +246,7 @@ individual streams and correlate updates across strikes. An option chain subscri
 `DataEngine`. It aggregates quotes and Greeks across all strikes in a series and publishes a single
 `OptionChainSlice` on a timer.
 
-This aggregation occurs inside XiTrading. Bybit publishes option market data for each contract. The V5
+This aggregation occurs inside XiTrader. Bybit publishes option market data for each contract. The V5
 public WebSocket documentation does not specify a native option chain stream.
 
 ### Chain types
@@ -471,7 +471,7 @@ Snapshots arrive every five seconds (`snapshot_interval_ms=5000`).*
 
 ### Regenerate the panels
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
 ```bash
 make sync

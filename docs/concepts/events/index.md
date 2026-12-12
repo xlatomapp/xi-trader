@@ -1,6 +1,6 @@
 # Events
 
-XiTrading models execution, position, account, and time changes as events. The `MessageBus`
+XiTrader models execution, position, account, and time changes as events. The `MessageBus`
 routes these events to interested components and, where supported, to strategy handlers. This guide
 covers the event types, their dispatch, and how order fills and corrections produce position events.
 

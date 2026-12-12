@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,68 +26,68 @@ from typing import ClassVar
 
 import pytest
 
-import xi_trading.model
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.common import ComponentState
-from xi_trading.common import CustomData
-from xi_trading.common import DataActor
-from xi_trading.common import ImportableActorConfig
-from xi_trading.common import QueueCondition
-from xi_trading.common import QueueState
-from xi_trading.common import QueueStateChanged
-from xi_trading.common import Signal
-from xi_trading.common import SocketState
-from xi_trading.common import SocketStateChanged
-from xi_trading.common import SystemChannel
-from xi_trading.common import TimeEvent
-from xi_trading.core import UUID4
-from xi_trading.model import ActorId
-from xi_trading.model import AggressorSide
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import Block
-from xi_trading.model import Blockchain
-from xi_trading.model import BookAction
-from xi_trading.model import BookOrder
-from xi_trading.model import BookType
-from xi_trading.model import Chain
-from xi_trading.model import ClientId
-from xi_trading.model import DataType
-from xi_trading.model import Dex
-from xi_trading.model import FundingRateUpdate
-from xi_trading.model import IndexPriceUpdate
-from xi_trading.model import InstrumentClose
-from xi_trading.model import InstrumentCloseType
-from xi_trading.model import InstrumentId
-from xi_trading.model import InstrumentStatus
-from xi_trading.model import MarketStatusAction
-from xi_trading.model import MarkPriceUpdate
-from xi_trading.model import OptionChainSlice
-from xi_trading.model import OptionGreeks
-from xi_trading.model import OptionSeriesId
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderSide
-from xi_trading.model import Pool
-from xi_trading.model import PoolFeeCollect
-from xi_trading.model import PoolFlash
-from xi_trading.model import PoolLiquidityUpdate
-from xi_trading.model import PoolLiquidityUpdateType
-from xi_trading.model import PoolSwap
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import StrikeRange
-from xi_trading.model import Symbol
-from xi_trading.model import SyntheticInstrument
-from xi_trading.model import Token
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import TradeTick
-from xi_trading.model import Venue
-from xi_trading.trading import Strategy
+import xi_trader.model
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.common import ComponentState
+from xi_trader.common import CustomData
+from xi_trader.common import DataActor
+from xi_trader.common import ImportableActorConfig
+from xi_trader.common import QueueCondition
+from xi_trader.common import QueueState
+from xi_trader.common import QueueStateChanged
+from xi_trader.common import Signal
+from xi_trader.common import SocketState
+from xi_trader.common import SocketStateChanged
+from xi_trader.common import SystemChannel
+from xi_trader.common import TimeEvent
+from xi_trader.core import UUID4
+from xi_trader.model import ActorId
+from xi_trader.model import AggressorSide
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import Block
+from xi_trader.model import Blockchain
+from xi_trader.model import BookAction
+from xi_trader.model import BookOrder
+from xi_trader.model import BookType
+from xi_trader.model import Chain
+from xi_trader.model import ClientId
+from xi_trader.model import DataType
+from xi_trader.model import Dex
+from xi_trader.model import FundingRateUpdate
+from xi_trader.model import IndexPriceUpdate
+from xi_trader.model import InstrumentClose
+from xi_trader.model import InstrumentCloseType
+from xi_trader.model import InstrumentId
+from xi_trader.model import InstrumentStatus
+from xi_trader.model import MarketStatusAction
+from xi_trader.model import MarkPriceUpdate
+from xi_trader.model import OptionChainSlice
+from xi_trader.model import OptionGreeks
+from xi_trader.model import OptionSeriesId
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderSide
+from xi_trader.model import Pool
+from xi_trader.model import PoolFeeCollect
+from xi_trader.model import PoolFlash
+from xi_trader.model import PoolLiquidityUpdate
+from xi_trader.model import PoolLiquidityUpdateType
+from xi_trader.model import PoolSwap
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import StrikeRange
+from xi_trader.model import Symbol
+from xi_trader.model import SyntheticInstrument
+from xi_trader.model import Token
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import TradeTick
+from xi_trader.model import Venue
+from xi_trader.trading import Strategy
 from tests.providers import TestInstrumentProvider
 from tests.unit.common.actor import TestActor
 from tests.unit.common.actor import TestActorConfig
@@ -908,7 +908,7 @@ def _model_custom_data() -> object:
         ts_event = 3
         ts_init = 4
 
-    return xi_trading.model.CustomData(DataType("Payload"), Payload())
+    return xi_trader.model.CustomData(DataType("Payload"), Payload())
 
 
 def _synthetic(formula: object) -> object:
@@ -992,7 +992,7 @@ def test_data_actor_unregistered_publish_signal_does_not_abort_subprocess() -> N
     Test data actor unregistered publish signal does not abort subprocess.
     """
     code = (
-        "from xi_trading.common import DataActor\n"
+        "from xi_trader.common import DataActor\n"
         "try:\n"
         "    DataActor().publish_signal('risk', 'value')\n"
         "except RuntimeError as e:\n"

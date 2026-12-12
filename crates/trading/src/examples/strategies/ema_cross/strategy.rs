@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -32,7 +32,7 @@ use xi_model::{
 
 use super::{super::quote_midpoint, config::EmaCrossConfig};
 use crate::{
-    nautilus_strategy,
+    xi_strategy,
     strategy::{Strategy, StrategyCore},
 };
 
@@ -100,7 +100,7 @@ impl EmaCross {
     }
 }
 
-nautilus_strategy!(EmaCross);
+xi_strategy!(EmaCross);
 
 impl Debug for EmaCross {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

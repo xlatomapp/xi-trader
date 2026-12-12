@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,9 +25,9 @@ use crate::session::{
     PolymarketSessionKey, PolymarketSessionKeyClient, PolymarketSessionKeyClientConfig,
 };
 
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.polymarket")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.polymarket")]
 #[pyclass(
-    module = "xi_trading.adapters.polymarket",
+    module = "xi_trader.adapters.polymarket",
     name = "PolymarketSessionKeyClientConfig",
     frozen,
     from_py_object
@@ -98,9 +98,9 @@ impl PyPolymarketSessionKeyClientConfig {
     }
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.polymarket")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.polymarket")]
 #[pyclass(
-    module = "xi_trading.adapters.polymarket",
+    module = "xi_trader.adapters.polymarket",
     name = "PolymarketSessionKey",
     frozen
 )]
@@ -132,9 +132,9 @@ impl PyPolymarketSessionKey {
     }
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.polymarket")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.polymarket")]
 #[pyclass(
-    module = "xi_trading.adapters.polymarket",
+    module = "xi_trader.adapters.polymarket",
     name = "PolymarketSessionKeyClient"
 )]
 #[derive(Debug)]

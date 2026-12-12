@@ -136,7 +136,7 @@ represents a simple spread between Bitcoin and Ethereum spot prices on Binance. 
 `BTCUSDT.BINANCE` and `ETHUSDT.BINANCE` already exist in the cache.
 
 ```python
-from xi_trading.model import SyntheticInstrument
+from xi_trader.model import SyntheticInstrument
 
 btcusdt_binance_id = InstrumentId.from_str("BTCUSDT.BINANCE")
 ethusdt_binance_id = InstrumentId.from_str("ETHUSDT.BINANCE")
@@ -237,7 +237,7 @@ errors, and capacity overflows. Evaluation rejects wrong input counts and non-fi
 before they reach the formula.
 
 See the
-[`SyntheticInstrument` API Reference](/docs/python-api-latest/model/instruments.html#xi_trading.model.SyntheticInstrument)
+[`SyntheticInstrument` API Reference](/docs/python-api-latest/model/instruments.html#xi_trader.model.SyntheticInstrument)
 for input requirements and exceptions.
 
 ## Related guides

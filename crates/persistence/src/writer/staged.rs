@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,7 +23,7 @@ use std::{
 
 use arrow::record_batch::RecordBatch;
 use object_store::path::PathPart;
-use xi_common::live::block_on_nautilus_with;
+use xi_common::live::block_on_xi_with;
 use xi_model::data::{CustomData, Data};
 
 use super::{
@@ -537,7 +537,7 @@ where
         let storage = self.storage.clone();
 
         let result =
-            block_on_nautilus_with(move || async move { storage.list_files("", None).await });
+            block_on_xi_with(move || async move { storage.list_files("", None).await });
 
         match result {
             Ok(files) => {

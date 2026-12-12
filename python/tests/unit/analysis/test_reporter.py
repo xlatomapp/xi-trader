@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,39 +22,39 @@ from decimal import Decimal
 
 import pytest
 
-from xi_trading.analysis import ReportProvider
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.core import UUID4
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountBalance
-from xi_trading.model import AccountId
-from xi_trading.model import AccountState
-from xi_trading.model import AccountType
-from xi_trading.model import CashAccount
-from xi_trading.model import ClientOrderId
-from xi_trading.model import Currency
-from xi_trading.model import LiquiditySide
-from xi_trading.model import MarginAccount
-from xi_trading.model import MarketOrder
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderSubmitted
-from xi_trading.model import OrderType
-from xi_trading.model import Position
-from xi_trading.model import PositionId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import StrategyId
-from xi_trading.model import TimeInForce
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.model import VenueOrderId
-from xi_trading.trading import ImportableStrategyConfig
+from xi_trader.analysis import ReportProvider
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.core import UUID4
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountBalance
+from xi_trader.model import AccountId
+from xi_trader.model import AccountState
+from xi_trader.model import AccountType
+from xi_trader.model import CashAccount
+from xi_trader.model import ClientOrderId
+from xi_trader.model import Currency
+from xi_trader.model import LiquiditySide
+from xi_trader.model import MarginAccount
+from xi_trader.model import MarketOrder
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderSubmitted
+from xi_trader.model import OrderType
+from xi_trader.model import Position
+from xi_trader.model import PositionId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import StrategyId
+from xi_trader.model import TimeInForce
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.model import VenueOrderId
+from xi_trader.trading import ImportableStrategyConfig
 from tests.providers import TestInstrumentProvider
 
 

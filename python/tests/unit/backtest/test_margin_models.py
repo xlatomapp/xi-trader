@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,41 +25,41 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.adapters.sandbox import SandboxExecutionClientConfig
-from xi_trading.adapters.sandbox import SandboxExecutionClientFactory
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestNode
-from xi_trading.common import Environment
-from xi_trading.config import BacktestDataConfig
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import BacktestRunConfig
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.config import DataCatalogConfig
-from xi_trading.execution import FeeModel
-from xi_trading.execution import FillModel
-from xi_trading.execution import LatencyModel
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.live import LiveNode
-from xi_trading.model import AccountType
-from xi_trading.model import ClientOrderId
-from xi_trading.model import CurrencyPair
-from xi_trading.model import LeveragedMarginModel
-from xi_trading.model import MarginAccount
-from xi_trading.model import MarginModel
-from xi_trading.model import Money
-from xi_trading.model import XiDataType
-from xi_trading.model import OmsType
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import StandardMarginModel
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.testkit.functions import eventually
-from xi_trading.trading import Strategy
+from xi_trader.adapters.sandbox import SandboxExecutionClientConfig
+from xi_trader.adapters.sandbox import SandboxExecutionClientFactory
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestNode
+from xi_trader.common import Environment
+from xi_trader.config import BacktestDataConfig
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import BacktestRunConfig
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.config import DataCatalogConfig
+from xi_trader.execution import FeeModel
+from xi_trader.execution import FillModel
+from xi_trader.execution import LatencyModel
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.live import LiveNode
+from xi_trader.model import AccountType
+from xi_trader.model import ClientOrderId
+from xi_trader.model import CurrencyPair
+from xi_trader.model import LeveragedMarginModel
+from xi_trader.model import MarginAccount
+from xi_trader.model import MarginModel
+from xi_trader.model import Money
+from xi_trader.model import XiDataType
+from xi_trader.model import OmsType
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import StandardMarginModel
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.testkit.functions import eventually
+from xi_trader.trading import Strategy
 from tests.providers import TestInstrumentProvider
 
 

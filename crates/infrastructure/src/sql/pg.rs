@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -46,11 +46,11 @@ fn escape_sql_string(value: &str) -> String {
 #[builder(default)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.infrastructure", from_py_object)
+    pyo3::pyclass(module = "xi_trader.infrastructure", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.infrastructure")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.infrastructure")
 )]
 #[allow(
     clippy::unsafe_derive_deserialize,
@@ -200,7 +200,7 @@ pub async fn connect_pg(options: PgConnectOptions) -> anyhow::Result<PgPool> {
     Ok(PgPool::connect_with(options).await?)
 }
 
-/// Scans the current working directory for the `xi_trading` repository
+/// Scans the current working directory for the `xi_trader` repository
 /// and constructs the path to the SQL schema directory.
 ///
 /// # Errors
@@ -213,7 +213,7 @@ pub async fn connect_pg(options: PgConnectOptions) -> anyhow::Result<PgPool> {
 /// Panics if the current working directory cannot be determined or contains invalid UTF-8.
 fn get_schema_dir() -> anyhow::Result<String> {
     std::env::var("SCHEMA_DIR").or_else(|_| {
-        let nautilus_git_repo_name = "xi_trading";
+        let nautilus_git_repo_name = "xi_trader";
         let binding = std::env::current_dir().unwrap();
         let current_dir = binding.to_str().unwrap();
         match current_dir.find(nautilus_git_repo_name){

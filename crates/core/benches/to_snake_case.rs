@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -53,7 +53,7 @@ fn bench_separators(c: &mut Criterion) {
 
 fn bench_type_path(c: &mut Criterion) {
     c.bench_function("to_snake_case (type path)", |b| {
-        b.iter(|| to_snake_case(black_box("xi_model::data::bar::Bar"))); // nautilus-import-ok
+        b.iter(|| to_snake_case(black_box("xi_model::data::bar::Bar"))); // xi-import-ok
     });
 }
 
@@ -70,7 +70,7 @@ fn bench_mixed_digits(c: &mut Criterion) {
 }
 
 fn bench_long_type_path(c: &mut Criterion) {
-    // nautilus-import-ok
+    // xi-import-ok
     c.bench_function("to_snake_case (long type path)", |b| {
         b.iter(|| {
             to_snake_case(black_box(

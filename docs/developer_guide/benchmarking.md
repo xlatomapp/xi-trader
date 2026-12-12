@@ -1,6 +1,6 @@
 # Benchmarking
 
-Use this guide to write, run, and profile XiTrading benchmarks. It contains benchmark layout,
+Use this guide to write, run, and profile XiTrader benchmarks. It contains benchmark layout,
 examples, local commands, and the measurement procedure for published results.
 
 For benchmark scope, evidence requirements, and CI policy, see

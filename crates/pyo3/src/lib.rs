@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,14 +14,14 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Python bindings aggregator crate for [XiTrading](https://nautilustrader.io).
+//! Python bindings aggregator crate for Xi Trader.
 //!
-//! The `xi-pyo3` crate collects the Python bindings generated across the XiTrading workspace
+//! The `xi-pyo3` crate collects the Python bindings generated across the XiTrader workspace
 //! and re-exports them through a single shared library that can be included in binary wheels.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -70,17 +70,17 @@ static GLOBAL: MiMalloc = MiMalloc;
 const RUNTIME_SHUTDOWN_TIMEOUT_SECS: u64 = 10;
 
 #[pyfunction]
-fn _shutdown_nautilus_runtime() {
+fn _shutdown_xi_runtime() {
     shutdown_runtime(Duration::from_secs(RUNTIME_SHUTDOWN_TIMEOUT_SECS));
 }
 
-/// Registers the XiTrading bindings for an embedded Python interpreter.
+/// Registers the XiTrader bindings for an embedded Python interpreter.
 ///
 /// The embedding binary calls this function before Python initializes, then imports `_libxi`
-/// after initialization, before importing `xi_trading` or any strategy module.
-/// This exposes `xi_trading._libxi`. The matching Python
+/// after initialization, before importing `xi_trader` or any strategy module.
+/// This exposes `xi_trader._libxi`. The matching Python
 /// package must be on the import path. The bindings share the embedding binary's
-/// XiTrading types and runtime.
+/// XiTrader types and runtime.
 ///
 /// # Panics
 ///
@@ -101,12 +101,12 @@ fn _libxi(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     let modules = sys.getattr("modules")?;
     let sys_modules: &Bound<'_, PyAny> = modules.cast()?;
 
-    let module_name = "xi_trading._libxi";
+    let module_name = "xi_trader._libxi";
 
-    // Set pyo3_nautilus to be recognized as a subpackage
+    // Register the native extension as a subpackage
     sys_modules.set_item(module_name, m)?;
 
-    // nautilus-import-ok: wrap_pymodule! requires fully qualified paths
+    // xi-import-ok: wrap_pymodule! requires fully qualified paths
     let n = "analysis";
     let submodule = pyo3::wrap_pymodule!(xi_analysis::python::analysis);
     m.add_wrapped(submodule)?;
@@ -372,7 +372,7 @@ fn _libxi(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
 
     #[cfg(feature = "defi")]
     {
-        // nautilus-import-ok: wrap_pymodule! requires fully qualified paths
+        // xi-import-ok: wrap_pymodule! requires fully qualified paths
         let n = "blockchain";
         let submodule = pyo3::wrap_pymodule!(xi_blockchain::python::blockchain);
         m.add_wrapped(submodule)?;
@@ -381,8 +381,8 @@ fn _libxi(py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
 
     // Register a lightweight shutdown hook so the interpreter waits for the Tokio
     // runtime to yield once before `Py_Finalize` tears it down.
-    m.add_function(pyo3::wrap_pyfunction!(_shutdown_nautilus_runtime, m)?)?;
-    let shutdown_callable = m.getattr("_shutdown_nautilus_runtime")?;
+    m.add_function(pyo3::wrap_pyfunction!(_shutdown_xi_runtime, m)?)?;
+    let shutdown_callable = m.getattr("_shutdown_xi_runtime")?;
     let atexit = PyModule::import(py, "atexit")?;
     atexit.call_method1("register", (shutdown_callable,))?;
 

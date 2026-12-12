@@ -1,17 +1,17 @@
 # xi-architect-ax
 
 
-[XiTrading](https://nautilustrader.io) adapter for [AX Exchange](https://architect.exchange).
+[XiTrader](https://nautilustrader.io) adapter for [AX Exchange](https://architect.exchange).
 
-The `xi-architect-ax` crate connects AX Exchange market data and order execution to XiTrading.
+The `xi-architect-ax` crate connects AX Exchange market data and order execution to XiTrader.
 It provides typed HTTP and WebSocket clients, instrument definitions, and live-node factories for
 production and sandbox environments.
 
 The official AX Exchange API reference can be found at <https://docs.architect.exchange/api-reference>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -85,11 +85,11 @@ cargo run -p xi-architect-ax --bin ax-ws-orders
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

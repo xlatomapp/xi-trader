@@ -1,7 +1,7 @@
 # Sandbox
 
 ```{eval-rst}
-.. automodule:: xi_trading.adapters.sandbox
+.. automodule:: xi_trader.adapters.sandbox
    :show-inheritance:
    :inherited-members:
    :members:

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,11 +23,11 @@ import sys
 
 import pytest
 
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import custom_data_backend_kind
-from xi_trading.model import deserialize_custom_from_json
-from xi_trading.model import register_custom_data_class
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import custom_data_backend_kind
+from xi_trader.model import deserialize_custom_from_json
+from xi_trader.model import register_custom_data_class
 
 
 def test_data_type_construction() -> None:
@@ -96,7 +96,7 @@ def test_data_type_from_str_rejects_repeated_identifier_in_subprocess(topic: str
     code = """
 import sys
 
-from xi_trading.model import DataType
+from xi_trader.model import DataType
 
 try:
     DataType.from_str(sys.argv[1])

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -33,7 +33,7 @@ use crate::string::conversions::to_snake_case;
 /// -------
 /// str
 #[must_use]
-#[gen_stub_pyfunction(module = "xi_trading.core")]
+#[gen_stub_pyfunction(module = "xi_trader.core")]
 #[pyfunction(name = "convert_to_snake_case")]
 pub fn py_convert_to_snake_case(input: &str) -> String {
     to_snake_case(input)

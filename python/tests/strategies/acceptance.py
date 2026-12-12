@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,29 +28,29 @@ from datetime import UTC
 from datetime import datetime
 from decimal import Decimal
 
-from xi_trading.core import UUID4
-from xi_trading.indicators import MovingAverageConvergenceDivergence
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import BookType
-from xi_trading.model import ClientOrderId
-from xi_trading.model import InstrumentId
-from xi_trading.model import LimitOrder
-from xi_trading.model import MarketOrder
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import PriceType
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import StopMarketOrder
-from xi_trading.model import TimeInForce
-from xi_trading.model import TradeTick
-from xi_trading.model import TrailingOffsetType
-from xi_trading.model import TriggerType
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
+from xi_trader.core import UUID4
+from xi_trader.indicators import MovingAverageConvergenceDivergence
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import BookType
+from xi_trader.model import ClientOrderId
+from xi_trader.model import InstrumentId
+from xi_trader.model import LimitOrder
+from xi_trader.model import MarketOrder
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import PriceType
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import StopMarketOrder
+from xi_trader.model import TimeInForce
+from xi_trader.model import TradeTick
+from xi_trader.model import TrailingOffsetType
+from xi_trader.model import TriggerType
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
 
 
 def _market_order(
@@ -166,7 +166,7 @@ class BarEntryExit(Strategy):
         Initialize the instance.
         """
         super().__init__(config)
-        from xi_trading.model import BarType
+        from xi_trader.model import BarType
 
         self._instrument_id = InstrumentId.from_str(config.instrument_id)
         self._bar_type = BarType.from_str(config.bar_type)

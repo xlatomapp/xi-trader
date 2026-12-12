@@ -24,7 +24,7 @@ Components:
 - `DeribitExecutionClient`: Account management and trade execution gateway.
 - `DeribitExecutionClientFactory`: Execution client factory.
 
-Python surface available from `xi_trading.adapters.deribit`:
+Python surface available from `xi_trader.adapters.deribit`:
 
 - `DeribitDataClientConfig`, `DeribitExecutionClientConfig`
 - `DeribitDataClientFactory`, `DeribitExecutionClientFactory`
@@ -53,7 +53,7 @@ directly.
 - [Order management](https://docs.deribit.com/articles/order-management-best-practices)
 - [Access scope](https://docs.deribit.com/articles/access-scope)
 
-Read the Deribit documentation with this XiTrading integration guide.
+Read the Deribit documentation with this XiTrader integration guide.
 
 ## Product support
 
@@ -220,8 +220,8 @@ let expirations = client
 ```
 
 ```python tab="Python"
-from xi_trading.adapters.deribit import DeribitCurrency
-from xi_trading.adapters.deribit import DeribitHttpClient
+from xi_trader.adapters.deribit import DeribitCurrency
+from xi_trader.adapters.deribit import DeribitHttpClient
 
 client = DeribitHttpClient()
 expirations = await client.request_option_expirations(DeribitCurrency.BTC)
@@ -314,7 +314,7 @@ This applies only to public trades (`TradeTick`). `FillReport.trade_id` is uncha
 reconciliation against `get_user_trades_*` keeps working.
 
 :::note
-This is a one-way convention introduced in XiTrading 1.228.0. Replay data captured before that release
+This is a one-way convention introduced in XiTrader 1.228.0. Replay data captured before that release
 lacks prefixes. If you store and compare `trade_id` strings across releases, strip the prefix on the new-data
 side. Alternatively, filter by prefix only on data captured after the upgrade.
 :::
@@ -423,8 +423,8 @@ The data client chooses the order book interval as follows:
 3. Uses Deribit's public `100ms` grouped feed when the connection is not authenticated.
 
 ```python
-from xi_trading.model import BookType
-from xi_trading.model import InstrumentId
+from xi_trader.model import BookType
+from xi_trader.model import InstrumentId
 
 instrument_id = InstrumentId.from_str("BTC-PERPETUAL.DERIBIT")
 
@@ -554,10 +554,10 @@ The actor or strategy receives the complete response through one `on_historical_
 Each item is a `CustomData` wrapper containing a `DeribitBookSummary` in its `data` field:
 
 ```python
-from xi_trading.adapters.deribit import DERIBIT_CLIENT_ID
-from xi_trading.adapters.deribit import DeribitBookSummary
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
+from xi_trader.adapters.deribit import DERIBIT_CLIENT_ID
+from xi_trader.adapters.deribit import DeribitBookSummary
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
 
 
 def on_start(self) -> None:
@@ -603,9 +603,9 @@ Subscribe from an actor or strategy with `DataType(DeribitVolatilityIndex.__name
 The `index_name` metadata key is required:
 
 ```python
-from xi_trading.adapters.deribit import DeribitVolatilityIndex
-from xi_trading.model import ClientId
-from xi_trading.model import DataType
+from xi_trader.adapters.deribit import DeribitVolatilityIndex
+from xi_trader.model import ClientId
+from xi_trader.model import DataType
 
 self.subscribe_data(
     data_type=DataType(DeribitVolatilityIndex.__name__, metadata={"index_name": "btc_usd"}),
@@ -1019,11 +1019,11 @@ Deribit provides a testnet environment for testing strategies without real funds
 To use the testnet, set `environment=DeribitEnvironment.TESTNET` in your client configuration:
 
 ```python
-from xi_trading.adapters.deribit import DeribitDataClientConfig
-from xi_trading.adapters.deribit import DeribitEnvironment
-from xi_trading.adapters.deribit import DeribitExecutionClientConfig
-from xi_trading.adapters.deribit import DeribitProductType
-from xi_trading.model import AccountId
+from xi_trader.adapters.deribit import DeribitDataClientConfig
+from xi_trader.adapters.deribit import DeribitEnvironment
+from xi_trader.adapters.deribit import DeribitExecutionClientConfig
+from xi_trader.adapters.deribit import DeribitProductType
+from xi_trader.model import AccountId
 
 product_types = [DeribitProductType.FUTURE]
 account_id = AccountId.from_str("DERIBIT-001")
@@ -1142,16 +1142,16 @@ republishes retained account definitions missing from the engine cache on the ne
 Below is an example live node using Deribit data and execution clients:
 
 ```python
-from xi_trading.adapters.deribit import DeribitDataClientConfig
-from xi_trading.adapters.deribit import DeribitDataClientFactory
-from xi_trading.adapters.deribit import DeribitEnvironment
-from xi_trading.adapters.deribit import DeribitExecutionClientConfig
-from xi_trading.adapters.deribit import DeribitExecutionClientFactory
-from xi_trading.adapters.deribit import DeribitProductType
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import AccountId
-from xi_trading.model import TraderId
+from xi_trader.adapters.deribit import DeribitDataClientConfig
+from xi_trader.adapters.deribit import DeribitDataClientFactory
+from xi_trader.adapters.deribit import DeribitEnvironment
+from xi_trader.adapters.deribit import DeribitExecutionClientConfig
+from xi_trader.adapters.deribit import DeribitExecutionClientFactory
+from xi_trader.adapters.deribit import DeribitProductType
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import AccountId
+from xi_trader.model import TraderId
 
 product_types = [DeribitProductType.FUTURE]
 trader_id = TraderId.from_str("TRADER-001")
@@ -1218,8 +1218,8 @@ Available options via the `DeribitProductType` enum:
 Example loading multiple product types:
 
 ```python
-from xi_trading.adapters.deribit import DeribitDataClientConfig
-from xi_trading.adapters.deribit import DeribitProductType
+from xi_trader.adapters.deribit import DeribitDataClientConfig
+from xi_trader.adapters.deribit import DeribitProductType
 
 config = DeribitDataClientConfig(
     product_types=[

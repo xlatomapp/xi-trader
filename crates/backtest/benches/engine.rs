@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -81,7 +81,7 @@ use xi_model::{
     types::{Currency, Money, Price, Quantity},
 };
 use xi_risk::engine::config::RiskEngineConfig;
-use xi_trading::{Strategy, StrategyConfig, StrategyCore, nautilus_strategy};
+use xi_trading::{Strategy, StrategyConfig, StrategyCore, xi_strategy};
 
 const QUOTE_COUNTS: &[usize] = &[1_000, 10_000];
 const POSITION_HISTORY_ORDER_COUNTS: &[usize] = &[250, 1_000, 4_000];
@@ -1132,7 +1132,7 @@ impl MarketOrders {
     }
 }
 
-nautilus_strategy!(MarketOrders);
+xi_strategy!(MarketOrders);
 
 impl Debug for MarketOrders {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1212,7 +1212,7 @@ impl PassiveLimitOrders {
     }
 }
 
-nautilus_strategy!(PassiveLimitOrders);
+xi_strategy!(PassiveLimitOrders);
 
 impl Debug for PassiveLimitOrders {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1297,7 +1297,7 @@ impl GtdLimitExpiry {
     }
 }
 
-nautilus_strategy!(GtdLimitExpiry);
+xi_strategy!(GtdLimitExpiry);
 
 impl Debug for GtdLimitExpiry {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1557,7 +1557,7 @@ impl OrderTypeSweep {
     }
 }
 
-nautilus_strategy!(OrderTypeSweep);
+xi_strategy!(OrderTypeSweep);
 
 impl Debug for OrderTypeSweep {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

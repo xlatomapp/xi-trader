@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,12 +26,12 @@ use xi_core::python::to_pyvalue_err;
 
 use crate::types::{Currency, Money};
 
-pub const PY_MODULE_MODEL: &str = "xi_trading.model";
+pub const PY_MODULE_MODEL: &str = "xi_trader.model";
 
 /// Python iterator over the variants of an enum.
 #[allow(missing_debug_implementations)]
 #[pyclass]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")]
 pub struct EnumIterator {
     // Type erasure for code reuse, generic types can't be exposed to Python
     iter: Box<dyn Iterator<Item = PyResult<Py<PyAny>>> + Send + Sync>,

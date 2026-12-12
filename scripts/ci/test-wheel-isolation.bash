@@ -52,7 +52,7 @@ fi
 case "$1" in
   sync)
     expected_python=${EXPECTED_PYTHON:-"$case_root_native/source/python/.venv/bin/python"}
-    [[ "$*" == "sync --project $3 --python $expected_python --frozen --group test --extra visualization --no-install-package xi-trading" ]] || exit 82
+    [[ "$*" == "sync --project $3 --python $expected_python --frozen --group test --extra visualization --no-install-package xi-trader" ]] || exit 82
     mkdir -p "$environment"
     ;;
   pip)

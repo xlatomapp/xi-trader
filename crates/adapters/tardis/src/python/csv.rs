@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -39,7 +39,7 @@ use crate::csv::{
 macro_rules! impl_tardis_stream_iterator {
     ($struct_name:ident, $data_type:ty, $type_name:expr) => {
         #[pyclass(unsendable)]
-        #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.tardis")]
+        #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.tardis")]
         pub struct $struct_name {
             stream: Box<dyn Iterator<Item = anyhow::Result<Vec<$data_type>>>>,
         }
@@ -81,7 +81,7 @@ fn options_chain_data_to_pyobject(py: Python<'_>, data: Data) -> PyResult<Py<PyA
 /// # Errors
 ///
 /// Returns an error if loading or parsing the CSV file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "load_tardis_deltas")]
 #[pyo3(signature = (filepath, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_load_tardis_deltas(
@@ -104,7 +104,7 @@ pub fn py_load_tardis_deltas(
 /// # Errors
 ///
 /// Returns an error if loading or parsing the CSV file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "load_tardis_depth_from_snapshot5")]
 #[pyo3(signature = (filepath, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_load_tardis_depth_from_snapshot5(
@@ -127,7 +127,7 @@ pub fn py_load_tardis_depth_from_snapshot5(
 /// # Errors
 ///
 /// Returns an error if loading or parsing the CSV file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "load_tardis_depth_from_snapshot25")]
 #[pyo3(signature = (filepath, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_load_tardis_depth_from_snapshot25(
@@ -150,7 +150,7 @@ pub fn py_load_tardis_depth_from_snapshot25(
 /// # Errors
 ///
 /// Returns an error if loading or parsing the CSV file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "load_tardis_quotes")]
 #[pyo3(signature = (filepath, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_load_tardis_quotes(
@@ -173,7 +173,7 @@ pub fn py_load_tardis_quotes(
 /// # Errors
 ///
 /// Returns an error if loading or parsing the CSV file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "load_tardis_trades")]
 #[pyo3(signature = (filepath, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_load_tardis_trades(
@@ -196,7 +196,7 @@ pub fn py_load_tardis_trades(
 /// # Errors
 ///
 /// Returns an error if loading or parsing the CSV file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "load_tardis_funding_rates")]
 #[pyo3(signature = (filepath, instrument_id=None, limit=None))]
 pub fn py_load_tardis_funding_rates(
@@ -210,7 +210,7 @@ pub fn py_load_tardis_funding_rates(
 /// # Errors
 ///
 /// Returns an error if loading or parsing the CSV file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "load_tardis_options_chain")]
 #[pyo3(signature = (filepath, underlyings=None, price_precision=None, size_precision=None, limit=None))]
 pub fn py_load_tardis_options_chain(
@@ -239,7 +239,7 @@ pub fn py_load_tardis_options_chain(
 /// # Errors
 ///
 /// Returns an error if parsing, instrument derivation, or catalog writing fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "convert_tardis_options_chain_csv")]
 #[pyo3(signature = (filepaths, catalog_path, underlyings=None, snapshot_interval_ms=None, extract_bbo_as_quotes=true, write_instruments=true, price_precision=None, size_precision=None))]
 #[allow(
@@ -284,7 +284,7 @@ impl_tardis_stream_iterator!(
 ///
 /// Returns an error if `chunk_size` is outside `[1, 1_000_000]`, or if loading or parsing the CSV
 /// file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "stream_tardis_deltas")]
 #[pyo3(signature = (filepath, chunk_size=100_000, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_stream_tardis_deltas(
@@ -311,7 +311,7 @@ pub fn py_stream_tardis_deltas(
 }
 
 #[pyclass(unsendable)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.tardis")]
 pub struct TardisBatchedDeltasStreamIterator {
     stream: Box<dyn Iterator<Item = anyhow::Result<Vec<Py<PyAny>>>>>,
 }
@@ -344,7 +344,7 @@ impl TardisBatchedDeltasStreamIterator {
 ///
 /// Returns an error if `chunk_size` is outside `[1, 1_000_000]`, or if loading or parsing the CSV
 /// file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "stream_tardis_batched_deltas")]
 #[pyo3(signature = (filepath, chunk_size=100_000, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_stream_tardis_batched_deltas(
@@ -382,7 +382,7 @@ impl_tardis_stream_iterator!(
 ///
 /// Returns an error if `chunk_size` is outside `[1, 1_000_000]`, or if loading or parsing the CSV
 /// file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "stream_tardis_quotes")]
 #[pyo3(signature = (filepath, chunk_size=100_000, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_stream_tardis_quotes(
@@ -409,7 +409,7 @@ pub fn py_stream_tardis_quotes(
 }
 
 #[pyclass(unsendable)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.tardis")]
 pub struct TardisOptionsChainStreamIterator {
     stream: Box<dyn Iterator<Item = anyhow::Result<Vec<Data>>>>,
 }
@@ -446,7 +446,7 @@ impl TardisOptionsChainStreamIterator {
 ///
 /// Returns an error if `chunk_size` is outside `[1, 1_000_000]`, or if loading or parsing the CSV
 /// file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "stream_tardis_options_chain")]
 #[pyo3(signature = (filepath, chunk_size=100_000, underlyings=None, price_precision=None, size_precision=None, limit=None))]
 pub fn py_stream_tardis_options_chain(
@@ -484,7 +484,7 @@ impl_tardis_stream_iterator!(
 ///
 /// Returns an error if `chunk_size` is outside `[1, 1_000_000]`, or if loading or parsing the CSV
 /// file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "stream_tardis_trades")]
 #[pyo3(signature = (filepath, chunk_size=100_000, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_stream_tardis_trades(
@@ -522,7 +522,7 @@ impl_tardis_stream_iterator!(
 ///
 /// Returns an error if `chunk_size` is outside `[1, 1_000_000]`, or if loading or parsing the CSV
 /// file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "stream_tardis_depth_from_snapshot5")]
 #[pyo3(signature = (filepath, chunk_size=100_000, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_stream_tardis_depth_from_snapshot5(
@@ -554,7 +554,7 @@ pub fn py_stream_tardis_depth_from_snapshot5(
 ///
 /// Returns an error if `chunk_size` is outside `[1, 1_000_000]`, or if loading or parsing the CSV
 /// file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "stream_tardis_depth_from_snapshot25")]
 #[pyo3(signature = (filepath, chunk_size=100_000, price_precision=None, size_precision=None, instrument_id=None, limit=None))]
 pub fn py_stream_tardis_depth_from_snapshot25(
@@ -592,7 +592,7 @@ impl_tardis_stream_iterator!(
 ///
 /// Returns an error if `chunk_size` is outside `[1, 1_000_000]`, or if loading or parsing the CSV
 /// file fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "stream_tardis_funding_rates")]
 #[pyo3(signature = (filepath, chunk_size=100_000, instrument_id=None, limit=None))]
 pub fn py_stream_tardis_funding_rates(

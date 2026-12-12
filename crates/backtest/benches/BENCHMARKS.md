@@ -1176,7 +1176,7 @@ fingerprints, medians, spreads, ratios, and gaps.
 | Extension SHA-256  | `bfda18b09cc5bf4a6cf83249d3552a2f767bf47774341525f14193986fc308b5` | `93e2b5034a251a4069f9109c789602dba41424a12b7248435d60852a5379c681` |
 | Python             | `3.12.3`                                                           | `3.12.3`                                                           |
 | Precision          | High precision                                                     | High precision                                                     |
-| Engine module      | `xi_trading.backtest.engine`                                  | `xi_trading.backtest`                                         |
+| Engine module      | `xi_trader.backtest.engine`                                  | `xi_trader.backtest`                                         |
 | Embedded revision  | Not available                                                      | Matches the requested v2 source revision                           |
 | Install provenance | Loaded extension byte-matches the wheel member and records its URL | Loaded extension byte-matches the wheel member and records its URL |
 

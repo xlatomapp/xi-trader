@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -52,7 +52,7 @@ use xi_model::{
 };
 use xi_network::{
     ConnectionUrl,
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     mode::ConnectionMode,
     websocket::{
         AuthTracker, InitialConnectRetryPolicy, PingHandler, ReconnectHeaders, TransportBackend,
@@ -461,7 +461,7 @@ impl AxOrdersWebSocketClient {
             // Handler responds to pings internally via select! loop
         });
 
-        let mut headers = create_standard_nautilus_headers();
+        let mut headers = create_standard_xi_headers();
         headers.push((
             "Authorization".to_string(),
             format!("Bearer {bearer_token}"),

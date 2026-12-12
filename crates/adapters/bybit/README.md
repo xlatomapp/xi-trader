@@ -1,7 +1,7 @@
 # xi-bybit
 
 
-[XiTrading](https://nautilustrader.io) adapter for the [Bybit](https://www.bybit.com) exchange.
+[XiTrader](https://nautilustrader.io) adapter for the [Bybit](https://www.bybit.com) exchange.
 
 The `xi-bybit` crate provides instrument loading, live market data, and order execution for
 Bybit's spot, futures, perpetual, and options markets. It includes typed HTTP and WebSocket clients
@@ -9,9 +9,9 @@ for the **Bybit v5 API**, with live-node factories and optional Python bindings.
 
 The official Bybit API reference can be found at <https://bybit-exchange.github.io/docs/v5/intro>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -35,7 +35,7 @@ Feature flags control code inclusion for Rust builds and Python bindings:
 
 ## Integrator attribution
 
-HTTP requests use `X-Referer`, and WebSocket orders use `Referer`, for XiTrading's integration ID.
+HTTP requests use `X-Referer`, and WebSocket orders use `Referer`, for XiTrader's integration ID.
 Limit orders omit attribution when the instrument's cached maker fee is negative. Market orders retain attribution.
 
 ## Documentation
@@ -47,11 +47,11 @@ Limit orders omit attribution when the instrument's cached maker fee is negative
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

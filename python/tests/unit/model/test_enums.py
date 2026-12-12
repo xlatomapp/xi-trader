@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,25 +19,25 @@ Test enums behavior.
 
 import pytest
 
-from xi_trading.model import AccountType
-from xi_trading.model import AggressorSide
-from xi_trading.model import BarIntervalType
-from xi_trading.model import BookType
-from xi_trading.model import ContingencyType
-from xi_trading.model import ExerciseStyle
-from xi_trading.model import InstrumentClass
-from xi_trading.model import MarketStatus
-from xi_trading.model import OmsType
-from xi_trading.model import OptionSideFilter
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderType
-from xi_trading.model import OtoTriggerMode
-from xi_trading.model import PoolLiquidityUpdateType
-from xi_trading.model import PositionSide
-from xi_trading.model import SettlementType
-from xi_trading.model import TradingState
-from xi_trading.model import TrailingOffsetType
-from xi_trading.model import TriggerType
+from xi_trader.model import AccountType
+from xi_trader.model import AggressorSide
+from xi_trader.model import BarIntervalType
+from xi_trader.model import BookType
+from xi_trader.model import ContingencyType
+from xi_trader.model import ExerciseStyle
+from xi_trader.model import InstrumentClass
+from xi_trader.model import MarketStatus
+from xi_trader.model import OmsType
+from xi_trader.model import OptionSideFilter
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderType
+from xi_trader.model import OtoTriggerMode
+from xi_trader.model import PoolLiquidityUpdateType
+from xi_trader.model import PositionSide
+from xi_trader.model import SettlementType
+from xi_trader.model import TradingState
+from xi_trader.model import TrailingOffsetType
+from xi_trader.model import TriggerType
 
 
 @pytest.mark.parametrize(

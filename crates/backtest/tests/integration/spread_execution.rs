@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -46,7 +46,7 @@ use xi_model::{
     position::Position,
     types::{Currency, Money, Price, Quantity},
 };
-use xi_trading::{Strategy, StrategyConfig, StrategyCore, nautilus_strategy};
+use xi_trading::{Strategy, StrategyConfig, StrategyCore, xi_strategy};
 
 struct SpreadRoundTrip {
     core: StrategyCore,
@@ -80,7 +80,7 @@ impl SpreadRoundTrip {
     }
 }
 
-nautilus_strategy!(SpreadRoundTrip, {
+xi_strategy!(SpreadRoundTrip, {
     fn on_order_filled(&mut self, event: &OrderFilled) {
         self.fills.borrow_mut().push(event.clone());
         if event.instrument_id == self.spread_id {

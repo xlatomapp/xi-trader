@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -34,11 +34,11 @@ use xi_model::identifiers::ExecAlgorithmId;
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.trading")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.trading")
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.trading", subclass, from_py_object)
+    pyo3::pyclass(module = "xi_trader.trading", subclass, from_py_object)
 )]
 pub struct ExecutionAlgorithmConfig {
     /// The unique ID for the execution algorithm.
@@ -77,11 +77,11 @@ impl Default for ExecutionAlgorithmConfig {
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.trading", from_py_object)
+    pyo3::pyclass(module = "xi_trader.trading", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.trading")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.trading")
 )]
 pub struct ImportableExecutionAlgorithmConfig {
     /// The fully qualified name of the execution algorithm class.

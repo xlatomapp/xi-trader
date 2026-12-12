@@ -196,13 +196,13 @@ eight-decimal currency. They previously used two-decimal `USD`, so their precisi
 
 ### Spot markets
 
-XiTrading uses normalized, slash-separated symbols for Kraken Spot
+XiTrader uses normalized, slash-separated symbols for Kraken Spot
 instruments. The adapter translates them to Kraken's native format internally.
 
 **Instrument ID format**:
 
 ```python
-from xi_trading.model import InstrumentId
+from xi_trader.model import InstrumentId
 
 
 InstrumentId.from_str("BTC/USD.KRAKEN")  # Spot BTC/USD
@@ -230,7 +230,7 @@ Example symbols can refer to expired or unlisted contracts.
 **Instrument ID format**:
 
 ```python
-from xi_trading.model import InstrumentId
+from xi_trader.model import InstrumentId
 
 
 InstrumentId.from_str("PI_XBTUSD.KRAKEN")  # Perpetual inverse BTC
@@ -342,7 +342,7 @@ Kraken exposes Spot per-order book data via the WebSocket v2
 [`level3` channel](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/level3) at
 `wss://ws-l3.kraken.com/v2`. This gives venue order IDs, per-order quantities,
 and true incremental events (`add`, `modify`, `delete`). The adapter hashes each
-venue order ID into the `u64` `BookOrder.order_id` field used by XiTrading.
+venue order ID into the `u64` `BookOrder.order_id` field used by XiTrader.
 
 The adapter queues orders at each price level by order timestamp, using arrival order to break ties.
 When an order joins ahead of resting orders, the adapter can emit synthetic `Delete` and `Add` deltas
@@ -361,7 +361,7 @@ permission, which the adapter uses to obtain an
 Pass the credentials to `KrakenDataClientConfig`:
 
 ```python
-from xi_trading.adapters.kraken import KrakenDataClientConfig
+from xi_trader.adapters.kraken import KrakenDataClientConfig
 
 config = KrakenDataClientConfig(
     api_key="YOUR_KEY",
@@ -372,7 +372,7 @@ config = KrakenDataClientConfig(
 Then subscribe with `book_type=BookType.L3_MBO`:
 
 ```python
-from xi_trading.model import BookType
+from xi_trader.model import BookType
 
 # Inside a registered strategy or data actor:
 self.subscribe_book_deltas(
@@ -1426,8 +1426,8 @@ independently of this option (see [Spot margin trading](#spot-margin-trading)).
 **Configuration**:
 
 ```python
-from xi_trading.adapters.kraken import KrakenExecutionClientConfig
-from xi_trading.model import AccountId
+from xi_trader.adapters.kraken import KrakenExecutionClientConfig
+from xi_trader.model import AccountId
 
 
 exec_config = KrakenExecutionClientConfig(
@@ -1464,9 +1464,9 @@ and the adapter's local tier checks.
 ### Configuration
 
 ```python
-from xi_trading.adapters.kraken import KrakenExecutionClientConfig
-from xi_trading.model import AccountId
-from xi_trading.model import AccountType
+from xi_trader.adapters.kraken import KrakenExecutionClientConfig
+from xi_trader.model import AccountId
+from xi_trader.model import AccountType
 
 
 exec_config = KrakenExecutionClientConfig(
@@ -1490,10 +1490,10 @@ the traded pair's quote currency.
 Override the configured default on a single order via `params`:
 
 ```python
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
 
 
 order = strategy.order_factory.limit(
@@ -1600,7 +1600,7 @@ Use conservative intervals as a starting point, especially for a Spot Starter
 account:
 
 ```python
-from xi_trading.config import LiveExecutionEngineConfig
+from xi_trader.config import LiveExecutionEngineConfig
 
 
 exec_engine = LiveExecutionEngineConfig(

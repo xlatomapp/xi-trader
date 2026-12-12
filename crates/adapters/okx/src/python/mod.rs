@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -115,7 +115,7 @@ fn extract_okx_exec_config(py: Python<'_>, config: Py<PyAny>) -> PyResult<Box<dy
     }
 }
 
-/// Exposed through `xi_trading.adapters.okx`.
+/// Exposed through `xi_trader.adapters.okx`.
 ///
 /// # Errors
 ///
@@ -123,7 +123,7 @@ fn extract_okx_exec_config(py: Python<'_>, config: Py<PyAny>) -> PyResult<Box<dy
 #[pymodule]
 pub fn okx(_: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.okx",
+        "xi_trader.adapters.okx",
         m,
         OKX,
         OKX_CLIENT_ID = *OKX_CLIENT_ID,

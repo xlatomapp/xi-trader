@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -568,7 +568,7 @@ where
     F: std::future::Future<Output = anyhow::Result<R>>,
     R: Send,
 {
-    xi_common::live::block_on_nautilus_with(create_future)
+    xi_common::live::block_on_xi_with(create_future)
 }
 
 fn relative_object_path(source: &dyn ParquetCatalogSource, path: &ObjectPath) -> String {

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -43,8 +43,8 @@ use xi_serialization::arrow_custom_data;
         reason = "test data uses the custom data macro output under test"
     )
 )]
-#[arrow_custom_data(pyo3, stub_module = "xi_trading.persistence")]
-#[custom_data(pyo3, stub_module = "xi_trading.persistence")]
+#[arrow_custom_data(pyo3, stub_module = "xi_trader.persistence")]
+#[custom_data(pyo3, stub_module = "xi_trader.persistence")]
 pub struct RustTestCustomData {
     pub instrument_id: InstrumentId,
     pub value: f64,
@@ -70,8 +70,8 @@ pub struct RustTestBytesCustomData {
         reason = "test data uses the custom data macro output under test"
     )
 )]
-#[arrow_custom_data(pyo3, stub_module = "xi_trading.persistence")]
-#[custom_data(pyo3, stub_module = "xi_trading.persistence")]
+#[arrow_custom_data(pyo3, stub_module = "xi_trader.persistence")]
+#[custom_data(pyo3, stub_module = "xi_trader.persistence")]
 pub struct RustTestFixedCustomData {
     pub instrument_id: InstrumentId,
     pub price: Price,
@@ -96,8 +96,8 @@ pub struct RustTestFixedCustomData {
         reason = "test data uses the custom data macro output under test"
     )
 )]
-#[arrow_custom_data(pyo3, stub_module = "xi_trading.persistence")]
-#[custom_data(pyo3, stub_module = "xi_trading.persistence")]
+#[arrow_custom_data(pyo3, stub_module = "xi_trader.persistence")]
+#[custom_data(pyo3, stub_module = "xi_trader.persistence")]
 pub struct MacroYieldCurveData {
     pub curve_name: String,
     pub tenors: Vec<f64>,
@@ -114,8 +114,8 @@ pub struct MacroYieldCurveData {
         reason = "test data uses the custom data macro output under test"
     )
 )]
-#[arrow_custom_data(pyo3, stub_module = "xi_trading.persistence")]
-#[custom_data(pyo3, stub_module = "xi_trading.persistence")]
+#[arrow_custom_data(pyo3, stub_module = "xi_trader.persistence")]
+#[custom_data(pyo3, stub_module = "xi_trader.persistence")]
 pub struct RustTestParamsCustomData {
     pub name: String,
     pub params: Params,
@@ -131,8 +131,8 @@ pub struct RustTestParamsCustomData {
         reason = "test data uses the custom data macro output under test"
     )
 )]
-#[arrow_custom_data(pyo3, stub_module = "xi_trading.persistence")]
-#[custom_data(pyo3, stub_module = "xi_trading.persistence")]
+#[arrow_custom_data(pyo3, stub_module = "xi_trader.persistence")]
+#[custom_data(pyo3, stub_module = "xi_trader.persistence")]
 pub struct RustTestPriceMapCustomData {
     pub name: String,
     #[custom_data_field(serde)]
@@ -149,8 +149,8 @@ pub struct RustTestPriceMapCustomData {
         reason = "test data uses the custom data macro output under test"
     )
 )]
-#[arrow_custom_data(pyo3, stub_module = "xi_trading.persistence")]
-#[custom_data(pyo3, stub_module = "xi_trading.persistence")]
+#[arrow_custom_data(pyo3, stub_module = "xi_trader.persistence")]
+#[custom_data(pyo3, stub_module = "xi_trader.persistence")]
 pub struct RustTestTypedMapCustomData {
     pub name: String,
     #[custom_data_field(serde)]

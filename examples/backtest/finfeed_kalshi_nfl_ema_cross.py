@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -31,23 +31,23 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from xi_trading.adapters.finfeed import FinFeedDataLoader
-from xi_trading.adapters.finfeed import finfeed_instrument_id
-from xi_trading.backtest import BacktestEngine
-from xi_trading.common import DataActor
-from xi_trading.common import LogLevel
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.core import dt_to_unix_nanos
-from xi_trading.core import unix_nanos_to_iso8601
-from xi_trading.execution import FixedFeeModel
-from xi_trading.indicators import ExponentialMovingAverage
-from xi_trading.model import AccountType
-from xi_trading.model import BinaryOption
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import TradeTick
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.adapters.finfeed import FinFeedDataLoader
+from xi_trader.adapters.finfeed import finfeed_instrument_id
+from xi_trader.backtest import BacktestEngine
+from xi_trader.common import DataActor
+from xi_trader.common import LogLevel
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.core import dt_to_unix_nanos
+from xi_trader.core import unix_nanos_to_iso8601
+from xi_trader.execution import FixedFeeModel
+from xi_trader.indicators import ExponentialMovingAverage
+from xi_trader.model import AccountType
+from xi_trader.model import BinaryOption
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import TradeTick
+from xi_trader.persistence import ParquetDataCatalog
 
 
 INSTRUMENT_ID = finfeed_instrument_id("KALSHI", "KXNFLSPREAD-26OCT18DALGB-GB8_YES")

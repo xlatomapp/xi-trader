@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,13 +22,13 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.common import DataActor
-from xi_trading.common import DataActorConfig
-from xi_trading.model import ActorId
-from xi_trading.model import GreeksConvention
-from xi_trading.model import InstrumentId
-from xi_trading.model import OptionGreeks
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.common import DataActor
+from xi_trader.common import DataActorConfig
+from xi_trader.model import ActorId
+from xi_trader.model import GreeksConvention
+from xi_trader.model import InstrumentId
+from xi_trader.model import OptionGreeks
+from xi_trader.persistence import ParquetDataCatalog
 
 
 _INSTRUMENT_ID = InstrumentId.from_str("BTC-20240329-50000-C.DERIBIT")

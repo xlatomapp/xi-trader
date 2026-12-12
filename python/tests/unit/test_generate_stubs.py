@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -163,8 +163,8 @@ def test_assemble_package_exports_preserves_config_alias(tmp_path: Path) -> None
     """
     Resolve a renamed facade export from the generated binding module.
     """
-    root = tmp_path / "source" / "xi_trading"
-    generated = tmp_path / "generated" / "xi_trading"
+    root = tmp_path / "source" / "xi_trader"
+    generated = tmp_path / "generated" / "xi_trader"
     config = root / "config" / "__init__.py"
     config.parent.mkdir(parents=True)
     config.write_text(
@@ -187,7 +187,7 @@ def test_assemble_package_exports_preserves_config_alias(tmp_path: Path) -> None
     stub = ast.parse((generated / "config" / "__init__.pyi").read_text(encoding="utf-8"))
     reexport, exports = stub.body
     assert isinstance(reexport, ast.ImportFrom)
-    assert reexport.module == "xi_trading.portfolio"
+    assert reexport.module == "xi_trader.portfolio"
     assert [(alias.name, alias.asname) for alias in reexport.names] == [
         ("PortfolioConfig", "RiskPortfolioConfig"),
     ]
@@ -209,7 +209,7 @@ def test_assemble_package_exports_rejects_unresolved_declaration(
     """
     Report the module and public name when an export cannot be resolved.
     """
-    root = tmp_path / "xi_trading"
+    root = tmp_path / "xi_trader"
     facade = root / "adapters" / "example"
     facade.mkdir(parents=True)
     (root / "__init__.py").touch()
@@ -227,7 +227,7 @@ def test_assemble_package_exports_requires_adapter_all(tmp_path: Path) -> None:
     """
     Reject an adapter facade that omits its public export list.
     """
-    root = tmp_path / "xi_trading"
+    root = tmp_path / "xi_trader"
     facade = root / "adapters" / "example"
     facade.mkdir(parents=True)
     (root / "__init__.py").touch()
@@ -248,7 +248,7 @@ def test_assemble_package_exports_preserves_annotation_import(tmp_path: Path) ->
     """
     Retain a private import alias referenced by a public variable annotation.
     """
-    root = tmp_path / "xi_trading"
+    root = tmp_path / "xi_trader"
     root.mkdir()
     (root / "__init__.py").write_text(
         "from datetime import timedelta as _timedelta\n"
@@ -275,11 +275,11 @@ def test_assemble_package_exports_preserves_wrapped_reexport(
     """
     Match a wrapped explicit import while applying the adapter's exact export list.
     """
-    root = tmp_path / "xi_trading"
+    root = tmp_path / "xi_trader"
     facade = root / "adapters" / "example"
     facade.mkdir(parents=True)
     (root / "__init__.py").touch()
-    reexport = "from xi_trading.adapters.example.provider import (\n    Public as Public,\n)\n"
+    reexport = "from xi_trader.adapters.example.provider import (\n    Public as Public,\n)\n"
     (facade / "__init__.py").write_text(
         reexport + f'\n{all_target} = ["CONSTANT", "Public"]\n',
         encoding="utf-8",
@@ -309,7 +309,7 @@ def test_publish_stubs_preserves_handwritten_stub(tmp_path: Path) -> None:
     generated = tmp_path / "generated"
     generated.mkdir()
     (generated / "__init__.pyi").write_text(generate_stubs.STUB_HEADER, encoding="utf-8")
-    root = tmp_path / "xi_trading"
+    root = tmp_path / "xi_trader"
     root.mkdir()
     stub = root / "__init__.pyi"
     stub.write_text("class Handwritten: ...\n", encoding="utf-8")
@@ -325,7 +325,7 @@ def test_remove_stale_top_level_adapter_stubs_deletes_generated_aliases(tmp_path
     Test remove stale top level adapter stubs deletes generated aliases.
     """
     # Arrange
-    root = tmp_path / "xi_trading"
+    root = tmp_path / "xi_trader"
     adapters_dir = root / "adapters"
     (adapters_dir / "polymarket").mkdir(parents=True)
     (adapters_dir / "polymarket" / "__init__.pyi").write_text(
@@ -357,7 +357,7 @@ def test_package_exports_rejects_duplicate_names(tmp_path: Path) -> None:
     """
     Reject a facade that repeats a name in its declared export list.
     """
-    root = tmp_path / "xi_trading"
+    root = tmp_path / "xi_trader"
     root.mkdir()
     (root / "__init__.py").write_text("__all__ = ['A', 'A']\n", encoding="utf-8")
 
@@ -427,7 +427,7 @@ def test_binance_stub_exposes_python_migration_surface() -> None:
     assert "BINANCE_CLIENT_ID: model.ClientId" in stub
     assert "BINANCE_VENUE: model.Venue" in stub
     assert (
-        "xi_trading.adapters.binance.instruments",
+        "xi_trader.adapters.binance.instruments",
         "load_binance_instruments",
         "load_binance_instruments",
     ) in reexports
@@ -458,7 +458,7 @@ def test_binance_stub_exposes_python_migration_surface() -> None:
         assert function.body[0].value.value is Ellipsis
 
 
-STUB_ROOT = WORKSPACE_ROOT / "python" / "xi_trading"
+STUB_ROOT = WORKSPACE_ROOT / "python" / "xi_trader"
 
 STUB_ENUM_CLASS_RE = re.compile(r"^class\s+(\w+)\s*\(\s*(?:enum\.)?Enum\s*\)\s*:")
 STUB_VARIANT_RE = re.compile(r"^\s+([A-Za-z_]\w*)\s*=\s*\.\.\.")
@@ -489,26 +489,26 @@ PYO3_SIGNATURE_RE = re.compile(r"#\[pyo3\(signature\s*=\s*\((.*?)\)\)\]", re.DOT
 
 CONFIG_READBACK_REPLACEMENTS = {
     (
-        "xi_trading.persistence",
+        "xi_trader.persistence",
         "DataCatalogConfig",
         "fs_rust_storage_options",
     ): "fs_rust_storage_option_keys",
 }
 
 WRITABLE_CONFIG_PROPERTIES = {
-    ("xi_trading.common", "DataActorConfig"): {
+    ("xi_trader.common", "DataActorConfig"): {
         "actor_id",
         "log_commands",
         "log_events",
     },
-    ("xi_trading.adapters.interactive_brokers", "InteractiveBrokersDataClientConfig"): {
+    ("xi_trader.adapters.interactive_brokers", "InteractiveBrokersDataClientConfig"): {
         "instrument_provider",
     },
-    ("xi_trading.adapters.interactive_brokers", "InteractiveBrokersExecutionClientConfig"): {
+    ("xi_trader.adapters.interactive_brokers", "InteractiveBrokersExecutionClientConfig"): {
         "instrument_provider",
     },
     (
-        "xi_trading.adapters.interactive_brokers",
+        "xi_trader.adapters.interactive_brokers",
         "InteractiveBrokersInstrumentProviderConfig",
     ): {"cache_path"},
 }
@@ -522,15 +522,15 @@ PUBLIC_MEMBER_AFFIX_ALLOWLIST = check_pyo3_names.PUBLIC_SUFFIX_NAMES
 # after the owning crate exposes a member as part of the supported public contract.
 NON_CONTRACT_DTO_CLASSES = frozenset(
     {
-        ("xi_trading.adapters.bybit", "BybitAccountDetails"),
-        ("xi_trading.adapters.bybit", "BybitFeeRate"),
-        ("xi_trading.adapters.bybit", "BybitNativeTpSlParams"),
-        ("xi_trading.adapters.bybit", "BybitOrder"),
-        ("xi_trading.adapters.bybit", "BybitOrderCursorList"),
-        ("xi_trading.adapters.bybit", "BybitServerTime"),
-        ("xi_trading.adapters.bybit", "BybitTickerData"),
-        ("xi_trading.adapters.bybit", "BybitTickersParams"),
-        ("xi_trading.adapters.databento", "DatabentoSubscriptionAck"),
+        ("xi_trader.adapters.bybit", "BybitAccountDetails"),
+        ("xi_trader.adapters.bybit", "BybitFeeRate"),
+        ("xi_trader.adapters.bybit", "BybitNativeTpSlParams"),
+        ("xi_trader.adapters.bybit", "BybitOrder"),
+        ("xi_trader.adapters.bybit", "BybitOrderCursorList"),
+        ("xi_trader.adapters.bybit", "BybitServerTime"),
+        ("xi_trader.adapters.bybit", "BybitTickerData"),
+        ("xi_trader.adapters.bybit", "BybitTickersParams"),
+        ("xi_trader.adapters.databento", "DatabentoSubscriptionAck"),
     },
 )
 
@@ -540,9 +540,9 @@ NON_CONTRACT_DTO_CLASSES = frozenset(
 # types. Do not add entries here without a concrete deferral reason.
 DEFERRED_RUNTIME_METHODS = frozenset(
     {
-        ("xi_trading.adapters.kraken", "KrakenFuturesHttpClient", "edit_orders_batch"),
-        ("xi_trading.adapters.kraken", "KrakenFuturesHttpClient", "submit_orders_batch"),
-        ("xi_trading.adapters.kraken", "KrakenSpotHttpClient", "submit_orders_batch"),
+        ("xi_trader.adapters.kraken", "KrakenFuturesHttpClient", "edit_orders_batch"),
+        ("xi_trader.adapters.kraken", "KrakenFuturesHttpClient", "submit_orders_batch"),
+        ("xi_trader.adapters.kraken", "KrakenSpotHttpClient", "submit_orders_batch"),
     },
 )
 
@@ -573,17 +573,17 @@ ADAPTER_CONFIG_READBACK_REPLACEMENTS = {
 
 ADAPTER_CONFIG_FIELD_READBACK_REPLACEMENTS = {
     (
-        "xi_trading.adapters.blockchain",
+        "xi_trader.adapters.blockchain",
         "BlockchainDataClientConfig",
         "postgres_cache_database_config",
     ): "has_postgres_cache_database_config",
     (
-        "xi_trading.adapters.blockchain",
+        "xi_trader.adapters.blockchain",
         "BlockchainExecutionClientConfig",
         "postgres_cache_database_config",
     ): "has_postgres_cache_database_config",
     (
-        "xi_trading.adapters.interactive_brokers",
+        "xi_trader.adapters.interactive_brokers",
         "DockerizedIBGatewayConfig",
         "password",
     ): "has_password",
@@ -591,32 +591,32 @@ ADAPTER_CONFIG_FIELD_READBACK_REPLACEMENTS = {
 
 ADAPTER_CONFIG_CONSTRUCTOR_ONLY_FIELDS = {
     (
-        "xi_trading.adapters.interactive_brokers",
+        "xi_trader.adapters.interactive_brokers",
         "InteractiveBrokersDataClientConfig",
         "dockerized_gateway",
     ),
     (
-        "xi_trading.adapters.interactive_brokers",
+        "xi_trader.adapters.interactive_brokers",
         "InteractiveBrokersExecutionClientConfig",
         "dockerized_gateway",
     ),
     (
-        "xi_trading.adapters.kalshi",
+        "xi_trader.adapters.kalshi",
         "KalshiDataClientConfig",
         "base_url_http",
     ),
     (
-        "xi_trading.adapters.kalshi",
+        "xi_trader.adapters.kalshi",
         "KalshiDataClientConfig",
         "base_url_ws",
     ),
     (
-        "xi_trading.adapters.kalshi",
+        "xi_trader.adapters.kalshi",
         "KalshiExecutionClientConfig",
         "base_url_http",
     ),
     (
-        "xi_trading.adapters.kalshi",
+        "xi_trader.adapters.kalshi",
         "KalshiExecutionClientConfig",
         "base_url_ws",
     ),
@@ -719,12 +719,12 @@ def test_live_stub_exposes_builder_engine_config_methods() -> None:
 @pytest.mark.parametrize(
     ("module_name", "class_name"),
     [
-        ("xi_trading.adapters.dydx", "DydxClientOrderIdEncoder"),
-        ("xi_trading.infrastructure", "RedisCacheConfig"),
-        ("xi_trading.infrastructure", "RedisMessageBusConfig"),
-        ("xi_trading.infrastructure", "RedisMessageBusFactory"),
-        ("xi_trading.persistence", "ParquetDataCatalog"),
-        ("xi_trading.persistence", "StreamingFeatherWriter"),
+        ("xi_trader.adapters.dydx", "DydxClientOrderIdEncoder"),
+        ("xi_trader.infrastructure", "RedisCacheConfig"),
+        ("xi_trader.infrastructure", "RedisMessageBusConfig"),
+        ("xi_trader.infrastructure", "RedisMessageBusFactory"),
+        ("xi_trader.persistence", "ParquetDataCatalog"),
+        ("xi_trader.persistence", "StreamingFeatherWriter"),
     ],
 )
 def test_stub_constructor_matches_runtime(module_name: object, class_name: object) -> None:
@@ -1253,7 +1253,7 @@ def test_stub_preserves_required_nullable_parameter() -> None:
     """
     Keep venue required even though the constructor accepts None.
     """
-    from xi_trading.common import SocketStateChanged
+    from xi_trader.common import SocketStateChanged
 
     stub = _stub_class(_read_stub("common"), "SocketStateChanged")
     (constructor,) = _stub_methods_by_name(stub)["__new__"]
@@ -1273,7 +1273,7 @@ def test_generated_account_id_stub_matches_runtime() -> None:
     """
     Match the macro-generated identifier declarations to the runtime.
     """
-    from xi_trading.model import AccountId
+    from xi_trader.model import AccountId
 
     stub_class = _stub_class(_read_stub("model"), "AccountId")
     methods = _stub_methods_by_name(stub_class)
@@ -1283,7 +1283,7 @@ def test_generated_account_id_stub_matches_runtime() -> None:
     assert methods.keys().isdisjoint(
         {"__init__", "__richcmp__", "_safe_constructor", "safe_constructor"},
     )
-    assert _signature_mismatches("xi_trading.model.AccountId", stub_class, AccountId) == []
+    assert _signature_mismatches("xi_trader.model.AccountId", stub_class, AccountId) == []
     assert _stub_function_kind(value) == "property"
     assert [ast.unparse(decorator) for decorator in from_str.decorator_list] == ["staticmethod"]
     for method in (constructor, from_str):
@@ -1343,7 +1343,7 @@ def test_handwritten_identifier_stubs_match_runtime(
     """
     Match identifier constructors, factories, and read-only properties to the runtime.
     """
-    model = importlib.import_module("xi_trading.model")
+    model = importlib.import_module("xi_trader.model")
     runtime_class = getattr(model, class_name)
     stub_class = _stub_class(_read_stub("model"), class_name)
     methods = _stub_methods_by_name(stub_class)
@@ -1354,7 +1354,7 @@ def test_handwritten_identifier_stubs_match_runtime(
         {"__init__", "__richcmp__", "_safe_constructor", "safe_constructor"},
     )
     mismatches = _signature_mismatches(
-        f"xi_trading.model.{class_name}",
+        f"xi_trader.model.{class_name}",
         stub_class,
         runtime_class,
     )
@@ -1421,7 +1421,7 @@ def test_tick_scheme_stub_defaults_match_runtime(
     """
     Preserve concrete constructor and price method defaults in the stub.
     """
-    model = importlib.import_module("xi_trading.model")
+    model = importlib.import_module("xi_trader.model")
     runtime_class = getattr(model, class_name)
     methods = _stub_methods_by_name(_stub_class(_read_stub("model"), class_name))
     (constructor,) = methods["__new__"]
@@ -1451,7 +1451,7 @@ def test_significant_figures_price_parameter_kinds(
     """
     Require price_precision to be keyword-only and detect a lost separator.
     """
-    model = importlib.import_module("xi_trading.model")
+    model = importlib.import_module("xi_trader.model")
     stub_class = _stub_class(_read_stub("model"), "SignificantFiguresTickScheme")
     (method,) = _stub_methods_by_name(stub_class)[method_name]
     if remove_keyword_only:
@@ -1460,7 +1460,7 @@ def test_significant_figures_price_parameter_kinds(
         method.args.kwonlyargs.clear()
         method.args.kw_defaults.clear()
 
-    label = f"xi_trading.model.SignificantFiguresTickScheme.{method_name}"
+    label = f"xi_trader.model.SignificantFiguresTickScheme.{method_name}"
     mismatches = _compare_signature(
         label,
         method,
@@ -1484,7 +1484,7 @@ def test_transaction_stub_escapes_keyword_property() -> None:
     """
     Keep the stub spelling for the Transaction property exposed as a runtime keyword.
     """
-    from xi_trading.model import Transaction
+    from xi_trader.model import Transaction
 
     transaction = _stub_class(_read_stub("model"), "Transaction")
     (getter,) = _stub_methods_by_name(transaction)["from_"]
@@ -1498,7 +1498,7 @@ def test_transaction_stub_escapes_keyword_parameter() -> None:
     """
     Keep the Transaction constructor signature with the keyword escaped in the stub.
     """
-    from xi_trading.model import Transaction
+    from xi_trader.model import Transaction
 
     transaction = _stub_class(_read_stub("model"), "Transaction")
     (constructor,) = _stub_methods_by_name(transaction)["__new__"]
@@ -1543,7 +1543,7 @@ def test_candle_direction_stub_escapes_keyword_variant() -> None:
     """
     Keep the stub spelling and enum base for the runtime None variant.
     """
-    from xi_trading.indicators import CandleDirection
+    from xi_trader.indicators import CandleDirection
 
     stub = _read_stub("indicators")
     direction = _stub_class(stub, "CandleDirection")
@@ -1552,7 +1552,7 @@ def test_candle_direction_stub_escapes_keyword_variant() -> None:
     assert variants == ["Bull = ...", "None_ = ...", "Bear = ..."]
     assert len(direction.bases) == 1
     assert ast.unparse(direction.bases[0]) == "enum.Enum"
-    _assert_annotation(stub, direction.bases[0], "enum.Enum", package="xi_trading.indicators")
+    _assert_annotation(stub, direction.bases[0], "enum.Enum", package="xi_trader.indicators")
     assert getattr(CandleDirection, "None") == 0
     assert not hasattr(CandleDirection, "None_")
 
@@ -1569,8 +1569,8 @@ def test_coinapi_trade_return_annotation() -> None:
     method = signatures[0]
     assert isinstance(method, ast.FunctionDef), "request_trades must return its awaitable directly"
     assert ast.unparse(method.returns) == "typing.Awaitable[list[model.TradeTick]]"
-    package = "xi_trading.adapters.coinapi"
-    expected = "typing.Awaitable[list[xi_trading.model.TradeTick]]"
+    package = "xi_trader.adapters.coinapi"
+    expected = "typing.Awaitable[list[xi_trader.model.TradeTick]]"
     _assert_annotation(stub, method.returns, expected, package=package)
 
     method.returns = None
@@ -1585,20 +1585,20 @@ def test_blockchain_pool_snapshot_annotations() -> None:
     stub = _read_stub("adapters", "blockchain")
     (load_snapshot,) = _stub_methods_by_name(stub)["load_pool_snapshot"]
     parameter = load_snapshot.args.args[0].annotation
-    package = "xi_trading.adapters.blockchain"
+    package = "xi_trader.adapters.blockchain"
 
     assert ast.unparse(parameter) == "infrastructure.PostgresConnectOptions"
     assert ast.unparse(load_snapshot.returns) == "model.PoolSnapshot | None"
     _assert_annotation(
         stub,
         parameter,
-        "xi_trading.infrastructure.PostgresConnectOptions",
+        "xi_trader.infrastructure.PostgresConnectOptions",
         package=package,
     )
     _assert_annotation(
         stub,
         load_snapshot.returns,
-        "xi_trading.model.PoolSnapshot | None",
+        "xi_trader.model.PoolSnapshot | None",
         package=package,
     )
 
@@ -1607,9 +1607,9 @@ def test_coinapi_config_properties_match_runtime() -> None:
     """
     Require the complete read-only property surface and its generated types.
     """
-    from xi_trading.adapters.coinapi import CoinApiDataClientConfig
-    from xi_trading.adapters.coinapi import CoinApiInstrumentSelection
-    from xi_trading.model import InstrumentId
+    from xi_trader.adapters.coinapi import CoinApiDataClientConfig
+    from xi_trader.adapters.coinapi import CoinApiInstrumentSelection
+    from xi_trader.model import InstrumentId
 
     instrument_id = InstrumentId.from_str("BTC-USD.COINBASE")
     selection = CoinApiInstrumentSelection("COINBASE", [instrument_id])
@@ -1680,7 +1680,7 @@ def test_fx_next_start_datetime_annotations() -> None:
     assert isinstance(function, ast.FunctionDef), "fx_next_start must return its datetime directly"
     time_now = next(arg for arg in function.args.args if arg.arg == "time_now")
 
-    package = "xi_trading.trading"
+    package = "xi_trader.trading"
     _assert_annotation(stub, time_now.annotation, "datetime.datetime", package=package)
     _assert_annotation(stub, function.returns, "datetime.datetime", package=package)
 
@@ -1690,11 +1690,11 @@ def test_catalog_data_type_union_annotations() -> None:
     Preserve all catalog selector types in input and output annotations.
     """
     stub = _read_stub("persistence")
-    package = "xi_trading.persistence"
+    package = "xi_trader.persistence"
     union = (
-        "xi_trading.model.XiDataType | "
-        "xi_trading.model.XiRecordType | "
-        "xi_trading.model.XiInstrumentType"
+        "xi_trader.model.XiDataType | "
+        "xi_trader.model.XiRecordType | "
+        "xi_trader.model.XiInstrumentType"
     )
     catalog = _stub_class(stub, "ParquetDataCatalog")
     (list_data_types,) = _stub_methods_by_name(catalog)["list_data_types"]
@@ -1710,7 +1710,7 @@ def test_catalog_backend_omits_rich_compare_slot() -> None:
     """
     Keep the native comparison slot out of the public stub.
     """
-    from xi_trading.persistence import CatalogBackend
+    from xi_trader.persistence import CatalogBackend
 
     stub_class = _stub_class(_read_stub("persistence"), "CatalogBackend")
     assert "__richcmp__" not in _stub_methods_by_name(stub_class)
@@ -1739,21 +1739,21 @@ def test_quote_tick_deserializer_annotations(method_name: str) -> None:
             "BlockchainDataClientConfig",
             "dex_ids",
             None,
-            "list[xi_trading.model.DexType]",
+            "list[xi_trader.model.DexType]",
         ),
         (
             "common",
             "DataActor",
             "subscribe_blocks",
             "chain",
-            "xi_trading.model.Blockchain",
+            "xi_trader.model.Blockchain",
         ),
         (
             "common",
             "DataActor",
             "unsubscribe_blocks",
             "chain",
-            "xi_trading.model.Blockchain",
+            "xi_trader.model.Blockchain",
         ),
     ],
 )
@@ -1773,7 +1773,7 @@ def test_defi_stub_annotations_resolve_to_model(
     if parameter is not None:
         annotation = next(arg.annotation for arg in method.args.args if arg.arg == parameter)
 
-    _assert_annotation(stub, annotation, expected, package=f"xi_trading.{package}")
+    _assert_annotation(stub, annotation, expected, package=f"xi_trader.{package}")
 
 
 def test_stub_annotation_resolves_relative_import() -> None:
@@ -1786,8 +1786,8 @@ def test_stub_annotation_resolves_relative_import() -> None:
     _assert_annotation(
         stub,
         annotation,
-        "list[xi_trading.model.TradeTick]",
-        package="xi_trading.adapters.coinapi",
+        "list[xi_trader.model.TradeTick]",
+        package="xi_trader.adapters.coinapi",
     )
 
 
@@ -1795,10 +1795,10 @@ def test_stub_new_rejects_optional_required_argument() -> None:
     """
     Detect a default added to a required constructor argument.
     """
-    model = importlib.import_module("xi_trading.model")
+    model = importlib.import_module("xi_trader.model")
     stub_class = _stub_class(_read_stub("model"), "AccountBalance")
     (constructor,) = _stub_methods_by_name(stub_class)["__new__"]
-    label = "xi_trading.model.AccountBalance"
+    label = "xi_trader.model.AccountBalance"
 
     assert _signature_mismatches(label, stub_class, model.AccountBalance) == []
 
@@ -2048,7 +2048,7 @@ def _iter_supported_stub_configs(adapter: object) -> object:
     for stub_file in sorted(STUB_ROOT.rglob("__init__.pyi")):
         relative_package = stub_file.relative_to(STUB_ROOT).parent
         module_name = _module_name_from_stub_path(relative_package)
-        is_adapter = module_name.startswith("xi_trading.adapters.")
+        is_adapter = module_name.startswith("xi_trader.adapters.")
         if adapter is not None and is_adapter != adapter:
             continue
 
@@ -2102,12 +2102,12 @@ def test_adapter_config_readback_returns_constructor_values(tmp_path: Path) -> N
     """
     Test adapter config readback returns constructor values.
     """
-    from xi_trading.adapters.architect_ax import AxDataClientConfig
-    from xi_trading.adapters.betfair import BetfairDataClientConfig
-    from xi_trading.adapters.betfair import BetfairExecutionClientConfig
-    from xi_trading.adapters.bybit import BybitDataClientConfig
-    from xi_trading.adapters.databento import DatabentoDataClientConfig
-    from xi_trading.adapters.interactive_brokers import DockerizedIBGatewayConfig
+    from xi_trader.adapters.architect_ax import AxDataClientConfig
+    from xi_trader.adapters.betfair import BetfairDataClientConfig
+    from xi_trader.adapters.betfair import BetfairExecutionClientConfig
+    from xi_trader.adapters.bybit import BybitDataClientConfig
+    from xi_trader.adapters.databento import DatabentoDataClientConfig
+    from xi_trader.adapters.interactive_brokers import DockerizedIBGatewayConfig
 
     ax_config = AxDataClientConfig(
         base_url_http="https://ax.example.test",
@@ -2164,11 +2164,11 @@ def test_adapter_config_runtime_setter_policy(tmp_path: Path) -> None:
     """
     Test adapter config runtime setter policy.
     """
-    from xi_trading.adapters.architect_ax import AxDataClientConfig
-    from xi_trading.adapters.interactive_brokers import DockerizedIBGatewayConfig
-    from xi_trading.adapters.interactive_brokers import InteractiveBrokersDataClientConfig
-    from xi_trading.adapters.interactive_brokers import InteractiveBrokersExecutionClientConfig
-    from xi_trading.adapters.interactive_brokers import (
+    from xi_trader.adapters.architect_ax import AxDataClientConfig
+    from xi_trader.adapters.interactive_brokers import DockerizedIBGatewayConfig
+    from xi_trader.adapters.interactive_brokers import InteractiveBrokersDataClientConfig
+    from xi_trader.adapters.interactive_brokers import InteractiveBrokersExecutionClientConfig
+    from xi_trader.adapters.interactive_brokers import (
         InteractiveBrokersInstrumentProviderConfig,
     )
 
@@ -2201,12 +2201,12 @@ def test_adapter_config_secret_values_are_not_exposed(tmp_path: Path) -> None:
     """
     Test adapter config secret values are not exposed.
     """
-    from xi_trading.adapters.blockchain import BlockchainProviderIdentity
-    from xi_trading.model import AccountId
-    from xi_trading.model import Blockchain
-    from xi_trading.model import Chain
-    from xi_trading.model import DexType
-    from xi_trading.model import TraderId
+    from xi_trader.adapters.blockchain import BlockchainProviderIdentity
+    from xi_trader.model import AccountId
+    from xi_trader.model import Blockchain
+    from xi_trader.model import Chain
+    from xi_trader.model import DexType
+    from xi_trader.model import TraderId
 
     provider_identity = BlockchainProviderIdentity(
         provider_id="provider",
@@ -2287,15 +2287,15 @@ def test_adapter_config_sensitive_readback_values_are_not_represented() -> None:
     """
     Test adapter config sensitive readback values are not represented.
     """
-    from xi_trading.adapters.betfair import BetfairDataClientConfig
-    from xi_trading.adapters.betfair import BetfairExecutionClientConfig
-    from xi_trading.adapters.blockchain import BlockchainDataClientConfig
-    from xi_trading.adapters.derive import DeriveDataClientConfig
-    from xi_trading.adapters.dydx import DydxDataClientConfig
-    from xi_trading.adapters.interactive_brokers import DockerizedIBGatewayConfig
-    from xi_trading.infrastructure import PostgresConnectOptions
-    from xi_trading.model import Chain
-    from xi_trading.model import DexType
+    from xi_trader.adapters.betfair import BetfairDataClientConfig
+    from xi_trader.adapters.betfair import BetfairExecutionClientConfig
+    from xi_trader.adapters.blockchain import BlockchainDataClientConfig
+    from xi_trader.adapters.derive import DeriveDataClientConfig
+    from xi_trader.adapters.dydx import DydxDataClientConfig
+    from xi_trader.adapters.interactive_brokers import DockerizedIBGatewayConfig
+    from xi_trader.infrastructure import PostgresConnectOptions
+    from xi_trader.model import Chain
+    from xi_trader.model import DexType
 
     sentinel = "raw-sensitive-value"
 
@@ -2376,7 +2376,7 @@ def _config_constructor_readback_mismatches(
 
         field_key = (module_name, stub_class.name, parameter.arg)
 
-        if module_name.startswith("xi_trading.adapters."):
+        if module_name.startswith("xi_trader.adapters."):
             readback_name, policy_mismatches = _adapter_config_field_policy(
                 runtime_class,
                 properties,
@@ -2403,7 +2403,7 @@ def _config_constructor_readback_mismatches(
 
 def _config_readback_name(field_key: object) -> object:
     module_name, _, field_name = field_key
-    if not module_name.startswith("xi_trading.adapters."):
+    if not module_name.startswith("xi_trader.adapters."):
         return CONFIG_READBACK_REPLACEMENTS.get(field_key, field_name)
 
     if field_key in ADAPTER_CONFIG_CONSTRUCTOR_ONLY_FIELDS:
@@ -2859,7 +2859,7 @@ def test_subclassable_pyclasses_are_not_final_in_stubs(package: str, class_name:
     Preserve subclassability for classes with native subclass metadata.
     """
     stub_class = _stub_class(_read_stub(*package.split(".")), class_name)
-    runtime_module = importlib.import_module(f"xi_trading.{package}")
+    runtime_module = importlib.import_module(f"xi_trader.{package}")
     runtime_class = getattr(runtime_module, class_name)
 
     assert issubclass(type("StubSubclass", (runtime_class,), {}), runtime_class)
@@ -2893,7 +2893,7 @@ def test_subclass_constructor_metadata(
     Preserve subclass return typing and the native initializer signature.
     """
     stub_class = _stub_class(_read_stub(*package.split(".")), class_name)
-    runtime_module = importlib.import_module(f"xi_trading.{package}")
+    runtime_module = importlib.import_module(f"xi_trader.{package}")
     runtime_class = getattr(runtime_module, class_name)
     methods = _stub_methods_by_name(stub_class)
     (constructor,) = methods["__new__"]
@@ -2905,7 +2905,7 @@ def test_subclass_constructor_metadata(
         assert [arg.arg for arg in initializer.args.args] == ["self", "config"]
     assert (
         _signature_mismatches(
-            f"xi_trading.{package}.{class_name}",
+            f"xi_trader.{package}.{class_name}",
             stub_class,
             runtime_class,
         )
@@ -2977,6 +2977,6 @@ def _iter_public_runtime_modules(stub_root: Path) -> object:
 
 def _module_name_from_stub_path(relative_package: Path) -> str:
     if not relative_package.parts:
-        return "xi_trading"
+        return "xi_trader"
 
-    return f"xi_trading.{'.'.join(relative_package.parts)}"
+    return f"xi_trader.{'.'.join(relative_package.parts)}"

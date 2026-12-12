@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -55,7 +55,7 @@ use xi_model::{
 };
 use xi_network::{
     backoff::ExponentialBackoff,
-    http::{HttpClient, HttpClientError, HttpRedirectPolicy, create_standard_nautilus_headers},
+    http::{HttpClient, HttpClientError, HttpRedirectPolicy, create_standard_xi_headers},
     ratelimiter::quota::Quota,
     retry::{RetryConfig, RetryError, RetryManager},
 };
@@ -279,7 +279,7 @@ impl AxRawHttpClient {
 
     fn default_headers() -> HashMap<String, String> {
         let mut headers: HashMap<String, String> =
-            create_standard_nautilus_headers().into_iter().collect();
+            create_standard_xi_headers().into_iter().collect();
         headers.insert("Accept".to_string(), "application/json".to_string());
         headers
     }
@@ -1273,11 +1273,11 @@ fn normalize_base_url(url: String) -> String {
 #[derive(Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.architect_ax", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.architect_ax", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.architect_ax")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.architect_ax")
 )]
 pub struct AxHttpClient {
     pub(crate) inner: Arc<AxRawHttpClient>,

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -111,7 +111,7 @@ pub fn arrow_record_batches_to_pyarrow_stream(
 /// # Errors
 ///
 /// Returns an error if the class name is not recognized or schema extraction fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction]
 pub fn get_arrow_schema_map(py: Python<'_>, cls: &Bound<'_, PyType>) -> PyResult<Py<PyAny>> {
     let cls_str: String = cls.getattr("__name__")?.extract()?;
@@ -144,7 +144,7 @@ pub fn get_arrow_schema_map(py: Python<'_>, cls: &Bound<'_, PyType>) -> PyResult
 /// # Errors
 ///
 /// Returns an error if the class name is not recognized or schema serialization fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction]
 pub fn get_arrow_schema_bytes(py: Python<'_>, cls: &Bound<'_, PyType>) -> PyResult<Py<PyBytes>> {
     let cls_str: String = cls.getattr("__name__")?.extract()?;
@@ -180,7 +180,7 @@ pub fn get_arrow_schema_bytes(py: Python<'_>, cls: &Bound<'_, PyType>) -> PyResu
 /// - `data` is empty.
 /// - `data` contains unsupported or incompatible objects.
 /// - Arrow encoding or IPC serialization fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction]
 pub fn pyobjects_to_arrow_record_batch_bytes(
     py: Python,
@@ -268,7 +268,7 @@ where
 /// - `data` is empty.
 /// - Instrument IDs differ, or non-clear precision metadata differs.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "book_deltas_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_book_deltas_to_arrow_record_batch_bytes(
@@ -289,7 +289,7 @@ pub fn py_book_deltas_to_arrow_record_batch_bytes(
 /// - `data` is empty.
 /// - Metadata differs between rows.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "book_depths_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_book_depths_to_arrow_record_batch_bytes(
@@ -310,7 +310,7 @@ pub fn py_book_depths_to_arrow_record_batch_bytes(
 /// - `data` is empty.
 /// - Metadata differs between rows.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "quotes_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_quotes_to_arrow_record_batch_bytes(
@@ -331,7 +331,7 @@ pub fn py_quotes_to_arrow_record_batch_bytes(
 /// - `data` is empty.
 /// - Metadata differs between rows.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "trades_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_trades_to_arrow_record_batch_bytes(
@@ -352,7 +352,7 @@ pub fn py_trades_to_arrow_record_batch_bytes(
 /// - `data` is empty.
 /// - Metadata differs between rows.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "bars_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_bars_to_arrow_record_batch_bytes(py: Python, data: Vec<Bar>) -> PyResult<Py<PyBytes>> {
@@ -370,7 +370,7 @@ pub fn py_bars_to_arrow_record_batch_bytes(py: Python, data: Vec<Bar>) -> PyResu
 /// - `data` is empty.
 /// - Metadata differs between rows.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "mark_prices_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_mark_prices_to_arrow_record_batch_bytes(
@@ -391,7 +391,7 @@ pub fn py_mark_prices_to_arrow_record_batch_bytes(
 /// - `data` is empty.
 /// - Metadata differs between rows.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "index_prices_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_index_prices_to_arrow_record_batch_bytes(
@@ -412,7 +412,7 @@ pub fn py_index_prices_to_arrow_record_batch_bytes(
 /// - `data` is empty.
 /// - Metadata differs between rows.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "instrument_status_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_instrument_status_to_arrow_record_batch_bytes(
@@ -433,7 +433,7 @@ pub fn py_instrument_status_to_arrow_record_batch_bytes(
 /// - `data` is empty.
 /// - Metadata differs between rows.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "option_greeks_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_option_greeks_to_arrow_record_batch_bytes(
@@ -451,7 +451,7 @@ pub fn py_option_greeks_to_arrow_record_batch_bytes(
 /// # Errors
 ///
 /// Returns an error if decoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "option_greeks_from_arrow_record_batch_bytes")]
 pub fn py_option_greeks_from_arrow_record_batch_bytes(
     _py: Python,
@@ -465,7 +465,7 @@ pub fn py_option_greeks_from_arrow_record_batch_bytes(
 /// # Errors
 ///
 /// Returns an error if decoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "instrument_status_from_arrow_record_batch_bytes")]
 pub fn py_instrument_status_from_arrow_record_batch_bytes(
     _py: Python,
@@ -496,7 +496,7 @@ fn decode_ipc_records<T: DecodeTypedFromRecordBatch>(data: Vec<u8>) -> PyResult<
 /// - `data` is empty.
 /// - Metadata differs between rows.
 /// - Encoding fails.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.serialization")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.serialization")]
 #[pyfunction(name = "instrument_closes_to_arrow_record_batch_bytes")]
 #[expect(clippy::needless_pass_by_value)]
 pub fn py_instrument_closes_to_arrow_record_batch_bytes(

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Naute Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,12 +25,12 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.model import Venue
+from xi_trader.model import Venue
 
 
-ADAPTERS_ROOT = Path(__file__).resolve().parents[3] / "xi_trading" / "adapters"
+ADAPTERS_ROOT = Path(__file__).resolve().parents[3] / "xi_trader" / "adapters"
 
-# Every adapter package under python/xi_trading/adapters/.
+# Every adapter package under python/xi_trader/adapters/.
 ADAPTERS = sorted(p.name for p in ADAPTERS_ROOT.iterdir() if (p / "__init__.py").exists())
 
 # Venue adapters expose canonical <VENUE>, <VENUE>_CLIENT_ID, <VENUE>_VENUE constants.
@@ -99,7 +99,7 @@ def _is_forbidden(name: str) -> bool:
 
 
 def _import(adapter: str) -> object:
-    return importlib.import_module(f"xi_trading.adapters.{adapter}")
+    return importlib.import_module(f"xi_trader.adapters.{adapter}")
 
 
 def _stub_all(adapter: str) -> list[str]:
@@ -187,7 +187,7 @@ def test_public_classes_owned_by_adapter_package(adapter: object) -> None:
     Test public classes owned by adapter package.
     """
     module = _import(adapter)
-    expected_module = f"xi_trading.adapters.{adapter}"
+    expected_module = f"xi_trader.adapters.{adapter}"
 
     misowned = []
 

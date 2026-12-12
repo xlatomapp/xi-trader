@@ -26,13 +26,13 @@ following registers both factories and enables instrument loading:
 ```python
 from examples.live._template.factories import TemplateDataClientFactory
 from examples.live._template.factories import TemplateExecutionClientFactory
-from xi_trading.common import Environment
-from xi_trading.config import DataClientConfig
-from xi_trading.config import ExecutionClientConfig
-from xi_trading.config import InstrumentProviderConfig
-from xi_trading.config import LiveNodeConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
+from xi_trader.common import Environment
+from xi_trader.config import DataClientConfig
+from xi_trader.config import ExecutionClientConfig
+from xi_trader.config import InstrumentProviderConfig
+from xi_trader.config import LiveNodeConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
 
 config = LiveNodeConfig(
     environment=Environment.SANDBOX,

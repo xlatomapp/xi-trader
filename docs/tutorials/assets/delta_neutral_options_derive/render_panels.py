@@ -4,7 +4,7 @@ Render the Derive delta-neutral options tutorial panels.
 The runner reads its settings from constants in
 ``crates/adapters/derive/examples/node_delta_neutral.rs``. Before the capture, set
 ``DERIVE_ENVIRONMENT`` to ``DeriveEnvironment::Mainnet`` and ``HEDGE_ENABLED`` to
-``false``, and revert them afterwards. Then, after building XiTrading from
+``false``, and revert them afterwards. Then, after building XiTrader from
 source, run these commands from the repository root:
 
     make sync
@@ -34,8 +34,8 @@ from pathlib import Path
 import numpy as np
 import plotly.graph_objects as go
 
-from xi_trading.analysis.tearsheet import _write_figure
-from xi_trading.analysis.themes import get_theme
+from xi_trader.analysis.tearsheet import _write_figure
+from xi_trader.analysis.themes import get_theme
 
 
 OUT = Path(__file__).resolve().parent

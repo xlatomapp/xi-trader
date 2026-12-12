@@ -2642,7 +2642,7 @@ who = "Nautech Systems <info@nautechsystems.io>"
 criteria = "safe-to-deploy"
 delta = "0.4.47 -> 0.4.48"
 importable = false
-notes = "Adds a zrip backend behind the zstd-zrip feature and async_compression_unstable cfg. The XiTrading graph enables the existing libzstd backend only."
+notes = "Adds a zrip backend behind the zstd-zrip feature and async_compression_unstable cfg. The XiTrader graph enables the existing libzstd backend only."
 
 [[audits.compression-codecs]]
 who = "Nautech Systems <info@nautechsystems.io>"

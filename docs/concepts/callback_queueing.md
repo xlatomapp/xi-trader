@@ -1,6 +1,6 @@
 # Callback Queueing
 
-During a run, XiTrading queues the callbacks of actors, strategies, and execution algorithms and
+During a run, XiTrader queues the callbacks of actors, strategies, and execution algorithms and
 delivers them at boundary points, in publication order. A **callback** is one call of an `on_*`
 handler with one event. This guide explains what a handler can assume about state, when the callbacks
 caused by its own calls run, and how a delivery failure ends a run. The [scenarios](#scenarios) show

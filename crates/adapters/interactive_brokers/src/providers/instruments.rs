@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -114,18 +114,18 @@ struct InstrumentCache {
 /// Interactive Brokers instrument provider.
 ///
 /// This provider fetches contract details from Interactive Brokers using the `rust-ibapi` library
-/// and converts them to XiTrading instruments.
+/// and converts them to XiTrader instruments.
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         unsendable,
         from_py_object
     )
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.interactive_brokers")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.interactive_brokers")
 )]
 #[derive(Clone, Debug)]
 pub struct InteractiveBrokersInstrumentProvider {

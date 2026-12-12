@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -15,7 +15,7 @@
 #  limitations under the License.
 # -------------------------------------------------------------------------------------------------
 """
-Generate the type stubs and PyO3 docstrings for XiTrading.
+Generate the type stubs and PyO3 docstrings for XiTrader.
 """
 
 from __future__ import annotations
@@ -146,7 +146,7 @@ def generate_stubs() -> bool:
     module_name = pyproject.get("tool", {}).get("maturin", {}).get("module-name") or pyproject.get(
         "project",
         {},
-    ).get("name", "xi_trading")
+    ).get("name", "xi_trader")
     module_root = module_name.split(".")[0]
 
     maturin_features = pyproject.get("tool", {}).get("maturin", {}).get("features", [])

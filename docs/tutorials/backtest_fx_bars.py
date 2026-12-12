@@ -3,7 +3,7 @@
 #
 # Run an EMA cross strategy on USD/JPY 1-minute bid/ask bars with FX rollover
 # interest and a probabilistic fill model. The data comes from the
-# XiTrading test data: a source checkout reads it locally, and other
+# XiTrader test data: a source checkout reads it locally, and other
 # installs download it from GitHub on each run, so they need network access.
 #
 # [View source on GitHub](https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/tutorials/backtest_fx_bars.py).
@@ -70,8 +70,8 @@
 # ## Prerequisites
 #
 # - Python 3.13+
-# - [XiTrading](https://pypi.org/project/nautilus_trader/) 2.x installed
-#   (`pip install -U --pre xi_trading`). The `visualization` extra is only
+# - [XiTrader](https://pypi.org/project/nautilus_trader/) 2.x installed
+#   (`pip install -U --pre xi_trader`). The `visualization` extra is only
 #   needed if you also want to regenerate the panels at the end of the tutorial.
 # - pandas (`pip install pandas`). The wheel declares no runtime dependencies.
 # - The sibling
@@ -82,24 +82,24 @@
 # %%
 from decimal import Decimal
 
-from xi_trading.common import LogLevel
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import FXRolloverInterestModule
-from xi_trading.backtest import InterestRateRecord
-from xi_trading.config import LoggerConfig
-from xi_trading.config import RiskEngineConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.execution import ProbabilisticFillModel
-from xi_trading.model import AccountType
-from xi_trading.model import BarType
-from xi_trading.model import Currency
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
-from xi_trading.testkit.providers import TestDataProvider
-from xi_trading.testkit.providers import TestInstrumentProvider
+from xi_trader.common import LogLevel
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import FXRolloverInterestModule
+from xi_trader.backtest import InterestRateRecord
+from xi_trader.config import LoggerConfig
+from xi_trader.config import RiskEngineConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.execution import ProbabilisticFillModel
+from xi_trader.model import AccountType
+from xi_trader.model import BarType
+from xi_trader.model import Currency
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
+from xi_trader.testkit.providers import TestDataProvider
+from xi_trader.testkit.providers import TestInstrumentProvider
 
 from ema_cross import EMACross
 from ema_cross import EMACrossConfig
@@ -280,7 +280,7 @@ engine.generate_positions_report()
 # backtest, pulls bars and fills from the engine cache, and writes PNGs using
 # the shared `nautilus_dark` tearsheet theme.
 #
-# After building XiTrading from source, run these commands from the repository root:
+# After building XiTrader from source, run these commands from the repository root:
 #
 # ```bash
 # make sync

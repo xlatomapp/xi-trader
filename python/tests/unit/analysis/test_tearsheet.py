@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,35 +25,35 @@ from typing import ClassVar
 
 import pytest
 
-from xi_trading.analysis import TearsheetBarsWithFillsChart
-from xi_trading.analysis import TearsheetConfig
-from xi_trading.analysis import TearsheetCustomChart
-from xi_trading.analysis import TearsheetEquityChart
-from xi_trading.analysis import TearsheetMonthlyReturnsChart
-from xi_trading.analysis import TearsheetStatsTableChart
-from xi_trading.analysis import TearsheetYearlyReturnsChart
-from xi_trading.analysis import create_bars_with_fills
-from xi_trading.analysis import create_drawdown_chart
-from xi_trading.analysis import create_equity_curve
-from xi_trading.analysis import create_monthly_returns_heatmap
-from xi_trading.analysis import create_returns_distribution
-from xi_trading.analysis import create_rolling_sharpe
-from xi_trading.analysis import create_tearsheet
-from xi_trading.analysis import create_tearsheet_from_stats
-from xi_trading.analysis import create_yearly_returns
-from xi_trading.analysis import get_chart
-from xi_trading.analysis import get_theme
-from xi_trading.analysis import list_charts
-from xi_trading.analysis import list_themes
-from xi_trading.analysis import register_chart
-from xi_trading.analysis import register_tearsheet_chart
-from xi_trading.analysis import register_theme
-from xi_trading.analysis import tearsheet
-from xi_trading.analysis import themes
-from xi_trading.model import AccountId
-from xi_trading.model import Currency
-from xi_trading.model import Money
-from xi_trading.model import Venue
+from xi_trader.analysis import TearsheetBarsWithFillsChart
+from xi_trader.analysis import TearsheetConfig
+from xi_trader.analysis import TearsheetCustomChart
+from xi_trader.analysis import TearsheetEquityChart
+from xi_trader.analysis import TearsheetMonthlyReturnsChart
+from xi_trader.analysis import TearsheetStatsTableChart
+from xi_trader.analysis import TearsheetYearlyReturnsChart
+from xi_trader.analysis import create_bars_with_fills
+from xi_trader.analysis import create_drawdown_chart
+from xi_trader.analysis import create_equity_curve
+from xi_trader.analysis import create_monthly_returns_heatmap
+from xi_trader.analysis import create_returns_distribution
+from xi_trader.analysis import create_rolling_sharpe
+from xi_trader.analysis import create_tearsheet
+from xi_trader.analysis import create_tearsheet_from_stats
+from xi_trader.analysis import create_yearly_returns
+from xi_trader.analysis import get_chart
+from xi_trader.analysis import get_theme
+from xi_trader.analysis import list_charts
+from xi_trader.analysis import list_themes
+from xi_trader.analysis import register_chart
+from xi_trader.analysis import register_tearsheet_chart
+from xi_trader.analysis import register_theme
+from xi_trader.analysis import tearsheet
+from xi_trader.analysis import themes
+from xi_trader.model import AccountId
+from xi_trader.model import Currency
+from xi_trader.model import Money
+from xi_trader.model import Venue
 
 
 pd = pytest.importorskip("pandas")
@@ -866,7 +866,7 @@ def test_render_bars_with_fills_auto_discovers_bar_type_by_aggregation_source() 
     """
     from plotly.subplots import make_subplots
 
-    from xi_trading.model import AggregationSource
+    from xi_trader.model import AggregationSource
 
     bar_type_str = "AUD/USD.SIM-1-MINUTE-BID-EXTERNAL"
 
@@ -966,18 +966,18 @@ def test_create_tearsheet_from_stats_exports_static_image(tmp_path: Path) -> Non
 def _run_backtest_with_fills() -> object:
     from decimal import Decimal
 
-    from xi_trading.backtest import BacktestEngine
-    from xi_trading.backtest import BacktestEngineConfig
-    from xi_trading.execution import MakerTakerFeeModel
-    from xi_trading.model import AccountType
-    from xi_trading.model import Currency
-    from xi_trading.model import Money
-    from xi_trading.model import OmsType
-    from xi_trading.model import Price
-    from xi_trading.model import Quantity
-    from xi_trading.model import QuoteTick
-    from xi_trading.model import Venue
-    from xi_trading.trading import ImportableStrategyConfig
+    from xi_trader.backtest import BacktestEngine
+    from xi_trader.backtest import BacktestEngineConfig
+    from xi_trader.execution import MakerTakerFeeModel
+    from xi_trader.model import AccountType
+    from xi_trader.model import Currency
+    from xi_trader.model import Money
+    from xi_trader.model import OmsType
+    from xi_trader.model import Price
+    from xi_trader.model import Quantity
+    from xi_trader.model import QuoteTick
+    from xi_trader.model import Venue
+    from xi_trader.trading import ImportableStrategyConfig
     from tests.providers import TestInstrumentProvider
 
     audusd = TestInstrumentProvider.audusd_sim()
@@ -1031,27 +1031,27 @@ def _run_backtest_with_fills() -> object:
 def _run_issue_3899_backtest() -> object:
     from decimal import Decimal
 
-    from xi_trading.backtest import BacktestEngine
-    from xi_trading.backtest import BacktestEngineConfig
-    from xi_trading.execution import MakerTakerFeeModel
-    from xi_trading.model import AccountType
-    from xi_trading.model import Bar
-    from xi_trading.model import BarAggregation
-    from xi_trading.model import BarSpecification
-    from xi_trading.model import BarType
-    from xi_trading.model import Currency
-    from xi_trading.model import Equity
-    from xi_trading.model import InstrumentId
-    from xi_trading.model import Money
-    from xi_trading.model import OmsType
-    from xi_trading.model import OrderSide
-    from xi_trading.model import Price
-    from xi_trading.model import PriceType
-    from xi_trading.model import Quantity
-    from xi_trading.model import Symbol
-    from xi_trading.model import TimeInForce
-    from xi_trading.model import Venue
-    from xi_trading.trading import Strategy
+    from xi_trader.backtest import BacktestEngine
+    from xi_trader.backtest import BacktestEngineConfig
+    from xi_trader.execution import MakerTakerFeeModel
+    from xi_trader.model import AccountType
+    from xi_trader.model import Bar
+    from xi_trader.model import BarAggregation
+    from xi_trader.model import BarSpecification
+    from xi_trader.model import BarType
+    from xi_trader.model import Currency
+    from xi_trader.model import Equity
+    from xi_trader.model import InstrumentId
+    from xi_trader.model import Money
+    from xi_trader.model import OmsType
+    from xi_trader.model import OrderSide
+    from xi_trader.model import Price
+    from xi_trader.model import PriceType
+    from xi_trader.model import Quantity
+    from xi_trader.model import Symbol
+    from xi_trader.model import TimeInForce
+    from xi_trader.model import Venue
+    from xi_trader.trading import Strategy
 
     class BuyHoldThenSellStrategy(Strategy):
         """
@@ -1808,7 +1808,7 @@ def test_calculate_grid_layout_raises_when_layout_too_small() -> None:
     """
     Test calculate grid layout raises when layout too small.
     """
-    from xi_trading.analysis.config import GridLayout
+    from xi_trader.analysis.config import GridLayout
 
     charts = [TearsheetEquityChart(), TearsheetEquityChart()]
     layout = GridLayout(rows=1, cols=1, heights=[1.0])
@@ -2079,7 +2079,7 @@ def test_grid_layout_validates_dimensions() -> None:
     """
     Test grid layout validates dimensions.
     """
-    from xi_trading.analysis.config import GridLayout
+    from xi_trader.analysis.config import GridLayout
 
     with pytest.raises(ValueError, match="one entry per row"):
         GridLayout(rows=2, cols=1, heights=[1.0])
@@ -2168,13 +2168,13 @@ def test_tearsheet_footer_branding_toggle() -> None:
         **base_kwargs,
         config=TearsheetConfig(charts=[TearsheetEquityChart()]),
     )
-    assert any("XiTrading v" in (a.text or "") for a in branded.layout.annotations)
+    assert any("XiTrader v" in (a.text or "") for a in branded.layout.annotations)
 
     unbranded = tearsheet._create_tearsheet_figure(
         **base_kwargs,
         config=TearsheetConfig(charts=[TearsheetEquityChart()], show_logo=False),
     )
-    assert not any("XiTrading v" in (a.text or "") for a in unbranded.layout.annotations)
+    assert not any("XiTrader v" in (a.text or "") for a in unbranded.layout.annotations)
 
 
 @pytest.mark.skipif(not tearsheet.PLOTLY_AVAILABLE, reason="plotly is not installed")

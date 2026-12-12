@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -168,14 +168,14 @@ pub enum OKXOrderType {
 #[serde(rename_all = "snake_case")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -265,14 +265,14 @@ impl From<LiquiditySide> for OKXExecType {
 #[serde(rename_all = "UPPERCASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -442,14 +442,14 @@ pub enum OKXSpreadState {
 #[serde(rename_all = "snake_case")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -528,14 +528,14 @@ impl TryFrom<OKXOptionType> for OptionKind {
 #[strum(serialize_all = "UPPERCASE", ascii_case_insensitive)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -599,14 +599,14 @@ impl From<OKXGreeksType> for GreeksConvention {
 #[strum(ascii_case_insensitive)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -645,14 +645,14 @@ pub enum OKXTradeMode {
 #[serde(rename_all = "snake_case")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -687,14 +687,14 @@ pub enum OKXMarginMode {
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1168,12 +1168,12 @@ pub enum OKXRpiPermission {
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1461,14 +1461,14 @@ pub fn conditional_order_to_algo_type(order_type: OrderType) -> anyhow::Result<O
 #[serde(rename_all = "snake_case")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1705,14 +1705,14 @@ pub enum OKXQuickMarginType {
 #[strum(ascii_case_insensitive, serialize_all = "lowercase")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1749,14 +1749,14 @@ pub enum OKXEnvironment {
 #[strum(ascii_case_insensitive, serialize_all = "lowercase")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.okx")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.okx")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.okx",
+        module = "xi_trader.adapters.okx",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )

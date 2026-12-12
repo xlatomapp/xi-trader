@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,7 +25,7 @@ use xi_model::defi::rpc::{RpcLog, RpcNodeHttpResponse};
 use xi_network::{
     http::{
         HttpClient, HttpClientError, HttpRedirectPolicy, Method, Url,
-        create_standard_nautilus_headers,
+        create_standard_xi_headers,
     },
     ratelimiter::quota::Quota,
 };
@@ -85,7 +85,7 @@ impl BlockchainHttpRpcClient {
         let use_system_proxy = !is_canonical_loopback_endpoint(&http_rpc_url);
         let proxy_url = if use_system_proxy { proxy_url } else { None };
         let http_client = HttpClient::builder()
-            .headers(create_standard_nautilus_headers().into_iter().collect())
+            .headers(create_standard_xi_headers().into_iter().collect())
             .maybe_default_quota(default_quota)
             .maybe_proxy_url(proxy_url)
             .redirect_policy(HttpRedirectPolicy::Reject)

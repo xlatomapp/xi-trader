@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -39,8 +39,8 @@ use crate::sizing::calculate_fixed_risk_position_size;
 
 /// Base class for position sizers.
 #[allow(missing_debug_implementations)]
-#[gen_stub_pyclass(module = "xi_trading.risk")]
-#[pyclass(module = "xi_trading.risk", subclass)]
+#[gen_stub_pyclass(module = "xi_trader.risk")]
+#[pyclass(module = "xi_trader.risk", subclass)]
 pub struct PositionSizer {
     instrument: Py<PyAny>,
     instrument_any: InstrumentAny,
@@ -121,8 +121,8 @@ impl PositionSizer {
 
 /// Fixed-risk position sizer.
 #[allow(missing_debug_implementations)]
-#[gen_stub_pyclass(module = "xi_trading.risk")]
-#[pyclass(module = "xi_trading.risk", extends = PositionSizer)]
+#[gen_stub_pyclass(module = "xi_trader.risk")]
+#[pyclass(module = "xi_trader.risk", extends = PositionSizer)]
 pub struct FixedRiskSizer;
 
 #[gen_stub_pymethods]

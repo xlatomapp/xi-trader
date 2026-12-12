@@ -1,6 +1,6 @@
 # Event Sourcing
 
-Event sourcing gives XiTrading a durable, ordered record of the messages that change engine state. The
+Event sourcing gives XiTrader a durable, ordered record of the messages that change engine state. The
 event store records those messages at the system boundary. Readers, replay tools, and verifiers then use the
 same log to reconstruct what happened and to rebuild state.
 

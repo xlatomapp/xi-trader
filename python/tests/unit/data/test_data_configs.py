@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,10 +19,10 @@ Test data configs behavior.
 
 import pytest
 
-from xi_trading.data import DataEngineConfig
-from xi_trading.model import BarAggregation
-from xi_trading.model import BarIntervalType
-from xi_trading.model import ClientId
+from xi_trader.data import DataEngineConfig
+from xi_trader.model import BarAggregation
+from xi_trader.model import BarIntervalType
+from xi_trader.model import ClientId
 
 
 def test_data_engine_config_defaults() -> None:

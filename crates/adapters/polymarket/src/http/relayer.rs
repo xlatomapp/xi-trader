@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,7 +24,7 @@ use xi_core::{string::secret::REDACTED, time::get_atomic_clock_realtime};
 use xi_network::{
     http::{
         HttpClient, HttpClientError, HttpRedirectPolicy, HttpResponse, Method,
-        create_standard_nautilus_headers,
+        create_standard_xi_headers,
     },
     websocket::proxy::ProxyUrl,
 };
@@ -205,7 +205,7 @@ impl PolymarketRelayerHttpClient {
 
     fn default_headers() -> HashMap<String, String> {
         let mut headers: HashMap<String, String> =
-            create_standard_nautilus_headers().into_iter().collect();
+            create_standard_xi_headers().into_iter().collect();
         headers.insert("Content-Type".to_string(), "application/json".to_string());
         headers
     }

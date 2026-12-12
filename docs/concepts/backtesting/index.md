@@ -6,7 +6,7 @@ components include built-in engines, the `Cache`, the [MessageBus](../message_bu
 and user-defined modules.
 
 A `BacktestEngine` processes a stream of historical data. When the stream is exhausted, the engine
-produces results and performance metrics for analysis. XiTrading offers two API levels for
+produces results and performance metrics for analysis. XiTrader offers two API levels for
 backtesting:
 
 | API level  | Use when                                                                |

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,15 +24,15 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.common import LogLevel
-from xi_trading.common import init_logging
-from xi_trading.core import UUID4
-from xi_trading.model import AccountId
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import StrategyId
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
+from xi_trader.common import LogLevel
+from xi_trader.common import init_logging
+from xi_trader.core import UUID4
+from xi_trader.model import AccountId
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import StrategyId
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
 
 
 # Run allocation tracking separately with make pytest-memray

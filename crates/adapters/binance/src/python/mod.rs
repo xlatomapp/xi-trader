@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -117,7 +117,7 @@ fn extract_binance_exec_config(
 /// attribution. This function reverses that encoding.
 ///
 /// Strings without the integration prefix are returned unchanged.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.binance")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.binance")]
 #[pyfunction]
 #[pyo3(name = "decode_binance_spot_client_order_id")]
 fn py_decode_binance_spot_client_order_id(encoded: &str) -> String {
@@ -131,7 +131,7 @@ fn py_decode_binance_spot_client_order_id(encoded: &str) -> String {
 /// attribution. This function reverses that encoding.
 ///
 /// Strings without the integration prefix are returned unchanged.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.binance")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.binance")]
 #[pyfunction]
 #[pyo3(name = "decode_binance_futures_client_order_id")]
 fn py_decode_binance_futures_client_order_id(encoded: &str) -> String {
@@ -140,7 +140,7 @@ fn py_decode_binance_futures_client_order_id(encoded: &str) -> String {
 
 /// Binance adapter Python module.
 ///
-/// Exposed through `xi_trading.adapters.binance`.
+/// Exposed through `xi_trader.adapters.binance`.
 ///
 /// # Errors
 ///
@@ -148,7 +148,7 @@ fn py_decode_binance_futures_client_order_id(encoded: &str) -> String {
 #[pymodule]
 pub fn binance(_py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.binance",
+        "xi_trader.adapters.binance",
         m,
         BINANCE,
         BINANCE_CLIENT_ID = *BINANCE_CLIENT_ID,

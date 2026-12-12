@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -41,14 +41,14 @@ use xi_model::enums::{MarketStatusAction, TimeInForce, TriggerType};
 #[strum(serialize_all = "snake_case")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.deribit")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.deribit")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.deribit",
+        module = "xi_trader.adapters.deribit",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -76,14 +76,14 @@ pub enum DeribitProductType {
 #[strum(serialize_all = "UPPERCASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.deribit")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.deribit")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.deribit",
+        module = "xi_trader.adapters.deribit",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -258,14 +258,14 @@ impl TryFrom<TimeInForce> for DeribitTimeInForce {
 #[strum(ascii_case_insensitive, serialize_all = "lowercase")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.deribit")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.deribit")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
         eq,
         eq_int,
-        module = "xi_trading.adapters.deribit",
+        module = "xi_trader.adapters.deribit",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )

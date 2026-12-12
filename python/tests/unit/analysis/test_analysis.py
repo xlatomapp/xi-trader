@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,48 +23,48 @@ from decimal import Decimal
 
 import pytest
 
-import xi_trading.analysis as analysis_module
-from xi_trading.analysis import CAGR
-from xi_trading.analysis import Alpha
-from xi_trading.analysis import AvgLoser
-from xi_trading.analysis import AvgWinner
-from xi_trading.analysis import BetaRatio
-from xi_trading.analysis import CalmarRatio
-from xi_trading.analysis import DownCaptureRatio
-from xi_trading.analysis import Expectancy
-from xi_trading.analysis import ExpectedShortfall
-from xi_trading.analysis import InformationRatio
-from xi_trading.analysis import LongRatio
-from xi_trading.analysis import MaxDrawdown
-from xi_trading.analysis import MaxLoser
-from xi_trading.analysis import MaxWinner
-from xi_trading.analysis import MinLoser
-from xi_trading.analysis import MinWinner
-from xi_trading.analysis import OmegaRatio
-from xi_trading.analysis import PortfolioAnalyzer
-from xi_trading.analysis import PortfolioStatistic
-from xi_trading.analysis import ProfitFactor
-from xi_trading.analysis import ReturnsAverage
-from xi_trading.analysis import ReturnsAverageLoss
-from xi_trading.analysis import ReturnsAverageWin
-from xi_trading.analysis import ReturnsKurtosis
-from xi_trading.analysis import ReturnsSkewness
-from xi_trading.analysis import ReturnsVolatility
-from xi_trading.analysis import RiskReturnRatio
-from xi_trading.analysis import SharpeRatio
-from xi_trading.analysis import SortinoRatio
-from xi_trading.analysis import TailRatio
-from xi_trading.analysis import TrackingError
-from xi_trading.analysis import TreynorRatio
-from xi_trading.analysis import UlcerIndex
-from xi_trading.analysis import UpCaptureRatio
-from xi_trading.analysis import ValueAtRisk
-from xi_trading.analysis import WinRate
-from xi_trading.model import Currency
-from xi_trading.model import CurrencyType
-from xi_trading.model import Money
-from xi_trading.model import Position
-from xi_trading.model import PositionId
+import xi_trader.analysis as analysis_module
+from xi_trader.analysis import CAGR
+from xi_trader.analysis import Alpha
+from xi_trader.analysis import AvgLoser
+from xi_trader.analysis import AvgWinner
+from xi_trader.analysis import BetaRatio
+from xi_trader.analysis import CalmarRatio
+from xi_trader.analysis import DownCaptureRatio
+from xi_trader.analysis import Expectancy
+from xi_trader.analysis import ExpectedShortfall
+from xi_trader.analysis import InformationRatio
+from xi_trader.analysis import LongRatio
+from xi_trader.analysis import MaxDrawdown
+from xi_trader.analysis import MaxLoser
+from xi_trader.analysis import MaxWinner
+from xi_trader.analysis import MinLoser
+from xi_trader.analysis import MinWinner
+from xi_trader.analysis import OmegaRatio
+from xi_trader.analysis import PortfolioAnalyzer
+from xi_trader.analysis import PortfolioStatistic
+from xi_trader.analysis import ProfitFactor
+from xi_trader.analysis import ReturnsAverage
+from xi_trader.analysis import ReturnsAverageLoss
+from xi_trader.analysis import ReturnsAverageWin
+from xi_trader.analysis import ReturnsKurtosis
+from xi_trader.analysis import ReturnsSkewness
+from xi_trader.analysis import ReturnsVolatility
+from xi_trader.analysis import RiskReturnRatio
+from xi_trader.analysis import SharpeRatio
+from xi_trader.analysis import SortinoRatio
+from xi_trader.analysis import TailRatio
+from xi_trader.analysis import TrackingError
+from xi_trader.analysis import TreynorRatio
+from xi_trader.analysis import UlcerIndex
+from xi_trader.analysis import UpCaptureRatio
+from xi_trader.analysis import ValueAtRisk
+from xi_trader.analysis import WinRate
+from xi_trader.model import Currency
+from xi_trader.model import CurrencyType
+from xi_trader.model import Money
+from xi_trader.model import Position
+from xi_trader.model import PositionId
 from tests.providers import TestInstrumentProvider
 from tests.unit.model.factories import make_position_fill
 

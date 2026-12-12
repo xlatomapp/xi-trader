@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,36 +23,36 @@ from decimal import Decimal
 import pytest
 from tests.providers import TestInstrumentProvider
 
-from xi_trading.core import UUID4
-from xi_trading.model import AccountBalance
-from xi_trading.model import AccountId
-from xi_trading.model import AccountState
-from xi_trading.model import AccountType
-from xi_trading.model import BookOrder
-from xi_trading.model import BookType
-from xi_trading.model import ClientOrderId
-from xi_trading.model import Currency
-from xi_trading.model import CurrencyType
-from xi_trading.model import InstrumentId
-from xi_trading.model import LiquiditySide
-from xi_trading.model import MarginAccount
-from xi_trading.model import MarginBalance
-from xi_trading.model import Money
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import OrderType
-from xi_trading.model import OwnBookOrder
-from xi_trading.model import Position
-from xi_trading.model import PositionId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StrategyId
-from xi_trading.model import TimeInForce
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import VenueOrderId
+from xi_trader.core import UUID4
+from xi_trader.model import AccountBalance
+from xi_trader.model import AccountId
+from xi_trader.model import AccountState
+from xi_trader.model import AccountType
+from xi_trader.model import BookOrder
+from xi_trader.model import BookType
+from xi_trader.model import ClientOrderId
+from xi_trader.model import Currency
+from xi_trader.model import CurrencyType
+from xi_trader.model import InstrumentId
+from xi_trader.model import LiquiditySide
+from xi_trader.model import MarginAccount
+from xi_trader.model import MarginBalance
+from xi_trader.model import Money
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import OrderType
+from xi_trader.model import OwnBookOrder
+from xi_trader.model import Position
+from xi_trader.model import PositionId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StrategyId
+from xi_trader.model import TimeInForce
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import VenueOrderId
 
 
 AUDUSD_SIM = TestInstrumentProvider.audusd_sim()

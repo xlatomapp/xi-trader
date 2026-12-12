@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -59,10 +59,10 @@ pub type Statistic = Arc<dyn PortfolioStatistic<Item = f64> + Send + Sync>;
 /// and customizable statistics.
 #[repr(C)]
 #[derive(Debug)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.analysis"))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.analysis"))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.analysis")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.analysis")
 )]
 pub struct PortfolioAnalyzer {
     pub statistics: AHashMap<String, Statistic>,

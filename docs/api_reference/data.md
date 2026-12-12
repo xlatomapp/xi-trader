@@ -1,5 +1,5 @@
 # Data
 
 ```{eval-rst}
-.. automodule:: xi_trading.data
+.. automodule:: xi_trader.data
 ```

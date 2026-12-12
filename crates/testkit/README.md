@@ -1,11 +1,11 @@
 # xi-testkit
 
 
-Test utilities and data management for [XiTrading](https://nautilustrader.io).
+Test utilities and data management for [XiTrader](https://nautilustrader.io).
 
 The `xi-testkit` crate provides testing utilities including test data management,
 file handling, and common testing patterns. This crate supports testing workflows
-across the entire XiTrading ecosystem with automated data downloads and validation:
+across the entire XiTrader ecosystem with automated data downloads and validation:
 
 - **Test data management**: Automated downloading and caching of test datasets.
 - **File utilities**: File integrity verification with SHA-256 checksums.
@@ -14,9 +14,9 @@ across the entire XiTrading ecosystem with automated data downloads and validati
 - **Event collection**: Draining and correlating the data events a client emits.
 - **Common patterns**: Reusable fixtures and test support.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -42,11 +42,11 @@ See [the docs](https://docs.rs/nautilus-testkit) for more detailed usage.
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

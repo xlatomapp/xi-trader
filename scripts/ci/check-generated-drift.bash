@@ -5,7 +5,7 @@ targets=(
   python/generate_docstrings.py
   python/generate_stubs.py
   crates/pyo3
-  ':(glob)python/xi_trading/**/*.pyi'
+  ':(glob)python/xi_trader/**/*.pyi'
   ':(glob)crates/**/src/python/**/*.rs'
 )
 

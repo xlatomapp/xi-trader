@@ -45,17 +45,17 @@ defaults and `Option<T>` semantics, see
 the [Configuration](../concepts/configuration.md) concept guide.
 
 ```python
-from xi_trading.common import Environment
-from xi_trading.common import LogLevel
-from xi_trading.config import CacheConfig
-from xi_trading.config import LiveDataEngineConfig
-from xi_trading.config import LiveExecutionEngineConfig
-from xi_trading.config import LiveNodeConfig
-from xi_trading.config import LiveRiskEngineConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.config import MessageBusConfig
-from xi_trading.config import PortfolioConfig
-from xi_trading.model import TraderId
+from xi_trader.common import Environment
+from xi_trader.common import LogLevel
+from xi_trader.config import CacheConfig
+from xi_trader.config import LiveDataEngineConfig
+from xi_trader.config import LiveExecutionEngineConfig
+from xi_trader.config import LiveNodeConfig
+from xi_trader.config import LiveRiskEngineConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.config import MessageBusConfig
+from xi_trader.config import PortfolioConfig
+from xi_trader.model import TraderId
 
 config = LiveNodeConfig(
     environment=Environment.LIVE,
@@ -146,11 +146,11 @@ Python injects the same database config through `LiveNodeBuilder`. The node cons
 adapter when it starts:
 
 ```python
-from xi_trading.common import Environment
-from xi_trading.infrastructure import RedisCacheConfig
-from xi_trading.config import LiveExecutionEngineConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
+from xi_trader.common import Environment
+from xi_trader.infrastructure import RedisCacheConfig
+from xi_trader.config import LiveExecutionEngineConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
 
 node = (
     LiveNode.builder("LiveNode", TraderId("TRADER-001"), Environment.LIVE)
@@ -235,11 +235,11 @@ let backing = redis_config.create(trader_id, instance_id, config.clone())?;
 Python injects the Redis config through `LiveNodeBuilder`:
 
 ```python
-from xi_trading.common import Environment
-from xi_trading.common import MessageBusConfig
-from xi_trading.infrastructure import RedisMessageBusConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
+from xi_trader.common import Environment
+from xi_trader.common import MessageBusConfig
+from xi_trader.infrastructure import RedisMessageBusConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
 
 trader_id = TraderId("TRADER-001")
 message_bus = MessageBusConfig(
@@ -278,13 +278,13 @@ A node can connect to multiple clients. This example registers Binance spot and 
 clients before building the node:
 
 ```python
-from xi_trading.adapters.binance import BinanceDataClientConfig
-from xi_trading.adapters.binance import BinanceDataClientFactory
-from xi_trading.adapters.binance import BinanceEnvironment
-from xi_trading.adapters.binance import BinanceProductType
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
+from xi_trader.adapters.binance import BinanceDataClientConfig
+from xi_trader.adapters.binance import BinanceDataClientFactory
+from xi_trader.adapters.binance import BinanceEnvironment
+from xi_trader.adapters.binance import BinanceProductType
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
 
 node = (
     LiveNode.builder(
@@ -316,7 +316,7 @@ node = (
 
 `LiveExecutionEngineConfig` controls order processing, execution events, and
 venue reconciliation. For full details see the
-[API Reference](/docs/python-api-latest/live.html#xi_trading.live.LiveExecutionEngineConfig).
+[API Reference](/docs/python-api-latest/live.html#xi_trader.live.LiveExecutionEngineConfig).
 
 ### Reconciliation
 
@@ -425,7 +425,7 @@ If you use Redis, check the [Redis cache requirements](../concepts/cache.md#redi
 ## Strategy configuration
 
 For a complete parameter list see the `StrategyConfig`
-[API Reference](/docs/python-api-latest/trading.html#xi_trading.trading.StrategyConfig).
+[API Reference](/docs/python-api-latest/trading.html#xi_trader.trading.StrategyConfig).
 
 ### Identification
 

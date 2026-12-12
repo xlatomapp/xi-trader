@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -17,23 +17,23 @@
 Test stubs behavior.
 """
 
-from xi_trading.model import AggressorSide
-from xi_trading.model import Bar
-from xi_trading.model import BarAggregation
-from xi_trading.model import BarSpecification
-from xi_trading.model import BarType
-from xi_trading.model import BookAction
-from xi_trading.model import BookOrder
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import OrderBookDepth
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import PriceType
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import TradeId
-from xi_trading.model import TradeTick
+from xi_trader.model import AggressorSide
+from xi_trader.model import Bar
+from xi_trader.model import BarAggregation
+from xi_trader.model import BarSpecification
+from xi_trader.model import BarType
+from xi_trader.model import BookAction
+from xi_trader.model import BookOrder
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import OrderBookDepth
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import PriceType
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import TradeId
+from xi_trader.model import TradeTick
 
 
 class TestDataProviderPyo3:

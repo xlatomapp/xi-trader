@@ -41,7 +41,7 @@ if matches=$(
   echo
   echo "$matches"
   echo
-  echo "Use xi_trading.testkit or another current public API."
+  echo "Use xi_trader.testkit or another current public API."
   exit 1
 fi
 

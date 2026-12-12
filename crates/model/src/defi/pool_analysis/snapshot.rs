@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -35,11 +35,11 @@ pub const PROTOCOL_FEE_BASIS_POINTS_DENOMINATOR: u32 = 10_000;
 /// and the complete tick distribution.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PoolSnapshot {
@@ -97,11 +97,11 @@ impl PoolSnapshot {
 /// deposit/withdrawal flows, and protocol fee configuration.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct PoolState {
@@ -205,11 +205,11 @@ impl Default for PoolState {
 /// deposit and collection flows, event counts, and performance metrics for debugging.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.model", from_py_object)
+    pyo3::pyclass(module = "xi_trader.model", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.model")
 )]
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct PoolAnalytics {

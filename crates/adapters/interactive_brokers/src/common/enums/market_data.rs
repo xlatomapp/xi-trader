@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,13 +23,13 @@ use std::{fmt::Display, str::FromStr};
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -75,13 +75,13 @@ impl Display for IbHistoricalTickType {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -125,13 +125,13 @@ impl From<bool> for IbTradingHours {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -201,13 +201,13 @@ impl Display for IbHistoricalBarSize {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -276,13 +276,13 @@ impl Display for IbHistoricalWhatToShow {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -304,13 +304,13 @@ impl Display for IbRealtimeBarSize {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )
@@ -357,13 +357,13 @@ impl Display for IbRealtimeWhatToShow {
 #[cfg_attr(
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass_enum(
-        module = "xi_trading.adapters.interactive_brokers"
+        module = "xi_trader.adapters.interactive_brokers"
     )
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.interactive_brokers",
+        module = "xi_trader.adapters.interactive_brokers",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE"
     )

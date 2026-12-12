@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -21,7 +21,7 @@ import ast
 import importlib
 from pathlib import Path
 
-from xi_trading import config
+from xi_trader import config
 
 
 CONFIG_MODULE_NAMES = (
@@ -57,7 +57,7 @@ def test_config_reexports_curated_core_surface() -> None:
     expected = {}
 
     for module_name in CONFIG_MODULE_NAMES:
-        module = importlib.import_module(f"xi_trading.{module_name}")
+        module = importlib.import_module(f"xi_trader.{module_name}")
         expected.update(
             {
                 name: value

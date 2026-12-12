@@ -1,7 +1,7 @@
 # Analysis
 
 ```{eval-rst}
-.. automodule:: xi_trading.analysis
+.. automodule:: xi_trader.analysis
    :show-inheritance:
    :inherited-members:
    :members:
@@ -9,7 +9,7 @@
 ```
 
 ```{eval-rst}
-.. automodule:: xi_trading.analysis.config
+.. automodule:: xi_trader.analysis.config
    :show-inheritance:
    :inherited-members:
    :members:
@@ -17,7 +17,7 @@
 ```
 
 ```{eval-rst}
-.. automodule:: xi_trading.analysis.tearsheet
+.. automodule:: xi_trader.analysis.tearsheet
    :show-inheritance:
    :inherited-members:
    :members:
@@ -25,7 +25,7 @@
 ```
 
 ```{eval-rst}
-.. automodule:: xi_trading.analysis.themes
+.. automodule:: xi_trader.analysis.themes
    :show-inheritance:
    :inherited-members:
    :members:
@@ -33,7 +33,7 @@
 ```
 
 ```{eval-rst}
-.. automodule:: xi_trading.analysis.reporter
+.. automodule:: xi_trader.analysis.reporter
    :show-inheritance:
    :inherited-members:
    :members:
@@ -41,7 +41,7 @@
 ```
 
 ```{eval-rst}
-.. automodule:: xi_trading.analysis.statistic
+.. automodule:: xi_trader.analysis.statistic
    :show-inheritance:
    :inherited-members:
    :members:

@@ -1,6 +1,6 @@
 # Value Types
 
-XiTrading provides specialized value types for representing core trading concepts:
+XiTrader provides specialized value types for representing core trading concepts:
 `Price`, `Quantity`, and `Money`. These types use fixed-point arithmetic internally
 for performant, deterministic calculations across different platforms
 and environments.
@@ -19,7 +19,7 @@ In Python, all value types are **immutable**. Once a value is constructed, it ca
 Operations do not mutate the original object.
 
 ```python
-from xi_trading.model import Quantity
+from xi_trader.model import Quantity
 
 qty1 = Quantity(100, precision=0)
 qty2 = Quantity(50, precision=0)
@@ -59,13 +59,13 @@ domain meaning (a price plus a price is still a price):
 | `Money - Money`       | `Money`    |
 
 ```python
-from xi_trading.model import Price
+from xi_trader.model import Price
 
 price1 = Price(100.50, precision=2)
 price2 = Price(0.25, precision=2)
 
 result = price1 + price2  # Returns Price(100.75, precision=2)
-print(type(result))  # <class 'xi_trading.model.Price'>
+print(type(result))  # <class 'xi_trader.model.Price'>
 ```
 
 Multiplication, division, floor division, and modulo between two values of the
@@ -105,21 +105,21 @@ Unary operators preserve the value type where the result is valid for that type:
 unsigned and cannot represent a negative value.
 
 ```python
-from xi_trading.model import Currency, Money, Price, Quantity
+from xi_trader.model import Currency, Money, Price, Quantity
 
 USD = Currency.from_str("USD")
 
 price = Price(100.50, precision=2)
 print(-price)  # -100.50
-print(type(-price))  # <class 'xi_trading.model.Price'>
+print(type(-price))  # <class 'xi_trader.model.Price'>
 
 money = Money(-50.00, USD)
 print(abs(money))  # 50.00 USD
-print(type(abs(money)))  # <class 'xi_trading.model.Money'>
+print(type(abs(money)))  # <class 'xi_trader.model.Money'>
 
 qty = Quantity(10, precision=0)
 print(+qty)  # 10
-print(type(+qty))  # <class 'xi_trading.model.Quantity'>
+print(type(+qty))  # <class 'xi_trader.model.Quantity'>
 ```
 
 ### Mixed-type operations
@@ -144,7 +144,7 @@ in both directions (`value op scalar` and `scalar op value`):
 ```python
 from decimal import Decimal
 
-from xi_trading.model import Quantity
+from xi_trader.model import Quantity
 
 qty = Quantity(100, precision=0)
 
@@ -175,7 +175,7 @@ their scale. For `Price` and `Quantity`, the explicit precision controls display
 `Money` displays at least its currency precision and retains finer stored digits.
 
 ```python
-from xi_trading.model import Price
+from xi_trader.model import Price
 
 p1 = Price(1.23, precision=2)  # displays as "1.23"
 p2 = Price(1.230, precision=3)  # displays as "1.230"
@@ -207,7 +207,7 @@ When performing arithmetic between values with different precisions, the result
 uses the maximum precision of the operands.
 
 ```python
-from xi_trading.model import Price
+from xi_trader.model import Price
 
 price1 = Price(100.5, precision=1)  # 1 decimal place
 price2 = Price(0.125, precision=3)  # 3 decimal places
@@ -225,7 +225,7 @@ print(result.precision)  # 3 (max of 1 and 3)
 or subtract a larger quantity from a smaller one raises an error:
 
 ```python
-from xi_trading.model import Quantity
+from xi_trader.model import Quantity
 
 # This raises ValueError: Quantity cannot be negative
 qty = Quantity(-100, precision=0)
@@ -242,7 +242,7 @@ result = qty1 - qty2  # Would be -50, which is invalid
 require **matching currencies**:
 
 ```python
-from xi_trading.model import Currency, Money
+from xi_trader.model import Currency, Money
 
 USD = Currency.from_str("USD")
 EUR = Currency.from_str("EUR")
@@ -262,7 +262,7 @@ Use `Money.from_decimal_exact` or `Money.from_str_exact` to preserve amounts fin
 ```python
 from decimal import Decimal
 
-from xi_trading.model import Currency, Money
+from xi_trader.model import Currency, Money
 
 USD = Currency.from_str("USD")
 exact = Money.from_decimal_exact(Decimal("1.0001"), USD)
@@ -285,7 +285,7 @@ String serialization preserves stored finer digits; deserialization restores the
 Since value types are immutable, accumulate by reassigning:
 
 ```python
-from xi_trading.model import Currency, Money
+from xi_trader.model import Currency, Money
 
 USD = Currency.from_str("USD")
 
@@ -303,7 +303,7 @@ print(total)  # 175.00 USD
 Value types provide conversion methods:
 
 ```python
-from xi_trading.model import Price
+from xi_trader.model import Price
 
 price = Price(123.456, precision=3)
 
@@ -352,7 +352,7 @@ In Rust, use `Portfolio::try_analyzer()` and `BacktestEngine::try_get_result()` 
 Parse value types from string representations:
 
 ```python
-from xi_trading.model import Money, Price, Quantity
+from xi_trader.model import Money, Price, Quantity
 
 qty = Quantity.from_str("100.5")
 price = Price.from_str("99.95")

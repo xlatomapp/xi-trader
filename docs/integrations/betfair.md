@@ -4,7 +4,7 @@ Founded in 2000, Betfair operates the world's largest online betting exchange. T
 supports instrument discovery, live market data, account state, order management, and execution
 updates through the Betfair Betting, Accounts, and Exchange Streaming APIs.
 
-The adapter is implemented in Rust and exposed to Python at `xi_trading.adapters.betfair`, so
+The adapter is implemented in Rust and exposed to Python at `xi_trader.adapters.betfair`, so
 data and execution have the same behavior from either language.
 
 ## Overview
@@ -27,7 +27,7 @@ Python examples show a complete `LiveNode.builder(...)` configuration for data a
 
 ## Installation
 
-Install XiTrading using the [installation guide](../getting_started/installation.md). The Betfair adapter
+Install XiTrader using the [installation guide](../getting_started/installation.md). The Betfair adapter
 is included in the Python package. No adapter-specific extra is required.
 
 ## Examples
@@ -764,7 +764,7 @@ alone. For segmented updates, the adapter emits this marker on `SEG_END`, after 
 been published. It does not emit the marker on `SEG_START` or `SEG`.
 
 ```python
-from xi_trading.model import DataType
+from xi_trader.model import DataType
 
 # One runner's GPS data
 self.subscribe_data(DataType("BetfairRaceRunnerData", metadata={"selection_id": 49411491}))
@@ -805,7 +805,7 @@ When multiple trading nodes share a single Betfair account across different mark
 
 1. Set `stream_market_ids_filter` to include only that node's markets.
 2. Set `reconcile_market_ids_only=True` with `reconcile_market_ids` to limit reconciliation scope.
-3. Set `ignore_external_orders=True` to drop bets placed outside XiTrading.
+3. Set `ignore_external_orders=True` to drop bets placed outside XiTrader.
 
 Market isolation between nodes comes from `stream_market_ids_filter` and the reconciliation scope, not from
 `ignore_external_orders`. Every bet this adapter submits carries a customer order reference, so another node's

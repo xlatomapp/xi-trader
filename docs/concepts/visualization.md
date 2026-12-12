@@ -1,6 +1,6 @@
 # Visualization
 
-XiTrading provides interactive HTML tearsheets for analyzing backtest results through
+XiTrader provides interactive HTML tearsheets for analyzing backtest results through
 an extensible visualization system built on Plotly. You can generate reports with minimal
 code and add custom charts and themes.
 
@@ -21,7 +21,7 @@ The visualization system requires the `visualization` extra. It installs Pandas 
 DataFrame handling, Plotly for interactive figures, and Kaleido for static image export:
 
 ```bash
-uv pip install --pre "xi_trading[visualization]"
+uv pip install --pre "xi_trader[visualization]"
 ```
 
 :::
@@ -37,8 +37,8 @@ completing a backtest run and provide immediate visual feedback on strategy perf
 Generate a tearsheet with default settings:
 
 ```python
-from xi_trading.analysis import create_tearsheet
-from xi_trading.backtest import BacktestEngine
+from xi_trader.analysis import create_tearsheet
+from xi_trader.backtest import BacktestEngine
 
 # After running your backtest
 engine.run()
@@ -90,11 +90,11 @@ cache and reports are no longer available.
 Control which charts appear and how they're styled:
 
 ```python
-from xi_trading.config import TearsheetConfig
-from xi_trading.analysis import TearsheetDrawdownChart
-from xi_trading.analysis import TearsheetEquityChart
-from xi_trading.analysis import TearsheetRunInfoChart
-from xi_trading.analysis import TearsheetStatsTableChart
+from xi_trader.config import TearsheetConfig
+from xi_trader.analysis import TearsheetDrawdownChart
+from xi_trader.analysis import TearsheetEquityChart
+from xi_trader.analysis import TearsheetRunInfoChart
+from xi_trader.analysis import TearsheetStatsTableChart
 
 config = TearsheetConfig(
     charts=[
@@ -119,7 +119,7 @@ create_tearsheet(
 For multi-currency backtests, filter statistics to a specific currency:
 
 ```python
-from xi_trading.model import Currency
+from xi_trader.model import Currency
 
 create_tearsheet(
     engine=engine,
@@ -230,13 +230,13 @@ the running balance grows.
 ## Themes
 
 Themes control the visual styling of charts including colors, fonts, and backgrounds.
-XiTrading provides four built-in themes:
+XiTrader provides four built-in themes:
 
 | Theme Name      | Description                                   | Use Case                       |
 | --------------- | --------------------------------------------- | ------------------------------ |
 | `plotly_white`  | Clean light theme with dark gray headers.     | Default, professional reports. |
 | `plotly_dark`   | Dark background with standard Plotly colors.  | Low-light environments.        |
-| `nautilus`      | Light theme with XiTrading brand colors. | Official light mode.           |
+| `nautilus`      | Light theme with XiTrader brand colors. | Official light mode.           |
 | `nautilus_dark` | Dark theme with teal/cyan signature colors.   | Official dark mode.            |
 
 ### Selecting a theme
@@ -253,7 +253,7 @@ create_tearsheet(engine=engine, config=config)
 Register a custom theme for consistent branding across all visualizations:
 
 ```python
-from xi_trading.analysis import register_theme
+from xi_trader.analysis import register_theme
 
 register_theme(
     name="corporate",
@@ -291,11 +291,11 @@ families are unavailable (for example in static exports rendered without them in
 The `TearsheetConfig` class provides declarative control over tearsheet generation:
 
 ```python
-from xi_trading.analysis import GridLayout
-from xi_trading.config import TearsheetConfig
-from xi_trading.analysis import TearsheetDrawdownChart
-from xi_trading.analysis import TearsheetEquityChart
-from xi_trading.analysis import TearsheetStatsTableChart
+from xi_trader.analysis import GridLayout
+from xi_trader.config import TearsheetConfig
+from xi_trader.analysis import TearsheetDrawdownChart
+from xi_trader.analysis import TearsheetEquityChart
+from xi_trader.analysis import TearsheetStatsTableChart
 
 config = TearsheetConfig(
     charts=[
@@ -329,7 +329,7 @@ config = TearsheetConfig(
 | `include_benchmark` | `bool`                 | `True`           | Show benchmark when provided.        |
 | `benchmark_name`    | `str`                  | `"Benchmark"`    | Display name for benchmark.          |
 | `height`            | `int`                  | `1500`           | Total height in pixels.              |
-| `show_logo`         | `bool`                 | `True`           | Show XiTrading footer branding. |
+| `show_logo`         | `bool`                 | `True`           | Show XiTrader footer branding. |
 
 When `layout` is `None`, the chart count determines the grid dimensions and row heights. The default 8 charts
 use a 4x2 grid with heights `[0.40, 0.24, 0.18, 0.18]`. These heights give more space to the top row tables.
@@ -342,7 +342,7 @@ render traces onto a Plotly figure object.
 ### Registering a custom chart
 
 ```python
-from xi_trading.analysis import register_chart
+from xi_trader.analysis import register_chart
 import plotly.graph_objects as go
 
 
@@ -352,7 +352,7 @@ def my_custom_chart(returns, output_path=None, title="Custom Chart", theme="plot
 
     This function signature matches the built-in chart functions for consistency.
     """
-    from xi_trading.analysis import get_theme
+    from xi_trader.analysis import get_theme
 
     theme_config = get_theme(theme)
 
@@ -393,11 +393,11 @@ directly onto a shared subplot grid cell. Thus, its signature takes the target `
 to render into.
 
 ```python
-from xi_trading.config import TearsheetConfig
-from xi_trading.analysis import TearsheetCustomChart
-from xi_trading.analysis import TearsheetEquityChart
-from xi_trading.analysis import TearsheetStatsTableChart
-from xi_trading.analysis import register_tearsheet_chart
+from xi_trader.config import TearsheetConfig
+from xi_trader.analysis import TearsheetCustomChart
+from xi_trader.analysis import TearsheetEquityChart
+from xi_trader.analysis import TearsheetStatsTableChart
+from xi_trader.analysis import register_tearsheet_chart
 
 
 def _render_my_metric(fig, row, col, returns, theme_config, **kwargs):
@@ -466,7 +466,7 @@ use the lower-level API:
 ```python
 import pandas as pd
 
-from xi_trading.analysis import create_tearsheet_from_stats
+from xi_trader.analysis import create_tearsheet_from_stats
 
 # Load precomputed data. The structure matches BacktestResult stats fields.
 stats_pnls = {"USD": {"PnL (total)": 1500.0, "Win Rate": 0.55, ...}}  # Per-currency
@@ -575,13 +575,13 @@ useful for visually analyzing strategy execution within price action. It can be 
 or included in tearsheets:
 
 ```python
-from xi_trading.analysis import create_bars_with_fills
-from xi_trading.analysis import create_tearsheet
-from xi_trading.analysis import TearsheetBarsWithFillsChart
-from xi_trading.config import TearsheetConfig
-from xi_trading.analysis import TearsheetEquityChart
-from xi_trading.analysis import TearsheetStatsTableChart
-from xi_trading.model import BarType
+from xi_trader.analysis import create_bars_with_fills
+from xi_trader.analysis import create_tearsheet
+from xi_trader.analysis import TearsheetBarsWithFillsChart
+from xi_trader.config import TearsheetConfig
+from xi_trader.analysis import TearsheetEquityChart
+from xi_trader.analysis import TearsheetStatsTableChart
+from xi_trader.model import BarType
 
 # Standalone usage
 bar_type = BarType.from_str("ESM4.XCME-1-MINUTE-LAST-EXTERNAL")

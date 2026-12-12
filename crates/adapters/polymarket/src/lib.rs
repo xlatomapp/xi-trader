@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrading](https://nautilustrader.io) adapter for the [Polymarket](https://polymarket.com) prediction market.
+//! [XiTrader](https://nautilustrader.io) adapter for the [Polymarket](https://polymarket.com) prediction market.
 //!
 //! The `xi-polymarket` crate provides market data and order execution for binary outcome contracts
 //! through the Polymarket CLOB APIs. It includes market discovery, authenticated HTTP and WebSocket
@@ -23,9 +23,9 @@
 //!
 //! The official Polymarket API reference can be found at <https://docs.polymarket.com/>.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -44,7 +44,7 @@
 //!
 //! # Integrator Attribution
 //!
-//! Orders signed by the adapter carry the fixed XiTrading builder code with zero builder fees.
+//! Orders signed by the adapter carry the fixed XiTrader builder code with zero builder fees.
 //!
 //! See [attribution details](https://nautilustrader.io/docs/nightly/integrations/polymarket/#builder-code-attribution).
 //!

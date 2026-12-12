@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -69,12 +69,12 @@ pub(crate) fn utc_date(time: UnixNanos) -> Date {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.aperiodic")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.aperiodic")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.aperiodic",
+        module = "xi_trader.adapters.aperiodic",
         frozen,
         eq,
         from_py_object,
@@ -208,12 +208,12 @@ impl std::str::FromStr for AperiodicDataset {
 #[serde(rename_all = "snake_case")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.adapters.aperiodic")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.aperiodic")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.adapters.aperiodic",
+        module = "xi_trader.adapters.aperiodic",
         frozen,
         eq,
         from_py_object,
@@ -240,11 +240,11 @@ pub enum AperiodicRowSource {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.aperiodic", frozen, from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.aperiodic", frozen, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.aperiodic")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.aperiodic")
 )]
 pub struct AperiodicOhlcv {
     pub instrument_id: InstrumentId,
@@ -270,11 +270,11 @@ pub struct AperiodicOhlcv {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.aperiodic", frozen, from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.aperiodic", frozen, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.aperiodic")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.aperiodic")
 )]
 pub struct AperiodicFlow {
     pub instrument_id: InstrumentId,
@@ -338,11 +338,11 @@ pub enum AperiodicValue {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.aperiodic", frozen, from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.aperiodic", frozen, from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.aperiodic")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.aperiodic")
 )]
 pub struct AperiodicAggregate {
     /// Verified native ID, when one is available for the series.

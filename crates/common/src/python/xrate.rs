@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -42,7 +42,7 @@ use crate::xrate::get_exchange_rate;
 /// - The bid or ask side of a pair is missing.
 /// - No rate is found, and a calculation for any supplied pair or searched path overflows or
 ///   underflows to zero.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "get_exchange_rate")]
 #[pyo3(signature = (from_currency, to_currency, price_type, quotes_bid, quotes_ask))]

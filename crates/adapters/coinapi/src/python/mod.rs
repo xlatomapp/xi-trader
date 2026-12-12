@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -61,7 +61,7 @@ fn extract_coinapi_data_config(
     }
 }
 
-/// CoinAPI Python module exposed as `xi_trading._libxi.coinapi`.
+/// CoinAPI Python module exposed as `xi_trader._libxi.coinapi`.
 ///
 /// # Errors
 ///
@@ -69,7 +69,7 @@ fn extract_coinapi_data_config(
 #[pymodule]
 pub fn coinapi(m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.coinapi",
+        "xi_trader.adapters.coinapi",
         m,
         COINAPI,
         COINAPI_CLIENT_ID = *COINAPI_CLIENT_ID,

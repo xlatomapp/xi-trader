@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,7 +28,7 @@ fn main() {
     check_python_package_version();
 
     println!("cargo:rustc-env=XI_VERSION={XI_VERSION}");
-    println!("cargo:rustc-env=XI_USER_AGENT=XiTrading/{XI_VERSION}");
+    println!("cargo:rustc-env=XI_USER_AGENT=XiTrader/{XI_VERSION}");
 }
 
 #[cfg(feature = "extension-module")]

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -249,7 +249,7 @@ impl BetPosition {
 }
 
 /// Calculates the combined profit and loss for a slice of bets.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 #[pyo3(name = "calc_bets_pnl")]
 #[expect(clippy::needless_pass_by_value)]
@@ -264,7 +264,7 @@ pub fn py_calc_bets_pnl(bets: Vec<Bet>) -> PyResult<Decimal> {
 /// # Errors
 ///
 /// Returns an error if `probability` is zero or the conversion overflows.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 #[pyo3(name = "probability_to_bet")]
 pub fn py_probability_to_bet(
@@ -282,7 +282,7 @@ pub fn py_probability_to_bet(
 /// # Errors
 ///
 /// Returns an error if `probability` is 1.0 or its inverse is zero.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 #[pyo3(name = "inverse_probability_to_bet")]
 pub fn py_inverse_probability_to_bet(

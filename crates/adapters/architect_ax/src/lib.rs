@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrading](https://nautilustrader.io) adapter for Ax's [AX Exchange](https://architect.exchange).
+//! [XiTrader](https://nautilustrader.io) adapter for Ax's [AX Exchange](https://architect.exchange).
 //!
 //! [AX Exchange](https://architect.exchange) is the world's first centralized and regulated
 //! exchange for perpetual futures on traditional underlying asset classes (FX, rates, metals,
@@ -22,15 +22,15 @@
 //! innovations from digital asset perpetual exchanges with the safety and risk management of
 //! traditional futures exchanges. Licensed under the [Bermuda Monetary Authority (BMA)](https://www.bma.bm).
 //!
-//! The `xi-architect-ax` crate connects AX Exchange market data and order execution to XiTrading.
+//! The `xi-architect-ax` crate connects AX Exchange market data and order execution to XiTrader.
 //! It provides typed HTTP and WebSocket clients, instrument definitions, and live-node factories for
 //! production and sandbox environments.
 //!
 //! The official AX Exchange API reference can be found at <https://docs.architect.exchange/api-reference>.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -43,8 +43,8 @@ use crate::config::{
 };
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.persistence")]
-#[pyo3::pyclass(frozen, name = "CatalogBackend", module = "xi_trading.persistence")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.persistence")]
+#[pyo3::pyclass(frozen, name = "CatalogBackend", module = "xi_trader.persistence")]
 pub struct PyCatalogBackend {
     inner: CatalogBackendType,
 }
@@ -157,11 +157,11 @@ impl PyCatalogBackend {
 }
 
 #[derive(Clone, Debug)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.persistence")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.persistence")]
 #[pyo3::pyclass(
     frozen,
     name = "RotationConfig",
-    module = "xi_trading.persistence",
+    module = "xi_trader.persistence",
     from_py_object
 )]
 pub struct PyRotationConfig {

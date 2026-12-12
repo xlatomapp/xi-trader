@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,7 +26,7 @@ use xi_core::{string::secret::SecretString, time::wall_clock_now};
 use xi_network::{
     http::{
         HttpClient, HttpClientError, HttpRedirectPolicy, RETRY_AFTER,
-        create_standard_nautilus_headers, parse_retry_after,
+        create_standard_xi_headers, parse_retry_after,
     },
     retry::{RetryConfig, RetryError, RetryManager},
 };
@@ -60,7 +60,7 @@ impl HistoryHttp {
         );
         let object_urls = ObjectUrlPolicy::for_base(&base);
 
-        let mut headers = create_standard_nautilus_headers();
+        let mut headers = create_standard_xi_headers();
         headers.push((
             API_KEY_HEADER.to_string(),
             api_key.expose_secret().to_string(),
@@ -76,7 +76,7 @@ impl HistoryHttp {
                 .max_response_bytes(MAX_LISTING_BYTES)
                 .build()?,
             objects: HttpClient::builder()
-                .headers(create_standard_nautilus_headers().into_iter().collect())
+                .headers(create_standard_xi_headers().into_iter().collect())
                 .use_system_proxy(!loopback)
                 .timeout_secs(HTTP_TIMEOUT_SECS)
                 .redirect_policy(HttpRedirectPolicy::Reject)

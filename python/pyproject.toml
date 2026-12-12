@@ -1,8 +1,8 @@
 [project]
-name = "xi-trading"
+name = "xi-trader"
 version = "2.0.0rc11"
-description = "Xi Trading: independent Rust-native trading and execution research platform"
-authors = [{ name = "Nautech Systems", email = "info@nautechsystems.io" }]
+description = "Xi Trader: independent Rust-native trading and execution research platform"
+authors = [{ name = "Xi Trader contributors" }]
 classifiers = [
   "Operating System :: OS Independent",
   "Development Status :: 3 - Alpha",
@@ -34,6 +34,7 @@ visualization = [
 ]
 
 [project.urls]
+Repository = "https://github.com/xlatomapp/xi-trader"
 "Upstream source" = "https://github.com/nautechsystems/nautilus_trader"
 "Upstream documentation" = "https://nautilustrader.io/docs"
 
@@ -44,7 +45,7 @@ build-backend = "maturin"
 
 [tool.maturin]
 manifest-path = "../crates/pyo3/Cargo.toml"
-module-name = "xi_trading._libxi"
+module-name = "xi_trader._libxi"
 python-source = "."
 features = [
   "extension-module",
@@ -73,7 +74,7 @@ exclude-newer = "7 days"
 # unexpected loss of wheel publishing fails `uv lock` instead of silently
 # building from source. Kept in sync with python/uv.lock by
 # scripts/check-no-build-packages.sh (also a pre-commit hook). The local
-# xi-trading package is intentionally absent because it must be built
+# xi-trader package is intentionally absent because it must be built
 # by maturin.
 no-build-package = [
   "accessible-pygments",
@@ -173,7 +174,7 @@ target-version = "py313"
 line-length = 100
 exclude = [
   "stubs/**",
-  "xi_trading/_libxi.pyi",
+  "xi_trader/_libxi.pyi",
   ".git",
   "../build",
   "../dist",
@@ -220,7 +221,7 @@ unfixable = ["E4", "E501", "UP006", "UP035"]
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 
 [tool.ruff.lint.per-file-ignores]
-"python/xi_trading/model/custom.py" = [
+"python/xi_trader/model/custom.py" = [
   "ANN001",
   "ANN002",
   "ANN003",
@@ -233,7 +234,7 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
   "PLC0415",
   "PLR0915",
 ]
-"xi_trading/model/custom.py" = [
+"xi_trader/model/custom.py" = [
   "ANN001",
   "ANN002",
   "ANN003",
@@ -246,7 +247,7 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
   "PLC0415",
   "PLR0915",
 ]
-"python/xi_trading/persistence/catalog_to_df.py" = [
+"python/xi_trader/persistence/catalog_to_df.py" = [
   "ANN401",
   "D101",
   "D105",
@@ -257,7 +258,7 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
   "PLR0913",
   "PLR0917",
 ]
-"xi_trading/persistence/catalog_to_df.py" = [
+"xi_trader/persistence/catalog_to_df.py" = [
   "ANN401",
   "D101",
   "D105",
@@ -268,7 +269,7 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
   "PLR0913",
   "PLR0917",
 ]
-"xi_trading/**/*.pyi" = [
+"xi_trader/**/*.pyi" = [
   "A002",
   "ANN401",
   "CPY001",
@@ -281,10 +282,10 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
   "RUF002",
   "RUF100",
 ] # Generated stubs mirror Rust API names, types, and imports; E501 stays in the generator header too
-"xi_trading/adapters/*/__init__.py" = [
+"xi_trader/adapters/*/__init__.py" = [
   "F405",
 ] # Adapter facades re-export star-imported names in __all__
-"python/xi_trading/**/*.pyi" = [
+"python/xi_trader/**/*.pyi" = [
   "A002",
   "ANN401",
   "CPY001",
@@ -297,7 +298,7 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
   "RUF002",
   "RUF100",
 ] # Root-relative form used by repository-wide checks
-"python/xi_trading/adapters/*/__init__.py" = [
+"python/xi_trader/adapters/*/__init__.py" = [
   "F405",
 ] # Root-relative form used by repository-wide checks
 "docs/getting_started/**/*.py" = [
@@ -465,26 +466,26 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 "python/tests/unit/persistence/test_option_greeks_replay.py" = [
   "ERA001",
 ] # Comment mentions `__init__`; it is not commented-out code
-"xi_trading/analysis/tearsheet.py" = [
+"xi_trader/analysis/tearsheet.py" = [
   "ANN401",
   "PLC0415",
   "PLR0913",
   "PLR0917",
   "TRY004",
 ]
-"python/xi_trading/analysis/tearsheet.py" = [
+"python/xi_trader/analysis/tearsheet.py" = [
   "ANN401",
   "PLC0415",
   "PLR0913",
   "PLR0917",
   "TRY004",
 ] # Optional pandas import, chart callbacks, and ValueError for argument checks
-"xi_trading/analysis/reporter.py" = ["ANN401", "PLC0415"]
-"python/xi_trading/analysis/reporter.py" = ["ANN401", "PLC0415"]
-"xi_trading/core/datetime.py" = ["PLC0415"]
-"python/xi_trading/core/datetime.py" = ["PLC0415"]
-"xi_trading/testkit/providers.py" = ["ANN401", "PLC0415"]
-"python/xi_trading/testkit/providers.py" = ["ANN401", "PLC0415"]
+"xi_trader/analysis/reporter.py" = ["ANN401", "PLC0415"]
+"python/xi_trader/analysis/reporter.py" = ["ANN401", "PLC0415"]
+"xi_trader/core/datetime.py" = ["PLC0415"]
+"python/xi_trader/core/datetime.py" = ["PLC0415"]
+"xi_trader/testkit/providers.py" = ["ANN401", "PLC0415"]
+"python/xi_trader/testkit/providers.py" = ["ANN401", "PLC0415"]
 "generate_stubs.py" = ["S603", "T201"]
 "python/generate_stubs.py" = ["S603", "T201"]
 "generate_docstrings.py" = ["ARG001", "PLR0912", "PLR0915", "T201"]
@@ -519,7 +520,7 @@ allow-star-arg-any = true
 force-single-line = true
 lines-after-imports = 2
 split-on-trailing-comma = true
-known-first-party = ["xi_trading"]
+known-first-party = ["xi_trader"]
 
 [tool.ruff.format]
 docstring-code-format = true

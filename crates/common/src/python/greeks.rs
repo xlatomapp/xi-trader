@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -32,8 +32,8 @@ use crate::{
 };
 
 #[allow(non_camel_case_types)]
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.common")]
-#[pyo3::pyclass(module = "xi_trading.common", name = "GreeksCalculator", unsendable)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.common")]
+#[pyo3::pyclass(module = "xi_trader.common", name = "GreeksCalculator", unsendable)]
 #[derive(Debug)]
 pub struct PyGreeksCalculator(GreeksCalculator);
 

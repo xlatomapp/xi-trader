@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,11 +14,11 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Test utilities and data management for [XiTrading](https://nautilustrader.io).
+//! Test utilities and data management for [XiTrader](https://nautilustrader.io).
 //!
 //! The `xi-testkit` crate provides testing utilities including test data management,
 //! file handling, and common testing patterns. This crate supports robust testing workflows
-//! across the entire XiTrading ecosystem with explicit data preparation and local-only loading:
+//! across the entire XiTrader ecosystem with explicit data preparation and local-only loading:
 //!
 //! - **Test data management**: Explicit downloading, checksum verification, and caching of test datasets before tests.
 //! - **File utilities**: File integrity verification with SHA-256 checksums.
@@ -27,9 +27,9 @@
 //! - **Event collection**: Draining and correlating the data events a client emits.
 //! - **Common patterns**: Reusable fixtures and test support.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single

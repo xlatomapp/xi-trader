@@ -44,7 +44,7 @@ make purge-services  # Remove everything including data volumes
 
 ## Running tests
 
-Once services are running (and XiTrading installed by `uv` or `make`):
+Once services are running (and XiTrader installed by `uv` or `make`):
 
 ### Python infrastructure integration tests
 

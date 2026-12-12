@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -103,8 +103,8 @@ use crate::{
 /// remainder of a hosted run. Every method then fails with a clear error rather than aliasing the
 /// node the run future is driving. Capture `cache`, `portfolio`, and `handle` before starting a
 /// hosted run; each is an independent handle that stays usable while the node runs.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
-#[pyo3::pyclass(module = "xi_trading.live", name = "LiveNode", unsendable)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
+#[pyo3::pyclass(module = "xi_trader.live", name = "LiveNode", unsendable)]
 #[derive(Debug)]
 pub struct PyLiveNode {
     // Drop Python clients while the Rust node still owns the process slot
@@ -157,8 +157,8 @@ impl PyLiveNode {
 ///
 /// Stays valid for the node's whole lifetime, including while a hosted run owns the node, and is
 /// safe to call from any thread or from a signal handler.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
-#[pyo3::pyclass(module = "xi_trading.live", name = "LiveNodeHandle", frozen)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
+#[pyo3::pyclass(module = "xi_trader.live", name = "LiveNodeHandle", frozen)]
 #[derive(Clone, Debug)]
 pub struct PyLiveNodeHandle {
     inner: LiveNodeHandle,
@@ -797,8 +797,8 @@ fn node_run_driver(py: Python<'_>) -> PyResult<&Py<PyAny>> {
         let module = PyModule::from_code(
             py,
             c_str!("async def drive(run):\n    return await run\n"),
-            c_str!("xi_trading/live/_hosted_run.py"),
-            c_str!("xi_trading._hosted_run"),
+            c_str!("xi_trader/live/_hosted_run.py"),
+            c_str!("xi_trader._hosted_run"),
         )?;
         Ok(module.getattr("drive")?.unbind())
     })
@@ -2212,8 +2212,8 @@ fn register_data_tester(node: &mut LiveNode, config: &Bound<'_, PyAny>) -> PyRes
 
 /// Python wrapper for `LiveNodeBuilder` that uses interior mutability
 /// to work around PyO3's shared ownership model.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
-#[pyclass(name = "LiveNodeBuilder", module = "xi_trading.live", unsendable)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
+#[pyclass(name = "LiveNodeBuilder", module = "xi_trader.live", unsendable)]
 pub struct PyLiveNodeBuilder {
     clients: PythonClients,
     state: Rc<Cell<PyLiveNodeBuilderState>>,
@@ -2248,7 +2248,7 @@ impl PyLiveNodeBuilder {
 
         if let Some(config) = config {
             let configured_clients = py
-                .import("xi_trading.live.config")?
+                .import("xi_trader.live.config")?
                 .getattr("configured_clients")?;
             let data: Vec<(String, Py<PyAny>, Py<PyAny>)> = configured_clients
                 .call1((config.getattr(py, "data_clients")?, data_factories))?
@@ -2725,7 +2725,7 @@ fn resolve_registered_client_pair(
     factory: Py<PyAny>,
     config: Py<PyAny>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
-    match py.import("xi_trading.live.config") {
+    match py.import("xi_trader.live.config") {
         Ok(module) => module
             .getattr("resolve_client_registration")?
             .call1((factory, config))?
@@ -2742,7 +2742,7 @@ fn python_client_factory_is_custom(
     factory: &Bound<'_, PyAny>,
     base_name: &str,
 ) -> PyResult<bool> {
-    let base = match py.import("xi_trading.live.clients") {
+    let base = match py.import("xi_trader.live.clients") {
         Ok(module) => module.getattr(base_name)?,
         Err(e) if e.is_instance_of::<pyo3::exceptions::PyModuleNotFoundError>(py) => {
             return Ok(false);
@@ -2832,7 +2832,7 @@ mod tests {
     };
     use xi_testkit::cache::{TestCacheDatabase, TestCacheDatabaseControl};
     use xi_trading::{
-        ImportableExecutionAlgorithmConfig, ImportableStrategyConfig, nautilus_strategy,
+        ImportableExecutionAlgorithmConfig, ImportableStrategyConfig, xi_strategy,
         python::{
             algorithm::{PyExecutionAlgorithm, PyExecutionAlgorithmInner},
             strategy::PyStrategy,
@@ -3499,7 +3499,7 @@ primary = KeyboardInterrupt("run failed")
         }
     }
 
-    nautilus_strategy!(ShutdownCancelStrategy);
+    xi_strategy!(ShutdownCancelStrategy);
 
     impl DataActor for ShutdownCancelStrategy {
         fn on_stop(&mut self) -> anyhow::Result<()> {
@@ -3838,10 +3838,10 @@ class ReentrantDataClientConfig:
 
 factory = ReentrantDataClientFactory()
 config = ReentrantDataClientConfig()
-package_module = ModuleType("xi_trading")
-config_module = ModuleType("xi_trading.live.config")
+package_module = ModuleType("xi_trader")
+config_module = ModuleType("xi_trader.live.config")
 config_module.resolve_client_registration = lambda factory, config: (factory, config)
-clients_module = ModuleType("xi_trading.live.clients")
+clients_module = ModuleType("xi_trader.live.clients")
 clients_module.DataClientFactory = type("DataClientFactory", (), {})
 
 def add_data_client():

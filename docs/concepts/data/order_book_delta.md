@@ -1,7 +1,7 @@
 # OrderBookDelta
 
 `OrderBookDelta` represents one change to an order book. It is the most granular built-in book data
-type and supports the book types XiTrading uses for incremental updates:
+type and supports the book types XiTrader uses for incremental updates:
 
 - `L3_MBO`: Level 3 market-by-order (MBO) data.
 - `L2_MBP`: Level 2 market-by-price (MBP) data.
@@ -9,7 +9,7 @@ type and supports the book types XiTrading uses for incremental updates:
 
 The source feed and target `BookType` determine which granularity a delta carries.
 
-Use it when a venue or data provider publishes incremental book changes and XiTrading
+Use it when a venue or data provider publishes incremental book changes and XiTrader
 should maintain the book state locally.
 
 ## Fields
@@ -83,14 +83,14 @@ let delta = OrderBookDelta::new(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import BookAction
-from xi_trading.model import BookOrder
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import OrderSide
-from xi_trading.model import RecordFlag
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import BookAction
+from xi_trader.model import BookOrder
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import OrderSide
+from xi_trader.model import RecordFlag
 
 delta = OrderBookDelta(
     instrument_id=InstrumentId.from_str("ETHUSDT-PERP.BINANCE"),

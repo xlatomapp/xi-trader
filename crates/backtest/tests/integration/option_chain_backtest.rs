@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -56,7 +56,7 @@ use xi_model::{
     types::{Currency, Money, Price, Quantity},
 };
 use xi_persistence::{backend::parquet::catalog::ParquetDataCatalog, config::DataCatalogConfig};
-use xi_trading::{StrategyConfig, StrategyCore, nautilus_strategy};
+use xi_trading::{StrategyConfig, StrategyCore, xi_strategy};
 
 const EXPIRATION_NS: u64 = 1_704_067_200_000_000_000;
 const STRIKE: &str = "50000.000";
@@ -282,7 +282,7 @@ impl ChainSubscriber {
     }
 }
 
-nautilus_strategy!(ChainSubscriber);
+xi_strategy!(ChainSubscriber);
 
 impl DataActor for ChainSubscriber {
     fn on_start(&mut self) -> anyhow::Result<()> {

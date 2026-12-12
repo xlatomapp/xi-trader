@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,8 +20,8 @@ Test funding behavior.
 import pickle
 from decimal import Decimal
 
-from xi_trading.model import FundingRateUpdate
-from xi_trading.model import InstrumentId
+from xi_trader.model import FundingRateUpdate
+from xi_trader.model import InstrumentId
 
 
 def test_funding_rate_update_construction(audusd_id: InstrumentId) -> None:
@@ -109,7 +109,7 @@ def test_funding_rate_update_fully_qualified_name() -> None:
     """
     Test funding rate update fully qualified name.
     """
-    assert FundingRateUpdate.fully_qualified_name() == "xi_trading.model:FundingRateUpdate"
+    assert FundingRateUpdate.fully_qualified_name() == "xi_trader.model:FundingRateUpdate"
 
 
 def test_funding_rate_update_pickle_roundtrip(audusd_id: InstrumentId) -> None:

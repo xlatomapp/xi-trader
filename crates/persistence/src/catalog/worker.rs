@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,7 +23,7 @@ use std::{
 };
 
 use ahash::AHashMap;
-use xi_common::live::block_in_place_on_nautilus;
+use xi_common::live::block_in_place_on_xi;
 use xi_core::{Params, UUID4, UnixNanos};
 use xi_model::{
     data::{DataBatch, XiDataType},
@@ -275,7 +275,7 @@ impl CatalogWorker {
         self.send(CatalogCommand::QueryBatchAsync { query, on_complete })
     }
 
-    // panics-doc-ok (transitive via block_in_place_on_nautilus)
+    // panics-doc-ok (transitive via block_in_place_on_xi)
     /// Opens a session without waiting for queue space and reads until `deadline`.
     ///
     /// Calls `accept` on the calling thread before pulling the next batch. An error closes
@@ -357,7 +357,7 @@ impl CatalogWorker {
         deadline: Instant,
         command: impl FnOnce(Reply<anyhow::Result<T>>) -> CatalogCommand,
     ) -> anyhow::Result<T> {
-        block_in_place_on_nautilus(|| {
+        block_in_place_on_xi(|| {
             let now = Instant::now(); // dst-ok: wall-clock deadline for a channel wait
             if now >= deadline {
                 return Err(CatalogReadTimeout.into());
@@ -472,7 +472,7 @@ struct CatalogReadSession<'a> {
 impl Drop for CatalogReadSession<'_> {
     fn drop(&mut self) {
         if let Some(session) = self.session {
-            let _ = block_in_place_on_nautilus(|| self.worker.close_session(session));
+            let _ = block_in_place_on_xi(|| self.worker.close_session(session));
         }
     }
 }

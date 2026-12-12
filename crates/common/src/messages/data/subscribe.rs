@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -35,10 +35,10 @@ use super::{
 };
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeCustomData {
     pub client_id: Option<ClientId>,
@@ -76,10 +76,10 @@ impl SubscribeCustomData {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeInstrument {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -160,10 +160,10 @@ impl SubscribeInstrument {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeInstruments {
     pub client_id: Option<ClientId>,
@@ -196,10 +196,10 @@ impl SubscribeInstruments {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeBookDeltas {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -293,10 +293,10 @@ impl SubscribeBookDeltas {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeBookDepth {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -482,10 +482,10 @@ impl SubscribeBookSnapshots {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeQuotes {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -603,10 +603,10 @@ impl SubscriptionError {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeTrades {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -687,10 +687,10 @@ impl SubscribeTrades {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeBars {
     #[serde(deserialize_with = "deserialize_bar_types")]
@@ -767,10 +767,10 @@ impl SubscribeBars {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeMarkPrices {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -851,10 +851,10 @@ impl SubscribeMarkPrices {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeIndexPrices {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -935,10 +935,10 @@ impl SubscribeIndexPrices {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeFundingRates {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -1019,10 +1019,10 @@ impl SubscribeFundingRates {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeInstrumentStatus {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -1103,10 +1103,10 @@ impl SubscribeInstrumentStatus {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeOptionGreeks {
     #[serde(deserialize_with = "deserialize_instrument_ids")]
@@ -1187,10 +1187,10 @@ impl SubscribeOptionGreeks {
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.live", frozen))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.live", frozen))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")
 )]
 pub struct SubscribeInstrumentClose {
     #[serde(deserialize_with = "deserialize_instrument_ids")]

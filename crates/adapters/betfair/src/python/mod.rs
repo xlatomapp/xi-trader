@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -87,7 +87,7 @@ fn extract_betfair_exec_config(
 
 /// Betfair adapter Python module.
 ///
-/// Exposed through `xi_trading.adapters.betfair`.
+/// Exposed through `xi_trader.adapters.betfair`.
 ///
 /// # Errors
 ///
@@ -95,7 +95,7 @@ fn extract_betfair_exec_config(
 #[pymodule]
 pub fn betfair(_py: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.betfair",
+        "xi_trader.adapters.betfair",
         m,
         BETFAIR,
         BETFAIR_CLIENT_ID = *BETFAIR_CLIENT_ID,

@@ -10,9 +10,9 @@ Give `StreamingConfig` a local `writer_path` for the Feather files and a `catalo
 into. Without a `catalog`, the writer keeps only the Feather files for manual conversion.
 
 ```python
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.persistence import DataCatalogConfig
-from xi_trading.persistence import StreamingConfig
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.persistence import DataCatalogConfig
+from xi_trader.persistence import StreamingConfig
 
 streaming = StreamingConfig(
     writer_path="./stream",
@@ -53,7 +53,7 @@ on, so manual conversion of a run staged elsewhere writes into a catalog opened 
 schedule. The default, `RotationConfig.no_rotation()`, seals files only for promotion and close.
 
 ```python
-from xi_trading.persistence import RotationConfig
+from xi_trader.persistence import RotationConfig
 
 RotationConfig.size(134_217_728)
 RotationConfig.interval(3_600_000_000_000)

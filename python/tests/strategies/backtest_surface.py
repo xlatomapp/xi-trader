@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,34 +22,34 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import ClassVar
 
-from xi_trading.common import DataActor
-from xi_trading.common import DataActorConfig
-from xi_trading.common import GreeksCalculator
-from xi_trading.core import UUID4
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import BookType
-from xi_trading.model import ClientOrderId
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import FundingRateUpdate
-from xi_trading.model import IndexPriceUpdate
-from xi_trading.model import InstrumentClose
-from xi_trading.model import InstrumentId
-from xi_trading.model import InstrumentStatus
-from xi_trading.model import LimitOrder
-from xi_trading.model import MarketOrder
-from xi_trading.model import MarkPriceUpdate
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import TimeInForce
-from xi_trading.model import TradeTick
-from xi_trading.trading import ExecutionAlgorithm
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
+from xi_trader.common import DataActor
+from xi_trader.common import DataActorConfig
+from xi_trader.common import GreeksCalculator
+from xi_trader.core import UUID4
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import BookType
+from xi_trader.model import ClientOrderId
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import FundingRateUpdate
+from xi_trader.model import IndexPriceUpdate
+from xi_trader.model import InstrumentClose
+from xi_trader.model import InstrumentId
+from xi_trader.model import InstrumentStatus
+from xi_trader.model import LimitOrder
+from xi_trader.model import MarketOrder
+from xi_trader.model import MarkPriceUpdate
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import TimeInForce
+from xi_trader.model import TradeTick
+from xi_trader.trading import ExecutionAlgorithm
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
 
 
 class SignalHarvestConfig(StrategyConfig):

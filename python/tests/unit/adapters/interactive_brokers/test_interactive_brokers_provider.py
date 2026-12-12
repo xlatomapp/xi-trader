@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -23,9 +23,9 @@ from datetime import UTC
 from datetime import datetime
 from pathlib import Path
 
-from xi_trading.adapters.interactive_brokers import InteractiveBrokersInstrumentProvider
-from xi_trading.adapters.interactive_brokers import InteractiveBrokersInstrumentProviderConfig
-from xi_trading.model import InstrumentId
+from xi_trader.adapters.interactive_brokers import InteractiveBrokersInstrumentProvider
+from xi_trader.adapters.interactive_brokers import InteractiveBrokersInstrumentProviderConfig
+from xi_trader.model import InstrumentId
 
 
 SPY_ID = InstrumentId.from_str("SPY=STK.ARCA")

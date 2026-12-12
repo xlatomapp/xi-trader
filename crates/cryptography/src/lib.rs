@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! TLS configuration and cryptographic provider management for [XiTrading](https://nautilustrader.io).
+//! TLS configuration and cryptographic provider management for [XiTrader](https://nautilustrader.io).
 //!
 //! The `xi-cryptography` crate supports secure communication with trading venues,
 //! data providers, and infrastructure services:
@@ -22,9 +22,9 @@
 //! - TLS client configuration with bundled `webpki-roots` trust anchors.
 //! - AWS-LC `rustls` provider initialization when no default is set.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single

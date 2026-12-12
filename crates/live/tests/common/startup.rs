@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -45,7 +45,7 @@ use xi_common::{
         self, InstrumentSubscription, MessagingSwitchboard, TypedHandler,
         switchboard::get_instruments_pattern,
     },
-    nautilus_actor,
+    xi_actor,
 };
 use xi_core::{Params, UUID4, UnixNanos};
 use xi_live::node::LiveNode;
@@ -74,7 +74,7 @@ impl DataActor for StartupActor {
     }
 }
 
-nautilus_actor!(StartupActor);
+xi_actor!(StartupActor);
 
 #[derive(Clone, Debug, Default)]
 pub(crate) struct StartupMassStatusClientState {

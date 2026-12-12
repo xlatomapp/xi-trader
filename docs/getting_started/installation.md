@@ -1,6 +1,6 @@
 # Installation
 
-Xi Trading is an unvalidated source-only M0 baseline. No Xi binary wheels, package index, or supported-platform CI claims exist yet. The inherited build requirements are Rust 1.100.1, Python 3.13–3.15, uv >=0.13,<0.14 and the pinned maturin version. Use a credential-free development environment.
+Xi Trader is an unvalidated source-only M0 baseline. No Xi binary wheels, package index, or supported-platform CI claims exist yet. The inherited build requirements are Rust 1.100.1, Python 3.13–3.15, uv >=0.13,<0.14 and the pinned maturin version. Use a credential-free development environment.
 
 ## From source
 
@@ -64,7 +64,7 @@ irm https://astral.sh/uv/install.ps1 | iex
 
 ### 5. Clone and sync dependencies
 
-Extract the supplied Xi Trading source archive and enter its root, then sync dependencies:
+Extract the supplied Xi Trader source archive and enter its root, then sync dependencies:
 
 ```bash
 make sync
@@ -111,7 +111,7 @@ Without it, tests that depend on PyO3 may fail to locate the Python runtime.
 ### 7. Build Python from source
 
 This path builds the PyO3 package from the `python/` directory and installs it into `python/.venv`.
-Use it from a XiTrading source checkout when a development wheel is not available for your
+Use it from a XiTrader source checkout when a development wheel is not available for your
 platform or when you need local Rust changes.
 
 From the repository root:
@@ -126,7 +126,7 @@ maturin. It uses `target/` for Cargo artifacts. Use `make py-stubs` to regenerat
 Verify the local package imports with the project environment:
 
 ```bash
-uv run --project python --no-sync python -c "import xi_trading; import xi_trading._libxi"
+uv run --project python --no-sync python -c "import xi_trading; import xi_trader._libxi"
 ```
 
 No live venue connection is needed.
@@ -137,7 +137,7 @@ For direct commands and test targets, see the [Python package README][python-rea
 
 ## Redis
 
-Using [Redis](https://redis.io) with XiTrading is **optional** and only required if configured as the backend for a cache database or [message bus](../concepts/message_bus.md).
+Using [Redis](https://redis.io) with XiTrader is **optional** and only required if configured as the backend for a cache database or [message bus](../concepts/message_bus.md).
 
 :::info
 The minimum supported Redis version is 6.2 (required for [streams](https://redis.io/docs/latest/develop/data-types/streams/) functionality).
@@ -155,7 +155,7 @@ This command will:
 - Pull the latest version of Redis from Docker Hub if it's not already downloaded.
 - Run the container in detached mode (`-d`).
 - Name the container `redis` for easy reference.
-- Expose Redis on the default port 6379, making it accessible to XiTrading on your machine.
+- Expose Redis on the default port 6379, making it accessible to XiTrader on your machine.
 
 To manage the Redis container:
 
@@ -168,7 +168,7 @@ We recommend using [Redis Insight](https://redis.io/insight/) as a GUI to visual
 
 ## Precision mode
 
-XiTrading supports two precision modes for its core value types (`Price`, `Quantity`, `Money`),
+XiTrader supports two precision modes for its core value types (`Price`, `Quantity`, `Money`),
 which differ in their internal bit-width and maximum decimal precision.
 
 - **High-precision**: 128-bit integers with up to 16 decimals of precision, and a larger value range.

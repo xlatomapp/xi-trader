@@ -75,7 +75,7 @@ These methods do not construct, replace, or dispose the bus, and do not expose `
 Subscribe from a component callback such as `on_start`:
 
 ```python
-from xi_trading.common import DataActor
+from xi_trader.common import DataActor
 
 
 class RiskObserver(DataActor):
@@ -141,10 +141,10 @@ unavailable or replaced. Invalid topics and patterns raise `ValueError`. A non-c
 
 ## Messaging styles
 
-XiTrading is an **event-driven** framework where components communicate by sending and receiving messages.
+XiTrader is an **event-driven** framework where components communicate by sending and receiving messages.
 Understanding the different messaging styles helps when building trading systems.
 
-This guide explains the four primary messaging patterns available in XiTrading:
+This guide explains the four primary messaging patterns available in XiTrader:
 
 | **Messaging style**                                            | **Purpose**                          | **Best for**                                          |
 | :------------------------------------------------------------- | :----------------------------------- | :---------------------------------------------------- |
@@ -159,7 +159,7 @@ Each approach serves different purposes. Use this guide to decide which pattern 
 
 #### Concept
 
-The `MessageBus` is the central hub for all messages in XiTrading. Rust components can publish
+The `MessageBus` is the central hub for all messages in XiTrader. Rust components can publish
 typed messages to named topics and subscribe handlers to those topics. This low-level interface is
 not part of the Python actor or strategy surface.
 
@@ -194,7 +194,7 @@ The Data publish/subscribe approach works well when you need:
 - **Exchange of structured trading data** like market data, indicators, custom metrics, or option greeks.
 - **Event timestamps** (`ts_event`, `ts_init`) for ordering inputs during backtests. Publication itself does
   not sort messages.
-- **Data persistence and serialization** through registered custom data classes, integrating with XiTrading's data catalog system.
+- **Data persistence and serialization** through registered custom data classes, integrating with XiTrader's data catalog system.
 - **Standardized trading data exchange** between system components.
 
 #### Considerations
@@ -207,8 +207,8 @@ The Data publish/subscribe approach works well when you need:
 ```python
 from dataclasses import dataclass
 
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
 
 
 @dataclass
@@ -280,8 +280,8 @@ publication cycles that invoke an actor before its current callback returns.
 # Define signal constants for better organization (optional but recommended)
 import types
 
-from xi_trading.common import LogColor
-from xi_trading.core.datetime import unix_nanos_to_dt
+from xi_trader.common import LogColor
+from xi_trader.core.datetime import unix_nanos_to_dt
 
 signals = types.SimpleNamespace()
 signals.NEW_HIGHEST_PRICE = "NewHighestPriceReached"
@@ -438,7 +438,7 @@ MessagePack uses the same map fields encoded as MessagePack bytes.
 For Python custom data, register the class before starting the node:
 
 ```python
-from xi_trading.model import register_custom_data_class
+from xi_trader.model import register_custom_data_class
 
 register_custom_data_class(MyData)
 ```
@@ -656,7 +656,7 @@ For external publication filtering, pass a list of payload type names to the mes
 payload and a fixed typed payload excludes both.
 
 ```python
-from xi_trading.config import MessageBusConfig
+from xi_trader.config import MessageBusConfig
 
 # Create a MessageBusConfig instance with types filtering
 message_bus = MessageBusConfig(types_filter=["QuoteTick", "TradeTick"])

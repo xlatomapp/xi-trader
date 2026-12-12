@@ -1,7 +1,7 @@
 # xi-finfeed
 
 
-[XiTrading](https://nautilustrader.io) adapter for the
+[XiTrader](https://nautilustrader.io) adapter for the
 [FinFeedAPI Prediction Markets API](https://www.finfeedapi.com/products/prediction-markets-api?ref=nautilus).
 API Bricks provides FinFeedAPI and CoinAPI.
 
@@ -13,9 +13,9 @@ Importing the Python package neither reads credentials nor connects.
 The official FinFeedAPI API reference can be found at
 <https://www.finfeedapi.com/products/prediction-markets-api/docs?ref=nautilus>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.

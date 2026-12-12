@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,10 +14,10 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Database and messaging infrastructure for [XiTrading](https://nautilustrader.io).
+//! Database and messaging infrastructure for [XiTrader](https://nautilustrader.io).
 //!
 //! The `xi-infrastructure` crate provides backend database implementations and message bus adapters
-//! that enable XiTrading to scale from development to production deployments. This includes
+//! that enable XiTrader to scale from development to production deployments. This includes
 //! enterprise-grade data persistence and messaging capabilities:
 //!
 //! - **Redis integration**: Cache database and message bus implementations using Redis.
@@ -29,9 +29,9 @@
 //! The crate supports multiple database backends through feature flags, allowing users to choose
 //! the appropriate infrastructure components for their specific deployment requirements and scale.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -41,7 +41,7 @@
 //!
 //! This crate provides feature flags to control source code inclusion during compilation,
 //! depending on the intended use case, i.e. whether to provide Python bindings
-//! for the [xi_trading](https://pypi.org/project/nautilus_trader) Python package,
+//! for the [xi_trader](https://pypi.org/project/nautilus_trader) Python package,
 //! or as part of a Rust only build.
 //!
 //! - `defi`: Enables token currency identity checks and recovery for Redis and Postgres.

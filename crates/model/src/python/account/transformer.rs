@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -27,7 +27,7 @@ use crate::{
 /// # Errors
 ///
 /// Returns an error if an event cannot be converted or the input `events` list is empty.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 #[pyo3(signature = (events, calculate_account_state, allow_borrowing = false))]
 pub fn cash_account_from_account_events(
@@ -60,7 +60,7 @@ pub fn cash_account_from_account_events(
 /// # Errors
 ///
 /// Returns an error if the input `events` list is empty.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 pub fn betting_account_from_account_events(
     events: Vec<Bound<'_, PyDict>>,
@@ -91,7 +91,7 @@ pub fn betting_account_from_account_events(
 /// # Errors
 ///
 /// Returns an error if an event cannot be converted or the input `events` list is empty.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 #[pyo3(signature = (events, calculate_account_state))]
 pub fn wallet_account_from_account_events(
@@ -125,7 +125,7 @@ pub fn wallet_account_from_account_events(
 /// # Errors
 ///
 /// Returns an error if an event cannot be converted or the input `events` list is empty.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.model")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.model")]
 #[pyfunction]
 pub fn margin_account_from_account_events(
     events: Vec<Bound<'_, PyDict>>,

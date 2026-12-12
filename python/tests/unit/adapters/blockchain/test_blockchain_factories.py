@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,13 +22,13 @@ from unit.adapters.example_modules import capture_actor_example_main
 from unit.adapters.example_modules import capture_data_tester_main
 from unit.adapters.example_modules import load_example_module
 
-from xi_trading.adapters.blockchain import BlockchainDataClientConfig
-from xi_trading.adapters.blockchain import BlockchainDataClientFactory
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import Chain
-from xi_trading.model import DexType
-from xi_trading.model import TraderId
+from xi_trader.adapters.blockchain import BlockchainDataClientConfig
+from xi_trader.adapters.blockchain import BlockchainDataClientFactory
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import Chain
+from xi_trader.model import DexType
+from xi_trader.model import TraderId
 
 
 BLOCKCHAIN = "BLOCKCHAIN"

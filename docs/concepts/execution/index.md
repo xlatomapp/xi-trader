@@ -1,6 +1,6 @@
 # Execution
 
-XiTrading coordinates order submission, risk checks, venue execution, reconciliation, and
+XiTrader coordinates order submission, risk checks, venue execution, reconciliation, and
 position updates across multiple strategies and venues. This page explains the components and
 message flows that support execution.
 
@@ -102,7 +102,7 @@ The `OmsType` enum has three variants:
 - `HEDGING`: Multiple positions per instrument and strategy can stay open.
 
 When the strategy and venue OMS types differ, the `ExecutionEngine` assigns or overrides
-`position_id` values on `OrderFilled` events. A **virtual position** exists in XiTrading but not
+`position_id` values on `OrderFilled` events. A **virtual position** exists in XiTrader but not
 as a separate venue position.
 
 | Strategy OMS | Venue OMS | Result                                                              |
@@ -346,13 +346,13 @@ the [reduce-only send-or-reject contract](../adapters.md#reduce-only-execution-c
 :::
 
 See the
-[`RiskEngineConfig` API reference](/docs/python-api-latest/config.html#xi_trading.risk.RiskEngineConfig)
+[`RiskEngineConfig` API reference](/docs/python-api-latest/config.html#xi_trader.risk.RiskEngineConfig)
 for configuration details.
 
 ## Execution algorithms
 
 An `ExecutionAlgorithm` receives primary orders selected by `exec_algorithm_id` and can split them
-into smaller spawned orders. XiTrading supports custom algorithms and includes a native Rust TWAP implementation.
+into smaller spawned orders. XiTrader supports custom algorithms and includes a native Rust TWAP implementation.
 
 See [Execution algorithms](algorithms.md) for TWAP configuration, custom algorithms,
 spawned-order behavior, and cache queries.
@@ -367,7 +367,7 @@ spawned-order behavior, and cache queries.
 | `False`         | One root `CancelAllOrders`, even without local matches. | Matching orders for one resolved execution client and account. | The execution engine creates the required children. |
 
 Broad mode delegates before the strategy inspects its cache. The command thus reaches the resolved execution
-client even when XiTrading has no matching local order. This allows a venue bulk-cancel endpoint to
+client even when XiTrader has no matching local order. This allows a venue bulk-cancel endpoint to
 remove an order that exists at the venue but is missing from the local cache. When the adapter provides such
 an endpoint, the single command can also reduce cancel request volume.
 
@@ -627,7 +627,7 @@ this topic for reconciliation projections, which update only the order.
 For live trading, enable overfill tolerance in the `LiveExecutionEngineConfig`:
 
 ```python
-from xi_trading.config import LiveExecutionEngineConfig
+from xi_trader.config import LiveExecutionEngineConfig
 
 config = LiveExecutionEngineConfig(
     allow_overfills=True,

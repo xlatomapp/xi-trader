@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,11 +30,11 @@ use xi_model::{identifiers::InstrumentId, types::Price};
 /// off-chain price feeds aggregated by dYdX validators.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.dydx", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.dydx", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.dydx")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.dydx")
 )]
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct DydxOraclePrice {

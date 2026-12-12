@@ -5,7 +5,7 @@ by [API Bricks](https://www.apibricks.io/?ref=nautilus) provides real-time and h
 market data across multiple exchanges. Its REST and WebSocket APIs expose trades, quotes, order
 books, and OHLCV bars through a common data format.
 
-The XiTrading adapter supports live market data, historical requests, and loading downloaded
+The XiTrader adapter supports live market data, historical requests, and loading downloaded
 flat files. It has no execution client, account management, or order routing.
 
 ## Overview
@@ -68,7 +68,7 @@ HTTP requests and WebSocket connections include the fixed referral header `X-Ref
 including retries and reconnects. It has no configuration override and carries no credential or
 account data.
 
-To refer a new account to XiTrading, sign up through the
+To refer a new account to XiTrader, sign up through the
 [API Bricks console](https://console.apibricks.io/?ref=nautilus). Signup referrals and API request referrals
 are separate mechanisms. See the
 [API Bricks referral documentation](https://www.apibricks.io/platform/docs/general/referral?ref=nautilus).
@@ -671,7 +671,7 @@ for chunk in chunks {
 ```python tab="Python"
 import datetime
 
-from xi_trading.adapters.coinapi import CoinApiDataLoader
+from xi_trader.adapters.coinapi import CoinApiDataLoader
 
 loader = CoinApiDataLoader()
 loader.add_instrument(instrument, symbol_id_int=27576)
@@ -815,7 +815,7 @@ is `COINAPI`. A custom client name becomes its client ID.
 
 Configuration rejects unknown fields. Unset URL overrides use the production endpoints. Sockudo is the default
 WebSocket backend. Set `transport_backend=TransportBackend.TUNGSTENITE` to use Tungstenite instead, importing
-`TransportBackend` from `xi_trading.network`.
+`TransportBackend` from `xi_trader.network`.
 
 Use HTTPS for `base_url_http` and WSS for `base_url_ws`. To use HTTP or WS with a trusted local listener,
 specify a canonical loopback IP such as `127.0.0.1` or `[::1]` and leave `proxy_url` unset.
@@ -833,7 +833,7 @@ the total elapsed budget.
 
 ### Python configuration
 
-The `xi_trading.adapters.coinapi` package exports `CoinApiDataClientConfig`,
+The `xi_trader.adapters.coinapi` package exports `CoinApiDataClientConfig`,
 `CoinApiInstrumentSelection`, `CoinApiDataClientFactory`, `CoinApiDataLoader`, and the `COINAPI` and
 `COINAPI_CLIENT_ID` constants.
 The config takes the fields above as keyword arguments. It exposes each field except `api_key` and `proxy_url`
@@ -841,13 +841,13 @@ as a read-only property. Its representation omits every value. A selection takes
 IDs, and the optional `filter_symbol_id` and `filter_asset_id` filters.
 
 ```python
-from xi_trading.adapters.coinapi import CoinApiDataClientConfig
-from xi_trading.adapters.coinapi import CoinApiDataClientFactory
-from xi_trading.adapters.coinapi import CoinApiInstrumentSelection
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import InstrumentId
-from xi_trading.model import TraderId
+from xi_trader.adapters.coinapi import CoinApiDataClientConfig
+from xi_trader.adapters.coinapi import CoinApiDataClientFactory
+from xi_trader.adapters.coinapi import CoinApiInstrumentSelection
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import InstrumentId
+from xi_trader.model import TraderId
 
 instrument_id = InstrumentId.from_str("BTC-USD.COINBASE")
 

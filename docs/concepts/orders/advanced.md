@@ -347,7 +347,7 @@ the same parent to be rejected. Each exit must still pass its own validation. Wi
 can cause cancellation of its open siblings.
 
 Create brackets with
-[`OrderFactory`](/docs/python-api-latest/common.html#xi_trading.common.OrderFactory), which
+[`OrderFactory`](/docs/python-api-latest/common.html#xi_trader.common.OrderFactory), which
 also supports different entry and exit types, trigger settings, and execution instructions.
 
 **Example**: bracket a *Market* entry to BUY 10 ETHUSDT-PERP contracts. Use a take-profit *Limit* at 3,300
@@ -374,10 +374,10 @@ let orders = self
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import Quantity
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import Quantity
 
 orders = self.order_factory.bracket(
     instrument_id=InstrumentId.from_str("ETHUSDT-PERP.BINANCE"),

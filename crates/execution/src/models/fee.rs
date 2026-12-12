@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -214,12 +214,12 @@ impl FeeModel for FeeModelAny {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.execution",
+        module = "xi_trader.execution",
         extends = PyFeeModel,
     )
 )]
@@ -267,12 +267,12 @@ impl FeeModel for FixedFeeModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.execution",
+        module = "xi_trader.execution",
         extends = PyFeeModel,
     )
 )]
@@ -335,12 +335,12 @@ fn spread_contract_count(instrument: &InstrumentAny) -> anyhow::Result<Decimal> 
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.execution",
+        module = "xi_trader.execution",
         extends = PyFeeModel,
     )
 )]
@@ -413,12 +413,12 @@ impl FeeModel for MakerTakerFeeModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.execution",
+        module = "xi_trader.execution",
         extends = PyFeeModel,
     )
 )]
@@ -486,12 +486,12 @@ impl FeeModel for ProbabilityPriceFeeModel {
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.execution",
+        module = "xi_trader.execution",
         extends = PyFeeModel,
     )
 )]
@@ -616,12 +616,12 @@ fn capped_option_underlying_price(underlying_px: Option<Price>) -> anyhow::Resul
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")
 )]
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(
-        module = "xi_trading.execution",
+        module = "xi_trader.execution",
         extends = PyFeeModel,
     )
 )]

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -56,7 +56,7 @@ use xi_model::{
 use xi_network::{
     ConnectionUrl,
     http::{
-        HttpClient, HttpRedirectPolicy, HttpResponse, Method, create_standard_nautilus_headers,
+        HttpClient, HttpRedirectPolicy, HttpResponse, Method, create_standard_xi_headers,
     },
     ratelimiter::quota::Quota,
     retry::{RetryConfig, RetryError, RetryManager},
@@ -280,7 +280,7 @@ impl KrakenSpotRawHttpClient {
     }
 
     fn default_headers() -> HashMap<String, String> {
-        create_standard_nautilus_headers().into_iter().collect()
+        create_standard_xi_headers().into_iter().collect()
     }
 
     fn default_quota(max_requests_per_second: u32) -> anyhow::Result<Quota> {
@@ -1426,11 +1426,11 @@ pub(crate) struct SpotOrderReports {
 /// into Nautilus domain objects.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.kraken", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.kraken", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.kraken")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.kraken")
 )]
 pub struct KrakenSpotHttpClient {
     pub(crate) inner: Arc<KrakenSpotRawHttpClient>,

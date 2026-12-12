@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -40,7 +40,7 @@ use xi_network::{
     dst::time,
     http::{
         HttpClient, HttpRedirectPolicy, HttpResponse, RETRY_AFTER, StatusCode,
-        create_standard_nautilus_headers, parse_retry_after,
+        create_standard_xi_headers, parse_retry_after,
     },
     retry::{RetryConfig, RetryError, RetryManager},
 };
@@ -957,7 +957,7 @@ fn build_client(
     config: &CoinApiHttpConfig,
     accept: &str,
 ) -> Result<HttpClient, Error> {
-    let mut headers: HashMap<_, _> = create_standard_nautilus_headers().into_iter().collect();
+    let mut headers: HashMap<_, _> = create_standard_xi_headers().into_iter().collect();
     headers.extend([
         ("X-CoinAPI-Key".into(), api_key.expose_secret().to_owned()),
         ("X-Referrer".into(), COINAPI_XI_REFERRER.into()),

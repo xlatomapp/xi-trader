@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -29,11 +29,11 @@ use crate::indicator::Indicator;
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(frozen, eq, eq_int, module = "xi_trading.indicators", from_py_object,)
+    pyo3::pyclass(frozen, eq, eq_int, module = "xi_trader.indicators", from_py_object,)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.indicators")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.indicators")
 )]
 pub enum CandleBodySize {
     None = 0,
@@ -49,11 +49,11 @@ pub enum CandleBodySize {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(frozen, eq, eq_int, module = "xi_trading.indicators", from_py_object,)
+    pyo3::pyclass(frozen, eq, eq_int, module = "xi_trader.indicators", from_py_object,)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.indicators")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.indicators")
 )]
 pub enum CandleDirection {
     Bull = 1,
@@ -67,11 +67,11 @@ pub enum CandleDirection {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(frozen, eq, eq_int, module = "xi_trading.indicators", from_py_object,)
+    pyo3::pyclass(frozen, eq, eq_int, module = "xi_trader.indicators", from_py_object,)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.indicators")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.indicators")
 )]
 pub enum CandleSize {
     None = 0,
@@ -89,11 +89,11 @@ pub enum CandleSize {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(frozen, eq, eq_int, module = "xi_trading.indicators", from_py_object,)
+    pyo3::pyclass(frozen, eq, eq_int, module = "xi_trader.indicators", from_py_object,)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.indicators")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.indicators")
 )]
 pub enum CandleWickSize {
     None = 0,
@@ -106,11 +106,11 @@ pub enum CandleWickSize {
 #[derive(Clone, Copy, Debug)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.indicators", from_py_object)
+    pyo3::pyclass(module = "xi_trader.indicators", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.indicators")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.indicators")
 )]
 pub struct FuzzyCandle {
     pub direction: CandleDirection,
@@ -153,10 +153,10 @@ const MAX_CAPACITY: usize = 1024;
 
 #[repr(C)]
 #[derive(Debug)]
-#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trading.indicators"))]
+#[cfg_attr(feature = "python", pyo3::pyclass(module = "xi_trader.indicators"))]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.indicators")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.indicators")
 )]
 pub struct FuzzyCandlesticks {
     pub period: usize,

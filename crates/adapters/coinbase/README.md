@@ -1,7 +1,7 @@
 # xi-coinbase
 
 
-[XiTrading](https://nautilustrader.io) adapter for the Coinbase Advanced Trade API.
+[XiTrader](https://nautilustrader.io) adapter for the Coinbase Advanced Trade API.
 
 The `xi-coinbase` crate provides instrument loading, live market data, and order execution for
 spot, futures, and perpetuals through the **Coinbase Advanced Trade API**. It includes authenticated
@@ -10,9 +10,9 @@ HTTP and WebSocket clients, live-node factories, and optional Python bindings.
 The official Coinbase Advanced Trade API reference can be found at
 <https://docs.cdp.coinbase.com/coinbase-app/advanced-trade-apis/overview>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -42,11 +42,11 @@ Feature flags control code inclusion for Rust builds and Python bindings:
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

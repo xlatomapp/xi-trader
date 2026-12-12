@@ -8,7 +8,7 @@ The `xi-lighter` crate provides Rust data and execution clients, typed REST and 
 models, and an in-tree L2 signer using Schnorr signatures over ECgFp5.
 
 :::warning[Signing safety]
-Do not create XiTrading instances with Python `os.fork()` or the `multiprocessing` `fork` start
+Do not create XiTrader instances with Python `os.fork()` or the `multiprocessing` `fork` start
 method, including when it is the default. Start each instance in a fresh interpreter, for example with
 the `spawn` start method. A forked child inherits runtime state that is unsafe to reuse.
 
@@ -238,7 +238,7 @@ repository or share it in logs.
 
 ## Integrator attribution
 
-The execution client attributes create and modify transactions to XiTrading's
+The execution client attributes create and modify transactions to XiTrader's
 [Lighter Mainnet integrator account](https://apidocs.lighter.xyz/docs/partner-integration) (`723813`) or
 [Robinhood Mainnet integrator account](https://apidocs.rh.lighter.xyz/docs/partner-attribution) (`17725`).
 This covers every tier, including Standard, and every order in a list. Maker and taker integrator fees are zero.
@@ -254,7 +254,7 @@ Both testnets send no integrator attributes and skip `ApproveIntegrator` at star
 During startup on either mainnet, when account details are available, the execution client
 attempts to apply the `NAUTILUS` referral code to the account's public L1 address using the
 configured L2 API key. The call is best effort with a 10-second timeout, and failures do not block trading.
-Selecting either mainnet opts the account into this attribution to support XiTrading development.
+Selecting either mainnet opts the account into this attribution to support XiTrader development.
 Both testnets skip referral attribution.
 
 Lighter Mainnet's [referral program](https://docs.lighter.xyz/programs/referral-program) offers eligible
@@ -283,7 +283,7 @@ Script source:
 
 ```python
 # Python (PyO3 binding) - reads the same env vars as the Rust bin
-from xi_trading.adapters.lighter import revoke_lighter_integrator
+from xi_trader.adapters.lighter import revoke_lighter_integrator
 
 await revoke_lighter_integrator()  # Lighter Mainnet (default)
 ```
@@ -754,8 +754,8 @@ Manual calls do not start renewal. Disconnect and process exit preserve the last
 Set `scheduled_cancel_timeout_secs` on either deployment:
 
 ```python
-from xi_trading.adapters.lighter import LighterExecutionClientConfig
-from xi_trading.model import AccountId
+from xi_trader.adapters.lighter import LighterExecutionClientConfig
+from xi_trader.model import AccountId
 
 exec_config = LighterExecutionClientConfig(
     account_id=AccountId("LIGHTER-001"),

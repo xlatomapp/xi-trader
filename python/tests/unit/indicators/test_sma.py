@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,8 +19,8 @@ Test sma behavior.
 
 import pytest
 
-from xi_trading.indicators import SimpleMovingAverage
-from xi_trading.model import PriceType
+from xi_trader.indicators import SimpleMovingAverage
+from xi_trader.model import PriceType
 from tests.stubs import TestDataProviderPyo3
 
 

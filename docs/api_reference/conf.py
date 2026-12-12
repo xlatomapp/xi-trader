@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -27,14 +27,14 @@
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #
 
-import xi_trading
+import xi_trader
 
 
 # -- Project information -----------------------------------------------------
-project = "XiTrading"
+project = "XiTrader"
 author = "Nautech Systems Pty Ltd."
 copyright = "2015-2026 Nautech Systems Pty Ltd"
-version = xi_trading.__version__
+version = xi_trader.__version__
 
 # -- General configuration ---------------------------------------------------
 extensions = [
@@ -46,7 +46,7 @@ extensions = [
 ]
 
 html_theme = "furo"
-html_title = "XiTrading Python API"
+html_title = "XiTrader Python API"
 html_favicon = "https://nautilustrader.io/docs/img/shell.ico"
 
 html_theme_options = {

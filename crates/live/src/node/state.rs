@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -29,7 +29,7 @@ const STATE_MASK: u8 = !STOP_REQUESTED;
 #[repr(u8)]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.live")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.live")
 )]
 #[cfg_attr(
     feature = "python",
@@ -37,7 +37,7 @@ const STATE_MASK: u8 = !STOP_REQUESTED;
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.live",
+        module = "xi_trader.live",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )

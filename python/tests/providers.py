@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,17 +20,17 @@ Re-export the shipped test kit providers for the test suite.
 from datetime import UTC
 from datetime import datetime
 
-from xi_trading.model import AssetClass
-from xi_trading.model import Currency
-from xi_trading.model import Equity
-from xi_trading.model import FuturesContract
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
-from xi_trading.testkit.providers import TEST_DATA_DIR
-from xi_trading.testkit.providers import TestDataProvider
-from xi_trading.testkit.providers import TestInstrumentProvider as InstrumentProvider
+from xi_trader.model import AssetClass
+from xi_trader.model import Currency
+from xi_trader.model import Equity
+from xi_trader.model import FuturesContract
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
+from xi_trader.testkit.providers import TEST_DATA_DIR
+from xi_trader.testkit.providers import TestDataProvider
+from xi_trader.testkit.providers import TestInstrumentProvider as InstrumentProvider
 
 
 __all__ = [

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,10 +30,10 @@ Run from the repository root, selecting market, flat-file, or exchange: `uv run
 import argparse
 import asyncio
 
-from xi_trading.adapters.finfeed import FinFeedDataClientConfig
-from xi_trading.adapters.finfeed import FinFeedFlatFileOhlcvQuery
-from xi_trading.adapters.finfeed import FinFeedHttpClient
-from xi_trading.adapters.finfeed import FinFeedOhlcvQuery
+from xi_trader.adapters.finfeed import FinFeedDataClientConfig
+from xi_trader.adapters.finfeed import FinFeedFlatFileOhlcvQuery
+from xi_trader.adapters.finfeed import FinFeedHttpClient
+from xi_trader.adapters.finfeed import FinFeedOhlcvQuery
 
 
 MARKET_ID = "2026-BALANCE-OF-POWER-D-SENATE-D-HOUSE-949_NO"

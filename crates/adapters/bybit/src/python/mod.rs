@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -55,7 +55,7 @@ use crate::{
 /// - `"ETHUSDT-LINEAR"` → `"ETHUSDT"`
 /// - `"BTCUSDT-SPOT"` → `"BTCUSDT"`
 /// - `"ETHUSDT"` → `"ETHUSDT"` (no suffix)
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.bybit")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.bybit")]
 #[pyfunction]
 #[pyo3(name = "bybit_extract_raw_symbol")]
 fn py_bybit_extract_raw_symbol(symbol: &str) -> &str {
@@ -67,7 +67,7 @@ fn py_bybit_extract_raw_symbol(symbol: &str) -> &str {
 /// # Errors
 ///
 /// Returns an error if the aggregation type or step is not supported by Bybit.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.bybit")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.bybit")]
 #[pyfunction]
 #[pyo3(name = "bybit_bar_spec_to_interval")]
 fn py_bybit_bar_spec_to_interval(aggregation: BarAggregation, step: u64) -> PyResult<String> {
@@ -86,7 +86,7 @@ fn py_bybit_bar_spec_to_interval(aggregation: BarAggregation, step: u64) -> PyRe
 /// # Errors
 ///
 /// Returns an error if the symbol does not contain a valid Bybit product type suffix.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.bybit")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.bybit")]
 #[pyfunction]
 #[pyo3(name = "bybit_product_type_from_symbol")]
 fn py_bybit_product_type_from_symbol(
@@ -101,7 +101,7 @@ fn py_bybit_product_type_from_symbol(
 /// Returns `None` when no position mode is configured. Otherwise returns the
 /// hedge-mode index for the position being affected (long or short), accounting
 /// for `is_reduce_only`. A `manual_override` always wins.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.bybit")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.bybit")]
 #[pyfunction]
 #[pyo3(name = "bybit_resolve_position_idx")]
 #[pyo3(signature = (position_mode, order_side, is_reduce_only, manual_override=None))]
@@ -161,7 +161,7 @@ fn extract_bybit_exec_config(py: Python<'_>, config: Py<PyAny>) -> PyResult<Box<
     }
 }
 
-/// Exposed through `xi_trading.adapters.bybit`.
+/// Exposed through `xi_trader.adapters.bybit`.
 ///
 /// # Errors
 ///
@@ -170,7 +170,7 @@ fn extract_bybit_exec_config(py: Python<'_>, config: Py<PyAny>) -> PyResult<Box<
 #[rustfmt::skip]
 pub fn bybit(_: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.bybit",
+        "xi_trader.adapters.bybit",
         m,
         BYBIT,
         BYBIT_CLIENT_ID = *BYBIT_CLIENT_ID,

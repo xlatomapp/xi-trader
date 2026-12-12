@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -92,11 +92,11 @@ type PublishProgress = OnceLock<Mutex<tokio::time::Instant>>;
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.infrastructure", from_py_object)
+    pyo3::pyclass(module = "xi_trader.infrastructure", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.infrastructure")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.infrastructure")
 )]
 pub struct RedisMessageBusConfig {
     /// The Redis host address. If `None`, `127.0.0.1` is used.

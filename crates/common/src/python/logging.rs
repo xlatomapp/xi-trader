@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -227,7 +227,7 @@ impl FileWriterConfig {
 /// Initialize logging.
 ///
 /// Logging should be used for Python and sync Rust logic which is most of
-/// the components in the [xi_trading](https://pypi.org/project/nautilus_trader) package.
+/// the components in the [xi_trader](https://pypi.org/project/nautilus_trader) package.
 /// Logging can be configured to filter components and write up to a specific level only
 /// by passing a configuration using the `XI_LOG` environment variable.
 ///
@@ -237,7 +237,7 @@ impl FileWriterConfig {
 /// # Errors
 ///
 /// Returns an error if the logging subsystem fails to initialize.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "init_logging")]
 #[expect(clippy::too_many_arguments)]
@@ -297,7 +297,7 @@ pub fn py_init_logging(
     Ok(guard)
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction()]
 #[pyo3(name = "logger_flush")]
 pub fn py_logger_flush() {
@@ -312,7 +312,7 @@ pub fn py_logger_flush() {
 ///
 /// Returns an error if the logging thread belongs to another process or the sync request cannot be
 /// delivered or acknowledged.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction()]
 #[pyo3(name = "logging_sync_to_disk")]
 pub fn py_logging_sync_to_disk() -> PyResult<bool> {
@@ -352,7 +352,7 @@ const fn level_filter_to_log_level(level: LevelFilter) -> LogLevel {
 }
 
 /// Create a new log event.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "logger_log")]
 pub fn py_logger_log(level: LogLevel, color: LogColor, component: &str, message: &str) {
@@ -360,7 +360,7 @@ pub fn py_logger_log(level: LogLevel, color: LogColor, component: &str, message:
 }
 
 /// Logs the Nautilus startup header with system, identifier, and version details.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "log_header")]
 pub fn py_log_header(trader_id: TraderId, machine_id: &str, instance_id: UUID4, component: &str) {
@@ -368,7 +368,7 @@ pub fn py_log_header(trader_id: TraderId, machine_id: &str, instance_id: UUID4, 
 }
 
 /// Logs current memory and swap usage.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "log_sysinfo")]
 pub fn py_log_sysinfo(component: &str) {
@@ -376,7 +376,7 @@ pub fn py_log_sysinfo(component: &str) {
 }
 
 /// Sets the global logging clock to static mode.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "logging_clock_set_static_mode")]
 pub fn py_logging_clock_set_static_mode() {
@@ -384,7 +384,7 @@ pub fn py_logging_clock_set_static_mode() {
 }
 
 /// Sets the global logging clock to real-time mode.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "logging_clock_set_realtime_mode")]
 pub fn py_logging_clock_set_realtime_mode() {
@@ -392,7 +392,7 @@ pub fn py_logging_clock_set_realtime_mode() {
 }
 
 /// Sets the global logging clock static time with the given UNIX timestamp (nanoseconds).
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "logging_clock_set_static_time")]
 pub fn py_logging_clock_set_static_time(time_ns: u64) {
@@ -401,7 +401,7 @@ pub fn py_logging_clock_set_static_time(time_ns: u64) {
 
 /// Returns whether the tracing subscriber has been initialized.
 #[cfg(feature = "tracing-bridge")]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "tracing_is_initialized")]
 #[must_use]
@@ -425,7 +425,7 @@ pub fn py_tracing_is_initialized() -> bool {
 ///
 /// Returns an error if the tracing subscriber has already been initialized.
 #[cfg(feature = "tracing-bridge")]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "init_tracing")]
 pub fn py_init_tracing() -> PyResult<()> {
@@ -437,9 +437,9 @@ pub fn py_init_tracing() -> PyResult<()> {
 /// It mirrors the familiar Python `logging` interface while forwarding
 /// all records through the Nautilus logging infrastructure so that log levels
 /// and formatting remain consistent across Rust and Python.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.common")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.common")]
 #[pyclass(
-    module = "xi_trading.common",
+    module = "xi_trader.common",
     name = "Logger",
     unsendable,
     from_py_object

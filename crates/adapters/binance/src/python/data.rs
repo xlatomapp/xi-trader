@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,7 +30,7 @@ use xi_model::enums::RecordFlag;
 /// # Errors
 ///
 /// Returns an error if the file cannot be read, a row cannot be parsed, or a side is invalid.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.binance")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.binance")]
 #[pyfunction(name = "load_binance_order_book_deltas", signature = (file_path, nrows=None))]
 #[gen_stub(override_return_type(type_repr = "pd.DataFrame", imports = ("pandas as pd",)))]
 #[expect(

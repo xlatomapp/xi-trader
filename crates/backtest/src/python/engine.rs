@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -81,8 +81,8 @@ use crate::{
 ///
 /// Exposes the backtest engine to Python as `BacktestEngine`.
 /// Uses `unsendable` because the inner engine holds `Rc<RefCell<...>>`.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")]
-#[pyo3::pyclass(module = "xi_trading.backtest", name = "BacktestEngine", unsendable)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")]
+#[pyo3::pyclass(module = "xi_trader.backtest", name = "BacktestEngine", unsendable)]
 #[derive(Debug)]
 pub struct PyBacktestEngine(BacktestEngine);
 
@@ -845,7 +845,7 @@ fn cache_bound<'py>(engine: &BacktestEngine, py: Python<'py>) -> PyResult<Bound<
 }
 
 fn report_provider(py: Python<'_>) -> PyResult<Bound<'_, PyAny>> {
-    py.import("xi_trading.analysis.reporter")?
+    py.import("xi_trader.analysis.reporter")?
         .getattr("ReportProvider")
 }
 

@@ -1,16 +1,16 @@
 # xi-aperiodic
 
 
-[XiTrading](https://nautilustrader.io) adapter for the
+[XiTrader](https://nautilustrader.io) adapter for the
 [Aperiodic market data API](https://aperiodic.io/api-docs?ref=nautilus).
 
 The adapter provides authenticated REST and WebSocket access to perpetual market aggregates for
 Binance USD-M, OKX, and Hyperliquid. It includes a live data client and a standalone loader, with
 optional Python bindings.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -60,7 +60,7 @@ Feature flags control code inclusion for Rust builds and Python bindings.
 - [Python examples](../../../examples/live/aperiodic)
 - [Aperiodic API reference](https://aperiodic.io/api-docs?ref=nautilus)
 - [Aggregate wire evidence](test_data/README.md)
-- [XiTrading configuration](../../../docs/concepts/configuration.md)
+- [XiTrader configuration](../../../docs/concepts/configuration.md)
 
 Run `cargo doc --locked -p xi-aperiodic --features python --no-deps` in the workspace to build
 the Rust API reference.
@@ -71,7 +71,7 @@ Licensed under the [GNU Lesser General Public License v3.0](../../../LICENSE).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

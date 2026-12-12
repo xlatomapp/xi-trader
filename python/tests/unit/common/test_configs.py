@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -21,14 +21,14 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.common import CacheConfig
-from xi_trading.common import DataActorConfig
-from xi_trading.common import FileWriterConfig
-from xi_trading.common import ImportableActorConfig
-from xi_trading.common import LoggerConfig
-from xi_trading.common import LogLevel
-from xi_trading.common import MessageBusConfig
-from xi_trading.model import ActorId
+from xi_trader.common import CacheConfig
+from xi_trader.common import DataActorConfig
+from xi_trader.common import FileWriterConfig
+from xi_trader.common import ImportableActorConfig
+from xi_trader.common import LoggerConfig
+from xi_trader.common import LogLevel
+from xi_trader.common import MessageBusConfig
+from xi_trader.model import ActorId
 
 
 def test_cache_config_defaults() -> None:

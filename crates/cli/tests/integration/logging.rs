@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,7 +28,7 @@ use tempfile::TempDir;
 fn failed_command_writes_error_to_log_file() {
     let temporary = TempDir::new().unwrap();
 
-    let output = Command::new(env!("CARGO_BIN_EXE_nautilus"))
+    let output = Command::new(env!("CARGO_BIN_EXE_xi"))
         .args([
             "catalog",
             "migrate-parquet",
@@ -69,7 +69,7 @@ fn unwritable_log_directory_falls_back_to_console_logging() {
         return;
     }
 
-    let output = Command::new(env!("CARGO_BIN_EXE_nautilus"))
+    let output = Command::new(env!("CARGO_BIN_EXE_xi"))
         .args([
             "catalog",
             "migrate-parquet",

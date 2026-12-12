@@ -1,7 +1,7 @@
 """
 Render the Hurst/VPIN tutorial's diagnostic panels from real backtest output.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
     make sync
 
@@ -31,8 +31,8 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from xi_trading.analysis.tearsheet import _write_figure
-from xi_trading.analysis.themes import get_theme
+from xi_trader.analysis.tearsheet import _write_figure
+from xi_trader.analysis.themes import get_theme
 
 
 LOG_PATH = Path(os.environ.get("BACKTEST_LOG", "/tmp/backtest.log"))  # noqa: S108

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -41,7 +41,7 @@ use xi_model::{
     types::{Currency, Money, Price, Quantity},
 };
 use xi_portfolio::config::PortfolioConfig;
-use xi_trading::{Strategy, StrategyConfig, StrategyCore, nautilus_strategy};
+use xi_trading::{Strategy, StrategyConfig, StrategyCore, xi_strategy};
 
 const START_NS: u64 = 1_735_689_600_000_000_000;
 const SECOND_NS: u64 = 1_000_000_000;
@@ -537,7 +537,7 @@ impl RetentionOrders {
     }
 }
 
-nautilus_strategy!(RetentionOrders);
+xi_strategy!(RetentionOrders);
 
 impl DataActor for RetentionOrders {
     fn on_start(&mut self) -> anyhow::Result<()> {

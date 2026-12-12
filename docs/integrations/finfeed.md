@@ -2,7 +2,7 @@
 
 [FinFeedAPI Prediction Markets API](https://www.finfeedapi.com/products/prediction-markets-api?ref=nautilus)
 by [API Bricks](https://www.apibricks.io/?ref=nautilus) supplies REST metadata, activity, books, and OHLCV.
-The XiTrading adapter supports **Polymarket and Kalshi binary Yes/No instruments** through requests and polling.
+The XiTrader adapter supports **Polymarket and Kalshi binary Yes/No instruments** through requests and polling.
 
 **Data only**: Client ID `FINFEED`; no execution client, account operations, or order routing.
 FinFeed's currencies, stock, SEC, MCP, and JSON-RPC products are outside scope.
@@ -10,7 +10,7 @@ FinFeed's currencies, stock, SEC, MCP, and JSON-RPC products are outside scope.
 ## Overview
 
 The Rust adapter includes Python bindings and needs no external FinFeed library.
-`xi_trading.adapters.finfeed` exports:
+`xi_trader.adapters.finfeed` exports:
 
 | Export                         | Purpose                                             |
 | ------------------------------ | --------------------------------------------------- |
@@ -235,7 +235,7 @@ Polymarket definitions use these conventions:
 | Activation    | Zero                                        | Source activation time is unavailable.                                                                |
 | Expiration    | Source `EndDateIso`                         | Simulated trading cutoff, not authoritative venue closure or settlement.                              |
 
-In Python, `finfeed_instrument_id("POLYMARKET", market_id)` from `xi_trading.adapters.finfeed`
+In Python, `finfeed_instrument_id("POLYMARKET", market_id)` from `xi_trader.adapters.finfeed`
 returns this instrument ID. It checks the exchange and outcome ID locally, without a request, and raises
 `ValueError` for an unknown exchange or invalid outcome ID. Rust uses `common::symbol::to_instrument_id`.
 
@@ -403,7 +403,7 @@ With an existing client, set `market_id` to an exact Kalshi outcome ID and `utc_
 date in the provider's retained history.
 
 ```python
-from xi_trading.adapters.finfeed import FinFeedFlatFileOhlcvQuery
+from xi_trader.adapters.finfeed import FinFeedFlatFileOhlcvQuery
 
 query = FinFeedFlatFileOhlcvQuery("1MIN", 3, date=utc_date)
 rows = await client.get_ohlcv_flat_file_history("KALSHI", market_id, query)
@@ -764,12 +764,12 @@ Set `market_id` to an [active Polymarket outcome ID](#selecting-an-outcome) and 
 with bounded settings:
 
 ```python
-from xi_trading.adapters.finfeed import FinFeedDataClientConfig
-from xi_trading.adapters.finfeed import FinFeedDataClientFactory
-from xi_trading.adapters.finfeed import FinFeedInstrumentSelection
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
+from xi_trader.adapters.finfeed import FinFeedDataClientConfig
+from xi_trader.adapters.finfeed import FinFeedDataClientFactory
+from xi_trader.adapters.finfeed import FinFeedInstrumentSelection
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
 
 config = FinFeedDataClientConfig(
     instruments=[

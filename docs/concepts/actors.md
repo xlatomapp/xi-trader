@@ -21,10 +21,10 @@ arguments and accept `**_kwargs` so the base fields (`actor_id` and the log sett
 A positional argument would be matched against `actor_id` instead, raising a `TypeError`.
 
 ```python
-from xi_trading.common import DataActor
-from xi_trading.config import DataActorConfig
-from xi_trading.model import Bar
-from xi_trading.model import BarType
+from xi_trader.common import DataActor
+from xi_trader.config import DataActorConfig
+from xi_trader.model import Bar
+from xi_trader.model import BarType
 
 
 class MyActorConfig(DataActorConfig):
@@ -109,7 +109,7 @@ Actors have access to a clock for scheduling:
 ```python
 from datetime import timedelta
 
-from xi_trading.common import TimeEvent
+from xi_trader.common import TimeEvent
 
 
 def on_start(self) -> None:
@@ -229,7 +229,7 @@ impl DataActor for MyActor {
 ```
 
 ```python tab="Python"
-from xi_trading.common import QueueStateChanged
+from xi_trader.common import QueueStateChanged
 
 
 def on_start(self) -> None:
@@ -255,7 +255,7 @@ subscribe with the new priority.
 
 Pass `channel` to select one runner channel, for example
 `self.subscribe_queue_state(channel=SystemChannel.DATA_EVENTS)` in Python. Import `SystemChannel`
-from `xi_trading.common`.
+from `xi_trader.common`.
 
 - Omitting `channel` subscribes to all monitored channels.
 - To remove a subscription, pass the **same channel** to `unsubscribe_queue_state`. Omitting it
@@ -305,7 +305,7 @@ impl DataActor for MyActor {
 ```
 
 ```python tab="Python"
-from xi_trading.common import SocketStateChanged
+from xi_trader.common import SocketStateChanged
 
 
 def on_start(self) -> None:
@@ -330,7 +330,7 @@ subscribe with the new priority.
 
 Pass `client_id`, `endpoint`, or both to filter socket events. In Python,
 `self.subscribe_socket_state(client_id=ClientId("BINANCE"), endpoint="binance-futures-market-streams")`
-selects one transport. Import `ClientId` from `xi_trading.model`.
+selects one transport. Import `ClientId` from `xi_trader.model`.
 
 - Each omitted filter matches all values of that field.
 - Supplied values match literally, including dots and wildcard characters.
@@ -374,7 +374,7 @@ impl MyActor {
 ```
 
 ```python tab="Python"
-from xi_trading.model import ClientId
+from xi_trader.model import ClientId
 
 
 def recover_market_socket(self) -> None:
@@ -792,10 +792,10 @@ This example shows both request and subscription handling:
 ```python
 from collections.abc import Sequence
 
-from xi_trading.common import DataActor
-from xi_trading.config import DataActorConfig
-from xi_trading.model import Bar
-from xi_trading.model import BarType
+from xi_trader.common import DataActor
+from xi_trader.config import DataActorConfig
+from xi_trader.model import Bar
+from xi_trader.model import BarType
 
 
 class MyActorConfig(DataActorConfig):

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,14 +20,14 @@ Test backtest engine statistics behavior.
 import math
 from decimal import Decimal
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import Currency
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import Venue
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import Currency
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import Venue
 
 
 def _float_maps_equal(a: dict[str, float], b: dict[str, float]) -> bool:

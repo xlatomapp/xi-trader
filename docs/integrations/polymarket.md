@@ -3,10 +3,10 @@
 Founded in 2020, Polymarket is a decentralized prediction market platform where traders speculate
 on event outcomes by buying and selling outcome tokens.
 
-XiTrading provides a venue integration for data and execution via Polymarket's Central Limit
+XiTrader provides a venue integration for data and execution via Polymarket's Central Limit
 Order Book (CLOB) API.
 
-The adapter is implemented in Rust and exposed to Python at `xi_trading.adapters.polymarket`. Thus, data,
+The adapter is implemented in Rust and exposed to Python at `xi_trader.adapters.polymarket`. Thus, data,
 execution, signing, and WebSocket operations have the same behavior from Rust and Python.
 
 The adapter handles order preparation and signing for several wallet configurations. This guide
@@ -42,7 +42,7 @@ The Python package includes the Polymarket adapter. No adapter-specific extra is
 To install the latest pre-release build:
 
 ```bash
-uv pip install --pre xi_trading
+uv pip install --pre xi_trader
 ```
 
 To build the Python package from source, run from the repository root:
@@ -89,7 +89,7 @@ The exec tester configurations apply the
 
 A [binary option](https://en.wikipedia.org/wiki/Binary_option) is a type of financial exotic option contract
 in which traders bet on the outcome of a yes-or-no proposition. If the prediction is correct, the trader
-receives a fixed payout. Otherwise, they receive nothing. XiTrading represents Polymarket outcome tokens
+receives a fixed payout. Otherwise, they receive nothing. XiTrader represents Polymarket outcome tokens
 as `BinaryOption` instruments.
 
 Polymarket uses [pUSD](#pusd) as the collateral token for trading.
@@ -140,7 +140,7 @@ after conversion.
 
 ## Wallets and accounts
 
-To trade on Polymarket via XiTrading, use a Polygon-compatible wallet, such as MetaMask.
+To trade on Polymarket via XiTrader, use a Polygon-compatible wallet, such as MetaMask.
 
 ### Signature types
 
@@ -160,7 +160,7 @@ trading requires an allowlisted EOA. See the Polymarket
 types and setup flows.
 :::
 
-XiTrading defaults to signature type 0 (EOA). Set `signature_type` to use another supported
+XiTrader defaults to signature type 0 (EOA). Set `signature_type` to use another supported
 wallet type. Client construction rejects malformed funder addresses, EOA funders that differ from
 the signing address, and smart-wallet funders that are absent or equal to the signing address.
 
@@ -411,8 +411,8 @@ into the client:
 ```python
 import os
 
-from xi_trading.adapters.polymarket import PolymarketSessionKeyClient
-from xi_trading.adapters.polymarket import PolymarketSessionKeyClientConfig
+from xi_trader.adapters.polymarket import PolymarketSessionKeyClient
+from xi_trader.adapters.polymarket import PolymarketSessionKeyClientConfig
 
 admin = PolymarketSessionKeyClient(
     PolymarketSessionKeyClientConfig(
@@ -493,9 +493,9 @@ In this example, `session_private_key` is the separately stored session key, and
 `session_api_key`, `session_api_secret`, and `session_passphrase` are its returned CLOB credentials:
 
 ```python
-from xi_trading.adapters.polymarket import PolymarketExecutionClientConfig
-from xi_trading.adapters.polymarket import PolymarketSignatureType
-from xi_trading.adapters.polymarket import PolymarketSignerType
+from xi_trader.adapters.polymarket import PolymarketExecutionClientConfig
+from xi_trader.adapters.polymarket import PolymarketSignatureType
+from xi_trader.adapters.polymarket import PolymarketSignerType
 
 execution = PolymarketExecutionClientConfig(
     signer_type=PolymarketSignerType.Session,
@@ -638,7 +638,7 @@ market's actual condition ID before running it.
 ```python
 from decimal import Decimal
 
-from xi_trading.adapters.polymarket import PolymarketPositionClient
+from xi_trader.adapters.polymarket import PolymarketPositionClient
 
 condition_id = "0x" + "11" * 32
 client = PolymarketPositionClient()
@@ -928,7 +928,7 @@ strategy.submit_order(order)
 
 ### Time-in-force options
 
-Polymarket calls the `POST /order` field `orderType`. In XiTrading, this maps to
+Polymarket calls the `POST /order` field `orderType`. In XiTrader, this maps to
 `TimeInForce`. The valid combinations depend on the Nautilus order type:
 
 | Nautilus TIF | Polymarket `orderType` | Nautilus order scope | Notes                                                     |
@@ -938,7 +938,7 @@ Polymarket calls the `POST /order` field `orderType`. In XiTrading, this maps to
 | `FOK`        | `FOK`                  | `LIMIT` or `MARKET`  | Fill the full size immediately or cancel the whole order. |
 | `IOC`        | `FAK`                  | `LIMIT` or `MARKET`  | Fill available size immediately and cancel the remainder. |
 
-Polymarket uses `FAK` (Fill-And-Kill) for the semantics XiTrading calls `IOC` (Immediate or Cancel).
+Polymarket uses `FAK` (Fill-And-Kill) for the semantics XiTrader calls `IOC` (Immediate or Cancel).
 Polymarket docs classify `FOK` and `FAK` as market order types, while `GTC` and `GTD` are limit order types.
 For Nautilus `MARKET` orders, the adapter accepts only `IOC` and `FOK`. `GTC` and `GTD` are valid for resting
 `LIMIT` orders only.
@@ -1857,7 +1857,7 @@ let fee_model = FeeModelHandle::new(PolymarketFeeModel);
 ```
 
 ```python tab="Python"
-from xi_trading.adapters.polymarket import PolymarketFeeModel
+from xi_trader.adapters.polymarket import PolymarketFeeModel
 
 fee_model = PolymarketFeeModel()
 ```
@@ -2684,11 +2684,11 @@ Subscribe through generic custom data with a required, non-empty `symbol` metada
 subscriptions also require `window_seconds` equal to `60`, the only window PolyBolt serves:
 
 ```python
-from xi_trading.adapters.polymarket import POLYMARKET_CLIENT_ID
-from xi_trading.adapters.polymarket import PolymarketCryptoPrice
-from xi_trading.adapters.polymarket import PolymarketCryptoTwap
-from xi_trading.adapters.polymarket import PolymarketEquityPrice
-from xi_trading.model import DataType
+from xi_trader.adapters.polymarket import POLYMARKET_CLIENT_ID
+from xi_trader.adapters.polymarket import PolymarketCryptoPrice
+from xi_trader.adapters.polymarket import PolymarketCryptoTwap
+from xi_trader.adapters.polymarket import PolymarketEquityPrice
+from xi_trader.model import DataType
 
 crypto_type = DataType(
     PolymarketCryptoPrice.__name__,
@@ -3529,8 +3529,8 @@ catalog. The builder emits slugs with the pattern
 `{asset}-updown-{interval_mins}m-{unix_timestamp}` for the configured window of aligned periods.
 
 ```python
-from xi_trading.adapters.polymarket import PolymarketInstrumentProviderConfig
-from xi_trading.adapters.polymarket import PolymarketUpDownEventSlugConfig
+from xi_trader.adapters.polymarket import PolymarketInstrumentProviderConfig
+from xi_trader.adapters.polymarket import PolymarketUpDownEventSlugConfig
 
 instrument_config = PolymarketInstrumentProviderConfig(
     event_slug_builder=PolymarketUpDownEventSlugConfig(
@@ -3556,7 +3556,7 @@ a daily weather market. Scoping by `series_ids` loads the markets of every activ
 in those series, which avoids reconstructing slugs client-side as each interval rolls over:
 
 ```python
-from xi_trading.adapters.polymarket import PolymarketInstrumentProviderConfig
+from xi_trader.adapters.polymarket import PolymarketInstrumentProviderConfig
 
 instrument_config = PolymarketInstrumentProviderConfig(
     series_ids=[10684, 10192],
@@ -3582,7 +3582,7 @@ All network methods are asynchronous. Build a loader from a market slug and sele
 by index:
 
 ```python
-from xi_trading.adapters.polymarket import PolymarketDataLoader
+from xi_trader.adapters.polymarket import PolymarketDataLoader
 
 loader = await PolymarketDataLoader.from_market_slug(
     "will-jd-vance-win-the-2028-us-presidential-election",

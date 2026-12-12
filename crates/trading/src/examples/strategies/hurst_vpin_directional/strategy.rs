@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -43,7 +43,7 @@ use xi_model::{
 
 use super::config::HurstVpinDirectionalConfig;
 use crate::{
-    nautilus_strategy,
+    xi_strategy,
     strategy::{Strategy, StrategyCore},
 };
 
@@ -365,7 +365,7 @@ impl HurstVpinDirectional {
     }
 }
 
-nautilus_strategy!(HurstVpinDirectional, {
+xi_strategy!(HurstVpinDirectional, {
     fn on_position_opened(&mut self, event: PositionOpened) {
         if event.instrument_id == self.config.instrument_id {
             self.position_opened_ns = Some(event.ts_event);

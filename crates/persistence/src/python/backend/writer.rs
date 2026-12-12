@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -47,10 +47,10 @@ type ClockBridge = (Rc<RefCell<dyn Clock>>, Arc<AtomicU64>);
 /// Appends Feather files under a local directory. With a `catalog`, the writer for that catalog's
 /// backend (`Parquet` or a registered name) also promotes the files into it; without one, the
 /// `Feather` writer keeps only the Feather files.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.persistence")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.persistence")]
 #[pyclass(
     name = "StreamingWriter",
-    module = "xi_trading.persistence",
+    module = "xi_trader.persistence",
     unsendable
 )]
 pub struct PyStreamingWriter {

@@ -33,7 +33,7 @@ static INSTALL: Once = Once::new();
 struct Capture;
 impl Log for Capture {
     fn enabled(&self, metadata: &Metadata<'_>) -> bool {
-        metadata.target().starts_with("nautilus_")
+        metadata.target().starts_with("xi_")
     }
 
     fn log(&self, record: &Record<'_>) {
@@ -52,7 +52,7 @@ pub(super) async fn capture_logs() -> tokio::sync::MutexGuard<'static, ()> {
     INSTALL.call_once(|| log::set_logger(&Capture).unwrap());
     log::set_max_level(LevelFilter::Trace);
     LOGS.lock().unwrap().clear();
-    log::debug!(target: "nautilus_logging_test", "Log capture control");
+    log::debug!(target: "xi_logging_test", "Log capture control");
     assert_eq!(
         messages()
             .into_iter()

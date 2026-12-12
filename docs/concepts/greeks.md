@@ -101,7 +101,7 @@ The core Rust implementation spans `crates/model/src/data/greeks.rs` and
 Low-level pricing functions from `crates/model/src/data/greeks.rs` are also exposed to Python:
 
 ```python
-from xi_trading.model import (
+from xi_trader.model import (
     black_scholes_greeks,
     imply_vol,
     imply_vol_and_greeks,
@@ -150,10 +150,10 @@ This optional final parameter preserves existing positional calls.
 ### GreeksCalculator
 
 `GreeksCalculator` computes Black-Scholes Greeks from cached market data. It is exposed from
-`xi_trading.common`, uses the cache and clock, and is accessible from actors and strategies.
+`xi_trader.common`, uses the cache and clock, and is accessible from actors and strategies.
 
 ```python
-from xi_trading.common import GreeksCalculator
+from xi_trader.common import GreeksCalculator
 
 # Typically created in on_start()
 calculator = GreeksCalculator(cache=self.cache, clock=self.clock)
@@ -353,7 +353,7 @@ partial portfolio result.
 ### GreeksData
 
 `GreeksData` carries the context of a single instrument's Greeks computation and is exposed from
-`xi_trading.model`. Requested caching and publication use the unshocked option valuation only after
+`xi_trader.model`. Requested caching and publication use the unshocked option valuation only after
 validation succeeds. Cached valuations bypass those operations, including when shocks are applied.
 
 The calculator exposes `publish_greeks` only in Rust. It publishes to
@@ -432,8 +432,8 @@ in a backtest, or publish it to subscribed actors. The data engine does not cach
 that receives a curve must call `cache.add_yield_curve()` before the calculator can use it:
 
 ```python
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
 
 YIELD_CURVES = DataType("YieldCurve", {"curve_name": "USD"})
 
@@ -462,9 +462,9 @@ to publish it with `publish_data()`, receive it through `subscribe_data()` and `
 it with `ParquetDataCatalog.write_custom_data()`:
 
 ```python
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import XiDataType
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import XiDataType
 
 data_type = DataType("GreeksData", identifier=str(greeks.instrument_id))
 data = CustomData(data_type, greeks)

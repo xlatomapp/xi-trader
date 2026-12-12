@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -54,7 +54,7 @@ use xi_live::{
 use xi_network::{
     ConnectionUrl, SocketState, SocketStateSink,
     backoff::ExponentialBackoff,
-    http::{Url, create_standard_nautilus_headers},
+    http::{Url, create_standard_xi_headers},
     mode::{ConnectionMode, ReconnectRequestOutcome},
     ratelimiter::clock::MonotonicClock,
     websocket::{
@@ -496,7 +496,7 @@ impl DeriveWebSocketClient {
             .store(UNAUTHENTICATED_CONNECTION_EPOCH, Ordering::Release);
 
         let (epoch_handler, raw_rx) = channel_epoch_message_handler();
-        let headers = create_standard_nautilus_headers();
+        let headers = create_standard_xi_headers();
         let url = Url::parse(self.url.expose())
             .map_err(|_| DeriveWsError::transport("invalid Derive WebSocket URL"))?;
 

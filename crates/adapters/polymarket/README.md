@@ -1,7 +1,7 @@
 # xi-polymarket
 
 
-[XiTrading](https://nautilustrader.io) adapter for the [Polymarket](https://polymarket.com) prediction market.
+[XiTrader](https://nautilustrader.io) adapter for the [Polymarket](https://polymarket.com) prediction market.
 
 The `xi-polymarket` crate provides market data and order execution for binary outcome contracts
 through the Polymarket CLOB APIs. It includes market discovery, authenticated HTTP and WebSocket
@@ -10,9 +10,9 @@ through the Relayer API.
 
 The official Polymarket API reference can be found at <https://docs.polymarket.com/>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -65,7 +65,7 @@ Feature flags control code inclusion for Rust builds and Python bindings:
 
 ## Integrator attribution
 
-Orders signed by the adapter carry the fixed XiTrading builder code with zero builder fees.
+Orders signed by the adapter carry the fixed XiTrader builder code with zero builder fees.
 
 See [attribution details](../../../docs/integrations/polymarket.md#builder-code-attribution).
 
@@ -78,11 +78,11 @@ See [attribution details](../../../docs/integrations/polymarket.md#builder-code-
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

@@ -23,7 +23,7 @@ Beyond the [common Python order event fields](index.md#common-python-order-event
 Reading the event in a strategy handler:
 
 ```python
-from xi_trading.model import OrderCancelDenied
+from xi_trader.model import OrderCancelDenied
 
 
 def on_order_cancel_denied(self, event: OrderCancelDenied) -> None:

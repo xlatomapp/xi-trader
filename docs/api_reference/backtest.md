@@ -1,7 +1,7 @@
 # Backtest
 
 ```{eval-rst}
-.. automodule:: xi_trading.backtest
+.. automodule:: xi_trader.backtest
    :show-inheritance:
    :inherited-members:
    :members:

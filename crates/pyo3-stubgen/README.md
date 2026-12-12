@@ -1,6 +1,6 @@
 # xi-pyo3-stubgen
 
-`xi-pyo3-stubgen` is XiTrading's Cargo workspace tool for generating Python type stubs.
+`xi-pyo3-stubgen` is XiTrader's Cargo workspace tool for generating Python type stubs.
 It collects metadata from the Rust bindings in [`xi-pyo3`](../pyo3/README.md) and writes `.pyi`
 files. The crate sets `publish = false`.
 

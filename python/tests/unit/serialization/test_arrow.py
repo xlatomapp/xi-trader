@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,33 +19,33 @@ Test arrow behavior.
 
 import json
 
-from xi_trading._libxi.deribit import DeribitVolatilityIndex
-from xi_trading._libxi.hyperliquid import HyperliquidAllMids
-from xi_trading.model import AggressorSide
-from xi_trading.model import Bar
-from xi_trading.model import BarAggregation
-from xi_trading.model import BarSpecification
-from xi_trading.model import BarType
-from xi_trading.model import IndexPriceUpdate
-from xi_trading.model import InstrumentClose
-from xi_trading.model import InstrumentCloseType
-from xi_trading.model import InstrumentId
-from xi_trading.model import MarkPriceUpdate
-from xi_trading.model import Price
-from xi_trading.model import PriceType
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import Symbol
-from xi_trading.model import TradeId
-from xi_trading.model import TradeTick
-from xi_trading.model import Venue
-from xi_trading.serialization import bars_to_arrow_record_batch_bytes
-from xi_trading.serialization import get_arrow_schema_map
-from xi_trading.serialization import index_prices_to_arrow_record_batch_bytes
-from xi_trading.serialization import instrument_closes_to_arrow_record_batch_bytes
-from xi_trading.serialization import mark_prices_to_arrow_record_batch_bytes
-from xi_trading.serialization import quotes_to_arrow_record_batch_bytes
-from xi_trading.serialization import trades_to_arrow_record_batch_bytes
+from xi_trader._libxi.deribit import DeribitVolatilityIndex
+from xi_trader._libxi.hyperliquid import HyperliquidAllMids
+from xi_trader.model import AggressorSide
+from xi_trader.model import Bar
+from xi_trader.model import BarAggregation
+from xi_trader.model import BarSpecification
+from xi_trader.model import BarType
+from xi_trader.model import IndexPriceUpdate
+from xi_trader.model import InstrumentClose
+from xi_trader.model import InstrumentCloseType
+from xi_trader.model import InstrumentId
+from xi_trader.model import MarkPriceUpdate
+from xi_trader.model import Price
+from xi_trader.model import PriceType
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import Symbol
+from xi_trader.model import TradeId
+from xi_trader.model import TradeTick
+from xi_trader.model import Venue
+from xi_trader.serialization import bars_to_arrow_record_batch_bytes
+from xi_trader.serialization import get_arrow_schema_map
+from xi_trader.serialization import index_prices_to_arrow_record_batch_bytes
+from xi_trader.serialization import instrument_closes_to_arrow_record_batch_bytes
+from xi_trader.serialization import mark_prices_to_arrow_record_batch_bytes
+from xi_trader.serialization import quotes_to_arrow_record_batch_bytes
+from xi_trader.serialization import trades_to_arrow_record_batch_bytes
 
 
 INSTRUMENT_ID = InstrumentId(Symbol("AUD/USD"), Venue("SIM"))

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,7 +25,7 @@ use xi_common::{
     component::Component,
     messages::data::{DataCommand, SubscribeCustomData, UnsubscribeCustomData},
     msgbus::{self, MessageBus, TypedIntoHandler, switchboard::MessagingSwitchboard},
-    nautilus_actor,
+    xi_actor,
     runner::{SyncDataCommandSender, set_data_cmd_sender},
 };
 use xi_core::{Params, UUID4};
@@ -191,7 +191,7 @@ struct SubscriptionActor {
     core: DataActorCore,
 }
 
-nautilus_actor!(SubscriptionActor);
+xi_actor!(SubscriptionActor);
 impl DataActor for SubscriptionActor {}
 
 struct SubscriptionFixture {

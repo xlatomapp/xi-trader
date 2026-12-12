@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -94,7 +94,7 @@ use xi_persistence::{
     config::{CatalogBackendType, DataCatalogConfig},
 };
 use xi_system::config::{RotationConfig, StreamingConfig};
-use xi_trading::{Strategy, StrategyConfig, StrategyCore, nautilus_strategy};
+use xi_trading::{Strategy, StrategyConfig, StrategyCore, xi_strategy};
 
 fn create_catalog_with_quotes(
     instrument: &InstrumentAny,
@@ -279,7 +279,7 @@ impl CountingStrategy {
     }
 }
 
-nautilus_strategy!(CountingStrategy);
+xi_strategy!(CountingStrategy);
 
 impl Debug for CountingStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -316,7 +316,7 @@ impl FailingStartStrategy {
     }
 }
 
-nautilus_strategy!(FailingStartStrategy);
+xi_strategy!(FailingStartStrategy);
 
 impl Debug for FailingStartStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -353,7 +353,7 @@ impl MarketOrderStrategy {
     }
 }
 
-nautilus_strategy!(MarketOrderStrategy);
+xi_strategy!(MarketOrderStrategy);
 
 impl Debug for MarketOrderStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -413,7 +413,7 @@ impl ShutdownOnTick {
     }
 }
 
-nautilus_strategy!(ShutdownOnTick);
+xi_strategy!(ShutdownOnTick);
 
 impl Debug for ShutdownOnTick {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -457,7 +457,7 @@ impl RecordingStrategy {
     }
 }
 
-nautilus_strategy!(RecordingStrategy);
+xi_strategy!(RecordingStrategy);
 
 impl Debug for RecordingStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -506,7 +506,7 @@ impl LogErrorOnTick {
     }
 }
 
-nautilus_strategy!(LogErrorOnTick);
+xi_strategy!(LogErrorOnTick);
 
 impl Debug for LogErrorOnTick {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -1343,7 +1343,7 @@ struct HistoricalQuoteStrategy {
     direct_engine: Option<Rc<RefCell<DataEngine>>>,
 }
 
-nautilus_strategy!(HistoricalQuoteStrategy);
+xi_strategy!(HistoricalQuoteStrategy);
 
 impl DataActor for HistoricalQuoteStrategy {
     fn on_start(&mut self) -> anyhow::Result<()> {
@@ -2534,7 +2534,7 @@ impl BookDeltasRecorder {
     }
 }
 
-nautilus_strategy!(BookDeltasRecorder);
+xi_strategy!(BookDeltasRecorder);
 
 impl Debug for BookDeltasRecorder {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

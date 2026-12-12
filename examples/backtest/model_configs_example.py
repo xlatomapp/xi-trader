@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,26 +19,26 @@ Example of model configs.
 
 from decimal import Decimal
 
-from xi_trading.backtest import BacktestNode
-from xi_trading.common import LogLevel
-from xi_trading.config import BacktestDataConfig
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import BacktestRunConfig
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.config import DataCatalogConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.execution import FixedFeeModel
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.execution import PerContractFeeModel
-from xi_trading.execution import ProbabilisticFillModel
-from xi_trading.execution import StaticLatencyModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import XiDataType
-from xi_trading.model import OmsType
-from xi_trading.model import TraderId
+from xi_trader.backtest import BacktestNode
+from xi_trader.common import LogLevel
+from xi_trader.config import BacktestDataConfig
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import BacktestRunConfig
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.config import DataCatalogConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.execution import FixedFeeModel
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.execution import PerContractFeeModel
+from xi_trader.execution import ProbabilisticFillModel
+from xi_trader.execution import StaticLatencyModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import XiDataType
+from xi_trader.model import OmsType
+from xi_trader.model import TraderId
 
 
 if __name__ == "__main__":

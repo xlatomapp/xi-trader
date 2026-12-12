@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -47,11 +47,11 @@ use crate::common::{
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.bybit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
 pub struct BybitOrderCursorList {
     /// Collection of orders returned by the endpoint.
@@ -102,11 +102,11 @@ impl BybitOrderCursorList {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.bybit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
 #[serde(rename_all = "camelCase")]
 pub struct BybitServerTime {
@@ -252,11 +252,11 @@ pub type BybitTickersOptionResponse = BybitListResponse<BybitTickerOption>;
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.bybit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
 pub struct BybitTickerData {
     pub symbol: Ustr,
@@ -732,11 +732,11 @@ pub type BybitInstrumentOptionResponse = BybitCursorListResponse<BybitInstrument
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.bybit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
 pub struct BybitFeeRate {
     pub symbol: Ustr,
@@ -882,11 +882,11 @@ pub type BybitAccountInfoResponse = BybitResponse<BybitAccountInfo>;
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.bybit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
 #[serde(rename_all = "camelCase")]
 pub struct BybitOrder {
@@ -1532,11 +1532,11 @@ pub type BybitWithdrawalRecordsResponse = BybitResponse<BybitWithdrawalRecordsRe
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.bybit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
 #[serde(rename_all = "PascalCase")]
 pub struct BybitApiKeyPermissions {
@@ -1589,11 +1589,11 @@ pub struct BybitApiKeyPermissions {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.bybit", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.bybit")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
 #[serde(rename_all = "camelCase")]
 pub struct BybitAccountDetails {

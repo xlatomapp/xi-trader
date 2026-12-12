@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,7 +24,7 @@
 use anyhow::Context;
 use datafusion::datasource::listing::ListingTableUrl;
 use object_store::ObjectMeta;
-use xi_common::live::block_on_nautilus_with;
+use xi_common::live::block_on_xi_with;
 use xi_model::data::XiDataType;
 
 use super::{
@@ -859,7 +859,7 @@ impl ParquetDataCatalog {
         F: std::future::Future<Output = anyhow::Result<R>>,
         R: Send,
     {
-        block_on_nautilus_with(create_future)
+        block_on_xi_with(create_future)
     }
 
     /// Lists directory stems (directory names without path) in a subdirectory.

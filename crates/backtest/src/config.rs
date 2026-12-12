@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -62,11 +62,11 @@ pub(crate) const MAX_BACKTEST_CHUNK_SIZE: usize = 1_000_000;
 /// Configuration for ``BacktestEngine`` instances.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.backtest", from_py_object, unsendable)
+    pyo3::pyclass(module = "xi_trader.backtest", from_py_object, unsendable)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")
 )]
 #[expect(
     clippy::struct_excessive_bools,
@@ -431,11 +431,11 @@ impl SimulatedVenueConfig {
 /// Represents a venue configuration for one specific backtest engine.
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.backtest", from_py_object, unsendable)
+    pyo3::pyclass(module = "xi_trader.backtest", from_py_object, unsendable)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")
 )]
 #[expect(
     clippy::struct_excessive_bools,
@@ -928,11 +928,11 @@ pub(crate) struct BehavioralModels {
 #[builder(finish_fn(name = build_inner, vis = ""))]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.backtest", from_py_object, unsendable)
+    pyo3::pyclass(module = "xi_trader.backtest", from_py_object, unsendable)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")
 )]
 pub struct BacktestDataConfig {
     /// The type of data to query from the catalog.
@@ -1196,11 +1196,11 @@ impl BacktestDataConfig {
 #[builder(finish_fn(name = build_inner, vis = ""))]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.backtest", from_py_object, unsendable)
+    pyo3::pyclass(module = "xi_trader.backtest", from_py_object, unsendable)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.backtest")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.backtest")
 )]
 pub struct BacktestRunConfig {
     /// The unique identifier for this run configuration.

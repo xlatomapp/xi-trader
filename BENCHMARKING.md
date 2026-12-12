@@ -1,6 +1,6 @@
 # Benchmarking
 
-XiTrading is performance-sensitive software. This policy explains what the project measures, which
+XiTrader is performance-sensitive software. This policy explains what the project measures, which
 tools and controls it uses, and how contributors and reviewers should evaluate performance work.
 
 For instructions on writing and running benchmarks, generating flamegraphs, and using the registered

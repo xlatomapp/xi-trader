@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,7 +24,7 @@ use xi_common::{
     },
     component::Component,
     messages::data::DataRequestFailed,
-    nautilus_actor,
+    xi_actor,
     runner::{SyncDataCommandSender, set_data_cmd_sender},
 };
 use xi_model::{
@@ -4904,7 +4904,7 @@ struct OptionChainActor {
     slices: Vec<OptionChainSlice>,
 }
 
-nautilus_actor!(OptionChainActor);
+xi_actor!(OptionChainActor);
 
 impl DataActor for OptionChainActor {
     fn on_option_chain(&mut self, slice: &OptionChainSlice) -> anyhow::Result<()> {

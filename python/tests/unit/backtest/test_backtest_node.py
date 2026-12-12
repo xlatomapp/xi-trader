@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -34,40 +34,40 @@ from strategies.backtest_surface import RoutedOrderExecutionAlgorithmConfig
 from strategies.backtest_surface import StreamingWhipsaw
 from strategies.backtest_surface import StreamingWhipsawConfig
 
-from xi_trading.analysis import TearsheetConfig
-from xi_trading.analysis import TearsheetStatsTableChart
-from xi_trading.analysis import create_tearsheet
-from xi_trading.analysis import tearsheet
-from xi_trading.analysis.reporter import ReportProvider
-from xi_trading.backtest import BacktestDataConfig
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.backtest import BacktestNode
-from xi_trading.backtest import BacktestRunConfig
-from xi_trading.backtest import BacktestVenueConfig
-from xi_trading.common import ImportableActorConfig
-from xi_trading.core import UUID4
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.execution import StaticLatencyModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import Currency
-from xi_trading.model import ExecAlgorithmId
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import XiDataType
-from xi_trading.model import OmsType
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StandardMarginModel
-from xi_trading.model import Venue
-from xi_trading.persistence import DataCatalogConfig
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.persistence import RotationConfig
-from xi_trading.persistence import StreamingConfig
-from xi_trading.trading import EmaCrossConfig
-from xi_trading.trading import ImportableExecutionAlgorithmConfig
-from xi_trading.trading import ImportableStrategyConfig
+from xi_trader.analysis import TearsheetConfig
+from xi_trader.analysis import TearsheetStatsTableChart
+from xi_trader.analysis import create_tearsheet
+from xi_trader.analysis import tearsheet
+from xi_trader.analysis.reporter import ReportProvider
+from xi_trader.backtest import BacktestDataConfig
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.backtest import BacktestNode
+from xi_trader.backtest import BacktestRunConfig
+from xi_trader.backtest import BacktestVenueConfig
+from xi_trader.common import ImportableActorConfig
+from xi_trader.core import UUID4
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.execution import StaticLatencyModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import Currency
+from xi_trader.model import ExecAlgorithmId
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import XiDataType
+from xi_trader.model import OmsType
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StandardMarginModel
+from xi_trader.model import Venue
+from xi_trader.persistence import DataCatalogConfig
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.persistence import RotationConfig
+from xi_trader.persistence import StreamingConfig
+from xi_trader.trading import EmaCrossConfig
+from xi_trader.trading import ImportableExecutionAlgorithmConfig
+from xi_trader.trading import ImportableStrategyConfig
 from tests.providers import TestInstrumentProvider
 from tests.stubs import TestDataProviderPyo3
 
@@ -108,13 +108,13 @@ def test_node_reports_inherited_logging_thread() -> None:
         """
         import multiprocessing
 
-        from xi_trading.backtest import BacktestEngine
-        from xi_trading.backtest import BacktestEngineConfig
-        from xi_trading.backtest import BacktestNode
-        from xi_trading.backtest import BacktestRunConfig
-        from xi_trading.backtest import BacktestVenueConfig
-        from xi_trading.common import LogLevel
-        from xi_trading.common import LoggerConfig
+        from xi_trader.backtest import BacktestEngine
+        from xi_trader.backtest import BacktestEngineConfig
+        from xi_trader.backtest import BacktestNode
+        from xi_trader.backtest import BacktestRunConfig
+        from xi_trader.backtest import BacktestVenueConfig
+        from xi_trader.common import LogLevel
+        from xi_trader.common import LoggerConfig
 
 
         def run_node():

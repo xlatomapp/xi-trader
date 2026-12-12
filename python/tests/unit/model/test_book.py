@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -24,32 +24,32 @@ from decimal import Decimal
 
 import pytest
 
-from xi_trading.model import AggressorSide
-from xi_trading.model import BookAction
-from xi_trading.model import BookLevel
-from xi_trading.model import BookOrder
-from xi_trading.model import BookType
-from xi_trading.model import ClientOrderId
-from xi_trading.model import InstrumentId
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderBookDepth
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import OrderType
-from xi_trading.model import OwnBookOrder
-from xi_trading.model import OwnOrderBook
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import RecordFlag
-from xi_trading.model import TimeInForce
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import TradeTick
-from xi_trading.model import update_book_with_quote_tick
-from xi_trading.model import update_book_with_trade_tick
+from xi_trader.model import AggressorSide
+from xi_trader.model import BookAction
+from xi_trader.model import BookLevel
+from xi_trader.model import BookOrder
+from xi_trader.model import BookType
+from xi_trader.model import ClientOrderId
+from xi_trader.model import InstrumentId
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderBookDepth
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import OrderType
+from xi_trader.model import OwnBookOrder
+from xi_trader.model import OwnOrderBook
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import RecordFlag
+from xi_trader.model import TimeInForce
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import TradeTick
+from xi_trader.model import update_book_with_quote_tick
+from xi_trader.model import update_book_with_trade_tick
 
 
 @pytest.fixture
@@ -918,7 +918,7 @@ def test_depth_fully_qualified_name() -> None:
     """
     Test depth fully qualified name.
     """
-    assert OrderBookDepth.fully_qualified_name() == "xi_trading.model:OrderBookDepth"
+    assert OrderBookDepth.fully_qualified_name() == "xi_trader.model:OrderBookDepth"
 
 
 def test_depth_json_roundtrip(depth: object) -> None:

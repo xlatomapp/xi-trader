@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,7 +19,7 @@
 #[cfg(feature = "gateway")]
 use pyo3::prelude::*;
 #[cfg(feature = "gateway")]
-use xi_common::live::block_on_nautilus_with;
+use xi_common::live::block_on_xi_with;
 #[cfg(feature = "gateway")]
 use xi_core::python::to_pyruntime_err;
 
@@ -79,7 +79,7 @@ impl DockerizedIBGateway {
     #[pyo3(name = "start_blocking")]
     fn py_start_blocking(&self, wait: Option<u64>) -> PyResult<()> {
         let mut gateway = self.clone();
-        block_on_nautilus_with(move || async move { gateway.start(wait).await })
+        block_on_xi_with(move || async move { gateway.start(wait).await })
             .map_err(|e| to_pyruntime_err(format!("{e}")))
     }
 
@@ -102,7 +102,7 @@ impl DockerizedIBGateway {
     #[pyo3(name = "safe_start_blocking")]
     fn py_safe_start_blocking(&self, wait: Option<u64>) -> PyResult<()> {
         let mut gateway = self.clone();
-        block_on_nautilus_with(move || async move { gateway.safe_start(wait).await })
+        block_on_xi_with(move || async move { gateway.safe_start(wait).await })
             .map_err(|e| to_pyruntime_err(format!("{e}")))
     }
 
@@ -121,7 +121,7 @@ impl DockerizedIBGateway {
     #[pyo3(name = "stop_blocking")]
     fn py_stop_blocking(&self) -> PyResult<()> {
         let gateway = self.clone();
-        block_on_nautilus_with(move || async move { gateway.stop().await })
+        block_on_xi_with(move || async move { gateway.stop().await })
             .map_err(|e| to_pyruntime_err(format!("{e}")))
     }
 

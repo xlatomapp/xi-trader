@@ -32,7 +32,7 @@ positions, the strategy can submit hedge orders.
   subaccount, session-key, and funding setup.
 - A Derive testnet or mainnet subaccount with sufficient USDC collateral for the hedge orders you plan
   to allow.
-- A working Rust toolchain and a built XiTrading workspace.
+- A working Rust toolchain and a built XiTrader workspace.
 - Credential environment variables for the Derive environment the example targets. The execution
   client reads them when the config leaves the credential fields unset.
 
@@ -368,7 +368,7 @@ The log comes from the live runner, which connects to Derive with your credentia
 With both `HEDGE_ENABLED` and `ENTER_STRANGLE` set to `false`, the run submits no orders.
 After the run, restore the constants.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
 ```bash
 make sync

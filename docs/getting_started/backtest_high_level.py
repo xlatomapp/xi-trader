@@ -14,8 +14,8 @@
 # %% [markdown]
 # ## Prerequisites
 # - Python 3.13-3.15
-# - [XiTrading](https://pypi.org/project/nautilus_trader/) 2.x installed
-#   (`pip install -U --pre xi_trading`). The `--pre` flag is required while 2.x
+# - [XiTrader](https://pypi.org/project/nautilus_trader/) 2.x installed
+#   (`pip install -U --pre xi_trader`). The `--pre` flag is required while 2.x
 #   ships as `2.0.0rcN`.
 # - pandas (`pip install pandas`). The wheel declares no runtime dependencies.
 
@@ -27,26 +27,26 @@ from pathlib import Path
 
 import pandas as pd
 
-from xi_trading.backtest import BacktestNode
-from xi_trading.common import LogLevel
-from xi_trading.config import BacktestDataConfig
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import BacktestRunConfig
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.config import DataCatalogConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.core.datetime import dt_to_unix_nanos
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import Currency
-from xi_trading.model import OmsType
-from xi_trading.model import Quantity
-from xi_trading.model import XiDataType
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.testkit.providers import TestDataProvider
-from xi_trading.testkit.providers import TestInstrumentProvider
-from xi_trading.trading import EmaCrossConfig
+from xi_trader.backtest import BacktestNode
+from xi_trader.common import LogLevel
+from xi_trader.config import BacktestDataConfig
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import BacktestRunConfig
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.config import DataCatalogConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.core.datetime import dt_to_unix_nanos
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import Currency
+from xi_trader.model import OmsType
+from xi_trader.model import Quantity
+from xi_trader.model import XiDataType
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.testkit.providers import TestDataProvider
+from xi_trader.testkit.providers import TestInstrumentProvider
+from xi_trader.trading import EmaCrossConfig
 
 
 # %% [markdown]

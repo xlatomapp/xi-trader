@@ -1,4 +1,4 @@
-ARG BASE_IMAGE_REPOSITORY=xi-trading:local
+ARG BASE_IMAGE_REPOSITORY=xi-trader:local
 FROM ${BASE_IMAGE_REPOSITORY}
 
 COPY docs/tutorials /opt/pysetup/tutorials

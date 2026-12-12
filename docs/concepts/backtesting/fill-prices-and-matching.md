@@ -109,11 +109,11 @@ offset as a number of instrument price increments:
 ```python
 from decimal import Decimal
 
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import OmsType
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import OmsType
 
 venue = BacktestVenueConfig(
     name="SIM",
@@ -150,11 +150,11 @@ the full recorded size:
 ```python
 from decimal import Decimal
 
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BookType
-from xi_trading.model import OmsType
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BookType
+from xi_trader.model import OmsType
 
 venue = BacktestVenueConfig(
     name="SIM",

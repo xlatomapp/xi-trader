@@ -1,6 +1,6 @@
 # Plugins
 
-The `xi-plugin` crate defines the artifact contract for XiTrading plug-ins. A plug-in is an
+The `xi-plugin` crate defines the artifact contract for XiTrader plug-ins. A plug-in is an
 independently compiled Rust `cdylib`. It identifies itself with a versioned manifest and exchanges values
 across a C-ABI boundary.
 

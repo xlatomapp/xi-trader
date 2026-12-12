@@ -1,6 +1,6 @@
 # Networking
 
-XiTrading adapters use the shared `xi-network` clients for HTTP request/response APIs,
+XiTrader adapters use the shared `xi-network` clients for HTTP request/response APIs,
 WebSocket streams, and suffix-framed TCP protocols. These clients add trading-system policy around
 the underlying Rust transports: rate limits, connection reuse, liveness checks, reconnect control,
 replay coordination, and bounded reads.

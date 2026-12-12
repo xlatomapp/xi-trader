@@ -42,10 +42,10 @@ let close = InstrumentClose::new(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentClose
-from xi_trading.model import InstrumentCloseType
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
+from xi_trader.model import InstrumentClose
+from xi_trader.model import InstrumentCloseType
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
 
 close = InstrumentClose(
     instrument_id=InstrumentId.from_str("ESM4.XCME"),

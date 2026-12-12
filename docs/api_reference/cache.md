@@ -4,7 +4,7 @@ For market-data history ordering, indexing, and retention, see
 [Accessing market data](../concepts/cache.md#accessing-market-data).
 
 ```{eval-rst}
-.. automodule:: xi_trading.common
+.. automodule:: xi_trader.common
    :no-index:
    :show-inheritance:
    :inherited-members:

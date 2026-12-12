@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,7 +30,7 @@ Regenerate independently of the Rust implementation:
         web3==7.16.0 eth-abi==6.0.0 eth-account==0.14.0
     /tmp/derive-oracle-env/bin/python <xi_trading>/scripts/oracle-py/derive/generate_oracle.py
 
-Replace <xi_trading> with the absolute path to the XiTrading checkout.
+Replace <xi_trading> with the absolute path to the XiTrader checkout.
 
 The generator checks the installed SDK source hashes and version before writing
 fixtures. It also derives the domain and Action typehash from the published v3

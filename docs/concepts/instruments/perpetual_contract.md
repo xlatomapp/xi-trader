@@ -84,13 +84,13 @@ let eurusd_perp = PerpetualContract::builder()
 ```python tab="Python"
 from decimal import Decimal
 
-from xi_trading.model import AssetClass
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import PerpetualContract
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
+from xi_trader.model import AssetClass
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import PerpetualContract
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
 
 eurusd_perp = PerpetualContract(
     instrument_id=InstrumentId.from_str("EURUSD-PERP.AX"),

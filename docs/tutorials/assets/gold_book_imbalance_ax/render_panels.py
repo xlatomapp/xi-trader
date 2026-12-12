@@ -1,7 +1,7 @@
 """
 Render the AX XAU-PERP book imbalance tutorial panels from a backtest run.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
     make sync
     GC_DBN=test_data/local/Databento/gc_gold_quotes.dbn.zst \
@@ -27,30 +27,30 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-from xi_trading.adapters.databento import DatabentoDataLoader
-from xi_trading.analysis.tearsheet import _write_figure
-from xi_trading.analysis.themes import get_theme
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.backtest import BacktestEngine
-from xi_trading.config import CacheConfig
-from xi_trading.common import DataActor
-from xi_trading.common import LogLevel
-from xi_trading.config import DataActorConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import AssetClass
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import PerpetualContract
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import Symbol
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
+from xi_trader.adapters.databento import DatabentoDataLoader
+from xi_trader.analysis.tearsheet import _write_figure
+from xi_trader.analysis.themes import get_theme
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.backtest import BacktestEngine
+from xi_trader.config import CacheConfig
+from xi_trader.common import DataActor
+from xi_trader.common import LogLevel
+from xi_trader.config import DataActorConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import AssetClass
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import PerpetualContract
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import Symbol
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "examples" / "live" / "architect_ax"))
 from strategies import OrderBookImbalance

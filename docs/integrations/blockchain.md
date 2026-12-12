@@ -3,7 +3,7 @@
 ## Overview
 
 The blockchain adapter ingests DeFi data from EVM chains and exposes it through the
-XiTrading data model. It also includes an execution client for locally signed Uniswap V3
+XiTrader data model. It also includes an execution client for locally signed Uniswap V3
 market swaps. The execution client is not production-ready. The adapter uses three backends:
 
 - HyperSync: historical blocks and contract logs over the JSON API. See the
@@ -564,7 +564,7 @@ requests during backtests.
 `load_pool_snapshot` reads a full snapshot, including positions and ticks, from Postgres:
 
 ```python
-from xi_trading.adapters.blockchain import load_pool_snapshot
+from xi_trader.adapters.blockchain import load_pool_snapshot
 
 snapshot = load_pool_snapshot(
     pg_config=postgres_config,
@@ -1479,7 +1479,7 @@ The following entry admits a USDC-to-WETH BUY only when the derived USDC input i
 Pass the list as `quote_spend_limits` when constructing `BlockchainExecutionClientConfig`:
 
 ```python
-from xi_trading.adapters.blockchain import QuoteSpendLimit
+from xi_trader.adapters.blockchain import QuoteSpendLimit
 
 quote_spend_limits = [
     QuoteSpendLimit(

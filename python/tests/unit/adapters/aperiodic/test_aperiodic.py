@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -31,21 +31,21 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from xi_trading.adapters.aperiodic import AperiodicAggregate
-from xi_trading.adapters.aperiodic import AperiodicDataClientConfig
-from xi_trading.adapters.aperiodic import AperiodicDataClientFactory
-from xi_trading.adapters.aperiodic import AperiodicDataLoader
-from xi_trading.adapters.aperiodic import AperiodicDataset
-from xi_trading.adapters.aperiodic import AperiodicOhlcv
-from xi_trading.adapters.aperiodic import AperiodicSeries
-from xi_trading.backtest import BacktestEngine
-from xi_trading.common import DataActor
-from xi_trading.common import Environment
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import CustomData
-from xi_trading.model import InstrumentId
-from xi_trading.model import TraderId
+from xi_trader.adapters.aperiodic import AperiodicAggregate
+from xi_trader.adapters.aperiodic import AperiodicDataClientConfig
+from xi_trader.adapters.aperiodic import AperiodicDataClientFactory
+from xi_trader.adapters.aperiodic import AperiodicDataLoader
+from xi_trader.adapters.aperiodic import AperiodicDataset
+from xi_trader.adapters.aperiodic import AperiodicOhlcv
+from xi_trader.adapters.aperiodic import AperiodicSeries
+from xi_trader.backtest import BacktestEngine
+from xi_trader.common import DataActor
+from xi_trader.common import Environment
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import CustomData
+from xi_trader.model import InstrumentId
+from xi_trader.model import TraderId
 
 
 def test_public_imports_without_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -54,8 +54,8 @@ def test_public_imports_without_api_key(monkeypatch: pytest.MonkeyPatch) -> None
     """
     monkeypatch.delenv("APERIODIC_API_KEY", raising=False)
     script = """
-from xi_trading._libxi import aperiodic as runtime
-from xi_trading.adapters import aperiodic as public
+from xi_trader._libxi import aperiodic as runtime
+from xi_trader.adapters import aperiodic as public
 
 assert set(public.__all__) == {
     "AperiodicAggregate",

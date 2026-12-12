@@ -61,7 +61,7 @@ only when the catalog path does not exist, so later runs need no API key or netw
   [FinFeed authentication](../integrations/finfeed.md#authentication-and-environment).
 - **Rust**: A source checkout. To use the crates in your own project, see
   [Run a Backtest (Rust)](../how_to/run_rust_backtest.md) for setup and dependencies.
-- **Python**: Python 3.13, 3.14, or 3.15, XiTrading 2.x (`pip install -U --pre xi_trading`),
+- **Python**: Python 3.13, 3.14, or 3.15, XiTrader 2.x (`pip install -U --pre xi_trader`),
   and pandas (`pip install pandas`).
 
 Run the complete program from the repository root. For Python in a source checkout, build the

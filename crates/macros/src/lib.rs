@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -46,7 +46,7 @@ use proc_macro::TokenStream;
 ///
 /// Use `#[custom_data(pyo3)]` to generate Python bindings.
 /// Use `#[custom_data(pyo3, no_display)]` to provide a custom display implementation.
-/// Use `stub_module = "xi_trading.<module>"` with `pyo3` to emit stub metadata.
+/// Use `stub_module = "xi_trader.<module>"` with `pyo3` to emit stub metadata.
 /// Use `#[custom_data_field(serde)]` for fields requiring the generic Serde Python bridge.
 /// Use `export_fields` for internal Arrow generation in `xi_serialization` from model-crate fields.
 #[proc_macro_attribute]
@@ -76,7 +76,7 @@ pub fn custom_data(attr: TokenStream, item: TokenStream) -> TokenStream {
 ///
 /// Use `#[arrow_custom_data(pyo3)]` to generate `PyArrow` `encode_record_batch_py` and
 /// `decode_record_batch_py` methods; this is independent from the model macro's `pyo3` option.
-/// Use `stub_module = "xi_trading.<module>"` with `pyo3` to emit pyo3-stub-gen metadata.
+/// Use `stub_module = "xi_trader.<module>"` with `pyo3` to emit pyo3-stub-gen metadata.
 #[proc_macro_attribute]
 pub fn arrow_custom_data(attr: TokenStream, item: TokenStream) -> TokenStream {
     serialization::expand_arrow_custom_data(attr.into(), item.into()).into()

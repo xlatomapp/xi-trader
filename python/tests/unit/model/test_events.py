@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -19,49 +19,49 @@ Test events behavior.
 
 import pytest
 
-from xi_trading.core import UUID4
-from xi_trading.model import AccountBalance
-from xi_trading.model import AccountId
-from xi_trading.model import AccountState
-from xi_trading.model import AccountType
-from xi_trading.model import ClientOrderId
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import LiquiditySide
-from xi_trading.model import Money
-from xi_trading.model import OrderAccepted
-from xi_trading.model import OrderCancelDenied
-from xi_trading.model import OrderCanceled
-from xi_trading.model import OrderCancelRejected
-from xi_trading.model import OrderDenied
-from xi_trading.model import OrderEmulated
-from xi_trading.model import OrderExpired
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderFillVoided
-from xi_trading.model import OrderInitialized
-from xi_trading.model import OrderModifyDenied
-from xi_trading.model import OrderModifyRejected
-from xi_trading.model import OrderPendingCancel
-from xi_trading.model import OrderPendingUpdate
-from xi_trading.model import OrderRejected
-from xi_trading.model import OrderReleased
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderSubmitted
-from xi_trading.model import OrderTriggered
-from xi_trading.model import OrderType
-from xi_trading.model import OrderUpdated
-from xi_trading.model import PortfolioSnapshot
-from xi_trading.model import PositionChanged
-from xi_trading.model import PositionClosed
-from xi_trading.model import PositionId
-from xi_trading.model import PositionOpened
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StrategyId
-from xi_trading.model import TimeInForce
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import VenueOrderId
+from xi_trader.core import UUID4
+from xi_trader.model import AccountBalance
+from xi_trader.model import AccountId
+from xi_trader.model import AccountState
+from xi_trader.model import AccountType
+from xi_trader.model import ClientOrderId
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import LiquiditySide
+from xi_trader.model import Money
+from xi_trader.model import OrderAccepted
+from xi_trader.model import OrderCancelDenied
+from xi_trader.model import OrderCanceled
+from xi_trader.model import OrderCancelRejected
+from xi_trader.model import OrderDenied
+from xi_trader.model import OrderEmulated
+from xi_trader.model import OrderExpired
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderFillVoided
+from xi_trader.model import OrderInitialized
+from xi_trader.model import OrderModifyDenied
+from xi_trader.model import OrderModifyRejected
+from xi_trader.model import OrderPendingCancel
+from xi_trader.model import OrderPendingUpdate
+from xi_trader.model import OrderRejected
+from xi_trader.model import OrderReleased
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderSubmitted
+from xi_trader.model import OrderTriggered
+from xi_trader.model import OrderType
+from xi_trader.model import OrderUpdated
+from xi_trader.model import PortfolioSnapshot
+from xi_trader.model import PositionChanged
+from xi_trader.model import PositionClosed
+from xi_trader.model import PositionId
+from xi_trader.model import PositionOpened
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StrategyId
+from xi_trader.model import TimeInForce
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import VenueOrderId
 
 
 @pytest.fixture

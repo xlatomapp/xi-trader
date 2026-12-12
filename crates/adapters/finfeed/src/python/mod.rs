@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -43,7 +43,7 @@ use crate::{
     instruments::FinFeedInstrumentSelection,
 };
 
-/// FinFeed Python module exposed as `xi_trading._libxi.finfeed`.
+/// FinFeed Python module exposed as `xi_trader._libxi.finfeed`.
 ///
 /// # Errors
 ///
@@ -51,7 +51,7 @@ use crate::{
 #[pymodule]
 pub fn finfeed(m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.finfeed",
+        "xi_trader.adapters.finfeed",
         m,
         FINFEED,
         FINFEED_CLIENT_ID = *FINFEED_CLIENT_ID,
@@ -94,7 +94,7 @@ pub fn finfeed(m: &Bound<'_, PyModule>) -> PyResult<()> {
 /// # Errors
 ///
 /// Returns an error if the exchange is unknown or the outcome ID is invalid.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.finfeed")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.finfeed")]
 #[pyfunction]
 #[pyo3(name = "finfeed_instrument_id")]
 fn py_finfeed_instrument_id(exchange_id: &str, market_id: &str) -> PyResult<InstrumentId> {

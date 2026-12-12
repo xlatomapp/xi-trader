@@ -1,6 +1,6 @@
 # FFI Memory Contract
 
-XiTrading exposes a C foreign function interface (FFI) only from `xi-core` and
+XiTrader exposes a C foreign function interface (FFI) only from `xi-core` and
 `xi-model`. Both crates gate the interface behind their `ffi` Cargo feature and keep the
 exported modules under `crates/core/src/ffi/` and `crates/model/src/ffi/`.
 

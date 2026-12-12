@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Use this guide to build or extend a Rust-native adapter for XiTrading. Adapters connect the
+Use this guide to build or extend a Rust-native adapter for XiTrader. Adapters connect the
 platform to venues and data providers, preserve venue semantics, produce valid Nautilus domain
 events, and make uncertain outcomes explicit. They implement the platform data and execution
 client traits in Rust, then expose configs, factories, and selected low-level APIs to Python
@@ -215,7 +215,7 @@ crates/adapters/<adapter>/
 Python and documentation surfaces sit outside the crate:
 
 ```text
-python/xi_trading/adapters/<adapter>/  # Public package and generated stubs
+python/xi_trader/adapters/<adapter>/  # Public package and generated stubs
 examples/live/<adapter>/                    # Python data and execution testers
 python/tests/unit/adapters/<adapter>/       # Public Python package tests
 docs/integrations/<adapter>.md              # User-facing integration guide
@@ -237,7 +237,7 @@ Product-specific splits are legitimate when product families have different prot
 client can also span distinct endpoints when request and state semantics remain common. Match the
 venue's real boundaries and keep shared behavior above those splits.
 
-An adapter's public Python package lives under `python/xi_trading/adapters/<adapter>/` and usually
+An adapter's public Python package lives under `python/xi_trader/adapters/<adapter>/` and usually
 re-exports generated bindings. Change Rust binding metadata or other generator inputs, then run
 `make py-stubs`. Do not edit generated `.pyi` files.
 
@@ -258,8 +258,8 @@ The [Nautilus conventions hook](https://github.com/nautechsystems/nautilus_trade
 PyO3 module list as a public API allowlist. The
 [PyO3 conventions hook](https://github.com/nautechsystems/nautilus_trader/blob/develop/.pre-commit-hooks/check_pyo3_conventions.sh) also enforces:
 
-- Stub metadata uses `xi_trading.adapters.<adapter>`.
-- Runtime extension imports use `xi_trading._libxi.<adapter>`.
+- Stub metadata uses `xi_trader.adapters.<adapter>`.
+- Runtime extension imports use `xi_trader._libxi.<adapter>`.
 - A Rust function renamed with `#[pyo3(name = ...)]` has a `py_` Rust name.
 - Python exceptions use the project error conversion functions.
 

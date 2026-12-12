@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -55,7 +55,7 @@ use xi_model::{
 };
 use xi_network::{
     ConnectionUrl,
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     mode::ConnectionMode,
     ratelimiter::{RateLimiter, clock::MonotonicClock},
     websocket::{
@@ -2244,7 +2244,7 @@ impl BybitWebSocketClient {
     }
 
     fn default_headers() -> Vec<(String, String)> {
-        let mut headers = create_standard_nautilus_headers();
+        let mut headers = create_standard_xi_headers();
         headers.push(("Content-Type".to_string(), "application/json".to_string()));
         headers
     }

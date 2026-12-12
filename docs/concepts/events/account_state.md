@@ -30,7 +30,7 @@ The `is_reported` flag distinguishes venue-reported snapshots from system-calcul
 Account state is normally consumed through the `Portfolio` rather than a dedicated handler:
 
 ```python
-from xi_trading.model import Venue
+from xi_trader.model import Venue
 
 # Account state is tracked by the portfolio; query it by venue
 account = self.portfolio.account(venue=Venue("BINANCE"))

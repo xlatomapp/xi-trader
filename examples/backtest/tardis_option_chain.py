@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -33,36 +33,36 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from xi_trading.backtest import BacktestNode  # type: ignore[attr-defined]
-from xi_trading.config import BacktestDataConfig
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import BacktestRunConfig
-from xi_trading.config import BacktestVenueConfig
-from xi_trading.config import DataCatalogConfig
-from xi_trading.config import ImportableStrategyConfig
-from xi_trading.config import StrategyConfig
-from xi_trading.core import UUID4
-from xi_trading.execution import CappedOptionFeeModel  # type: ignore[attr-defined]
-from xi_trading.execution import TieredNotionalOptionFeeModel  # type: ignore[attr-defined]
-from xi_trading.model import AccountType  # type: ignore[attr-defined]
-from xi_trading.model import BookType  # type: ignore[attr-defined]
-from xi_trading.model import ClientOrderId
-from xi_trading.model import ContingencyType  # type: ignore[attr-defined]
-from xi_trading.model import InstrumentId
-from xi_trading.model import LimitOrder  # type: ignore[attr-defined]
-from xi_trading.model import MarketOrder  # type: ignore[attr-defined]
-from xi_trading.model import XiDataType
-from xi_trading.model import OmsType  # type: ignore[attr-defined]
-from xi_trading.model import OptionChainSlice  # type: ignore[attr-defined]
-from xi_trading.model import OptionSeriesId  # type: ignore[attr-defined]
-from xi_trading.model import OrderSide  # type: ignore[attr-defined]
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import StrikeRange  # type: ignore[attr-defined]
-from xi_trading.model import TimeInForce  # type: ignore[attr-defined]
-from xi_trading.model import TraderId
-from xi_trading.persistence import ParquetDataCatalog  # type: ignore[attr-defined]
-from xi_trading.trading import Strategy
+from xi_trader.backtest import BacktestNode  # type: ignore[attr-defined]
+from xi_trader.config import BacktestDataConfig
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import BacktestRunConfig
+from xi_trader.config import BacktestVenueConfig
+from xi_trader.config import DataCatalogConfig
+from xi_trader.config import ImportableStrategyConfig
+from xi_trader.config import StrategyConfig
+from xi_trader.core import UUID4
+from xi_trader.execution import CappedOptionFeeModel  # type: ignore[attr-defined]
+from xi_trader.execution import TieredNotionalOptionFeeModel  # type: ignore[attr-defined]
+from xi_trader.model import AccountType  # type: ignore[attr-defined]
+from xi_trader.model import BookType  # type: ignore[attr-defined]
+from xi_trader.model import ClientOrderId
+from xi_trader.model import ContingencyType  # type: ignore[attr-defined]
+from xi_trader.model import InstrumentId
+from xi_trader.model import LimitOrder  # type: ignore[attr-defined]
+from xi_trader.model import MarketOrder  # type: ignore[attr-defined]
+from xi_trader.model import XiDataType
+from xi_trader.model import OmsType  # type: ignore[attr-defined]
+from xi_trader.model import OptionChainSlice  # type: ignore[attr-defined]
+from xi_trader.model import OptionSeriesId  # type: ignore[attr-defined]
+from xi_trader.model import OrderSide  # type: ignore[attr-defined]
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import StrikeRange  # type: ignore[attr-defined]
+from xi_trader.model import TimeInForce  # type: ignore[attr-defined]
+from xi_trader.model import TraderId
+from xi_trader.persistence import ParquetDataCatalog  # type: ignore[attr-defined]
+from xi_trader.trading import Strategy
 
 
 VENUE = "DERIBIT"

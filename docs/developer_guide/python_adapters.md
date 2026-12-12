@@ -6,7 +6,7 @@ platform overview, see [Adapters](../concepts/adapters.md). For in-tree Rust ada
 [the Rust adapter guide](adapters.md).
 
 Custom clients run on the node's Python event loop and exchange typed objects with the Rust engines
-through PyO3. Subclass a client from `xi_trading.live.clients`:
+through PyO3. Subclass a client from `xi_trader.live.clients`:
 
 | Base class         | Responsibility                                                       |
 | ------------------ | -------------------------------------------------------------------- |
@@ -22,7 +22,7 @@ uses the same interface.
 
 ### Define a factory
 
-Subclass `DataClientFactory` or `ExecutionClientFactory` from `xi_trading.live.clients`.
+Subclass `DataClientFactory` or `ExecutionClientFactory` from `xi_trader.live.clients`.
 Register either the subclass with a static `create` method or an instance of it.
 
 Data factories implement `create(*, name, config, cache, clock)`. Execution factories also receive
@@ -33,9 +33,9 @@ and execution identity.
 Run this example from the repository root to register the template's data client:
 
 ```python
-from xi_trading.config import DataClientConfig
-from xi_trading.live import LiveNodeBuilder
-from xi_trading.live.clients import DataClientFactory
+from xi_trader.config import DataClientConfig
+from xi_trader.live import LiveNodeBuilder
+from xi_trader.live.clients import DataClientFactory
 from examples.live._template.constants import VENUE
 from examples.live._template.data import TemplateDataClient
 from examples.live._template.providers import TemplateInstrumentProvider
@@ -90,7 +90,7 @@ Subclass `DataClientConfig` or `ExecutionClientConfig` for adapter fields. The i
 constructor handles common fields. Declare adapter fields as keyword arguments in a Python
 `__init__` and accept `**kwargs` for common fields. The factory receives the original subclass instance.
 
-Import `ImportableConfig` and `ImportableFactoryConfig` from `xi_trading.config` when configs
+Import `ImportableConfig` and `ImportableFactoryConfig` from `xi_trader.config` when configs
 or factories need to be loaded by import path.
 
 | Operation                                | Result                                                  |
@@ -239,7 +239,7 @@ of trading state.
 | Execution events       | `generate_account_state`, `generate_order_*`, `_handle_event` |
 | Reconciliation reports | `_handle_report`                                              |
 
-`_handle_data` accepts these types from `xi_trading.model`:
+`_handle_data` accepts these types from `xi_trader.model`:
 
 - **Quotes, trades, and bars**: `QuoteTick`, `TradeTick`, `Bar`.
 - **Order books**: `OrderBookDelta`, `OrderBookDeltas`, `OrderBookDepth`.
@@ -248,7 +248,7 @@ of trading state.
 - **Custom data**: `CustomData`.
 
 `_handle_report` accepts `OrderStatusReport`, `FillReport`, `PositionStatusReport`, or
-`ExecutionMassStatus` from `xi_trading.model`. Its optional `fills` list accompanies an
+`ExecutionMassStatus` from `xi_trader.model`. Its optional `fills` list accompanies an
 `OrderStatusReport` only. Report account identity, mass-report client/venue identity, and nested
 report ownership must match the registered client.
 
@@ -256,7 +256,7 @@ report ownership must match the registered client.
 
 ### Subscriptions and requests
 
-Each hook is async and receives an owned, frozen command or request from `xi_trading.live`. Nested params
+Each hook is async and receives an owned, frozen command or request from `xi_trader.live`. Nested params
 are copied. Override the hooks for the venue's supported capabilities. Unimplemented hooks raise
 `NotImplementedError`. Track venue subscription acknowledgments and reconnect replay in adapter-local state.
 
@@ -325,7 +325,7 @@ With `streaming`:
 ### Historical responses
 
 Preserve request IDs, params, time bounds, and payload identity when constructing the matching typed
-response. Response classes in `xi_trading.live` are:
+response. Response classes in `xi_trader.live` are:
 
 - **Custom data and instruments**: `CustomDataResponse`, `InstrumentResponse`, `InstrumentsResponse`.
 - **Order books**: `BookResponse`, `BookDeltasResponse`, `BookDepthResponse`.
@@ -360,7 +360,7 @@ Send loaded instruments through the client output to populate the core cache.
 ### Construct the client
 
 Pass the factory's `name`, `config`, `cache`, `clock`, and `trader_id` to `ExecutionClient`.
-Execution clients also require these non-optional values from `xi_trading.model`:
+Execution clients also require these non-optional values from `xi_trader.model`:
 
 | Argument       | Type          |
 | -------------- | ------------- |
@@ -416,7 +416,7 @@ make an unchanged Cython adapter source-compatible.
 
 | V1 surface                          | V2 replacement                      | Migration detail                            |
 | ----------------------------------- | ----------------------------------- | ------------------------------------------- |
-| `LiveDataClient`                    | `DataClient`                        | Import from `xi_trading.live.clients`. |
+| `LiveDataClient`                    | `DataClient`                        | Import from `xi_trader.live.clients`. |
 | `LiveMarketDataClient`              | `MarketDataClient`                  | Same module.                                |
 | `LiveExecutionClient`               | `ExecutionClient`                   | Same module.                                |
 | `quote_ticks` / `trade_ticks` hooks | `quotes` / `trades` hooks           | Typed v2 commands.                          |
@@ -450,7 +450,7 @@ make an unchanged Cython adapter source-compatible.
 
 An adapter can ship its venue implementation in a separate Rust/PyO3 extension. Its Python facade
 subclasses the same client bases and registers through the same factories as a pure Python adapter.
-Compile the extension against PyO3 and import XiTrading model classes from the installed wheel.
+Compile the extension against PyO3 and import XiTrader model classes from the installed wheel.
 
 :::warning[Use the installed wheel's model classes]
 All exchanged domain values must be instances of those classes. Do not link a second set of Nautilus
@@ -510,7 +510,7 @@ module-name = "external_adapter._backend"
 python-source = "."
 ```
 
-These build versions match the demonstrated PyO3 boundary. Set the XiTrading dependency range
+These build versions match the demonstrated PyO3 boundary. Set the XiTrader dependency range
 to the releases covered by your adapter's tests.
 
 ### Exchange wheel-owned objects
@@ -523,7 +523,7 @@ The client hook below passes each `command.instrument_ids` member to this backen
 
 ```rust
 fn quote(&self, py: Python<'_>, instrument_id: &Bound<'_, PyAny>) -> PyResult<Py<PyAny>> {
-    let model = py.import("xi_trading.model")?;
+    let model = py.import("xi_trader.model")?;
     let values = PyDict::new(py);
     values.set_item("instrument_id", instrument_id)?;
     for (name, value) in [("bid_price", "1.12345"), ("ask_price", "1.12349")] {
@@ -608,12 +608,12 @@ wheel with bounded Cargo concurrency:
 CARGO_BUILD_JOBS=4 python -m maturin build --out dist
 ```
 
-Install the adapter wheel and a standard, non-editable XiTrading wheel into a fresh environment.
+Install the adapter wheel and a standard, non-editable XiTrader wheel into a fresh environment.
 Use absolute wheel paths when running these commands from outside both source trees:
 
 ```bash
 python -m venv /tmp/adapter-check
-/tmp/adapter-check/bin/python -m pip install /absolute/path/xi_trading.whl /absolute/path/adapter.whl
+/tmp/adapter-check/bin/python -m pip install /absolute/path/xi_trader.whl /absolute/path/adapter.whl
 /tmp/adapter-check/bin/python -I /absolute/path/verify_adapter.py
 ```
 
@@ -622,7 +622,7 @@ virtual environment's `Scripts/python.exe` path.
 
 Your verifier should check:
 
-- **Import isolation**: `xi_trading`, the adapter package, and its backend resolve beneath
+- **Import isolation**: `xi_trader`, the adapter package, and its backend resolve beneath
   `sys.prefix`. Editable imports can hide packaging or extension-identity defects.
 - **Launch modes**: both `node.run()` and hosted `run_async()` work.
 - **Data delivery**: a quote reaches the strategy and core cache.
@@ -632,4 +632,4 @@ Your verifier should check:
 - **Shutdown**: resources close and further adapter output is prevented.
 
 Run this installed-wheel check when changing the adapter protocol or the extension's supported
-XiTrading versions.
+XiTrader versions.

@@ -45,10 +45,10 @@ from _common import schedule_node_stop
 from ib_v2_order_strategies import bar_type_from_env
 from ib_v2_order_strategies import ib_client_id
 
-from xi_trading.model import InstrumentId
-from xi_trading.model import StrategyId
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
+from xi_trader.model import InstrumentId
+from xi_trader.model import StrategyId
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
 
 
 # %%

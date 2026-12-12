@@ -21,7 +21,7 @@ use xi_model::{
     identifiers::{InstrumentId, StrategyId},
     types::Quantity,
 };
-use xi_trading::{nautilus_strategy, strategy::{Strategy, StrategyConfig, StrategyCore}};
+use xi_trading::{xi_strategy, strategy::{Strategy, StrategyConfig, StrategyCore}};
 
 pub struct MyStrategy {
     core: StrategyCore,
@@ -60,7 +60,7 @@ impl MyStrategy {
 
 ## Wire up the core and implement Debug
 
-The `nautilus_strategy!` macro generates the native runtime wiring used by
+The `xi_strategy!` macro generates the native runtime wiring used by
 registration and the `Strategy` trait impl. By default it delegates to a field
 named `core`; pass a second argument for a different field name. The macro
 does not make your strategy or its `StrategyCore` deref to runtime internals.
@@ -72,7 +72,7 @@ require native wiring and `Debug`. The macro supplies the native wiring;
 implement `Debug` manually or derive it.
 
 ```rust
-nautilus_strategy!(MyStrategy);
+xi_strategy!(MyStrategy);
 
 impl std::fmt::Debug for MyStrategy {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -162,7 +162,7 @@ automatically; keep `DataActor` handlers in the separate `impl DataActor`
 block.
 
 ```rust
-nautilus_strategy!(MyStrategy, {
+xi_strategy!(MyStrategy, {
     fn on_order_rejected(&mut self, event: OrderRejected) {
         log::warn!("Order rejected: {}", event.reason);
     }

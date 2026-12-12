@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,99 +26,99 @@ from typing import ClassVar
 
 import pytest
 
-import xi_trading.model
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.common import ComponentState
-from xi_trading.common import CustomData
-from xi_trading.common import QueueCondition
-from xi_trading.common import QueueState
-from xi_trading.common import QueueStateChanged
-from xi_trading.common import Signal
-from xi_trading.common import SocketState
-from xi_trading.common import SocketStateChanged
-from xi_trading.common import SystemChannel
-from xi_trading.common import TimeEvent
-from xi_trading.core import UUID4
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountId
-from xi_trading.model import AccountType
-from xi_trading.model import AggressorSide
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import BookAction
-from xi_trading.model import BookOrder
-from xi_trading.model import BookType
-from xi_trading.model import ClientId
-from xi_trading.model import ClientOrderId
-from xi_trading.model import Currency
-from xi_trading.model import DataType
-from xi_trading.model import FundingRateUpdate
-from xi_trading.model import IndexPriceUpdate
-from xi_trading.model import InstrumentClose
-from xi_trading.model import InstrumentCloseType
-from xi_trading.model import InstrumentId
-from xi_trading.model import InstrumentStatus
-from xi_trading.model import LiquiditySide
-from xi_trading.model import MarketStatusAction
-from xi_trading.model import MarkPriceUpdate
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import OptionChainSlice
-from xi_trading.model import OptionGreeks
-from xi_trading.model import OptionSeriesId
-from xi_trading.model import OrderAccepted
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderCancelDenied
-from xi_trading.model import OrderCanceled
-from xi_trading.model import OrderCancelRejected
-from xi_trading.model import OrderDenied
-from xi_trading.model import OrderEmulated
-from xi_trading.model import OrderExpired
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderInitialized
-from xi_trading.model import OrderList
-from xi_trading.model import OrderListId
-from xi_trading.model import OrderModifyDenied
-from xi_trading.model import OrderModifyRejected
-from xi_trading.model import OrderPendingCancel
-from xi_trading.model import OrderPendingUpdate
-from xi_trading.model import OrderRejected
-from xi_trading.model import OrderReleased
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderSubmitted
-from xi_trading.model import OrderTriggered
-from xi_trading.model import OrderType
-from xi_trading.model import OrderUpdated
-from xi_trading.model import Position
-from xi_trading.model import PositionChanged
-from xi_trading.model import PositionClosed
-from xi_trading.model import PositionId
-from xi_trading.model import PositionOpened
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import StrategyId
-from xi_trading.model import StrikeRange
-from xi_trading.model import Symbol
-from xi_trading.model import SyntheticInstrument
-from xi_trading.model import TimeInForce
-from xi_trading.model import TradeId
-from xi_trading.model import TraderId
-from xi_trading.model import TradeTick
-from xi_trading.model import Venue
-from xi_trading.model import VenueOrderId
-from xi_trading.trading import ForexSession
-from xi_trading.trading import ImportableStrategyConfig
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
-from xi_trading.trading import fx_local_from_utc
-from xi_trading.trading import fx_next_end
-from xi_trading.trading import fx_next_start
-from xi_trading.trading import fx_prev_end
-from xi_trading.trading import fx_prev_start
+import xi_trader.model
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.common import ComponentState
+from xi_trader.common import CustomData
+from xi_trader.common import QueueCondition
+from xi_trader.common import QueueState
+from xi_trader.common import QueueStateChanged
+from xi_trader.common import Signal
+from xi_trader.common import SocketState
+from xi_trader.common import SocketStateChanged
+from xi_trader.common import SystemChannel
+from xi_trader.common import TimeEvent
+from xi_trader.core import UUID4
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountId
+from xi_trader.model import AccountType
+from xi_trader.model import AggressorSide
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import BookAction
+from xi_trader.model import BookOrder
+from xi_trader.model import BookType
+from xi_trader.model import ClientId
+from xi_trader.model import ClientOrderId
+from xi_trader.model import Currency
+from xi_trader.model import DataType
+from xi_trader.model import FundingRateUpdate
+from xi_trader.model import IndexPriceUpdate
+from xi_trader.model import InstrumentClose
+from xi_trader.model import InstrumentCloseType
+from xi_trader.model import InstrumentId
+from xi_trader.model import InstrumentStatus
+from xi_trader.model import LiquiditySide
+from xi_trader.model import MarketStatusAction
+from xi_trader.model import MarkPriceUpdate
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import OptionChainSlice
+from xi_trader.model import OptionGreeks
+from xi_trader.model import OptionSeriesId
+from xi_trader.model import OrderAccepted
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderCancelDenied
+from xi_trader.model import OrderCanceled
+from xi_trader.model import OrderCancelRejected
+from xi_trader.model import OrderDenied
+from xi_trader.model import OrderEmulated
+from xi_trader.model import OrderExpired
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderInitialized
+from xi_trader.model import OrderList
+from xi_trader.model import OrderListId
+from xi_trader.model import OrderModifyDenied
+from xi_trader.model import OrderModifyRejected
+from xi_trader.model import OrderPendingCancel
+from xi_trader.model import OrderPendingUpdate
+from xi_trader.model import OrderRejected
+from xi_trader.model import OrderReleased
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderSubmitted
+from xi_trader.model import OrderTriggered
+from xi_trader.model import OrderType
+from xi_trader.model import OrderUpdated
+from xi_trader.model import Position
+from xi_trader.model import PositionChanged
+from xi_trader.model import PositionClosed
+from xi_trader.model import PositionId
+from xi_trader.model import PositionOpened
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import StrategyId
+from xi_trader.model import StrikeRange
+from xi_trader.model import Symbol
+from xi_trader.model import SyntheticInstrument
+from xi_trader.model import TimeInForce
+from xi_trader.model import TradeId
+from xi_trader.model import TraderId
+from xi_trader.model import TradeTick
+from xi_trader.model import Venue
+from xi_trader.model import VenueOrderId
+from xi_trader.trading import ForexSession
+from xi_trader.trading import ImportableStrategyConfig
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
+from xi_trader.trading import fx_local_from_utc
+from xi_trader.trading import fx_next_end
+from xi_trader.trading import fx_next_start
+from xi_trader.trading import fx_prev_end
+from xi_trader.trading import fx_prev_start
 from tests.providers import TestInstrumentProvider
 from tests.unit.common.actor import ConfiguredIdProbeStrategy
 from tests.unit.common.actor import OrderFactoryConfigProbeStrategy
@@ -595,7 +595,7 @@ def test_strategy_order_factory_returns_registered_factory() -> None:
         engine.add_strategy_from_config(
             ImportableStrategyConfig(
                 strategy_path="tests.unit.common.actor:OrderFactoryProbeStrategy",
-                config_path="xi_trading.trading:StrategyConfig",
+                config_path="xi_trader.trading:StrategyConfig",
                 config={},
             ),
         )
@@ -650,7 +650,7 @@ def test_importable_strategy_config_with_unsettable_field_raises() -> None:
             engine.add_strategy_from_config(
                 ImportableStrategyConfig(
                     strategy_path="tests.unit.common.actor:ConfiguredIdProbeStrategy",
-                    config_path="xi_trading.trading:StrategyConfig",
+                    config_path="xi_trader.trading:StrategyConfig",
                     config={"log_events": "not_a_bool"},
                 ),
             )
@@ -669,7 +669,7 @@ def test_importable_strategy_config_with_invalid_strategy_id_raises() -> None:
             engine.add_strategy_from_config(
                 ImportableStrategyConfig(
                     strategy_path="tests.unit.common.actor:ConfiguredIdProbeStrategy",
-                    config_path="xi_trading.trading:StrategyConfig",
+                    config_path="xi_trader.trading:StrategyConfig",
                     config={"strategy_id": "NOHYPHEN"},
                 ),
             )
@@ -762,7 +762,7 @@ def test_strategy_can_recover_order_list_id_from_cache() -> None:
         engine.add_strategy_from_config(
             ImportableStrategyConfig(
                 strategy_path="tests.unit.common.actor:OrderListCacheProbeStrategy",
-                config_path="xi_trading.trading:StrategyConfig",
+                config_path="xi_trader.trading:StrategyConfig",
                 config={},
             ),
         )
@@ -776,7 +776,7 @@ def test_strategy_can_recover_order_list_id_from_cache() -> None:
         assert order_list is not None
         assert order_lists == [order_list]
         assert type(order_list) is OrderList
-        assert OrderList.__module__ == "xi_trading.model"
+        assert OrderList.__module__ == "xi_trader.model"
         assert isinstance(order_list_id, OrderListId)
         assert order_list.id == order_list_id
         assert order_list.instrument_id == instrument.id
@@ -826,7 +826,7 @@ def test_strategy_portfolio_returns_registered_kernel_portfolio() -> None:
         engine.add_strategy_from_config(
             ImportableStrategyConfig(
                 strategy_path="tests.unit.common.actor:PortfolioProbeStrategy",
-                config_path="xi_trading.trading:StrategyConfig",
+                config_path="xi_trader.trading:StrategyConfig",
                 config={},
             ),
         )
@@ -967,7 +967,7 @@ def test_strategy_portfolio_accepts_price_and_target_currency_queries() -> None:
         engine.add_strategy_from_config(
             ImportableStrategyConfig(
                 strategy_path="tests.unit.common.actor:PortfolioProbeStrategy",
-                config_path="xi_trading.trading:StrategyConfig",
+                config_path="xi_trader.trading:StrategyConfig",
                 config={},
             ),
         )
@@ -1060,7 +1060,7 @@ def test_strategy_portfolio_flat_methods_net_hedged_positions() -> None:
         engine.add_strategy_from_config(
             ImportableStrategyConfig(
                 strategy_path="tests.unit.common.actor:PortfolioHedgedProbeStrategy",
-                config_path="xi_trading.trading:StrategyConfig",
+                config_path="xi_trader.trading:StrategyConfig",
                 config={},
             ),
         )
@@ -1162,7 +1162,7 @@ def test_strategy_portfolio_price_overrides_and_currency_conversion_are_fresh() 
         engine.add_strategy_from_config(
             ImportableStrategyConfig(
                 strategy_path="tests.unit.common.actor:PortfolioPositionProbeStrategy",
-                config_path="xi_trading.trading:StrategyConfig",
+                config_path="xi_trader.trading:StrategyConfig",
                 config={},
             ),
         )
@@ -1425,7 +1425,7 @@ def test_strategy_portfolio_aggregates_multiple_venues_atomically() -> None:
         engine.add_strategy_from_config(
             ImportableStrategyConfig(
                 strategy_path="tests.unit.common.actor:PortfolioMultiVenueProbeStrategy",
-                config_path="xi_trading.trading:StrategyConfig",
+                config_path="xi_trader.trading:StrategyConfig",
                 config={},
             ),
         )
@@ -1940,7 +1940,7 @@ def _model_custom_data() -> object:
         ts_event = 3
         ts_init = 4
 
-    return xi_trading.model.CustomData(DataType("Payload"), Payload())
+    return xi_trader.model.CustomData(DataType("Payload"), Payload())
 
 
 def _synthetic(formula: object) -> object:
@@ -2142,7 +2142,7 @@ def test_strategy_historical_requests_accept_datetimes_when_registered(
     engine.add_strategy_from_config(
         ImportableStrategyConfig(
             strategy_path="tests.unit.trading.test_trading:HistoricalRequestProbeStrategy",
-            config_path="xi_trading.trading:StrategyConfig",
+            config_path="xi_trader.trading:StrategyConfig",
             config={},
         ),
     )

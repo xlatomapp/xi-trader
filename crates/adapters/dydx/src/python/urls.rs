@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,7 +20,7 @@ use pyo3::prelude::*;
 
 use crate::common::{enums::DydxNetwork, urls};
 
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.dydx")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.dydx")]
 #[pyfunction]
 #[pyo3(name = "get_dydx_grpc_urls")]
 #[must_use]
@@ -31,7 +31,7 @@ pub fn py_get_dydx_grpc_urls(network: DydxNetwork) -> Vec<String> {
         .collect()
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.dydx")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.dydx")]
 #[pyfunction]
 #[pyo3(name = "get_dydx_grpc_url")]
 #[must_use]
@@ -39,7 +39,7 @@ pub fn py_get_dydx_grpc_url(network: DydxNetwork) -> String {
     urls::grpc_url(network).to_string()
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.dydx")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.dydx")]
 #[pyfunction]
 #[pyo3(name = "get_dydx_http_url")]
 #[must_use]
@@ -47,7 +47,7 @@ pub fn py_get_dydx_http_url(network: DydxNetwork) -> String {
     urls::http_base_url(network).to_string()
 }
 
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.dydx")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.dydx")]
 #[pyfunction]
 #[pyo3(name = "get_dydx_ws_url")]
 #[must_use]

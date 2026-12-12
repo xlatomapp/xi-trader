@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -131,8 +131,8 @@ thread_local! {
 }
 
 /// Read-only access to the owning node's cache.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
-#[pyclass(name = "ClientCache", module = "xi_trading.live", frozen)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
+#[pyclass(name = "ClientCache", module = "xi_trader.live", frozen)]
 #[derive(Debug)]
 pub struct PyClientCache {
     id: u64,
@@ -434,10 +434,10 @@ impl PyClientCache {
 }
 
 /// Queues typed client output on its owner thread.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.live")]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.live")]
 #[pyclass(
     name = "_ClientOutput",
-    module = "xi_trading.live",
+    module = "xi_trader.live",
     frozen,
     from_py_object
 )]
@@ -1246,7 +1246,7 @@ impl PythonClients {
                 }
 
                 let client = py
-                    .import("xi_trading.live.clients")?
+                    .import("xi_trader.live.clients")?
                     .getattr("_create_client")?
                     .call1((factory, kwargs))?
                     .unbind();
@@ -1257,7 +1257,7 @@ impl PythonClients {
                     "DataClient"
                 };
 
-                let base = py.import("xi_trading.live.clients")?.getattr(base_name)?;
+                let base = py.import("xi_trader.live.clients")?.getattr(base_name)?;
 
                 if !client.bind(py).is_instance(&base)? {
                     return Err(to_pytype_err(format!("Factory must return a {base_name}")));

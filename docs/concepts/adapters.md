@@ -1,8 +1,8 @@
 # Adapters
 
-Adapters connect data providers and trading venues to XiTrading. They translate venue-specific protocols
+Adapters connect data providers and trading venues to XiTrader. They translate venue-specific protocols
 into the domain objects and events used by the data and execution engines. Official Python adapters are
-available from `xi_trading.adapters`. The [integration guides](../integrations/index.md) document their
+available from `xi_trader.adapters`. The [integration guides](../integrations/index.md) document their
 supported capabilities.
 
 An adapter typically comprises these components:
@@ -59,7 +59,7 @@ the data and execution engines use the venue and default routes configured by th
 
 ## Custom adapters
 
-You can develop an adapter as a separate Python package without rebuilding XiTrading. Custom adapters
+You can develop an adapter as a separate Python package without rebuilding XiTrader. Custom adapters
 implement the same data and execution responsibilities as built-in adapters, and can run alongside them in one
 `LiveNode`. Strategies continue to use the standard request, subscription, and order APIs. The node routes
 those operations to the registered clients.
@@ -67,9 +67,9 @@ those operations to the registered clients.
 A custom package can implement its clients in Python or delegate venue operations to its own Rust/PyO3
 extension. Both use the [Python client interface](../developer_guide/python_adapters.md).
 
-An independent extension exchanges Python objects from the installed XiTrading wheel through PyO3 and the
+An independent extension exchanges Python objects from the installed XiTrader wheel through PyO3 and the
 GIL. It does not require a shared Rust ABI or a second copy of the Nautilus model types. Choose a package
-version tested against your installed XiTrading release.
+version tested against your installed XiTrader release.
 
 Register the package's factories and configs with the node under distinct client names. Custom configs can
 keep venue-specific fields, and importable configs support loading factories from package paths. Set venue and
@@ -133,11 +133,11 @@ This example loads one Binance USD-M instrument through the public Python API:
 ```python
 import asyncio
 
-from xi_trading.adapters.binance import BinanceDataClientConfig
-from xi_trading.adapters.binance import BinanceEnvironment
-from xi_trading.adapters.binance import BinanceInstrumentProviderConfig
-from xi_trading.adapters.binance import BinanceProductType
-from xi_trading.adapters.binance import load_binance_instruments
+from xi_trader.adapters.binance import BinanceDataClientConfig
+from xi_trader.adapters.binance import BinanceEnvironment
+from xi_trader.adapters.binance import BinanceInstrumentProviderConfig
+from xi_trader.adapters.binance import BinanceProductType
+from xi_trader.adapters.binance import load_binance_instruments
 
 
 async def main() -> None:
@@ -165,7 +165,7 @@ Each integration handles startup loading differently. For example, the Binance p
 load the full catalog:
 
 ```python
-from xi_trading.adapters.binance import BinanceInstrumentProviderConfig
+from xi_trader.adapters.binance import BinanceInstrumentProviderConfig
 
 BinanceInstrumentProviderConfig(load_all=True)
 ```
@@ -204,10 +204,10 @@ Actors and strategies can request data using built-in methods. Data returns thro
 from collections.abc import Sequence
 from typing import Any
 
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import InstrumentId
-from xi_trading.trading import Strategy
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import InstrumentId
+from xi_trader.trading import Strategy
 
 
 class MyStrategy(Strategy):
@@ -230,11 +230,11 @@ class MyStrategy(Strategy):
 For real-time data, use subscription methods:
 
 ```python
-from xi_trading.model import Bar
-from xi_trading.model import BarType
-from xi_trading.model import InstrumentId
-from xi_trading.model import TradeTick
-from xi_trading.trading import Strategy
+from xi_trader.model import Bar
+from xi_trader.model import BarType
+from xi_trader.model import InstrumentId
+from xi_trader.model import TradeTick
+from xi_trader.trading import Strategy
 
 
 class MyStrategy(Strategy):

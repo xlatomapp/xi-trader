@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -38,9 +38,9 @@ use crate::common::enums::HyperliquidTwapStatus;
 /// Hyperliquid all mid prices snapshot from the `allMids` WebSocket channel.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")]
 pub struct HyperliquidAllMids {
     /// Mapping of instrument ID to mid price for all tradable coins.
     #[custom_data_field(serde)]
@@ -57,9 +57,9 @@ pub struct HyperliquidAllMids {
 /// `ts_event` mirrors `ts_init` like the peer asset-context update types.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")]
 pub struct HyperliquidOpenInterest {
     /// The instrument ID for this open interest update.
     pub instrument_id: InstrumentId,
@@ -78,9 +78,9 @@ pub struct HyperliquidOpenInterest {
 /// so one catalog stream can be recorded and replayed without joining sidecar data.
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")]
 pub struct HyperliquidPublicTrade {
     /// The instrument ID for this trade.
     pub instrument_id: InstrumentId,
@@ -146,7 +146,7 @@ pub struct HyperliquidDexAssetCtx {
 /// Hyperliquid normalized aggregate snapshot from the `allDexsAssetCtxs` WebSocket channel.
 ///
 /// This feed is live-only and intentionally JSON-backed; it is not coupled to Arrow persistence.
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")]
 pub struct HyperliquidAllDexsAssetCtxs {
     /// Normalized per-instrument entries across all perp dexes.
     #[custom_data_field(serde)]
@@ -162,9 +162,9 @@ pub struct HyperliquidAllDexsAssetCtxs {
 /// Opt-in custom data (not part of default user execution subscriptions).
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")]
 pub struct HyperliquidTwapHistory {
     /// User address from the subscription envelope.
     pub user: String,
@@ -214,9 +214,9 @@ pub struct HyperliquidTwapHistory {
 /// Opt-in custom data (not part of default user execution subscriptions).
 #[cfg_attr(
     feature = "arrow",
-    arrow_custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")
+    arrow_custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")
 )]
-#[custom_data(pyo3, stub_module = "xi_trading.adapters.hyperliquid")]
+#[custom_data(pyo3, stub_module = "xi_trader.adapters.hyperliquid")]
 pub struct HyperliquidTwapSliceFill {
     /// User address from the subscription envelope.
     pub user: String,

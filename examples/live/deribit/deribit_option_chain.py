@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -32,22 +32,22 @@ from __future__ import annotations
 from typing import Any
 from typing import Self
 
-from xi_trading.adapters.deribit import DERIBIT
-from xi_trading.adapters.deribit import DeribitDataClientConfig
-from xi_trading.adapters.deribit import DeribitDataClientFactory
-from xi_trading.adapters.deribit import DeribitEnvironment
-from xi_trading.adapters.deribit import DeribitProductType
-from xi_trading.common import DataActor
-from xi_trading.common import Environment
-from xi_trading.config import DataActorConfig
-from xi_trading.config import ImportableActorConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import ActorId
-from xi_trading.model import ClientId
-from xi_trading.model import OptionChainSlice
-from xi_trading.model import OptionSeriesId
-from xi_trading.model import StrikeRange
-from xi_trading.model import TraderId
+from xi_trader.adapters.deribit import DERIBIT
+from xi_trader.adapters.deribit import DeribitDataClientConfig
+from xi_trader.adapters.deribit import DeribitDataClientFactory
+from xi_trader.adapters.deribit import DeribitEnvironment
+from xi_trader.adapters.deribit import DeribitProductType
+from xi_trader.common import DataActor
+from xi_trader.common import Environment
+from xi_trader.config import DataActorConfig
+from xi_trader.config import ImportableActorConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import ActorId
+from xi_trader.model import ClientId
+from xi_trader.model import OptionChainSlice
+from xi_trader.model import OptionSeriesId
+from xi_trader.model import StrikeRange
+from xi_trader.model import TraderId
 
 
 TRADER_ID = TraderId.from_str("CHAIN-001")

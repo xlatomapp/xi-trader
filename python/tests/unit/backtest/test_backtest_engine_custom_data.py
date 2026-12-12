@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,53 +28,53 @@ from pathlib import Path
 
 import pytest
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.backtest import BacktestEngineConfig
-from xi_trading.backtest import SimulationModule
-from xi_trading.backtest import SimulationModuleContext
-from xi_trading.common import DataActor
-from xi_trading.common import DataActorConfig
-from xi_trading.common import GreeksCalculator
-from xi_trading.common import Signal
-from xi_trading.common import TimeEvent
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import ActorId
-from xi_trading.model import AssetClass
-from xi_trading.model import BookType
-from xi_trading.model import ClientOrderId
-from xi_trading.model import Currency
-from xi_trading.model import CustomData
-from xi_trading.model import DataType
-from xi_trading.model import Equity
-from xi_trading.model import GreeksData
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import XiDataType
-from xi_trading.model import OmsType
-from xi_trading.model import OptionContract
-from xi_trading.model import OptionKind
-from xi_trading.model import OrderAccepted
-from xi_trading.model import OrderFilled
-from xi_trading.model import OrderInitialized
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import OrderSubmitted
-from xi_trading.model import PositionOpened
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import StrategyId
-from xi_trading.model import Symbol
-from xi_trading.model import Venue
-from xi_trading.model import YieldCurve
-from xi_trading.model import custom_data_backend_kind
-from xi_trading.model import register_custom_data_class
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.persistence import RustTestCustomData
-from xi_trading.trading import ExecutionAlgorithm
-from xi_trading.trading import Strategy
-from xi_trading.trading import StrategyConfig
+from xi_trader.backtest import BacktestEngine
+from xi_trader.backtest import BacktestEngineConfig
+from xi_trader.backtest import SimulationModule
+from xi_trader.backtest import SimulationModuleContext
+from xi_trader.common import DataActor
+from xi_trader.common import DataActorConfig
+from xi_trader.common import GreeksCalculator
+from xi_trader.common import Signal
+from xi_trader.common import TimeEvent
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import ActorId
+from xi_trader.model import AssetClass
+from xi_trader.model import BookType
+from xi_trader.model import ClientOrderId
+from xi_trader.model import Currency
+from xi_trader.model import CustomData
+from xi_trader.model import DataType
+from xi_trader.model import Equity
+from xi_trader.model import GreeksData
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import XiDataType
+from xi_trader.model import OmsType
+from xi_trader.model import OptionContract
+from xi_trader.model import OptionKind
+from xi_trader.model import OrderAccepted
+from xi_trader.model import OrderFilled
+from xi_trader.model import OrderInitialized
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import OrderSubmitted
+from xi_trader.model import PositionOpened
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import StrategyId
+from xi_trader.model import Symbol
+from xi_trader.model import Venue
+from xi_trader.model import YieldCurve
+from xi_trader.model import custom_data_backend_kind
+from xi_trader.model import register_custom_data_class
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.persistence import RustTestCustomData
+from xi_trader.trading import ExecutionAlgorithm
+from xi_trader.trading import Strategy
+from xi_trader.trading import StrategyConfig
 from tests.providers import TestInstrumentProvider
 
 

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,15 +25,15 @@ from typing import ClassVar
 
 import pytest
 
-from xi_trading.common import DataActor
-from xi_trading.common import Environment
-from xi_trading.common import ImportableActorConfig
-from xi_trading.core import UUID4
-from xi_trading.infrastructure import PostgresCacheConfig
-from xi_trading.infrastructure import RedisCacheConfig
-from xi_trading.live import LiveNode
-from xi_trading.model import TraderId
-from xi_trading.trading import Strategy
+from xi_trader.common import DataActor
+from xi_trader.common import Environment
+from xi_trader.common import ImportableActorConfig
+from xi_trader.core import UUID4
+from xi_trader.infrastructure import PostgresCacheConfig
+from xi_trader.infrastructure import RedisCacheConfig
+from xi_trader.live import LiveNode
+from xi_trader.model import TraderId
+from xi_trader.trading import Strategy
 from tests.unit.common.actor import TestStrategyConfig
 
 
@@ -201,7 +201,7 @@ def test_cache_backing_round_trips_general_data(
 
     actor_config = ImportableActorConfig(
         actor_path="tests.integration.test_live_node_cache:GeneralDataActor",
-        config_path="xi_trading.common:DataActorConfig",
+        config_path="xi_trader.common:DataActorConfig",
         config={"actor_id": "GENERAL-DATA"},
     )
 
@@ -237,7 +237,7 @@ def test_redis_cache_backing_round_trips_actor_and_strategy_state() -> None:
 
     actor_config = ImportableActorConfig(
         actor_path="tests.integration.test_live_node_cache:StateRoundTripActor",
-        config_path="xi_trading.common:DataActorConfig",
+        config_path="xi_trader.common:DataActorConfig",
         config={"actor_id": actor_id},
     )
 

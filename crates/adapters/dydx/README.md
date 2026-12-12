@@ -1,7 +1,7 @@
 # xi-dydx
 
 
-[XiTrading](https://nautilustrader.io) adapter for the [dYdX v4](https://dydx.trade) decentralized exchange.
+[XiTrader](https://nautilustrader.io) adapter for the [dYdX v4](https://dydx.trade) decentralized exchange.
 
 The `xi-dydx` crate provides client bindings (HTTP, WebSocket & gRPC) and data models
 for the official **dYdX v4 API**.
@@ -13,9 +13,9 @@ WebSocket APIs for market data and account state.
 
 The official dYdX API reference can be found at <https://docs.dydx.xyz/>.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -38,7 +38,7 @@ Feature flags control code inclusion for Rust builds and Python bindings:
 
 ## Integrator attribution
 
-Orders built by the gRPC `OrderBuilder` set `order_router_address` to XiTrading's address.
+Orders built by the gRPC `OrderBuilder` set `order_router_address` to XiTrader's address.
 
 ## Documentation
 
@@ -49,11 +49,11 @@ Orders built by the gRPC `OrderBuilder` set `order_router_address` to XiTrading'
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

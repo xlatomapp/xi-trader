@@ -1,4 +1,4 @@
-xi_trading.model.deserialize_custom_from_json: missing from the stub
-xi_trading.model.fold_net_position: missing from the stub
-xi_trading.model.update_book_with_quote_tick: missing from the stub
-xi_trading.model.update_book_with_trade_tick: missing from the stub
+xi_trader.model.deserialize_custom_from_json: missing from the stub
+xi_trader.model.fold_net_position: missing from the stub
+xi_trader.model.update_book_with_quote_tick: missing from the stub
+xi_trader.model.update_book_with_trade_tick: missing from the stub

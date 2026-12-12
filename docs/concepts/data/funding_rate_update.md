@@ -41,8 +41,8 @@ let funding = FundingRateUpdate::new(
 ```python tab="Python"
 from decimal import Decimal
 
-from xi_trading.model import FundingRateUpdate
-from xi_trading.model import InstrumentId
+from xi_trader.model import FundingRateUpdate
+from xi_trader.model import InstrumentId
 
 funding = FundingRateUpdate(
     instrument_id=InstrumentId.from_str("BTCUSDT-PERP.BINANCE"),

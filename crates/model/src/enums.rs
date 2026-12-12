@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -64,7 +64,7 @@ pub trait FromU16 {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -72,7 +72,7 @@ pub trait FromU16 {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -109,7 +109,7 @@ pub enum AccountType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -117,7 +117,7 @@ pub enum AccountType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -151,7 +151,7 @@ pub enum AggregationSource {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -159,7 +159,7 @@ pub enum AggregationSource {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -207,7 +207,7 @@ impl FromU8 for AggressorSide {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -215,7 +215,7 @@ impl FromU8 for AggressorSide {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -266,7 +266,7 @@ impl FromU8 for AssetClass {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -274,7 +274,7 @@ impl FromU8 for AssetClass {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -311,7 +311,7 @@ pub enum AvgPxReconciliation {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -319,7 +319,7 @@ pub enum AvgPxReconciliation {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -385,7 +385,7 @@ pub enum BarAggregation {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -393,7 +393,7 @@ pub enum BarAggregation {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -427,7 +427,7 @@ pub enum BarIntervalType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -435,7 +435,7 @@ pub enum BarIntervalType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -488,7 +488,7 @@ impl From<OrderSide> for BetSide {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -496,7 +496,7 @@ impl From<OrderSide> for BetSide {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -539,7 +539,7 @@ impl FromU8 for BookAction {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -547,7 +547,7 @@ impl FromU8 for BookAction {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -594,7 +594,7 @@ impl FromU8 for BookType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -602,7 +602,7 @@ impl FromU8 for BookType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -650,7 +650,7 @@ pub enum ContingencyType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -658,7 +658,7 @@ pub enum ContingencyType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -710,7 +710,7 @@ impl ContinuousFutureAdjustmentType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -718,7 +718,7 @@ impl ContinuousFutureAdjustmentType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -753,7 +753,7 @@ pub enum CurrencyType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -761,7 +761,7 @@ pub enum CurrencyType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -796,7 +796,7 @@ pub enum ExerciseStyle {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -804,7 +804,7 @@ pub enum ExerciseStyle {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -923,7 +923,7 @@ impl InstrumentClass {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -931,7 +931,7 @@ impl InstrumentClass {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -973,7 +973,7 @@ impl FromU8 for InstrumentCloseType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -981,7 +981,7 @@ impl FromU8 for InstrumentCloseType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1016,7 +1016,7 @@ pub enum LiquiditySide {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1024,7 +1024,7 @@ pub enum LiquiditySide {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1065,7 +1065,7 @@ pub enum MarketStatus {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1073,7 +1073,7 @@ pub enum MarketStatus {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1142,7 +1142,7 @@ impl FromU16 for MarketStatusAction {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1150,7 +1150,7 @@ impl FromU16 for MarketStatusAction {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1188,7 +1188,7 @@ pub enum OmsType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1196,7 +1196,7 @@ pub enum OmsType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1229,7 +1229,7 @@ pub enum OptionKind {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1237,7 +1237,7 @@ pub enum OptionKind {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1271,7 +1271,7 @@ pub enum OptionPremiumStyle {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1279,7 +1279,7 @@ pub enum OptionPremiumStyle {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1346,7 +1346,7 @@ impl OptionSideFilter {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1354,7 +1354,7 @@ impl OptionSideFilter {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1389,7 +1389,7 @@ pub enum GreeksConvention {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1397,7 +1397,7 @@ pub enum GreeksConvention {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1434,7 +1434,7 @@ pub enum OtoTriggerMode {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1442,7 +1442,7 @@ pub enum OtoTriggerMode {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1506,7 +1506,7 @@ impl OrderSide {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1514,7 +1514,7 @@ impl OrderSide {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1628,7 +1628,7 @@ impl OrderStatus {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1636,7 +1636,7 @@ impl OrderStatus {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1683,7 +1683,7 @@ pub enum OrderType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1691,7 +1691,7 @@ pub enum OrderType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -1733,7 +1733,7 @@ impl FromU8 for PositionAdjustmentType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -1741,7 +1741,7 @@ impl FromU8 for PositionAdjustmentType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -2024,7 +2024,7 @@ where
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -2032,7 +2032,7 @@ where
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -2077,7 +2077,7 @@ pub enum PriceType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -2085,7 +2085,7 @@ pub enum PriceType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -2135,7 +2135,7 @@ impl RecordFlag {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -2143,7 +2143,7 @@ impl RecordFlag {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -2176,7 +2176,7 @@ pub enum SettlementType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -2184,7 +2184,7 @@ pub enum SettlementType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -2227,7 +2227,7 @@ pub enum TimeInForce {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -2235,7 +2235,7 @@ pub enum TimeInForce {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -2273,7 +2273,7 @@ pub enum TradingState {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -2281,7 +2281,7 @@ pub enum TradingState {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )
@@ -2321,7 +2321,7 @@ pub enum TrailingOffsetType {
 #[strum(serialize_all = "SCREAMING_SNAKE_CASE")]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trading.model")
+    pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.model")
 )]
 #[cfg_attr(
     feature = "python",
@@ -2329,7 +2329,7 @@ pub enum TrailingOffsetType {
         frozen,
         eq,
         eq_int,
-        module = "xi_trading.model",
+        module = "xi_trader.model",
         from_py_object,
         rename_all = "SCREAMING_SNAKE_CASE",
     )

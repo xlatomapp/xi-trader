@@ -1,10 +1,10 @@
 # xi-infrastructure
 
 
-Database and messaging infrastructure for [XiTrading](https://nautilustrader.io).
+Database and messaging infrastructure for [XiTrader](https://nautilustrader.io).
 
 The `xi-infrastructure` crate provides backend database implementations and message bus adapters
-that enable XiTrading to scale from development to production deployments. This includes
+that enable XiTrader to scale from development to production deployments. This includes
 enterprise-grade data persistence and messaging capabilities:
 
 - **Redis integration**: Cache database and message bus implementations using Redis.
@@ -16,9 +16,9 @@ enterprise-grade data persistence and messaging capabilities:
 The crate supports multiple database backends through feature flags, allowing users to choose
 the appropriate infrastructure components for their specific deployment requirements and scale.
 
-## XiTrading
+## XiTrader
 
-[XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -40,11 +40,11 @@ See [the docs](https://docs.rs/nautilus-infrastructure) for more detailed usage.
 
 ## License
 
-The source code for XiTrading is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
+The source code for XiTrader is available on GitHub under the [GNU Lesser General Public License v3.0](https://www.gnu.org/licenses/lgpl-3.0.en.html).
 
 ---
 
-Xi Trading is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

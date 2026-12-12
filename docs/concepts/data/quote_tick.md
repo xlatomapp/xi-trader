@@ -46,10 +46,10 @@ let quote = QuoteTick::new(
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
 
 quote = QuoteTick(
     instrument_id=InstrumentId.from_str("AUD/USD.SIM"),

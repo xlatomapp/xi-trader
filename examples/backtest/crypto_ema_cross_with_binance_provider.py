@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -26,23 +26,23 @@ from typing import cast
 
 import pandas as pd
 
-from xi_trading.adapters.binance import BINANCE_VENUE
-from xi_trading.adapters.binance import BinanceDataClientConfig
-from xi_trading.adapters.binance import BinanceInstrumentProviderConfig
-from xi_trading.adapters.binance import BinanceProductType
-from xi_trading.adapters.binance import load_binance_instruments
-from xi_trading.backtest import BacktestEngine
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import RiskEngineConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BarType
-from xi_trading.model import CryptoPerpetual
-from xi_trading.model import InstrumentId
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import TraderId
-from xi_trading.testkit.providers import TestDataProvider
+from xi_trader.adapters.binance import BINANCE_VENUE
+from xi_trader.adapters.binance import BinanceDataClientConfig
+from xi_trader.adapters.binance import BinanceInstrumentProviderConfig
+from xi_trader.adapters.binance import BinanceProductType
+from xi_trader.adapters.binance import load_binance_instruments
+from xi_trader.backtest import BacktestEngine
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import RiskEngineConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BarType
+from xi_trader.model import CryptoPerpetual
+from xi_trader.model import InstrumentId
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import TraderId
+from xi_trader.testkit.providers import TestDataProvider
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "docs" / "tutorials"))

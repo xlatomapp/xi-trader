@@ -1,6 +1,6 @@
 # Behavioral Models
 
-This page describes the pluggable models that change or extend XiTrading behavior.
+This page describes the pluggable models that change or extend XiTrader behavior.
 
 A **behavioral model** supplies the rules for a specific calculation or decision made by the system.
 For example, a fill model determines simulated fill eligibility and liquidity, while a fee model
@@ -83,7 +83,7 @@ Without an override, the engine calls `get_commission`.
 
 ### Custom Python margin models
 
-Pass a subclass of `xi_trading.model.MarginModel` or a compatible Python object as `margin_model`
+Pass a subclass of `xi_trader.model.MarginModel` or a compatible Python object as `margin_model`
 to these APIs. See [Python model selection](accounting.md#python-model-selection) for the callback contract.
 
 ### Custom Python latency models
@@ -94,7 +94,7 @@ Subclass `LatencyModel` and override all three methods. Each method returns an `
 ```python
 from random import Random
 
-from xi_trading.execution import LatencyModel
+from xi_trader.execution import LatencyModel
 
 
 class SampledLatency(LatencyModel):
@@ -128,7 +128,7 @@ simulation time in backtests and the sandbox client's clock time in sandbox.
 | `get_update_latency` | `ModifyOrder`, `BatchModifyOrders`.                    |
 | `get_delete_latency` | `CancelOrder`, `BatchCancelOrders`, `CancelAllOrders`. |
 
-Import command classes from `xi_trading.live`. For single-order commands, use
+Import command classes from `xi_trader.live`. For single-order commands, use
 `command.client_order_id` to look up measured delays. The same methods receive whole batch commands and
 return one delay for all their members. The engine calls the model once per command.
 

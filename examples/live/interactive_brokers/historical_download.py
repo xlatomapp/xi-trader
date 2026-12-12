@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,8 +25,8 @@ from _common import instrument_ids
 from _common import instrument_provider_config
 from _common import resolve_ib_endpoint
 
-from xi_trading.adapters import interactive_brokers
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.adapters import interactive_brokers
+from xi_trader.persistence import ParquetDataCatalog
 
 
 def historical_end() -> dt.datetime:

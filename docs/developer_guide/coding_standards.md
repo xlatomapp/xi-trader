@@ -119,7 +119,7 @@ representation. Include the representation only when real sibling formats exist.
 
 #### Adapter package facades
 
-Each package under `python/xi_trading/adapters/` is a thin facade over the private `_libxi`
+Each package under `python/xi_trader/adapters/` is a thin facade over the private `_libxi`
 extension. Each adapter `__init__.py` declares a deterministic `__all__` as the single source of truth for its
 public API. `python/generate_stubs.py` copies that list into the matching `.pyi`. Thus, runtime and stub
 exports agree exactly.

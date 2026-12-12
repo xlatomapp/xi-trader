@@ -58,15 +58,15 @@ let deltas = OrderBookDeltas::new(instrument_id, vec![bid, ask]);
 ```
 
 ```python tab="Python"
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import BookAction
-from xi_trading.model import BookOrder
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderSide
-from xi_trading.model import RecordFlag
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import BookAction
+from xi_trader.model import BookOrder
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderSide
+from xi_trader.model import RecordFlag
 
 instrument_id = InstrumentId.from_str("ETHUSDT-PERP.BINANCE")
 bid = OrderBookDelta(

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -31,7 +31,7 @@ use std::{
 
 use ahash::AHashSet;
 use object_store::path::Path as ObjectPath;
-use xi_common::{enums::Environment, live::block_on_nautilus_with};
+use xi_common::{enums::Environment, live::block_on_xi_with};
 use xi_core::UnixNanos;
 use xi_model::data::Data;
 
@@ -68,7 +68,7 @@ pub(crate) fn list_session_files(
 ) -> anyhow::Result<Vec<String>> {
     let run_directory = format!("{}/{instance_id}", environment_directory(environment));
     let suffix = format!(".{extension}");
-    let mut files = block_on_nautilus_with(|| storage.list_files(&run_directory, Some(&suffix)))?;
+    let mut files = block_on_xi_with(|| storage.list_files(&run_directory, Some(&suffix)))?;
     files.sort();
     Ok(files)
 }

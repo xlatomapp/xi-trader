@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -25,8 +25,8 @@ from types import ModuleType
 import pytest
 
 
-pytest.importorskip("xi_trading._libxi")
-_model = pytest.importorskip("xi_trading.model")
+pytest.importorskip("xi_trader._libxi")
+_model = pytest.importorskip("xi_trader.model")
 InstrumentId = _model.InstrumentId
 Price = _model.Price
 

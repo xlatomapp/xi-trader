@@ -1,7 +1,7 @@
 # Model
 
 ```{eval-rst}
-.. automodule:: xi_trading.model
+.. automodule:: xi_trader.model
 ```
 
 ```{eval-rst}

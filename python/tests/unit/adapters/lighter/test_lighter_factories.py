@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -22,24 +22,24 @@ from unittest.mock import MagicMock
 import pytest
 from unit.adapters.example_modules import load_example_module
 
-from xi_trading.adapters import lighter
-from xi_trading.adapters.lighter import LIGHTER
-from xi_trading.adapters.lighter import LIGHTER_CLIENT_ID
-from xi_trading.adapters.lighter import LIGHTER_ROBINHOOD
-from xi_trading.adapters.lighter import LIGHTER_ROBINHOOD_CLIENT_ID
-from xi_trading.adapters.lighter import LighterDataClientConfig
-from xi_trading.adapters.lighter import LighterDataClientFactory
-from xi_trading.adapters.lighter import LighterDeployment
-from xi_trading.adapters.lighter import LighterEnvironment
-from xi_trading.adapters.lighter import LighterExecutionClientConfig
-from xi_trading.adapters.lighter import LighterExecutionClientFactory
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveRiskEngineConfig
-from xi_trading.model import AccountId
-from xi_trading.model import ClientId
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
+from xi_trader.adapters import lighter
+from xi_trader.adapters.lighter import LIGHTER
+from xi_trader.adapters.lighter import LIGHTER_CLIENT_ID
+from xi_trader.adapters.lighter import LIGHTER_ROBINHOOD
+from xi_trader.adapters.lighter import LIGHTER_ROBINHOOD_CLIENT_ID
+from xi_trader.adapters.lighter import LighterDataClientConfig
+from xi_trader.adapters.lighter import LighterDataClientFactory
+from xi_trader.adapters.lighter import LighterDeployment
+from xi_trader.adapters.lighter import LighterEnvironment
+from xi_trader.adapters.lighter import LighterExecutionClientConfig
+from xi_trader.adapters.lighter import LighterExecutionClientFactory
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveRiskEngineConfig
+from xi_trader.model import AccountId
+from xi_trader.model import ClientId
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
 
 
 lighter_exec_tester = load_example_module("lighter", "exec_tester")

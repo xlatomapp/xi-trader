@@ -1,13 +1,13 @@
 # Order Book
 
-XiTrading implements its order books in Rust. `OrderBook` maintains public market depth for an instrument.
+XiTrader implements its order books in Rust. `OrderBook` maintains public market depth for an instrument.
 `OwnOrderBook` tracks your own orders separately so filtered views can subtract them
 from public liquidity.
 
 :::note
 This guide uses the Rust model API for book operations. Subscription and handler examples use the Python
-strategy and actor API. Python exposes the book types as `xi_trading.model.OrderBook` and
-`xi_trading.model.OwnOrderBook`. See the [model API reference](/docs/python-api-latest/model/book.html)
+strategy and actor API. Python exposes the book types as `xi_trader.model.OrderBook` and
+`xi_trader.model.OwnOrderBook`. See the [model API reference](/docs/python-api-latest/model/book.html)
 for the Python interface.
 :::
 
@@ -35,10 +35,10 @@ Strategies and actors subscribe to order book updates through the following meth
 Subscriptions and handlers are part of the Python strategy/actor layer:
 
 ```python
-from xi_trading.model import BookType
-from xi_trading.model import OrderBook
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderBookDepth
+from xi_trader.model import BookType
+from xi_trader.model import OrderBook
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderBookDepth
 
 
 # Incremental book deltas

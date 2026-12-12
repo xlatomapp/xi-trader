@@ -115,7 +115,7 @@ impl Config {
 ///
 /// ```python
 /// import json
-/// from xi_trading.model import register_custom_data_class
+/// from xi_trader.model import register_custom_data_class
 /// ```
 #[gen_stub_pyfunction(module = "property_fixture")]
 #[pyfunction]

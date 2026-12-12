@@ -7,7 +7,7 @@
 # 3. debug_struct should always use stringify! macro for its value
 # 4. Deprecated Atomic::fetch_update is banned (renamed to try_update upstream)
 #
-# Use '// nautilus-import-ok' comment to allow specific exceptions
+# Use '// xi-import-ok' comment to allow specific exceptions
 
 set -euo pipefail
 
@@ -25,7 +25,7 @@ RED='\033[0;31m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
-ALLOW_MARKER="nautilus-import-ok"
+ALLOW_MARKER="xi-import-ok"
 
 echo "Checking for fully qualified Nautilus types..."
 
@@ -125,7 +125,7 @@ else
     echo "Example: use xi_model::identifiers::InstrumentId;"
     echo "         Then use: InstrumentId::new(...)"
     echo
-    echo "Add '// nautilus-import-ok' comment to allow specific exceptions"
+    echo "Add '// xi-import-ok' comment to allow specific exceptions"
   else
     echo "Nautilus import conventions are valid"
   fi
@@ -291,7 +291,7 @@ echo "Checking for fully qualified macro calls..."
 
 MACRO_VIOLATIONS=0
 macro_output=$(rg_workspace -n --no-heading \
-  'nautilus_(common|trading)::(nautilus_actor|nautilus_strategy)!' \
+  'nautilus_(common|trading)::(xi_actor|xi_strategy)!' \
   crates examples \
   --type rust \
   2> /dev/null || true)
@@ -311,7 +311,7 @@ if [[ -n "$macro_output" ]]; then
       line_num="${BASH_REMATCH[2]}"
       echo -e "${RED}Error:${NC} Fully qualified macro call in $file:$line_num"
       echo "  ${trimmed:0:100}"
-      echo "  Import the macro and call it unqualified: nautilus_actor!(...) or nautilus_strategy!(...)"
+      echo "  Import the macro and call it unqualified: xi_actor!(...) or xi_strategy!(...)"
       echo
       MACRO_VIOLATIONS=$((MACRO_VIOLATIONS + 1))
     fi
@@ -320,8 +320,8 @@ if [[ -n "$macro_output" ]]; then
   if [ $MACRO_VIOLATIONS -gt 0 ]; then
     echo -e "${RED}Found $MACRO_VIOLATIONS fully qualified macro call(s)${NC}"
     echo
-    echo -e "${YELLOW}To fix:${NC} Add 'use xi_common::nautilus_actor;' or"
-    echo "'use xi_trading::nautilus_strategy;' and call the macro unqualified"
+    echo -e "${YELLOW}To fix:${NC} Add 'use xi_common::xi_actor;' or"
+    echo "'use xi_trading::xi_strategy;' and call the macro unqualified"
   fi
 else
   echo "No fully qualified macro calls found"
@@ -331,7 +331,7 @@ fi
 echo "Checking Python submodule registrations..."
 
 # Every module the extension exposes to Python, as "<python name> <wrap_pymodule! target>" pairs.
-# Each entry becomes an importable `xi_trading.<name>` package, so adding, removing, renaming,
+# Each entry becomes an importable `xi_trader.<name>` package, so adding, removing, renaming,
 # or repointing one changes the public API. Internal crates (xi-system and other engine
 # plumbing) must not appear here: register a single class into an existing submodule instead, as
 # xi-system does for `Controller` in the trading module.

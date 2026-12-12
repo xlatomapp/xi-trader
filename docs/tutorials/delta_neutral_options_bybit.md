@@ -309,7 +309,7 @@ The log comes from `bybit-delta-neutral`, the live trading binary. It connects t
 keys. With the default config, it places no entry orders. It submits hedge orders if the account holds
 positions on the selected legs or the hedge instrument.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
 ```bash
 make sync

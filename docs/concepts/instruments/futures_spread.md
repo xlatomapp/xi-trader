@@ -86,13 +86,13 @@ let es_spread = FuturesSpread::builder()
 ```python tab="Python"
 import pandas as pd
 
-from xi_trading.model import AssetClass
-from xi_trading.model import Currency
-from xi_trading.model import FuturesSpread
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
+from xi_trader.model import AssetClass
+from xi_trader.model import Currency
+from xi_trader.model import FuturesSpread
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
 
 es_spread = FuturesSpread(
     instrument_id=InstrumentId.from_str("ESM4-ESU4.GLBX"),

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -30,8 +30,8 @@ use xi_core::{
 use crate::models::latency::{LatencyModel, LatencyModelAny, StaticLatencyModel};
 
 /// Python base for command-specific latency models returning effective nanosecond delays.
-#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.execution")]
-#[pyclass(module = "xi_trading.execution", name = "LatencyModel", subclass)]
+#[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.execution")]
+#[pyclass(module = "xi_trader.execution", name = "LatencyModel", subclass)]
 #[derive(Debug)]
 pub struct PyLatencyModel;
 

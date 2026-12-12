@@ -78,7 +78,7 @@ proxy data for AX EURUSD-PERP backtests.
 ## Prerequisites
 
 - Python 3.13+
-- [XiTrading installed](../getting_started/installation.md) with the
+- [XiTrader installed](../getting_started/installation.md) with the
   [`visualization` extra](../getting_started/installation.md#extras), which
   provides pandas.
 - A source checkout of the repository. The backtest imports
@@ -104,8 +104,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
 
 df = pd.read_csv(
     Path("EURUSD-2025-12.csv"),
@@ -146,13 +146,13 @@ gives one contract a notional of 1,000 EUR.
 ```python
 from decimal import Decimal
 
-from xi_trading.model import AssetClass
-from xi_trading.model import Currency
-from xi_trading.model import InstrumentId
-from xi_trading.model import PerpetualContract
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
+from xi_trader.model import AssetClass
+from xi_trader.model import Currency
+from xi_trader.model import InstrumentId
+from xi_trader.model import PerpetualContract
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
 
 USD = Currency.from_str("USD")
 
@@ -203,17 +203,17 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-from xi_trading.backtest import BacktestEngine
-from xi_trading.common import LogLevel
-from xi_trading.config import BacktestEngineConfig
-from xi_trading.config import LoggerConfig
-from xi_trading.execution import MakerTakerFeeModel
-from xi_trading.model import AccountType
-from xi_trading.model import BarType
-from xi_trading.model import Money
-from xi_trading.model import OmsType
-from xi_trading.model import TraderId
-from xi_trading.model import Venue
+from xi_trader.backtest import BacktestEngine
+from xi_trader.common import LogLevel
+from xi_trader.config import BacktestEngineConfig
+from xi_trader.config import LoggerConfig
+from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.model import AccountType
+from xi_trader.model import BarType
+from xi_trader.model import Money
+from xi_trader.model import OmsType
+from xi_trader.model import TraderId
+from xi_trader.model import Venue
 
 sys.path.insert(0, str(Path("examples/live/architect_ax")))
 
@@ -313,7 +313,7 @@ moves on each cycle.*
 A self-contained renderer runs the backtest again and calculates BB and RSI on the captured bars. It writes
 PNG panels with the shared `nautilus_dark` tearsheet theme.
 
-After building XiTrading from source, run these commands from the repository root:
+After building XiTrader from source, run these commands from the repository root:
 
 ```bash
 make sync

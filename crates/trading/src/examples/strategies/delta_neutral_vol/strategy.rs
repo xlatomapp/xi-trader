@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -43,7 +43,7 @@ use xi_model::{
 
 use super::config::DeltaNeutralVolConfig;
 use crate::{
-    nautilus_strategy,
+    xi_strategy,
     strategy::{Strategy, StrategyCore},
 };
 
@@ -531,7 +531,7 @@ impl DeltaNeutralVol {
     }
 }
 
-nautilus_strategy!(DeltaNeutralVol, {
+xi_strategy!(DeltaNeutralVol, {
     fn on_order_filled(&mut self, event: &OrderFilled) {
         if let Some(position) = self.position_mut(event.instrument_id) {
             let qty = event.last_qty.as_decimal();

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -28,43 +28,43 @@ import pandas as pd
 import pyarrow as pa
 import pytest
 
-from xi_trading.common import Cache
-from xi_trading.common import Clock
-from xi_trading.common import Environment
-from xi_trading.model import Bar
-from xi_trading.model import BarAggregation
-from xi_trading.model import BarSpecification
-from xi_trading.model import BarType
-from xi_trading.model import BookAction
-from xi_trading.model import BookOrder
-from xi_trading.model import CurrencyPair
-from xi_trading.model import FundingRateUpdate
-from xi_trading.model import IndexPriceUpdate
-from xi_trading.model import InstrumentId
-from xi_trading.model import MarkPriceUpdate
-from xi_trading.model import XiDataType
-from xi_trading.model import OrderBookDelta
-from xi_trading.model import OrderBookDeltas
-from xi_trading.model import OrderBookDepth
-from xi_trading.model import OrderSide
-from xi_trading.model import Price
-from xi_trading.model import PriceType
-from xi_trading.model import Quantity
-from xi_trading.model import QuoteTick
-from xi_trading.model import RecordFlag
-from xi_trading.model import Symbol
-from xi_trading.model import Venue
-from xi_trading.persistence import BarDataWrangler
-from xi_trading.persistence import DataCatalogConfig
-from xi_trading.persistence import OrderBookDeltaDataWrangler
-from xi_trading.persistence import OrderBookDepthDataWrangler
-from xi_trading.persistence import ParquetDataCatalog
-from xi_trading.persistence import QuoteTickDataWrangler
-from xi_trading.persistence import RotationConfig
-from xi_trading.persistence import StreamingFeatherWriter
-from xi_trading.persistence import StreamingWriter
-from xi_trading.persistence import TradeTickDataWrangler
-from xi_trading.serialization import trades_to_arrow_record_batch_bytes
+from xi_trader.common import Cache
+from xi_trader.common import Clock
+from xi_trader.common import Environment
+from xi_trader.model import Bar
+from xi_trader.model import BarAggregation
+from xi_trader.model import BarSpecification
+from xi_trader.model import BarType
+from xi_trader.model import BookAction
+from xi_trader.model import BookOrder
+from xi_trader.model import CurrencyPair
+from xi_trader.model import FundingRateUpdate
+from xi_trader.model import IndexPriceUpdate
+from xi_trader.model import InstrumentId
+from xi_trader.model import MarkPriceUpdate
+from xi_trader.model import XiDataType
+from xi_trader.model import OrderBookDelta
+from xi_trader.model import OrderBookDeltas
+from xi_trader.model import OrderBookDepth
+from xi_trader.model import OrderSide
+from xi_trader.model import Price
+from xi_trader.model import PriceType
+from xi_trader.model import Quantity
+from xi_trader.model import QuoteTick
+from xi_trader.model import RecordFlag
+from xi_trader.model import Symbol
+from xi_trader.model import Venue
+from xi_trader.persistence import BarDataWrangler
+from xi_trader.persistence import DataCatalogConfig
+from xi_trader.persistence import OrderBookDeltaDataWrangler
+from xi_trader.persistence import OrderBookDepthDataWrangler
+from xi_trader.persistence import ParquetDataCatalog
+from xi_trader.persistence import QuoteTickDataWrangler
+from xi_trader.persistence import RotationConfig
+from xi_trader.persistence import StreamingFeatherWriter
+from xi_trader.persistence import StreamingWriter
+from xi_trader.persistence import TradeTickDataWrangler
+from xi_trader.serialization import trades_to_arrow_record_batch_bytes
 from tests.providers import TEST_DATA_DIR
 from tests.providers import TestInstrumentProvider
 from tests.stubs import TestDataProviderPyo3

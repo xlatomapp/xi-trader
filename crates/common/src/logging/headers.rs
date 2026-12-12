@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -34,7 +34,7 @@ use crate::{enums::LogColor, logging::log_info};
 
 const GIT_COMMIT_LEN: usize = 12;
 #[cfg(feature = "python")]
-const PYTHON_PACKAGE: &str = "xi_trading";
+const PYTHON_PACKAGE: &str = "xi_trader";
 static MIMALLOC_REGISTERED: AtomicBool = AtomicBool::new(false);
 
 #[cfg(panic = "abort")]

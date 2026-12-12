@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -74,7 +74,7 @@ use xi_model::{
 
 use crate::algorithm::core::SpawnReduction;
 
-/// Core trait for implementing execution algorithms in XiTrading.
+/// Core trait for implementing execution algorithms in XiTrader.
 ///
 /// Execution algorithms are specialized [`DataActor`]s that receive orders from strategies
 /// and execute them by spawning child orders. They are used for order slicing algorithms
@@ -95,7 +95,7 @@ use crate::algorithm::core::SpawnReduction;
 ///
 /// # Implementation
 ///
-/// Use the `nautilus_execution_algorithm!` macro to generate the native runtime
+/// Use the `xi_execution_algorithm!` macro to generate the native runtime
 /// wiring and `ExecutionAlgorithm` implementation, including the required
 /// `on_order()` method. Normal execution algorithm logic should call facade
 /// methods such as `submit_order()`, `spawn_market()`, and
@@ -2189,7 +2189,7 @@ mod tests {
     };
 
     use super::*;
-    use crate::nautilus_execution_algorithm;
+    use crate::xi_execution_algorithm;
 
     #[derive(Debug)]
     struct TestAlgorithm {
@@ -2231,7 +2231,7 @@ mod tests {
 
     impl DataActor for MacroTestCustomField {}
 
-    nautilus_execution_algorithm!(MacroTestCustomField, inner, {
+    xi_execution_algorithm!(MacroTestCustomField, inner, {
         fn on_order(&mut self, _order: OrderAny) -> anyhow::Result<()> {
             Ok(())
         }
@@ -2249,7 +2249,7 @@ mod tests {
 
     impl DataActor for TestAlgorithm {}
 
-    nautilus_execution_algorithm!(TestAlgorithm, {
+    xi_execution_algorithm!(TestAlgorithm, {
         fn on_order(&mut self, order: OrderAny) -> anyhow::Result<()> {
             self.order_client_ids.push(order.client_order_id());
             Ok(())
@@ -2270,7 +2270,7 @@ mod tests {
 
     impl DataActor for LifecycleAlgorithm {}
 
-    nautilus_execution_algorithm!(LifecycleAlgorithm, {
+    xi_execution_algorithm!(LifecycleAlgorithm, {
         fn on_order(&mut self, _order: OrderAny) -> anyhow::Result<()> {
             Ok(())
         }
@@ -2303,7 +2303,7 @@ mod tests {
 
     impl DataActor for ModifyDispatchAlgorithm {}
 
-    nautilus_execution_algorithm!(ModifyDispatchAlgorithm, {
+    xi_execution_algorithm!(ModifyDispatchAlgorithm, {
         fn on_order(&mut self, _order: OrderAny) -> anyhow::Result<()> {
             Ok(())
         }

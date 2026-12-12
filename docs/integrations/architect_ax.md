@@ -38,7 +38,7 @@ directly.
 
 AX Exchange provides documentation for users at the
 [Architect documentation site](https://docs.architect.exchange/).
-Refer to the AX Exchange documentation in conjunction with this XiTrading integration guide.
+Refer to the AX Exchange documentation in conjunction with this XiTrader integration guide.
 
 ## Products
 
@@ -94,7 +94,7 @@ symbols use the `-PERP` suffix. Dated symbols include their year and contract mo
 The venue identifier is `AX`. To construct a Nautilus `InstrumentId`:
 
 ```python
-from xi_trading.model import InstrumentId
+from xi_trader.model import InstrumentId
 
 instrument_id = InstrumentId.from_str("EURUSD-PERP.AX")
 ```
@@ -812,7 +812,7 @@ credentials are valid and have trading permissions.
   fields are optional for regular fills with a valid `order_id`. The adapter rejects rows with neither
   an order ID nor explicit special-fill classification, and rejects inconsistent classification.
 - **Unfilled IOC/FOK**: AX reports an unfilled immediate order as an expiry. The adapter maps it to
-  `OrderCanceled` to match XiTrading semantics.
+  `OrderCanceled` to match XiTrader semantics.
 - **One-tick quotes**: Example testers place post-only limits one tick from top of book.
   Those quotes can still fill. Flatten leftovers with
   `cargo run --bin ax-flatten -p xi-architect-ax` (`AX_IS_SANDBOX` defaults to true).

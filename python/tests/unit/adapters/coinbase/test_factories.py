@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,18 +20,18 @@ Test factories behavior.
 import pytest
 from unit.adapters.example_modules import load_example_module
 
-from xi_trading.adapters.coinbase import COINBASE
-from xi_trading.adapters.coinbase import CoinbaseDataClientConfig
-from xi_trading.adapters.coinbase import CoinbaseDataClientFactory
-from xi_trading.adapters.coinbase import CoinbaseEnvironment
-from xi_trading.adapters.coinbase import CoinbaseExecutionClientConfig
-from xi_trading.adapters.coinbase import CoinbaseExecutionClientFactory
-from xi_trading.common import Environment
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveRiskEngineConfig
-from xi_trading.model import AccountId
-from xi_trading.model import AccountType
-from xi_trading.model import TraderId
+from xi_trader.adapters.coinbase import COINBASE
+from xi_trader.adapters.coinbase import CoinbaseDataClientConfig
+from xi_trader.adapters.coinbase import CoinbaseDataClientFactory
+from xi_trader.adapters.coinbase import CoinbaseEnvironment
+from xi_trader.adapters.coinbase import CoinbaseExecutionClientConfig
+from xi_trader.adapters.coinbase import CoinbaseExecutionClientFactory
+from xi_trader.common import Environment
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveRiskEngineConfig
+from xi_trader.model import AccountId
+from xi_trader.model import AccountType
+from xi_trader.model import TraderId
 
 
 SMOKE_API_KEY = "organizations/test-org/apiKeys/test-key"

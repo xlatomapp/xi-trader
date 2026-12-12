@@ -1,6 +1,6 @@
 # Configuration
 
-XiTrading uses typed configuration objects for data clients, execution clients, engines, and strategies.
+XiTrader uses typed configuration objects for data clients, execution clients, engines, and strategies.
 Higher-level configs compose these component configs. For example, `LiveNodeConfig` owns the node's core
 component settings. Register adapter clients through `LiveNode.builder(...)`. Adapters keep separate data and
 execution client configs when their capabilities or credentials differ.
@@ -52,8 +52,8 @@ Do not infer one construction path's strictness from another.
 
 ## Python configs
 
-Import core config types from `xi_trading.config`. Import adapter configs from the adapter's
-public module, such as `xi_trading.adapters.bybit`.
+Import core config types from `xi_trader.config`. Import adapter configs from the adapter's
+public module, such as `xi_trader.adapters.bybit`.
 
 Most runtime config classes are PyO3 wrappers around Rust config structs. In a Python constructor,
 omitting a parameter whose signature default is `None` is equivalent to passing `None` explicitly.
@@ -70,7 +70,7 @@ and some adapter configs expose documented setters. `DataActorConfig`, `Strategy
 their documented dataclass behavior.
 
 ```python
-from xi_trading.adapters.bybit import BybitDataClientConfig
+from xi_trader.adapters.bybit import BybitDataClientConfig
 
 omitted = BybitDataClientConfig()
 explicit_none = BybitDataClientConfig(
@@ -156,7 +156,7 @@ Optional fields such as `open_check_interval_secs` and `position_check_interval_
 disable their periodic checks:
 
 ```python
-from xi_trading.config import LiveExecutionEngineConfig
+from xi_trader.config import LiveExecutionEngineConfig
 
 config = LiveExecutionEngineConfig(
     open_check_interval_secs=30.0,  # Enable open order polling

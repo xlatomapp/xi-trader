@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -95,7 +95,7 @@ fn extract_dydx_exec_config(py: Python<'_>, config: Py<PyAny>) -> PyResult<Box<d
 #[pymodule]
 pub fn dydx(_: Python<'_>, m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.dydx",
+        "xi_trader.adapters.dydx",
         m,
         DYDX,
         DYDX_CLIENT_ID = *DYDX_CLIENT_ID,

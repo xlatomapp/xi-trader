@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -18,7 +18,7 @@
 //!
 //! # Design Rationale
 //!
-//! XiTrading uses a single global Tokio runtime because:
+//! XiTrader uses a single global Tokio runtime because:
 //! - A single long-lived runtime avoids repeated startup/shutdown overhead.
 //! - The runtime is lazily initialized on first call to `get_runtime()` via `OnceLock`.
 //! - Worker thread count is configurable via the `XI_WORKER_THREADS` environment variable.
@@ -154,7 +154,7 @@ pub fn get_runtime() -> &'static tokio::runtime::Runtime {
 /// Panics if called from a `LocalSet` driven on a Nautilus-owned thread, including any `LocalSet`
 /// driven against an injected Nautilus runtime, because Tokio does not permit `block_in_place`
 /// while polling local tasks.
-pub fn block_in_place_on_nautilus<F, R>(f: F) -> R
+pub fn block_in_place_on_xi<F, R>(f: F) -> R
 where
     F: FnOnce() -> R,
 {
@@ -162,7 +162,7 @@ where
         return f();
     };
 
-    if is_on_nautilus_runtime(&handle) {
+    if is_on_xi_runtime(&handle) {
         tokio::task::block_in_place(f)
     } else {
         f()
@@ -172,14 +172,14 @@ where
 /// Blocks on `future` using the global Nautilus runtime.
 ///
 /// The future must not contain tasks, timers, or I/O resources already bound to an ambient
-/// runtime. Use [`block_on_nautilus_with`] when the operation can be constructed lazily.
+/// runtime. Use [`block_on_xi_with`] when the operation can be constructed lazily.
 ///
 /// # Panics
 ///
 /// Panics if called from a current-thread runtime or a `LocalSet`. Moving a potentially non-`Send`
-/// future out of those contexts is not possible; use [`block_on_nautilus_with`] for operations
+/// future out of those contexts is not possible; use [`block_on_xi_with`] for operations
 /// whose future and output can cross a scoped thread boundary.
-pub fn block_on_nautilus<F>(future: F) -> F::Output
+pub fn block_on_xi<F>(future: F) -> F::Output
 where
     F: Future,
 {
@@ -192,7 +192,7 @@ where
             handle.runtime_flavor(),
             tokio::runtime::RuntimeFlavor::MultiThread
         ),
-        "block_on_nautilus cannot run inside a current-thread Tokio runtime; use block_on_nautilus_with"
+        "block_on_xi cannot run inside a current-thread Tokio runtime; use block_on_xi_with"
     );
 
     tokio::task::block_in_place(|| get_runtime().block_on(future))
@@ -216,7 +216,7 @@ where
 /// hosted by a foreign runtime, or driven from an external thread against the default Nautilus
 /// runtime, is supported. Same-runtime `LocalSet` calls are not supported with an injected runtime
 /// because its already-built runtime has no thread-ownership callbacks.
-pub fn block_on_nautilus_with<C, F>(create_future: C) -> F::Output
+pub fn block_on_xi_with<C, F>(create_future: C) -> F::Output
 where
     C: FnOnce() -> F + Send,
     F: Future,
@@ -228,7 +228,7 @@ where
         return run();
     };
 
-    if is_on_nautilus_runtime(&handle) {
+    if is_on_xi_runtime(&handle) {
         return tokio::task::block_in_place(run);
     }
 
@@ -241,7 +241,7 @@ where
     })
 }
 
-fn is_on_nautilus_runtime(handle: &tokio::runtime::Handle) -> bool {
+fn is_on_xi_runtime(handle: &tokio::runtime::Handle) -> bool {
     RUNTIME.get().is_some_and(|runtime| {
         handle.id() == runtime.runtime.handle().id()
             && (runtime.injected || XI_RUNTIME_THREAD.get())
@@ -371,14 +371,14 @@ mod tests {
         let expected_id = runtime.handle().id();
         set_runtime(runtime).unwrap();
 
-        let actual_id = block_on_nautilus_with(|| async { tokio::runtime::Handle::current().id() });
+        let actual_id = block_on_xi_with(|| async { tokio::runtime::Handle::current().id() });
 
         assert_eq!(actual_id, expected_id);
     }
 
     #[rstest]
     fn block_on_nautilus_with_works_without_current_runtime() {
-        let value = block_on_nautilus_with(|| async { 42 });
+        let value = block_on_xi_with(|| async { 42 });
 
         assert_eq!(value, 42);
     }
@@ -392,7 +392,7 @@ mod tests {
             .unwrap();
 
         let value = runtime.block_on(async {
-            block_on_nautilus_with(|| async {
+            block_on_xi_with(|| async {
                 tokio::time::sleep(Duration::from_millis(1)).await;
                 42
             })
@@ -409,7 +409,7 @@ mod tests {
             .unwrap();
 
         let value = runtime.block_on(async {
-            block_on_nautilus_with(|| async {
+            block_on_xi_with(|| async {
                 tokio::time::sleep(Duration::from_millis(1)).await;
                 42
             })
@@ -428,7 +428,7 @@ mod tests {
         let local_set = tokio::task::LocalSet::new();
 
         let value = runtime.block_on(local_set.run_until(async {
-            block_on_nautilus_with(|| async {
+            block_on_xi_with(|| async {
                 tokio::time::sleep(Duration::from_millis(1)).await;
                 42
             })
@@ -444,20 +444,20 @@ mod tests {
             .enable_all()
             .build()
             .unwrap();
-        let value = runtime.block_on(async { block_on_nautilus(async { 42 }) });
+        let value = runtime.block_on(async { block_on_xi(async { 42 }) });
 
         assert_eq!(value, 42);
     }
 
     #[rstest]
-    #[should_panic(expected = "block_on_nautilus cannot run inside a current-thread Tokio runtime")]
+    #[should_panic(expected = "block_on_xi cannot run inside a current-thread Tokio runtime")]
     fn block_on_nautilus_rejects_current_thread_runtime() {
         let runtime = tokio::runtime::Builder::new_current_thread()
             .enable_all()
             .build()
             .unwrap();
 
-        runtime.block_on(async { block_on_nautilus(async { 42 }) });
+        runtime.block_on(async { block_on_xi(async { 42 }) });
     }
 
     #[rstest]
@@ -467,7 +467,7 @@ mod tests {
                 .spawn(async {
                     let caller_thread = std::thread::current().id();
 
-                    let (factory_thread, value) = block_on_nautilus_with(|| async {
+                    let (factory_thread, value) = block_on_xi_with(|| async {
                         let factory_thread = std::thread::current().id();
                         tokio::time::sleep(Duration::from_millis(1)).await;
                         (factory_thread, 42)
@@ -488,7 +488,7 @@ mod tests {
         let value = get_runtime().block_on(async {
             get_runtime()
                 .spawn_blocking(|| {
-                    block_on_nautilus_with(|| async {
+                    block_on_xi_with(|| async {
                         tokio::time::sleep(Duration::from_millis(1)).await;
                         42
                     })
@@ -504,7 +504,7 @@ mod tests {
     fn block_in_place_on_nautilus_works_inside_nautilus_local_set() {
         let local_set = tokio::task::LocalSet::new();
         let value = get_runtime()
-            .block_on(local_set.run_until(async { block_in_place_on_nautilus(|| 42) }));
+            .block_on(local_set.run_until(async { block_in_place_on_xi(|| 42) }));
 
         assert_eq!(value, 42);
     }

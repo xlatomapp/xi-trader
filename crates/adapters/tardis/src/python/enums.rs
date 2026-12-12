@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -20,14 +20,14 @@ use strum::IntoEnumIterator;
 use crate::common::enums::TardisExchange;
 
 #[must_use]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "tardis_exchanges")]
 pub fn py_tardis_exchanges() -> Vec<String> {
     TardisExchange::iter().map(|e| e.to_string()).collect()
 }
 
 #[must_use]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "tardis_exchange_from_venue_str")]
 pub fn py_tardis_exchange_from_venue_str(venue_str: &str) -> Vec<String> {
     TardisExchange::from_venue_str(venue_str)
@@ -37,7 +37,7 @@ pub fn py_tardis_exchange_from_venue_str(venue_str: &str) -> Vec<String> {
 }
 
 #[must_use]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "tardis_exchange_to_venue_str")]
 pub fn py_tardis_exchange_to_venue_str(exchange_str: &str) -> String {
     match exchange_str.parse::<TardisExchange>() {
@@ -47,7 +47,7 @@ pub fn py_tardis_exchange_to_venue_str(exchange_str: &str) -> String {
 }
 
 #[must_use]
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.tardis")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.tardis")]
 #[pyfunction(name = "tardis_exchange_is_option_exchange")]
 pub fn py_tardis_exchange_is_option_exchange(exchange_str: &str) -> bool {
     match exchange_str.parse::<TardisExchange>() {

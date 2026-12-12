@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -38,13 +38,13 @@ from typing import Any
 import pytest
 from pandas import Timestamp
 
-from xi_trading.adapters import finfeed as ff
-from xi_trading.model import BarType
-from xi_trading.model import BookAction
-from xi_trading.model import InstrumentId
-from xi_trading.model import RecordFlag
-from xi_trading.model import get_tick_scheme
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.adapters import finfeed as ff
+from xi_trader.model import BarType
+from xi_trader.model import BookAction
+from xi_trader.model import InstrumentId
+from xi_trader.model import RecordFlag
+from xi_trader.model import get_tick_scheme
+from xi_trader.persistence import ParquetDataCatalog
 
 
 TEST_DATA = Path(__file__).resolve().parents[5] / "crates/adapters/finfeed/test_data"
@@ -1289,8 +1289,8 @@ def test_kalshi_catalog_reloads_in_fresh_process(tmp_path: Path, outcome: str) -
     script = """
 import json
 import sys
-from xi_trading.model import get_tick_scheme
-from xi_trading.persistence import ParquetDataCatalog
+from xi_trader.model import get_tick_scheme
+from xi_trader.persistence import ParquetDataCatalog
 
 payload = json.loads(sys.stdin.read())
 expected = payload["instrument"]

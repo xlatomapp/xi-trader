@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,15 +14,15 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Common componentry for [XiTrading](https://nautilustrader.io).
+//! Common componentry for [XiTrader](https://nautilustrader.io).
 //!
 //! The `xi-common` crate provides shared components and utilities that form the system foundation for
-//! XiTrading applications. This includes the actor system, message bus, caching layer, and other
+//! XiTrader applications. This includes the actor system, message bus, caching layer, and other
 //! essential services.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -32,7 +32,7 @@
 //!
 //! This crate provides feature flags to control source code inclusion during compilation,
 //! depending on the intended use case, i.e. whether to provide Python bindings
-//! for the [xi_trading](https://pypi.org/project/nautilus_trader) Python package,
+//! for the [xi_trader](https://pypi.org/project/nautilus_trader) Python package,
 //! or as part of a Rust only build.
 //!
 //! - `build-info-event-store`: Includes the event-store backend version in build information logs.

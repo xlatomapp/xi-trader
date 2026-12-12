@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -40,7 +40,7 @@ use xi_core::string::secret::SecretString;
 use xi_live::book::snapshot::SnapshotGate;
 use xi_network::{
     Message, RECONNECTED, dst,
-    http::create_standard_nautilus_headers,
+    http::create_standard_xi_headers,
     websocket::{
         AuthTracker, MessageHandler, SubscriptionState, TransportBackend, WebSocketClient,
         WebSocketConfig, proxy::ProxyTarget, split_topic,
@@ -384,7 +384,7 @@ impl CoinApiWebSocketClient {
     }
 
     async fn connect(&self) -> Result<Connection, Error> {
-        let mut headers = create_standard_nautilus_headers();
+        let mut headers = create_standard_xi_headers();
         headers.extend([
             (
                 "X-CoinAPI-Key".into(),

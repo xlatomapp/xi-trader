@@ -69,12 +69,12 @@ let aapl = Equity::builder()
 ```
 
 ```python tab="Python"
-from xi_trading.model import Currency
-from xi_trading.model import Equity
-from xi_trading.model import InstrumentId
-from xi_trading.model import Price
-from xi_trading.model import Quantity
-from xi_trading.model import Symbol
+from xi_trader.model import Currency
+from xi_trader.model import Equity
+from xi_trader.model import InstrumentId
+from xi_trader.model import Price
+from xi_trader.model import Quantity
+from xi_trader.model import Symbol
 
 aapl = Equity(
     instrument_id=InstrumentId.from_str("AAPL.XNAS"),

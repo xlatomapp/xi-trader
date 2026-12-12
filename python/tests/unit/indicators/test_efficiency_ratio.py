@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -21,14 +21,14 @@ import sys
 
 import pytest
 
-from xi_trading.indicators import AdaptiveMovingAverage
-from xi_trading.indicators import EfficiencyRatio
-from xi_trading.model import Bar
-from xi_trading.model import Currency
-from xi_trading.model import CurrencyType
-from xi_trading.model import Money
-from xi_trading.model import Price
-from xi_trading.model import Quantity
+from xi_trader.indicators import AdaptiveMovingAverage
+from xi_trader.indicators import EfficiencyRatio
+from xi_trader.model import Bar
+from xi_trader.model import Currency
+from xi_trader.model import CurrencyType
+from xi_trader.model import Money
+from xi_trader.model import Price
+from xi_trader.model import Quantity
 from tests.stubs import TestDataProviderPyo3
 
 

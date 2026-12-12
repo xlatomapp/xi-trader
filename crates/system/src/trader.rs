@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -2125,7 +2125,7 @@ mod tests {
                 get_event_order_topic, get_event_position_topic,
             },
         },
-        nautilus_actor,
+        xi_actor,
         runner::{
             SyncDataCommandSender, SyncTradingCommandSender, drain_data_cmd_queue,
             drain_trading_cmd_queue, replace_data_cmd_sender, replace_exec_cmd_sender,
@@ -2179,7 +2179,7 @@ mod tests {
     };
     use xi_trading::{
         ExecutionAlgorithmConfig, ExecutionAlgorithmCore, StrategyNative,
-        nautilus_execution_algorithm, nautilus_strategy,
+        xi_execution_algorithm, xi_strategy,
         strategy::{config::StrategyConfig, core::StrategyCore},
     };
 
@@ -2243,7 +2243,7 @@ mod tests {
         }
     }
 
-    nautilus_actor!(TestDataActor);
+    xi_actor!(TestDataActor);
 
     // Simple ExecutionAlgorithm wrapper for testing
     #[derive(Debug)]
@@ -2296,7 +2296,7 @@ mod tests {
         }
     }
 
-    nautilus_execution_algorithm!(TestExecutionAlgorithm, {
+    xi_execution_algorithm!(TestExecutionAlgorithm, {
         fn on_order(&mut self, _order: OrderAny) -> anyhow::Result<()> {
             Ok(())
         }
@@ -2402,7 +2402,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(TestStrategy);
+    xi_strategy!(TestStrategy);
 
     #[derive(Debug)]
     struct EventRecordingStrategy {
@@ -2412,7 +2412,7 @@ mod tests {
 
     impl DataActor for EventRecordingStrategy {}
 
-    nautilus_strategy!(EventRecordingStrategy, {
+    xi_strategy!(EventRecordingStrategy, {
         fn on_order_event(&mut self, _event: OrderEventAny) {
             self.events.push("order");
         }
@@ -2430,7 +2430,7 @@ mod tests {
 
     impl DataActor for SelfExitStrategy {}
 
-    nautilus_strategy!(SelfExitStrategy, {
+    xi_strategy!(SelfExitStrategy, {
         fn on_order_event(&mut self, _event: OrderEventAny) {
             let strategy_id = self.core.strategy_id().unwrap();
             let endpoint = strategy_control_endpoint(strategy_id);
@@ -2454,7 +2454,7 @@ mod tests {
 
     impl DataActor for OverridingStrategy {}
 
-    nautilus_strategy!(OverridingStrategy, {
+    xi_strategy!(OverridingStrategy, {
         fn market_exit(&mut self) -> anyhow::Result<()> {
             self.market_exits += 1;
             Ok(())
@@ -2474,7 +2474,7 @@ mod tests {
 
     impl DataActor for OverridingAlgorithm {}
 
-    nautilus_execution_algorithm!(OverridingAlgorithm, {
+    xi_execution_algorithm!(OverridingAlgorithm, {
         fn on_order(&mut self, _order: OrderAny) -> anyhow::Result<()> {
             Ok(())
         }
@@ -2536,7 +2536,7 @@ mod tests {
         }
     }
 
-    nautilus_strategy!(TimerRoutingStrategy, {
+    xi_strategy!(TimerRoutingStrategy, {
         fn on_time_event(&mut self, _event: &TimeEvent) -> anyhow::Result<()> {
             self.strategy_time_events += 1;
             Ok(())

@@ -1,6 +1,6 @@
 # Execution Policies
 
-XiTrading coordinates local state with trading venues across a distributed boundary. This
+XiTrader coordinates local state with trading venues across a distributed boundary. This
 page defines the policies that govern order commands, order events, persistence, and reconciliation,
 including their documented behavior and known limits. Use it when interpreting an order state,
 implementing an execution adapter, or designing live recovery procedures.
@@ -44,7 +44,7 @@ order. See [Dispatch priority and overload behavior](../live.md#dispatch-priorit
 
 ### Duplicate application
 
-XiTrading does not use `event_id` as a universal order-level deduplication key and does not guarantee
+XiTrader does not use `event_id` as a universal order-level deduplication key and does not guarantee
 exactly-once application for all order events. Its narrower protections are:
 
 - An order rejects a repeated fill at the latest recorded price for a `trade_id`. A repeated fill at a new
@@ -58,7 +58,7 @@ exactly-once application for all order events. Its narrower protections are:
 
 These checks depend on the order and position evidence retained in the cache. Restored state keeps
 its earlier trade IDs and event history available after restart. If that state and the required
-venue history are absent, XiTrading cannot infer exactly-once application from the missing
+venue history are absent, XiTrader cannot infer exactly-once application from the missing
 evidence.
 
 Reports that describe one logical fill with different trade IDs stay distinct and are subject to the normal
@@ -108,7 +108,7 @@ The **dispatch record is process-local**: a reset clears it, and it is absent af
 a still-`INITIALIZED` dispatched order is treated like any other unrouted order. This continues until the
 client's events or a venue cancel or expiry report resolve it.
 
-For modify or cancel preparation, XiTrading emits the matching denial only when the
+For modify or cancel preparation, XiTrader emits the matching denial only when the
 failure is attributable to that command and proves it was not sent. Otherwise, it logs the failure
 without inventing an outcome.
 
@@ -130,7 +130,7 @@ An **in-flight order** is awaiting resolution:
 
 ### Delivery and retry limits
 
-A request can reach a venue even when its response is lost. XiTrading does not guarantee
+A request can reach a venue even when its response is lost. XiTrader does not guarantee
 exactly-once delivery for submit, modify, or cancel commands.
 
 #### Safety test

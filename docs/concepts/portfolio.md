@@ -333,7 +333,7 @@ takes the benchmark series from the caller.
 | `calculate_from_returns_with_benchmark` | Strategy returns and benchmark returns       | `PortfolioAnalyzer` only |
 
 ```python
-from xi_trading.analysis import PortfolioStatistic
+from xi_trader.analysis import PortfolioStatistic
 
 
 class TradeCount(PortfolioStatistic):

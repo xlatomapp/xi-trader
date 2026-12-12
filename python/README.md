@@ -1,4 +1,4 @@
-# Xi Trading Python package
+# Xi Trader Python package
 
 This independent LGPL derivative uses the native `_libxi` PyO3 extension.
 
@@ -6,7 +6,7 @@ This independent LGPL derivative uses the native `_libxi` PyO3 extension.
 cd python
 uv sync --frozen --group dev --group test --extra visualization --no-install-project
 uv run --no-sync maturin develop --locked
-uv run --no-sync python -c 'import xi_trading; print(xi_trading.__file__)'
+uv run --no-sync python -c 'import xi_trading; print(xi_trader.__file__)'
 uv run --no-sync pytest tests/
 ```
 

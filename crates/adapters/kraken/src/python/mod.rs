@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -53,7 +53,7 @@ pub mod http_spot;
 /// - `FF_` - Flex futures
 ///
 /// All other symbols are considered spot.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.kraken")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.kraken")]
 #[pyfunction]
 #[pyo3(name = "kraken_product_type_from_symbol")]
 fn py_kraken_product_type_from_symbol(symbol: &str) -> KrakenProductType {
@@ -115,7 +115,7 @@ fn extract_kraken_exec_config(
 #[pymodule]
 pub fn kraken(m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.kraken",
+        "xi_trader.adapters.kraken",
         m,
         KRAKEN,
         KRAKEN_CLIENT_ID = *KRAKEN_CLIENT_ID,

@@ -1,6 +1,6 @@
 # -------------------------------------------------------------------------------------------------
 #  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-#  Modified for Xi Trading namespace migration, 2026-12-11.
+#  Modified for Xi Trader namespace migration, 2026-12-11.
 #  https://nautechsystems.io
 #
 #  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -36,21 +36,21 @@ import pytest
 from strategies.acceptance import DualTimer
 from strategies.acceptance import DualTimerConfig
 
-from xi_trading.common import Cache
-from xi_trading.common import DataActor
-from xi_trading.common import Environment
-from xi_trading.infrastructure import RedisCacheConfig
-from xi_trading.live import LiveExecutionEngineConfig
-from xi_trading.live import LiveNode
-from xi_trading.live import LiveNodeConfig
-from xi_trading.live import LiveNodeHandle
-from xi_trading.live import NodeState
-from xi_trading.model import OrderSide
-from xi_trading.model import OrderStatus
-from xi_trading.model import TraderId
-from xi_trading.portfolio import Portfolio
-from xi_trading.testkit.functions import eventually
-from xi_trading.trading import Strategy
+from xi_trader.common import Cache
+from xi_trader.common import DataActor
+from xi_trader.common import Environment
+from xi_trader.infrastructure import RedisCacheConfig
+from xi_trader.live import LiveExecutionEngineConfig
+from xi_trader.live import LiveNode
+from xi_trader.live import LiveNodeConfig
+from xi_trader.live import LiveNodeHandle
+from xi_trader.live import NodeState
+from xi_trader.model import OrderSide
+from xi_trader.model import OrderStatus
+from xi_trader.model import TraderId
+from xi_trader.portfolio import Portfolio
+from xi_trader.testkit.functions import eventually
+from xi_trader.trading import Strategy
 
 
 STOP_TIMEOUT_SECS = 10.0
@@ -738,10 +738,10 @@ async def test_owned_run_observes_sigint_during_client_startup(tmp_path: Path) -
     code = dedent("""
         import sys
 
-        from xi_trading.adapters.derive import DeriveDataClientConfig, DeriveDataClientFactory, DeriveEnvironment
-        from xi_trading.common import Environment
-        from xi_trading.live import LiveNode, NodeState
-        from xi_trading.model import TraderId
+        from xi_trader.adapters.derive import DeriveDataClientConfig, DeriveDataClientFactory, DeriveEnvironment
+        from xi_trader.common import Environment
+        from xi_trader.live import LiveNode, NodeState
+        from xi_trader.model import TraderId
 
         node = (
             LiveNode.builder("SIGINT-TEST", TraderId("TESTER-001"), Environment.SANDBOX)

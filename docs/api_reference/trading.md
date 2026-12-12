@@ -1,5 +1,5 @@
 # Trading
 
 ```{eval-rst}
-.. automodule:: xi_trading.trading
+.. automodule:: xi_trader.trading
 ```

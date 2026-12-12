@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -170,7 +170,7 @@ async fn submit_integrator_revocation(environment: LighterEnvironment) -> anyhow
 /// and `LIGHTER_ACCOUNT_INDEX`.
 ///
 /// Returns a status string on the awaitable; raises on failure.
-#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trading.adapters.lighter")]
+#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.adapters.lighter")]
 #[pyfunction]
 #[pyo3(name = "revoke_lighter_integrator", signature = (environment = LighterEnvironment::Mainnet))]
 fn py_revoke_lighter_integrator(
@@ -185,11 +185,11 @@ fn py_revoke_lighter_integrator(
     })
 }
 
-/// Exposed through `xi_trading.adapters.lighter`.
+/// Exposed through `xi_trader.adapters.lighter`.
 #[pymodule]
 pub fn lighter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     register_pyo3_constants!(
-        "xi_trading.adapters.lighter",
+        "xi_trader.adapters.lighter",
         m,
         LIGHTER,
         LIGHTER_CLIENT_ID = *LIGHTER_CLIENT_ID,

@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -14,10 +14,10 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Core foundational types and utilities for [XiTrading](https://nautilustrader.io).
+//! Core foundational types and utilities for [XiTrader](https://nautilustrader.io).
 //!
 //! The `xi-core` crate is designed to be lightweight, efficient, and to provide zero-cost abstractions
-//! wherever possible. It supplies the essential building blocks used across the XiTrading
+//! wherever possible. It supplies the essential building blocks used across the XiTrader
 //! ecosystem, including:
 //!
 //! - Time handling and atomic clock functionality.
@@ -28,9 +28,9 @@
 //! - Cross-platform environment utilities.
 //! - Abstractions over common collections.
 //!
-//! # XiTrading
+//! # XiTrader
 //!
-//! [XiTrading](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -40,7 +40,7 @@
 //!
 //! This crate provides feature flags to control source code inclusion during compilation,
 //! depending on the intended use case, i.e. whether to provide Python bindings
-//! for the [xi_trading](https://pypi.org/project/nautilus_trader) Python package,
+//! for the [xi_trader](https://pypi.org/project/nautilus_trader) Python package,
 //! or as part of a Rust only build.
 //!
 //! - `extension-module`: Builds as a Python extension module.

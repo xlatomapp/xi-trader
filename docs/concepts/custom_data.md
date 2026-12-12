@@ -1,6 +1,6 @@
 # Custom Data
 
-XiTrading supports custom data authored in Python or Rust. Both forms use
+XiTrader supports custom data authored in Python or Rust. Both forms use
 the same runtime routing, persistence, and query pipeline as built-in data.
 
 This document explains how custom data is:
@@ -24,7 +24,7 @@ The custom-data architecture satisfies the following requirements:
 
 ## High-level model
 
-XiTrading supports two authoring modes:
+XiTrader supports two authoring modes:
 
 | Mode             | Authoring form                                  | Registration path                                                 | Encode/decode path            | Wrapper backend           |
 | ---------------- | ----------------------------------------------- | ----------------------------------------------------------------- | ----------------------------- | ------------------------- |
@@ -81,7 +81,7 @@ The module initializes its registry state through `OnceLock` and stores:
   `Arc<dyn CustomDataTrait>`.
 - Rust extractor factories that produce Python extractors for same-binary types.
 
-Instead of hardcoding each type into the main binary, XiTrading resolves handlers at runtime using the
+Instead of hardcoding each type into the main binary, XiTrader resolves handlers at runtime using the
 `type_name` stored in `DataType` and Parquet metadata.
 
 ### `CustomData`
@@ -255,7 +255,7 @@ No Python callback path is needed for serialization or decode.
 
 ### Why dynamic Arrow registration is needed
 
-Built-in XiTrading data types have schemas and encoders known statically to the Rust binary. Custom data
+Built-in XiTrader data types have schemas and encoders known statically to the Rust binary. Custom data
 does not. The persistence layer thus resolves custom data dynamically using the registered `type_name`.
 
 ### Catalog write flow
@@ -312,7 +312,7 @@ Reads use only `data/custom/{TypeName}`. Convert catalogs that still use the leg
 ## The Arrow C FFI bridge
 
 Pure Python custom data does not provide native Rust Arrow encode logic. For
-these types, XiTrading uses the Arrow C FFI interface to pass
+these types, XiTrader uses the Arrow C FFI interface to pass
 `RecordBatch` data between Python and Rust without JSON or binary
 serialization.
 
@@ -368,7 +368,7 @@ PyO3 API boundary.
 
 ## Runtime integration
 
-Custom data also participates in XiTrading runtime routing.
+Custom data also participates in XiTrader runtime routing.
 
 Relevant integrations include:
 

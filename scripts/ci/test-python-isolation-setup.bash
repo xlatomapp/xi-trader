@@ -43,7 +43,7 @@ from pathlib import Path
 import sysconfig
 
 project = Path.cwd()
-package = project / "xi_trading"
+package = project / "xi_trader"
 package.mkdir()
 (package / "__init__.py").write_text("VALUE = 37\n", encoding="utf-8")
 (package / ("_libxi" + importlib.machinery.EXTENSION_SUFFIXES[0])).touch()
@@ -56,7 +56,7 @@ site = Path(sysconfig.get_path("purelib"))
 (site / "dependency_example.py").write_text("VALUE = 83\n", encoding="utf-8")
 metadata = site / "nautilus_trader-1.0.dist-info"
 metadata.mkdir()
-(metadata / "METADATA").write_text("Name: xi-trading\nVersion: 1.0\n", encoding="utf-8")
+(metadata / "METADATA").write_text("Name: xi-trader\nVersion: 1.0\n", encoding="utf-8")
 (metadata / "RECORD").write_text("nautilus_trader-1.0.dist-info/METADATA,,\n", encoding="utf-8")
 PY
 )
@@ -77,12 +77,12 @@ from pathlib import Path
 import subprocess
 import sys
 import dependency_example
-import xi_trading
+import xi_trader
 
-assert xi_trading.VALUE == 37
+assert xi_trader.VALUE == 37
 assert dependency_example.VALUE == 83
-assert importlib.metadata.version("xi-trading") == "1.0"
-assert Path(xi_trading.__file__).is_relative_to(sys.prefix)
+assert importlib.metadata.version("xi-trader") == "1.0"
+assert Path(xi_trader.__file__).is_relative_to(sys.prefix)
 assert importlib.util.find_spec("tests") is None
 result = subprocess.run([sys.executable, "-I", "-c", "import tests"], capture_output=True, text=True)
 assert result.returncode == 1
@@ -100,7 +100,7 @@ PATH="$case_root/bin:$PATH" RUNNER_TEMP="$case_root/temp" PYTHONHOME="$python_ho
 }
 [[ -f "$case_root/source/python/.venv/pyvenv.cfg" ]] || exit 1
 
-rm "$case_root/source/python/xi_trading/"_libxi*
+rm "$case_root/source/python/xi_trader/"_libxi*
 status=0
 PATH="$case_root/bin:$PATH" RUNNER_TEMP="$case_root/temp" \
   bash "$case_root/source/scripts/test-python-isolation.bash" > "$case_root/missing.log" 2>&1 || status=$?

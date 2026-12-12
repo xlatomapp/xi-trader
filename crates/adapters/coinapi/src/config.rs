@@ -1,6 +1,6 @@
 // -------------------------------------------------------------------------------------------------
 //  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
-//  Modified for Xi Trading namespace migration, 2026-12-11.
+//  Modified for Xi Trader namespace migration, 2026-12-11.
 //  https://nautechsystems.io
 //
 //  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
@@ -42,11 +42,11 @@ use crate::{
 #[serde(deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.coinapi", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.coinapi", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.coinapi")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.coinapi")
 )]
 pub struct CoinApiInstrumentSelection {
     /// CoinAPI exchange whose active symbols are requested, for example `COINBASE`.
@@ -63,11 +63,11 @@ pub struct CoinApiInstrumentSelection {
 #[serde(default, deny_unknown_fields)]
 #[cfg_attr(
     feature = "python",
-    pyo3::pyclass(module = "xi_trading.adapters.coinapi", from_py_object)
+    pyo3::pyclass(module = "xi_trader.adapters.coinapi", from_py_object)
 )]
 #[cfg_attr(
     feature = "python",
-    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trading.adapters.coinapi")
+    pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.coinapi")
 )]
 pub struct CoinApiDataClientConfig {
     /// API key; `None` falls back to the `COINAPI_API_KEY` environment variable.
