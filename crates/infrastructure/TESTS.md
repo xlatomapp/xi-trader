@@ -13,7 +13,7 @@ The integration tests require the following services to be running:
 
 ### Service configuration
 
-- **PostgreSQL**: Username `nautilus`, Password `pass`, Database `nautilus`
+- **PostgreSQL**: Username `xi_trader`, Password `pass`, Database `xi_trader`
 - **Redis**: Default configuration, no authentication
 - **PgAdmin** (Optional): Available at `http://localhost:5051` (<admin@mail.com> / admin)
 
@@ -63,7 +63,7 @@ The Rust integration tests are located in `crates/infrastructure/tests/` and req
 
 ```bash
 # Run all Rust integration tests (includes Redis and PostgreSQL tests)
-make cargo-test-crate-nautilus-infrastructure
+make cargo-test-crate-xi-infrastructure
 
 # Using cargo nextest directly with the standard profile
 # Run all infrastructure tests with output visible for debugging
