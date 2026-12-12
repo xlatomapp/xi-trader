@@ -63,7 +63,7 @@ _THEMES: dict[str, dict[str, Any]] = {
             "table_text": "#eeeeee",
         },
     },
-    "nautilus": {
+    "xi": {
         "template": "plotly_white",
         "colors": {
             "primary": "#0f4c75",
@@ -81,7 +81,7 @@ _THEMES: dict[str, dict[str, Any]] = {
             "table_text": "#333333",
         },
     },
-    "nautilus_dark": {
+    "xi_dark": {
         "template": "plotly_dark",
         "colors": {
             "primary": "#00cfbe",
@@ -119,7 +119,7 @@ def get_theme(name: str) -> dict[str, Any]:
     Parameters
     ----------
     name : str
-        The theme name. Built-in themes: "plotly_white", "plotly_dark", "nautilus", "nautilus_dark".
+        The theme name. Built-in themes: "plotly_white", "plotly_dark", "xi", "xi_dark".
 
     Returns
     -------
