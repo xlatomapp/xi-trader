@@ -12,11 +12,11 @@ status: current
 
 ## Current state
 
-M0 complete and squash-merged at eb4ee719. 1/17 milestones completed. M1 active on m1/local-install. Original vendor unchanged. No live readiness.
+M0 complete and squash-merged at eb4ee719. M1 technically accepted on m1/local-install; squash merge pending. Original vendor unchanged. No live readiness.
 
 ## Current milestone
 
-MILESTONE-0002 active: local packaging and installation.
+MILESTONE-0002 technical acceptance complete; M2 next.
 
 ## Recently completed
 
@@ -24,7 +24,7 @@ Pinned vendor and native facade, local Python wheel and clean workspace consolid
 
 ## In progress
 
-Local installer and developer example implemented; acceptance run 48981765352 pending. Main Rust validation passed in run 48981516024; main Python run 48981515966 pending.
+M1 acceptance passed in runs 48981765352 and 48983513364. Main Rust and Python validation passed in runs 48981516024 and 48981515966.
 
 ## Blocked
 
@@ -45,7 +45,7 @@ Full regression and distribution compliance deferred.
 ## Remaining milestones
 
 1. MILESTONE-0001 (completed)
-2. MILESTONE-0002 (active)
+2. MILESTONE-0002 (completed)
 3. MILESTONE-0003 (proposed)
 4. MILESTONE-0004 (proposed)
 5. MILESTONE-0005 (proposed)
@@ -64,4 +64,4 @@ Full regression and distribution compliance deferred.
 
 ## Next deterministic step
 
-Complete M1 installation acceptance, squash merge, then M2 component contracts.
+Squash merge accepted M1, then implement M2 component contracts.
