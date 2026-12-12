@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-COPYRIGHT_TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/nautilus-copyright.XXXXXX")
+COPYRIGHT_TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/xi-copyright.XXXXXX")
 trap 'rm -rf "$COPYRIGHT_TMP_DIR"' EXIT
 
 CURRENT_YEAR=$(date -u +%Y)
