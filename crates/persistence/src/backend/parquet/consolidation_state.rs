@@ -141,7 +141,7 @@ impl PendingConsolidation {
     }
 
     pub(super) fn created_by(&self) -> String {
-        format!("nautilus-consolidation/{}", self.id)
+        format!("xi-consolidation/{}", self.id)
     }
 
     pub(super) async fn write(&self, store: &Arc<dyn ObjectStore>) -> anyhow::Result<()> {
