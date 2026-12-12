@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsers from Lighter streaming payloads to Nautilus domain types.
+//! Parsers from Lighter streaming payloads to Xi Trader domain types.
 
 use anyhow::Context;
 use rust_decimal::Decimal;
@@ -81,11 +81,11 @@ impl LighterCommissionError {
     }
 }
 
-/// Parses a Lighter trade stream item into a Nautilus [`TradeTick`].
+/// Parses a Lighter trade stream item into a Xi Trader [`TradeTick`].
 ///
 /// # Errors
 ///
-/// Returns an error if the trade cannot be converted into a Nautilus tick.
+/// Returns an error if the trade cannot be converted into a Xi Trader tick.
 pub fn parse_ws_trade_tick(
     trade: &LighterTrade,
     instrument: &InstrumentAny,
@@ -94,7 +94,7 @@ pub fn parse_ws_trade_tick(
     parse_trade_tick(trade, instrument, ts_init)
 }
 
-/// Parses a Lighter order book update into Nautilus deltas.
+/// Parses a Lighter order book update into Xi Trader deltas.
 ///
 /// `is_snapshot` must be supplied by the caller because Lighter sends
 /// `subscribed/order_book` for the full book on subscription and
@@ -160,7 +160,7 @@ pub fn parse_ws_order_book_deltas(
         .context("failed to construct OrderBookDeltas from Lighter WebSocket book")
 }
 
-/// Parses a full Lighter order book payload into a Nautilus [`OrderBookDepth`].
+/// Parses a full Lighter order book payload into a Xi Trader [`OrderBookDepth`].
 ///
 /// Call this only for snapshot or depth payloads that contain the full visible
 /// book. Incremental updates should be parsed as deltas.
@@ -233,7 +233,7 @@ pub fn parse_ws_order_book_depth(
     ))
 }
 
-/// Parses a Lighter ticker stream payload into a Nautilus [`QuoteTick`].
+/// Parses a Lighter ticker stream payload into a Xi Trader [`QuoteTick`].
 ///
 /// Returns `Ok(None)` if either side carries an empty price/size string,
 /// which Lighter emits when one book side is currently uninhabited (no
@@ -355,7 +355,7 @@ fn build_price_update<T>(
 ///
 /// Lighter exposes `current_funding_rate` as the estimate for the upcoming
 /// payment. The `funding_rate` field is the last completed payment, so it is
-/// not used for the streaming Nautilus update. The accompanying
+/// not used for the streaming Xi Trader update. The accompanying
 /// `funding_timestamp` identifies that completed payment; market stats do not
 /// provide the next settlement time.
 ///
@@ -380,7 +380,7 @@ pub fn parse_ws_funding_rate_update(
     ))
 }
 
-/// Parses a Lighter WebSocket candle into a Nautilus [`Bar`] with `ts_event` set to the bar open.
+/// Parses a Lighter WebSocket candle into a Xi Trader [`Bar`] with `ts_event` set to the bar open.
 ///
 /// # Errors
 ///
@@ -480,7 +480,7 @@ fn book_flags(is_snapshot: bool, processed: usize, total_levels: usize) -> u8 {
 ///
 /// Returns an error if any quantity, price, or timestamp field cannot be
 /// converted, or if the venue order kind, time-in-force, or status has no
-/// Nautilus equivalent.
+/// Xi Trader equivalent.
 pub fn parse_ws_order_status_report(
     order: &LighterOrder,
     instrument: &InstrumentAny,
@@ -491,8 +491,8 @@ pub fn parse_ws_order_status_report(
     let venue_order_id = VenueOrderId::new(order.order_id.as_str());
     let order_side = order
         .side
-        .map_or_else(|| order_side_from_is_ask(order.is_ask), nautilus_order_side);
-    let mut order_type = nautilus_order_type(order.order_type)?;
+        .map_or_else(|| order_side_from_is_ask(order.is_ask), xi_order_side);
+    let mut order_type = xi_order_type(order.order_type)?;
     if is_order_triggered(order)
         && order.trigger_price.is_zero()
         && matches!(order_type, OrderType::StopLimit | OrderType::LimitIfTouched)
@@ -501,12 +501,12 @@ pub fn parse_ws_order_status_report(
     }
 
     let (time_in_force, expire_time) =
-        nautilus_time_in_force(order.time_in_force, order.order_expiry)?;
+        xi_time_in_force(order.time_in_force, order.order_expiry)?;
     let post_only = order.time_in_force == LighterOrderTimeInForce::PostOnly;
 
     let quantity = lighter_order_quantity(order, instrument.size_precision())?;
     let filled_qty = quantity_from_decimal(order.filled_base_amount, instrument.size_precision())?;
-    let mut order_status = nautilus_order_status(order.status, &filled_qty)?;
+    let mut order_status = xi_order_status(order.status, &filled_qty)?;
     if order_status == OrderStatus::Accepted
         && is_order_triggered(order)
         && TRIGGERABLE_ORDER_TYPES.contains(&order_type)
@@ -564,7 +564,7 @@ pub fn parse_ws_order_status_report(
     }
 
     // Lighter publishes `parent_order_id` in the venue namespace (matching
-    // `order_id`), not the client namespace. Nautilus
+    // `order_id`), not the client namespace. Xi Trader
     // `OrderStatusReport::parent_order_id` expects a `ClientOrderId`, so
     // populating it from the venue id would mislabel namespaces. Contingency
     // linking for OTO/OCO groups must be applied at the execution-client
@@ -1278,14 +1278,14 @@ fn lighter_fee_to_commission(
     Money::from_decimal(amount, currency).map_err(|e| LighterCommissionError::new(e.to_string()))
 }
 
-fn nautilus_order_side(side: LighterOrderSide) -> OrderSide {
+fn xi_order_side(side: LighterOrderSide) -> OrderSide {
     match side {
         LighterOrderSide::Buy => OrderSide::Buy,
         LighterOrderSide::Sell => OrderSide::Sell,
     }
 }
 
-fn nautilus_order_type(kind: LighterOrderKind) -> anyhow::Result<OrderType> {
+fn xi_order_type(kind: LighterOrderKind) -> anyhow::Result<OrderType> {
     match kind {
         LighterOrderKind::Limit => Ok(OrderType::Limit),
         LighterOrderKind::Market => Ok(OrderType::Market),
@@ -1297,12 +1297,12 @@ fn nautilus_order_type(kind: LighterOrderKind) -> anyhow::Result<OrderType> {
         | LighterOrderKind::TwapSub
         | LighterOrderKind::Liquidation
         | LighterOrderKind::Other => Err(anyhow::anyhow!(
-            "Lighter `{kind:?}` has no Nautilus order-type equivalent",
+            "Lighter `{kind:?}` has no Xi Trader order-type equivalent",
         )),
     }
 }
 
-fn nautilus_time_in_force(
+fn xi_time_in_force(
     tif: LighterOrderTimeInForce,
     order_expiry: i64,
 ) -> anyhow::Result<(TimeInForce, Option<UnixNanos>)> {
@@ -1321,12 +1321,12 @@ fn nautilus_time_in_force(
             }
         }
         LighterOrderTimeInForce::Unknown => Err(anyhow::anyhow!(
-            "Lighter unknown time-in-force has no Nautilus equivalent",
+            "Lighter unknown time-in-force has no Xi Trader equivalent",
         )),
     }
 }
 
-fn nautilus_order_status(
+fn xi_order_status(
     status: LighterOrderStatus,
     filled_qty: &Quantity,
 ) -> anyhow::Result<OrderStatus> {
@@ -1359,7 +1359,7 @@ fn nautilus_order_status(
 }
 
 fn unmapped_order_status() -> anyhow::Error {
-    anyhow::anyhow!("Lighter unknown order status has no Nautilus equivalent")
+    anyhow::anyhow!("Lighter unknown order status has no Xi Trader equivalent")
 }
 
 pub(crate) fn trade_venue_order_id(trade: &LighterTrade, user_is_bidder: bool) -> VenueOrderId {
@@ -2190,7 +2190,7 @@ mod tests {
     #[rstest]
     fn test_parse_ws_order_status_report_omits_parent_order_id() {
         // Lighter's `parent_order_id` lives in the venue namespace; populating
-        // Nautilus `OrderStatusReport::parent_order_id` (a `ClientOrderId`)
+        // Xi Trader `OrderStatusReport::parent_order_id` (a `ClientOrderId`)
         // from it would mislabel namespaces. This guards against re-introducing
         // that mapping.
         let instrument = create_test_instrument();
@@ -2336,7 +2336,7 @@ mod tests {
 
         assert_eq!(
             err.to_string(),
-            "Lighter unknown time-in-force has no Nautilus equivalent",
+            "Lighter unknown time-in-force has no Xi Trader equivalent",
         );
     }
 
@@ -2351,7 +2351,7 @@ mod tests {
 
         assert_eq!(
             err.to_string(),
-            "Lighter unknown order status has no Nautilus equivalent",
+            "Lighter unknown order status has no Xi Trader equivalent",
         );
     }
 
@@ -2367,7 +2367,7 @@ mod tests {
 
         assert_eq!(
             err.to_string(),
-            "Lighter `Other` has no Nautilus order-type equivalent",
+            "Lighter `Other` has no Xi Trader order-type equivalent",
         );
     }
 
@@ -2400,7 +2400,7 @@ mod tests {
 
         assert!(
             err.to_string()
-                .contains("no Nautilus order-type equivalent")
+                .contains("no Xi Trader order-type equivalent")
         );
     }
 
@@ -3088,7 +3088,7 @@ mod tests {
 
         assert_eq!(
             err.to_string(),
-            "Lighter unknown order status has no Nautilus equivalent",
+            "Lighter unknown order status has no Xi Trader equivalent",
         );
     }
 
