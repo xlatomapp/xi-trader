@@ -39,7 +39,7 @@ def _main() -> int:
         return 1
 
     root = Path(__file__).resolve().parents[1]
-    with tempfile.TemporaryDirectory(prefix="nautilus-actionlint-") as directory:
+    with tempfile.TemporaryDirectory(prefix="xi-actionlint-") as directory:
         snapshot = Path(directory)
         shutil.copytree(root / ".github", snapshot / ".github")
 
