@@ -103,9 +103,9 @@ use crate::{
             DeriveTimeInForce,
         },
         parse::{
-            STRATEGY_REASON_MAX_CHARS, derive_order_side_to_nautilus,
-            derive_order_type_to_nautilus_for_order, derive_rejection_due_post_only,
-            derive_status_to_nautilus, format_instrument_id, format_venue_symbol,
+            STRATEGY_REASON_MAX_CHARS, derive_order_side_to_xi,
+            derive_order_type_to_xi_for_order, derive_rejection_due_post_only,
+            derive_status_to_xi, format_instrument_id, format_venue_symbol,
             parse_derive_instrument_any, strategy_rejection_reason,
         },
         retry::{http_retry_config, is_write_outcome_ambiguous_ws},
@@ -4269,7 +4269,7 @@ impl DeriveReconciliationContext {
                 || records_complete
                 || !ancestors.iter().any(|order| {
                     order.replaced_order_id.is_some()
-                        && derive_status_to_nautilus(
+                        && derive_status_to_xi(
                             order.order_status,
                             order.filled_amount,
                             order.amount,
@@ -4660,7 +4660,7 @@ impl DeriveReconciliationContext {
 
     fn order_precision(&self, order: &DeriveOrder) -> anyhow::Result<(Option<u8>, Option<u8>)> {
         let active =
-            derive_status_to_nautilus(order.order_status, order.filled_amount, order.amount)
+            derive_status_to_xi(order.order_status, order.filled_amount, order.amount)
                 .is_ok_and(|status| !status.is_closed());
         self.report_precision(order.instrument_name.as_str(), active)
     }
@@ -4951,7 +4951,7 @@ impl DeriveReconciliationContext {
             || !order_response_matches(order, client_order_id, instrument_id, state)
             || !tracked_order_identity(Some(client_order_id), instrument_id, state).is_some_and(
                 |(_, identity)| {
-                    derive_order_side_to_nautilus(order.direction) == identity.order_side
+                    derive_order_side_to_xi(order.direction) == identity.order_side
                 },
             )
         {
@@ -5278,7 +5278,7 @@ fn emit_trigger_cancel_result(
                 DeriveOrderSide::Buy => OrderSide::Buy,
                 DeriveOrderSide::Sell => OrderSide::Sell,
             },
-            order_type: derive_order_type_to_nautilus_for_order(
+            order_type: derive_order_type_to_xi_for_order(
                 canceled_order.order_type,
                 canceled_order.trigger_type,
             )?,
@@ -6452,7 +6452,7 @@ fn validate_replacement_order(
         "Native replacement order side does not match"
     );
     anyhow::ensure!(
-        derive_order_type_to_nautilus_for_order(order.order_type, order.trigger_type)?
+        derive_order_type_to_xi_for_order(order.order_type, order.trigger_type)?
             == identity.order_type,
         "Native replacement order type does not match"
     );
