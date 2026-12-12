@@ -46,7 +46,7 @@ use crate::{
         convert::{
             IbPriceConverter, TickPageOutcome, bar_request_range, bar_type_to_ib_bar_size,
             extend_historical_tick_batch, historical_tick_request_end,
-            historical_timestamp_to_unix_nanos, ib_bar_to_nautilus_bar, jiff_to_ib_datetime,
+            historical_timestamp_to_unix_nanos, ib_bar_to_xi_bar, jiff_to_ib_datetime,
             price_type_to_ib_what_to_show_for_security, retain_historical_ticks_in_range,
         },
         parse::parse_trade_tick,
@@ -404,15 +404,15 @@ impl HistoricalInteractiveBrokersClient {
                                 continue;
                             }
 
-                            let nautilus_bar = ib_bar_to_nautilus_bar(
+                            let xi_bar = ib_bar_to_xi_bar(
                                 ib_bar,
                                 bar_type_with_id,
                                 prices,
                                 size_precision,
                             )?;
 
-                            if range.contains(nautilus_bar.ts_event) {
-                                all_bars.push(nautilus_bar);
+                            if range.contains(xi_bar.ts_event) {
+                                all_bars.push(xi_bar);
                             }
                         }
 
