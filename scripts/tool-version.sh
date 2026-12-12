@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Extract a tool version from the shared catalog or a consumer-local tools.toml
+# Extract a tool version from Xi Trader's local tools.toml
 #
 # Usage: tool-version.sh <tool-name>
 # Example: tool-version.sh prek  ->  0.5.3
@@ -21,17 +21,10 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-if [[ -n "${NAUTILUS_ENGINEERING_TOOLS_FILE:-}" ]]; then
-  SHARED_TOOLS_TOML=$NAUTILUS_ENGINEERING_TOOLS_FILE
-elif [[ -f "${REPO_ROOT}/.nautilus-engineering/tools.toml" ]]; then
-  SHARED_TOOLS_TOML="${REPO_ROOT}/.nautilus-engineering/tools.toml"
-else
-  SHARED_TOOLS_TOML="${REPO_ROOT}/tools.toml"
-fi
 LOCAL_TOOLS_TOML="${REPO_ROOT}/tools.toml"
 
-if [[ ! -f "$SHARED_TOOLS_TOML" ]]; then
-  echo "Error: shared tools catalog not found at $SHARED_TOOLS_TOML" >&2
+if [[ ! -f "$LOCAL_TOOLS_TOML" ]]; then
+  echo "Error: local tools catalog not found at $LOCAL_TOOLS_TOML" >&2
   exit 1
 fi
 
@@ -50,21 +43,10 @@ read_version() {
   ' "$catalog"
 }
 
-SHARED_VERSION=$(read_version "$SHARED_TOOLS_TOML")
-LOCAL_VERSION=""
-if [[ -f "$LOCAL_TOOLS_TOML" && ! "$LOCAL_TOOLS_TOML" -ef "$SHARED_TOOLS_TOML" ]]; then
-  LOCAL_VERSION=$(read_version "$LOCAL_TOOLS_TOML")
-fi
-
-if [[ -n "$SHARED_VERSION" && -n "$LOCAL_VERSION" ]]; then
-  echo "Error: Duplicate tool version for [$TOOL_NAME] in shared and local catalogs" >&2
-  exit 1
-fi
-
-VERSION=${SHARED_VERSION:-$LOCAL_VERSION}
+VERSION=$(read_version "$LOCAL_TOOLS_TOML")
 
 if [[ -z "$VERSION" ]]; then
-  echo "Error: Could not find version for [$TOOL_NAME] in shared or local tools.toml" >&2
+  echo "Error: Could not find version for [$TOOL_NAME] in tools.toml" >&2
   exit 1
 fi
 
