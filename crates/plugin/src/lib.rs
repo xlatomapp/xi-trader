@@ -15,10 +15,10 @@
 // -------------------------------------------------------------------------------------------------
 
 //! Plug-in artifact identity and boundary primitives for
-//! [XiTrader](https://nautilustrader.io).
+//! Xi Trader.
 //!
 //! This crate provides the public contract that lets an independently compiled
-//! Rust cdylib identify itself to a Nautilus host. It defines versioned build
+//! Rust cdylib identify itself to a Xi Trader host. It defines versioned build
 //! metadata, allocator-safe boundary values, opaque host tokens, and the
 //! `xi_plugin!` macro for exporting the standard entry symbol and
 //! manifest.
