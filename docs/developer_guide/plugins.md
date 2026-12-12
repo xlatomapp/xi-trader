@@ -5,7 +5,7 @@ independently compiled Rust `cdylib`. It identifies itself with a versioned mani
 across a C-ABI boundary.
 
 The crate covers artifact identity and boundary primitives only. It does not load, register, or run plug-ins.
-The loading host is an internal Nautilus deployment detail outside this repository.
+The loading host is an internal Xi Trader deployment detail outside this repository.
 
 :::warning
 The plug-in ABI is early alpha and the contract is unstable. Pin plug-in builds to the matching
@@ -14,7 +14,7 @@ The plug-in ABI is early alpha and the contract is unstable. Pin plug-in builds 
 
 ## Artifact contract
 
-A plug-in is a Rust `cdylib` that exports a single entry symbol, `nautilus_plugin_init`. The
+A plug-in is a Rust `cdylib` that exports a single entry symbol, `xi_plugin_init`. The
 `xi_plugin!` macro generates that symbol together with the static manifest carrying the build
 identity:
 
@@ -32,7 +32,7 @@ the matching `xi-plugin` version.
 
 ## Manifest compatibility
 
-`nautilus_plugin_init` takes an opaque host pointer. It returns a `PluginManifest` in process-lifetime
+`xi_plugin_init` takes an opaque host pointer. It returns a `PluginManifest` in process-lifetime
 storage. If the host pointer is null or the call panics, it returns null. `PluginManifest::validate` checks
 the invariants a host relies on before registration. It reports each structural problem it finds and fails
 when:
@@ -58,4 +58,4 @@ them and returns null.
 Under the current ABI, plug-ins are not unloaded, so manifest storage stays valid for the life of the
 process.
 
-See [the crate docs](https://docs.rs/nautilus-plugin) for the boundary and manifest types.
+See [the plugin crate](../../crates/plugin/) for the boundary and manifest types.
