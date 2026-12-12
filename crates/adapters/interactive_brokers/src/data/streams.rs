@@ -49,7 +49,7 @@ use crate::{
     data::{
         cache::{OptionGreeksCache, QuoteCache},
         convert::{
-            IbPriceConverter, bar_type_to_ib_bar_size, ib_bar_to_nautilus_bar,
+            IbPriceConverter, bar_type_to_ib_bar_size, ib_bar_to_xi_bar,
             ib_timestamp_to_unix_nanos,
         },
         parse::{
@@ -892,7 +892,7 @@ where
                         if !data.bars.is_empty() { monitor.received_data(); }
 
                         for ib_bar in &data.bars {
-                            let bar = ib_bar_to_nautilus_bar(
+                            let bar = ib_bar_to_xi_bar(
                                 ib_bar,
                                 bar_type,
                                 context.prices,
@@ -906,7 +906,7 @@ where
                     }
                     Some(Ok(SubscriptionItem::Data(HistoricalBarUpdate::Update(ib_bar)))) => {
                         monitor.received_data();
-                        let bar = ib_bar_to_nautilus_bar(
+                        let bar = ib_bar_to_xi_bar(
                             &ib_bar,
                             bar_type,
                             context.prices,
@@ -1821,7 +1821,7 @@ where
                 match bar_result {
                     Some(Ok(SubscriptionItem::Data(bar))) => {
                         monitor.received_data();
-                        let parsed_bar = ib_bar_to_nautilus_bar(
+                        let parsed_bar = ib_bar_to_xi_bar(
                             &HistoricalBar {
                                 date: bar.date.into(),
                                 open: bar.open,
