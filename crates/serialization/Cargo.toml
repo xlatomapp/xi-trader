@@ -6,7 +6,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Serialization functionality for the Nautilus trading engine"
+description = "Serialization functionality for the Xi Trader engine"
 categories.workspace = true
 keywords.workspace = true
 
