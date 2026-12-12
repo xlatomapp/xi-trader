@@ -5,7 +5,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 for catalog in \
-  "${REPO_ROOT}/.nautilus-engineering/tools.toml" \
   "${REPO_ROOT}/tools.toml"; do
   tool_count=0
   while IFS= read -r tool; do
@@ -50,14 +49,14 @@ fi
 
 for tool in cargo-audit cargo-deny cargo-edit cargo-llvm-cov cargo-nextest cargo-vet; do
   if [[ -z $(bash "${REPO_ROOT}/scripts/cargo-tool-version.sh" "$tool") ]]; then
-    printf 'Shared Cargo tool version was empty for %s\n' "$tool" >&2
+    printf 'Local Cargo tool version was empty for %s\n' "$tool" >&2
     exit 1
   fi
 done
 
 uv_version=$(bash "${REPO_ROOT}/scripts/uv-version.sh")
 if [[ "$uv_version" != $(bash "${REPO_ROOT}/scripts/tool-version.sh" uv) ]]; then
-  echo "uv-version.sh did not match the shared uv pin" >&2
+  echo "uv-version.sh did not match the local uv pin" >&2
   exit 1
 fi
 
