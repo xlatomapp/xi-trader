@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Functions translating raw OKX WebSocket frames into Nautilus data types.
+//! Functions translating raw OKX WebSocket frames into Xi Trader data types.
 
 use std::{str::FromStr, sync::LazyLock};
 
@@ -644,7 +644,7 @@ fn is_spread_order_updated_excluding_venue_id_for_live(
     Ok(false)
 }
 
-/// Parses vector of OKX book messages into Nautilus order book deltas.
+/// Parses vector of OKX book messages into Xi Trader order book deltas.
 ///
 /// # Errors
 ///
@@ -673,7 +673,7 @@ pub fn parse_book_msg_vec(
     Ok(deltas)
 }
 
-/// Parses RPI book messages into Nautilus order book deltas.
+/// Parses RPI book messages into Xi Trader order book deltas.
 ///
 /// # Errors
 ///
@@ -702,7 +702,7 @@ pub fn parse_rpi_book_msg_vec(
     Ok(deltas)
 }
 
-/// Parses vector of OKX ticker messages into Nautilus quote ticks.
+/// Parses vector of OKX ticker messages into Xi Trader quote ticks.
 ///
 /// # Errors
 ///
@@ -729,7 +729,7 @@ pub fn parse_ticker_msg_vec(
     )
 }
 
-/// Parses vector of OKX book messages into Nautilus quote ticks.
+/// Parses vector of OKX book messages into Xi Trader quote ticks.
 ///
 /// # Errors
 ///
@@ -756,7 +756,7 @@ pub fn parse_quote_msg_vec(
     )
 }
 
-/// Parses vector of OKX trade messages into Nautilus trade ticks.
+/// Parses vector of OKX trade messages into Xi Trader trade ticks.
 ///
 /// # Errors
 ///
@@ -792,7 +792,7 @@ pub(crate) fn parse_trades(
     )
 }
 
-/// Parses vector of OKX mark price messages into Nautilus mark price updates.
+/// Parses vector of OKX mark price messages into Xi Trader mark price updates.
 ///
 /// # Errors
 ///
@@ -810,7 +810,7 @@ pub fn parse_mark_price_msg_vec(
     )
 }
 
-/// Parses vector of OKX index price messages into Nautilus index price updates.
+/// Parses vector of OKX index price messages into Xi Trader index price updates.
 ///
 /// # Errors
 ///
@@ -838,7 +838,7 @@ pub(crate) fn parse_index_prices(
     )
 }
 
-/// Parses vector of OKX funding rate messages into Nautilus funding rate updates.
+/// Parses vector of OKX funding rate messages into Xi Trader funding rate updates.
 /// Includes caching to filter out duplicate funding rates.
 ///
 /// # Errors
@@ -872,7 +872,7 @@ pub fn parse_funding_rate_msg_vec(
     Ok(result)
 }
 
-/// Parses vector of OKX candle messages into Nautilus bars.
+/// Parses vector of OKX candle messages into Xi Trader bars.
 ///
 /// # Errors
 ///
@@ -900,7 +900,7 @@ pub fn parse_candle_msg_vec(
     Ok(bars)
 }
 
-/// Parses vector of OKX book messages into Nautilus depth updates.
+/// Parses vector of OKX book messages into Xi Trader depth updates.
 ///
 /// # Errors
 ///
@@ -928,7 +928,7 @@ pub fn parse_book_depth_msg_vec(
     Ok(depth_updates)
 }
 
-/// Parses an OKX book message into Nautilus order book deltas.
+/// Parses an OKX book message into Xi Trader order book deltas.
 ///
 /// # Errors
 ///
@@ -1016,7 +1016,7 @@ pub fn parse_book_msg(
     OrderBookDeltas::new_checked(instrument_id, deltas)
 }
 
-/// Parses an RPI book message into Nautilus order book deltas.
+/// Parses an RPI book message into Xi Trader order book deltas.
 ///
 /// # Errors
 ///
@@ -1100,7 +1100,7 @@ pub fn parse_rpi_book_msg(
     OrderBookDeltas::new_checked(instrument_id, deltas)
 }
 
-/// Parses an OKX book message into a Nautilus quote tick.
+/// Parses an OKX book message into a Xi Trader quote tick.
 ///
 /// # Errors
 ///
@@ -1138,7 +1138,7 @@ pub fn parse_quote_msg(
     )
 }
 
-/// Parses an OKX book message into a Nautilus [`OrderBookDepth`].
+/// Parses an OKX book message into a Xi Trader [`OrderBookDepth`].
 ///
 /// Uses venue order counts for the snapshot's non-empty price levels.
 ///
@@ -1192,7 +1192,7 @@ pub fn parse_book_depth_msg(
     ))
 }
 
-/// Parses an OKX ticker message into a Nautilus quote tick.
+/// Parses an OKX ticker message into a Xi Trader quote tick.
 ///
 /// # Errors
 ///
@@ -1221,7 +1221,7 @@ pub fn parse_ticker_msg(
     )
 }
 
-/// Parses an OKX trade message into a Nautilus trade tick.
+/// Parses an OKX trade message into a Xi Trader trade tick.
 ///
 /// # Errors
 ///
@@ -1250,7 +1250,7 @@ pub fn parse_trade_msg(
     )
 }
 
-/// Parses an OKX mark price message into a Nautilus mark price update.
+/// Parses an OKX mark price message into a Xi Trader mark price update.
 ///
 /// # Errors
 ///
@@ -1272,7 +1272,7 @@ pub fn parse_mark_price_msg(
     ))
 }
 
-/// Parses an OKX index price message into a Nautilus index price update.
+/// Parses an OKX index price message into a Xi Trader index price update.
 ///
 /// # Errors
 ///
@@ -1294,7 +1294,7 @@ pub fn parse_index_price_msg(
     ))
 }
 
-/// Parses an OKX candle message into a Nautilus bar.
+/// Parses an OKX candle message into a Xi Trader bar.
 ///
 /// # Errors
 ///
@@ -1316,7 +1316,7 @@ pub fn parse_candle_msg(
     Bar::new_checked(bar_type, open, high, low, close, volume, ts_event, ts_init)
 }
 
-/// Parses vector of OKX order messages into Nautilus execution reports.
+/// Parses vector of OKX order messages into Xi Trader execution reports.
 ///
 /// # Errors
 ///
@@ -1550,7 +1550,7 @@ pub fn parse_spread_order_msg(
     }
 }
 
-/// Parses an OKX algo order message into a Nautilus execution report.
+/// Parses an OKX algo order message into a Xi Trader execution report.
 ///
 /// # Errors
 ///
@@ -1602,7 +1602,7 @@ pub fn parse_algo_order_msg(
         .map(Some)
 }
 
-/// Parses an OKX algo order message into a Nautilus order status report.
+/// Parses an OKX algo order message into a Xi Trader order status report.
 ///
 /// # Errors
 ///
@@ -1812,7 +1812,7 @@ fn parse_algo_order_quantity(
     anyhow::bail!("Missing sz for algo order {}", msg.algo_id)
 }
 
-/// Parses an OKX order message into a Nautilus order status report.
+/// Parses an OKX order message into a Xi Trader order status report.
 ///
 /// # Errors
 ///
@@ -2143,7 +2143,7 @@ fn parse_spread_order_fill_report(
     )
 }
 
-/// Parses an OKX order message into a Nautilus fill report.
+/// Parses an OKX order message into a Xi Trader fill report.
 ///
 /// Requires a valid cumulative fee for subsequent fee deltas, even when per-fill fees supply the
 /// commission.
@@ -2468,7 +2468,7 @@ pub fn parse_option_summary_greeks(
     })
 }
 
-/// Parses OKX WebSocket message payloads into Nautilus data structures.
+/// Parses OKX WebSocket message payloads into Xi Trader data structures.
 ///
 /// # Errors
 ///
@@ -6592,7 +6592,7 @@ mod tests {
     }
 
     #[rstest]
-    fn test_parse_algo_order_states_map_to_nautilus_status() {
+    fn test_parse_algo_order_states_map_to_xi_status() {
         let json_data = load_test_json("ws_orders_algo_states.json");
         let payload: serde_json::Value = serde_json::from_str(&json_data).unwrap();
         let data: Vec<OKXAlgoOrderMsg> = serde_json::from_value(payload["data"].clone()).unwrap();
