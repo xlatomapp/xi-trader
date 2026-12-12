@@ -32,7 +32,7 @@ use xi_model::{
     types::{Currency, Money},
 };
 
-const CANONICAL_SCHEMA: &str = "nautilus-backtest-result/v1";
+const CANONICAL_SCHEMA: &str = "xi-backtest-result/v1";
 const METADATA_KEYS: &[&str] = &["exec_algorithm_params", "info"];
 const UNORDERED_ARRAY_KEYS: &[&str] = &[
     "accounts",
@@ -1445,7 +1445,7 @@ mod tests {
     #[rstest]
     fn test_canonical_result_rejects_wrong_schema() {
         let mut document = test_document();
-        document["schema"] = json!("nautilus-backtest-result/v2");
+        document["schema"] = json!("xi-backtest-result/v2");
 
         let error = CanonicalBacktestResult::from_slice(&serde_json::to_vec(&document).unwrap())
             .unwrap_err();
