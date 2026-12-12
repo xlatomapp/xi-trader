@@ -57,7 +57,7 @@ pub const XI_PLUGIN_ABI_VERSION: u32 = 1;
 pub const PLUGIN_BUILD_ID_VERSION: u32 = 1;
 
 /// Name of the single `extern "C"` entry symbol every plug-in cdylib exports.
-pub const XI_PLUGIN_INIT_SYMBOL: &[u8] = b"nautilus_plugin_init";
+pub const XI_PLUGIN_INIT_SYMBOL: &[u8] = b"xi_plugin_init";
 
 pub mod boundary;
 pub mod host;
@@ -90,6 +90,6 @@ mod tests {
 
     #[rstest]
     fn init_symbol_matches_exported_entrypoint() {
-        assert_eq!(XI_PLUGIN_INIT_SYMBOL, b"nautilus_plugin_init");
+        assert_eq!(XI_PLUGIN_INIT_SYMBOL, b"xi_plugin_init");
     }
 }
