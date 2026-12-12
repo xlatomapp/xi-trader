@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing functions for converting Deribit WebSocket messages to Nautilus domain types.
+//! Parsing functions for converting Deribit WebSocket messages to Xi Trader domain types.
 
 use ahash::AHashMap;
 use anyhow::Context;
@@ -70,7 +70,7 @@ fn next_8_utc(from_ns: UnixNanos) -> anyhow::Result<UnixNanos> {
     Ok(UnixNanos::from(nanos))
 }
 
-/// Parses a Deribit trade message into a Nautilus `TradeTick`.
+/// Parses a Deribit trade message into a Xi Trader `TradeTick`.
 ///
 /// # Errors
 ///
@@ -112,7 +112,7 @@ pub fn parse_trade_msg(
     )
 }
 
-/// Parses a vector of Deribit trade messages into Nautilus `Data` items.
+/// Parses a vector of Deribit trade messages into Xi Trader `Data` items.
 pub fn parse_trades_data(
     trades: &[DeribitTradeMsg],
     instruments_cache: &AHashMap<Ustr, InstrumentAny>,
@@ -233,7 +233,7 @@ fn parse_delta_level(
     Some((deribit_action.into(), price_val, amount_val))
 }
 
-/// Parses a Deribit order book snapshot into Nautilus `OrderBookDeltas`.
+/// Parses a Deribit order book snapshot into Xi Trader `OrderBookDeltas`.
 ///
 /// Skips a malformed level, and a level whose amount is not positive or rounds to zero at the
 /// instrument's size precision.
@@ -316,7 +316,7 @@ pub fn parse_book_snapshot(
     Ok(OrderBookDeltas::new(instrument_id, deltas))
 }
 
-/// Parses a Deribit order book change (delta) into Nautilus `OrderBookDeltas`.
+/// Parses a Deribit order book change (delta) into Xi Trader `OrderBookDeltas`.
 ///
 /// Skips a malformed level. A `new` or `change` level whose amount rounds to zero at the
 /// instrument's size precision becomes a delete.
@@ -386,7 +386,7 @@ pub fn parse_book_delta(
     Ok(OrderBookDeltas::new(instrument_id, deltas))
 }
 
-/// Parses a Deribit order book message (snapshot or delta) into Nautilus `OrderBookDeltas`.
+/// Parses a Deribit order book message (snapshot or delta) into Xi Trader `OrderBookDeltas`.
 ///
 /// # Errors
 ///
@@ -457,7 +457,7 @@ fn is_zero_at_size_precision(
     true
 }
 
-/// Parses a Deribit ticker message into a Nautilus `QuoteTick`.
+/// Parses a Deribit ticker message into a Xi Trader `QuoteTick`.
 ///
 /// # Errors
 ///
@@ -497,7 +497,7 @@ pub fn parse_ticker_to_quote(
     )
 }
 
-/// Parses a Deribit quote message into a Nautilus `QuoteTick`.
+/// Parses a Deribit quote message into a Xi Trader `QuoteTick`.
 ///
 /// # Errors
 ///
@@ -528,7 +528,7 @@ pub fn parse_quote_msg(
     )
 }
 
-/// Parses a Deribit ticker message into a Nautilus `MarkPriceUpdate`.
+/// Parses a Deribit ticker message into a Xi Trader `MarkPriceUpdate`.
 ///
 /// # Errors
 ///
@@ -551,7 +551,7 @@ pub fn parse_ticker_to_mark_price(
     ))
 }
 
-/// Parses a Deribit ticker message into a Nautilus `IndexPriceUpdate`.
+/// Parses a Deribit ticker message into a Xi Trader `IndexPriceUpdate`.
 ///
 /// # Errors
 ///
@@ -574,7 +574,7 @@ pub fn parse_ticker_to_index_price(
     ))
 }
 
-/// Parses a Deribit ticker message into a Nautilus `FundingRateUpdate`.
+/// Parses a Deribit ticker message into a Xi Trader `FundingRateUpdate`.
 ///
 /// Returns `None` if the instrument is not a perpetual or the funding rate is not available.
 #[must_use]
@@ -599,7 +599,7 @@ pub fn parse_ticker_to_funding_rate(
     ))
 }
 
-/// Parses a Deribit ticker message into a Nautilus `OptionGreeks`.
+/// Parses a Deribit ticker message into a Xi Trader `OptionGreeks`.
 ///
 /// Returns `None` if the ticker message does not contain Greeks (non-option instrument).
 #[must_use]
@@ -627,7 +627,7 @@ pub fn parse_ticker_to_option_greeks(
     })
 }
 
-/// Parses a Deribit perpetual channel message into a Nautilus `FundingRateUpdate`.
+/// Parses a Deribit perpetual channel message into a Xi Trader `FundingRateUpdate`.
 ///
 /// The perpetual channel (`perpetual.{instrument}.{interval}`) provides dedicated
 /// funding rate updates with the `interest` field representing the current funding rate.
@@ -650,7 +650,7 @@ pub fn parse_perpetual_to_funding_rate(
     )
 }
 
-/// Converts a Deribit chart resolution and instrument to a Nautilus `BarType`.
+/// Converts a Deribit chart resolution and instrument to a Xi Trader `BarType`.
 ///
 /// Deribit resolutions: "1", "3", "5", "10", "15", "30", "60", "120", "180", "360", "720", "1D"
 ///
@@ -689,7 +689,7 @@ pub fn resolution_to_bar_type(
 /// Parses a Deribit chart message from a WebSocket subscription into a [`Bar`].
 ///
 /// Converts a single OHLCV data point from the `chart.trades.{instrument}.{resolution}` channel
-/// into a Nautilus Bar object.
+/// into a Xi Trader Bar object.
 ///
 /// When `use_cost_for_volume` is true, `Bar.volume` is populated from `chart_msg.cost` (USD) to
 /// match instruments whose trade `amount` is in USD (inverse perpetuals / inverse futures).
@@ -746,7 +746,7 @@ pub fn parse_chart_msg(
         .context("Invalid OHLC bar")
 }
 
-/// Parses a Deribit user order message into a Nautilus `OrderStatusReport`.
+/// Parses a Deribit user order message into a Xi Trader `OrderStatusReport`.
 ///
 /// # Errors
 ///
@@ -766,7 +766,7 @@ pub fn parse_user_order_msg(
         _ => anyhow::bail!("Unknown order direction: {}", msg.direction),
     };
 
-    // Map Deribit order type to Nautilus
+    // Map Deribit order type to Xi Trader
     let order_type = parse_deribit_order_type(&msg.order_type);
 
     // Deribit supports: good_til_cancelled, good_til_day, fill_or_kill, immediate_or_cancel
@@ -781,7 +781,7 @@ pub fn parse_user_order_msg(
         }
     };
 
-    // Map Deribit order state to Nautilus status
+    // Map Deribit order state to Xi Trader status
     let order_status = match msg.order_state.as_str() {
         "open" => {
             if msg.filled_amount.is_zero() {
@@ -895,7 +895,7 @@ pub(crate) fn parse_deribit_order_type(order_type: &str) -> OrderType {
     }
 }
 
-/// Parses a Deribit user trade message into a Nautilus `FillReport`.
+/// Parses a Deribit user trade message into a Xi Trader `FillReport`.
 ///
 /// # Errors
 ///
@@ -979,7 +979,7 @@ pub fn parse_user_trade_msg(
     ))
 }
 
-/// Parses a Deribit position into a Nautilus [`PositionStatusReport`].
+/// Parses a Deribit position into a Xi Trader [`PositionStatusReport`].
 ///
 /// The size is rounded to the instrument size precision. `direction` selects the side: `buy` is
 /// long, `sell` is short, and `zero` with a zero size is flat. The venue average price is passed
