@@ -369,17 +369,17 @@ impl ParquetDataCatalog {
             ///
             /// // S3 bucket
             /// let s3_catalog = ParquetDataCatalog::builder()
-            ///     .uri("s3://my-bucket/nautilus-data")
+            ///     .uri("s3://my-bucket/xi-data")
             ///     .build()?;
             ///
             /// // Google Cloud Storage
             /// let gcs_catalog = ParquetDataCatalog::builder()
-            ///     .uri("gs://my-bucket/nautilus-data")
+            ///     .uri("gs://my-bucket/xi-data")
             ///     .build()?;
             ///
             /// // Azure Blob Storage
             /// let azure_catalog = ParquetDataCatalog::builder()
-            ///     .uri("abfs://container@account.dfs.core.windows.net/nautilus-data")
+            ///     .uri("abfs://container@account.dfs.core.windows.net/xi-data")
             ///     .build()?;
             ///
             /// // S3 with custom endpoint and credentials
@@ -392,7 +392,7 @@ impl ParquetDataCatalog {
             /// storage_options.insert("secret_access_key".to_string(), "my-secret".to_string());
             ///
             /// let custom_s3_catalog = ParquetDataCatalog::builder()
-            ///     .uri("s3://my-bucket/nautilus-data")
+            ///     .uri("s3://my-bucket/xi-data")
             ///     .storage_options(storage_options)
             ///     .build()?;
             /// # Ok::<(), anyhow::Error>(())
