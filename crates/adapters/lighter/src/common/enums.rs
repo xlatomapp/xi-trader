@@ -231,7 +231,7 @@ impl LighterCandleResolution {
         }
     }
 
-    /// Returns the Nautilus [`BarSpecification`] for this candle resolution (`Last` / `External`).
+    /// Returns the Xi Trader [`BarSpecification`] for this candle resolution (`Last` / `External`).
     #[must_use]
     pub fn to_bar_spec(self) -> BarSpecification {
         let (step, aggregation) = match self {
@@ -526,7 +526,7 @@ impl LighterOrderStatus {
     ///
     /// Returns `None` for non-cancelled statuses and for the unqualified
     /// [`Canceled`](Self::Canceled) / [`CanceledExpired`](Self::CanceledExpired)
-    /// variants, which carry their meaning via the Nautilus order status itself.
+    /// variants, which carry their meaning via the Xi Trader order status itself.
     #[must_use]
     pub fn as_cancel_reason(self) -> Option<&'static str> {
         match self {
@@ -651,9 +651,9 @@ pub enum LighterOrderType {
 }
 
 impl LighterOrderType {
-    /// Returns the Nautilus [`OrderType`] that this Lighter order type maps to.
+    /// Returns the Xi Trader [`OrderType`] that this Lighter order type maps to.
     ///
-    /// `StopLoss` / `StopLossLimit` map to Nautilus stop-on-the-loss-side
+    /// `StopLoss` / `StopLossLimit` map to Xi Trader stop-on-the-loss-side
     /// triggers (`StopMarket` / `StopLimit`), while `TakeProfit` /
     /// `TakeProfitLimit` map to "if-touched" triggers
     /// (`MarketIfTouched` / `LimitIfTouched`) which fire when price reaches
@@ -662,7 +662,7 @@ impl LighterOrderType {
     /// # Errors
     ///
     /// Returns an error if a venue-internal or algorithmic order type does not map to a single
-    /// Nautilus order type.
+    /// Xi Trader order type.
     pub fn as_nautilus(self) -> anyhow::Result<OrderType> {
         match self {
             Self::Limit => Ok(OrderType::Limit),
@@ -672,7 +672,7 @@ impl LighterOrderType {
             Self::TakeProfit => Ok(OrderType::MarketIfTouched),
             Self::TakeProfitLimit => Ok(OrderType::LimitIfTouched),
             Self::Twap | Self::TwapSub | Self::Liquidation => Err(anyhow::anyhow!(
-                "Lighter `{self:?}` has no Nautilus order-type equivalent",
+                "Lighter `{self:?}` has no Xi Trader order-type equivalent",
             )),
         }
     }
@@ -881,14 +881,14 @@ impl Display for LighterAccountTier {
     }
 }
 
-// Conversions between `LighterTimeInForce` and Nautilus `TimeInForce` are
+// Conversions between `LighterTimeInForce` and Xi Trader `TimeInForce` are
 // intentionally not provided here. `GoodTillTime` is ambiguous in isolation:
 // the venue uses it for both true GTD (paired with a positive `order_expiry`
 // timestamp) and venue-default lifetime (paired with `order_expiry = -1`).
 // The mapping must happen at the parse / order-build call site where the
 // `order_expiry` value is also in scope.
 
-/// Converts a Nautilus [`OrderSide`] to the venue's `is_ask` boolean.
+/// Converts a Xi Trader [`OrderSide`] to the venue's `is_ask` boolean.
 ///
 /// Lighter's tx body encodes the side as `is_ask`: `false` for a bid (buy)
 /// and `true` for an ask (sell).
@@ -899,7 +899,7 @@ pub fn is_ask_from_order_side(side: OrderSide) -> bool {
     }
 }
 
-/// Converts the venue's `is_ask` boolean to a Nautilus [`OrderSide`].
+/// Converts the venue's `is_ask` boolean to a Xi Trader [`OrderSide`].
 #[must_use]
 pub fn order_side_from_is_ask(is_ask: bool) -> OrderSide {
     if is_ask {
@@ -1367,13 +1367,13 @@ mod tests {
     #[case::twap(LighterOrderType::Twap)]
     #[case::twap_sub(LighterOrderType::TwapSub)]
     #[case::liquidation(LighterOrderType::Liquidation)]
-    fn test_order_type_internal_variants_have_no_nautilus_mapping(
+    fn test_order_type_internal_variants_have_no_xi_mapping(
         #[case] order_type: LighterOrderType,
     ) {
         let err = order_type.as_nautilus().unwrap_err();
         assert!(
             err.to_string()
-                .contains("no Nautilus order-type equivalent")
+                .contains("no Xi Trader order-type equivalent")
         );
     }
 
@@ -1381,7 +1381,7 @@ mod tests {
     #[case(OrderType::TrailingStopMarket)]
     #[case(OrderType::TrailingStopLimit)]
     #[case(OrderType::MarketToLimit)]
-    fn test_order_type_unsupported_nautilus_variants_error(#[case] nautilus: OrderType) {
+    fn test_order_type_unsupported_xi_variants_error(#[case] nautilus: OrderType) {
         let err = LighterOrderType::try_from(nautilus).unwrap_err();
         assert!(err.to_string().contains("no Lighter order-type equivalent"));
     }
