@@ -1026,7 +1026,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         let path = std::env::temp_dir().join(format!(
-            "nautilus-analyze-pools-addresses-{}-{unique_id}.txt",
+            "xi-analyze-pools-addresses-{}-{unique_id}.txt",
             std::process::id()
         ));
         fs::write(&path, contents).unwrap();
