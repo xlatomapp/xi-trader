@@ -124,9 +124,9 @@ impl PostgresConnectOptions {
         Self::new(
             String::from("localhost"),
             5432,
-            String::from("nautilus"),
+            String::from("xi_trader"),
             String::from("pass"),
-            String::from("nautilus"),
+            String::from("xi_trader"),
         )
     }
 }
@@ -136,9 +136,9 @@ impl Default for PostgresConnectOptions {
         Self::new(
             String::from("localhost"),
             5432,
-            String::from("nautilus"),
+            String::from("xi_trader"),
             String::from("pass"),
-            String::from("nautilus"),
+            String::from("xi_trader"),
         )
     }
 }
@@ -213,12 +213,12 @@ pub async fn connect_pg(options: PgConnectOptions) -> anyhow::Result<PgPool> {
 /// Panics if the current working directory cannot be determined or contains invalid UTF-8.
 fn get_schema_dir() -> anyhow::Result<String> {
     std::env::var("SCHEMA_DIR").or_else(|_| {
-        let nautilus_git_repo_name = "xi_trader";
+        let xi_git_repo_name = "xi_trader";
         let binding = std::env::current_dir().unwrap();
         let current_dir = binding.to_str().unwrap();
-        match current_dir.find(nautilus_git_repo_name){
+        match current_dir.find(xi_git_repo_name){
             Some(index) => {
-                let schema_path = current_dir[0..index + nautilus_git_repo_name.len()].to_string() + "/schema/sql";
+                let schema_path = current_dir[0..index + xi_git_repo_name.len()].to_string() + "/schema/sql";
                 Ok(schema_path)
             }
             None => anyhow::bail!("Could not calculate schema dir from current directory path or SCHEMA_DIR env variable")
@@ -678,17 +678,17 @@ mod tests {
             r#"
 host = "localhost"
 port = 5432
-username = "nautilus"
+username = "xi_trader"
 password = "secret"
-database = "nautilus"
+database = "xi_trader"
 "#,
         )
         .unwrap();
 
         assert_eq!(config.host, "localhost");
         assert_eq!(config.port, 5432);
-        assert_eq!(config.username, "nautilus");
-        assert_eq!(config.database, "nautilus");
+        assert_eq!(config.username, "xi_trader");
+        assert_eq!(config.database, "xi_trader");
     }
 
     #[rstest]
@@ -696,9 +696,9 @@ database = "nautilus"
         let config = PostgresConnectOptions::new(
             "localhost".to_string(),
             5432,
-            "nautilus".to_string(),
+            "xi_trader".to_string(),
             "secret-password".to_string(),
-            "nautilus".to_string(),
+            "xi_trader".to_string(),
         );
 
         let debug = format!("{config:?}");
