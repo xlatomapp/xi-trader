@@ -72,7 +72,7 @@ def _test_consumer_classification() -> None:
 
     policies = {
         "xi-data": frozenset({"transport-sockudo"}),
-        "nautilus-http": frozenset(),
+        "xi-http": frozenset(),
     }
 
     manifests = [
@@ -90,7 +90,7 @@ def _test_consumer_classification() -> None:
         ),
         _manifest(
             "crates/adapters/http/Cargo.toml",
-            "nautilus-http",
+            "xi-http",
             {"dependencies": {"xi-network": {"workspace": True}}},
         ),
     ]
@@ -134,7 +134,7 @@ def _test_consumer_classification() -> None:
     manifests.append(
         _manifest(
             "crates/bindings/Cargo.toml",
-            "nautilus-bindings",
+            "xi-bindings",
             {"target": {"cfg(unix)": {"dependencies": {"xi-network": {"workspace": True}}}}},
         ),
     )
@@ -205,7 +205,7 @@ def _test_redundant_dev_dependencies() -> None:
     check: Callable[..., list[str]] = CHECKER["_check_redundant_dev_dependencies"]
     manifest = _manifest(
         "crates/example/Cargo.toml",
-        "nautilus-example",
+        "xi-example",
         {
             "dependencies": {
                 "duplicate": {"workspace": True},
