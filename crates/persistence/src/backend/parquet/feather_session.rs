@@ -609,7 +609,7 @@ impl ParquetDataCatalog {
     /// # Note
     ///
     /// This method converts directly between Arrow IPC stream batches and Parquet batches without
-    /// materializing Nautilus data objects. An instance with no staged files for the family
+    /// materializing Xi Trader data objects. An instance with no staged files for the family
     /// converts nothing and returns success. It requires:
     /// - Recovering abandoned `.feather.partial` files of a local run
     /// - Listing feather files in the environment's run folder

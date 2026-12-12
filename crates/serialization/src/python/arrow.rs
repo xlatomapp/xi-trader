@@ -172,7 +172,7 @@ pub fn get_arrow_schema_bytes(py: Python<'_>, cls: &Bound<'_, PyType>) -> PyResu
     arrow_record_batches_to_pybytes(py, &schema, &[])
 }
 
-/// Encodes supported Nautilus data or record objects as an Arrow IPC stream.
+/// Encodes supported Xi Trader data or record objects as an Arrow IPC stream.
 ///
 /// # Errors
 ///

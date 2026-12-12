@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the
+//! Xi Trader adapter for the
 //! [Aperiodic market data API](https://aperiodic.io/api-docs?ref=nautilus).
 //!
 //! The adapter provides authenticated REST discovery and typed aggregate history, with closed
@@ -35,7 +35,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -49,7 +49,7 @@
 //! - `fuzz`: Enables the structured JSON and Parquet fuzz targets.
 //! - `high-precision`: Enables
 //!   [high-precision mode](https://nautilustrader.io/docs/nightly/getting_started/installation/#precision-mode)
-//!   to use 128-bit Nautilus price, quantity, and money types.
+//!   to use 128-bit Xi Trader price, quantity, and money types.
 //! - `python`: Enables Python bindings for configuration, the live-node factory, the standalone
 //!   history loader, the dataset selector, and typed payloads through [PyO3](https://pyo3.rs).
 //! - `simulation`: Routes time, HTTP, and WebSocket transport through deterministic simulation
@@ -58,9 +58,9 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/aperiodic/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/aperiodic/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/aperiodic)
-//! - [Aggregate wire evidence](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/aperiodic/test_data/README.md)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/aperiodic/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/aperiodic)
+//! - [Aggregate wire evidence](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/aperiodic/test_data/README.md)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

@@ -1,7 +1,7 @@
 # xi-sandbox
 
 
-[XiTrader](https://nautilustrader.io) sandbox execution adapter for paper trading.
+Xi Trader sandbox execution adapter for paper trading.
 
 The `xi-sandbox` crate provides a simulated execution client that uses the
 `OrderMatchingEngine` to simulate order execution against live market data. This enables
@@ -9,7 +9,7 @@ paper trading and strategy testing in real-time without actual order execution o
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+Xi Trader is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -60,7 +60,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

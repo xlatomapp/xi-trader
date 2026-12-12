@@ -12,13 +12,13 @@ Synthetic instruments are useful for:
 
 :::info
 Synthetic instruments cannot be traded directly. They exist locally within the platform and serve
-as analytical tools. In the future, Nautilus may support trading component instruments based
+as analytical tools. In the future, Xi Trader may support trading component instruments based
 on synthetic instrument behavior.
 :::
 
 ## Formula language
 
-Each synthetic instrument defines a derivation formula. Nautilus evaluates this formula with
+Each synthetic instrument defines a derivation formula. Xi Trader evaluates this formula with
 its built-in numeric expression engine and converts the final numeric result to the synthetic
 `Price`.
 
@@ -232,7 +232,7 @@ Measured on Apple M4 Pro, rustc 1.94.1, release profile (opt-level 3):
 
 ## Error handling
 
-Nautilus validates synthetic instruments at each boundary. Formula compilation rejects unknown symbols, type
+Xi Trader validates synthetic instruments at each boundary. Formula compilation rejects unknown symbols, type
 errors, and capacity overflows. Evaluation rejects wrong input counts and non-finite prices (NaN, Infinity)
 before they reach the formula.
 

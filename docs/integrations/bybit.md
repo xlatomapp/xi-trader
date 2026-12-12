@@ -10,8 +10,8 @@ data types.
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/bybit/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/bybit/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/bybit/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/bybit/examples/)
 
 ## Overview
 
@@ -66,7 +66,7 @@ The following product types are supported on Bybit:
 
 ## Symbology
 
-To distinguish between different product types on Bybit, Nautilus uses specific product category suffixes for symbols:
+To distinguish between different product types on Bybit, Xi Trader uses specific product category suffixes for symbols:
 
 - `-SPOT`: Spot cryptocurrencies
 - `-LINEAR`: Perpetual and futures contracts
@@ -344,7 +344,7 @@ flags and output format.
 
 ## Orders capability
 
-Bybit offers a flexible combination of trigger types, enabling a broader range of Nautilus orders.
+Bybit offers a flexible combination of trigger types, enabling a broader range of Xi Trader orders.
 All the order types listed below can be used as *either* entries or exits.
 
 ### Order types
@@ -766,7 +766,7 @@ and do not borrow funds, even if you have auto-borrow enabled on your Bybit acco
 :::
 
 For a complete example of using order parameters including `is_leverage`, see the
-[Python execution tester](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/bybit/exec_tester.py).
+[Python execution tester](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/bybit/exec_tester.py).
 
 ### Spot trading limitations
 
@@ -846,7 +846,7 @@ the order locally with an `UNSUPPORTED_ORDER_TYPE` reason.
 
 Bybit models trailing stops as an attribute of a netted position rather than as an order. Thus, a trailing
 stop has no venue-side client order ID. It cannot be queried until it is already open. Attach a trailing stop
-through the Bybit interface if you need one, and manage the resulting position exit outside Nautilus.
+through the Bybit interface if you need one, and manage the resulting position exit outside Xi Trader.
 
 ## Spot margin borrowing and repayment
 
@@ -1355,5 +1355,5 @@ credentials are valid and have trading permissions.
 
 :::info
 For additional features or to contribute to the Bybit adapter, please see our
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

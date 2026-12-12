@@ -2,7 +2,7 @@
 
 `CurrencyPair` represents a spot or cash market quoted as `BASE/QUOTE`. The base
 currency is the asset being bought or sold, and the quote currency prices one unit of
-the base. Nautilus uses this type for fiat FX pairs and crypto spot pairs.
+the base. Xi Trader uses this type for fiat FX pairs and crypto spot pairs.
 
 Examples include `EUR/USD.SIM`, `BTCUSDT.BINANCE`, and `ETH/USD.KRAKEN`.
 

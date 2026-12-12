@@ -347,7 +347,7 @@ pub fn parse_timestamp(value_us: u64) -> UnixNanos {
         }, UnixNanos::from)
 }
 
-/// Parses a Nautilus book action inferred from the given Tardis values.
+/// Parses a Xi Trader book action inferred from the given Tardis values.
 #[must_use]
 pub fn parse_book_action(is_snapshot: bool, amount: f64) -> BookAction {
     if amount == 0.0 {

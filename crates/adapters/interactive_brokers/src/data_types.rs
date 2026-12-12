@@ -27,7 +27,7 @@ use xi_model::{
 /// This is an inactivity signal, not evidence that the connection or market is closed.
 #[custom_data(pyo3, stub_module = "xi_trader.adapters.interactive_brokers")]
 pub struct InteractiveBrokersSubscriptionIdle {
-    /// The Nautilus data client identifier.
+    /// The Xi Trader data client identifier.
     pub client_id: ClientId,
     /// The subscribed instrument identifier.
     pub instrument_id: InstrumentId,

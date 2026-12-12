@@ -1,6 +1,6 @@
 #![no_main]
 
-//! Fuzz WebSocket text frame decode and conversion to Nautilus data.
+//! Fuzz WebSocket text frame decode and conversion to Xi Trader data.
 //!
 //! Every decoded decimal must equal its JSON token exactly. Converted prices, sizes, and timestamps
 //! must equal their decoded source: conversion rejects finer values rather than rounding them,

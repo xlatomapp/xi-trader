@@ -106,7 +106,7 @@ impl PyStreamingWriter {
         &self.backend
     }
 
-    /// Writes a single Nautilus data value.
+    /// Writes a single Xi Trader data value.
     pub fn write(&self, py: Python, data: Py<PyAny>) -> PyResult<()> {
         let data = pyobject_to_data(py, data)?;
         self.refresh_writer_clock();

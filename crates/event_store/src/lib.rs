@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Event store and authoritative log of state-affecting messages for [XiTrader](https://nautilustrader.io).
+//! Event store and authoritative log of state-affecting messages for Xi Trader.
 //!
 //! The `xi-event-store` crate provides an embedded, append-only event store that captures
 //! commands, events, venue reports, and correlations flowing across the message bus. Combined with
@@ -25,7 +25,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single

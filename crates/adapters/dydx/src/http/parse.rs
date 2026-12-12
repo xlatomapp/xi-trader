@@ -14,10 +14,10 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing utilities for converting dYdX v4 Indexer API responses into Nautilus domain models.
+//! Parsing utilities for converting dYdX v4 Indexer API responses into Xi Trader domain models.
 //!
 //! This module contains functions that transform raw JSON data structures
-//! from the dYdX Indexer API into strongly-typed Nautilus data types such as
+//! from the dYdX Indexer API into strongly-typed Xi Trader data types such as
 //! instruments, trades, bars, account states, etc.
 //!
 //! # Design Principles

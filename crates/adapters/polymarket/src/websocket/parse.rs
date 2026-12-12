@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parse functions for converting Polymarket WebSocket messages to Nautilus data types.
+//! Parse functions for converting Polymarket WebSocket messages to Xi Trader data types.
 
 use aws_lc_rs::digest::{SHA1_FOR_LEGACY_USE_ONLY, digest};
 use rust_decimal::Decimal;

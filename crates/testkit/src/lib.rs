@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Test utilities and data management for [XiTrader](https://nautilustrader.io).
+//! Test utilities and data management for Xi Trader.
 //!
 //! The `xi-testkit` crate provides testing utilities including test data management,
 //! file handling, and common testing patterns. This crate supports robust testing workflows
@@ -29,7 +29,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single

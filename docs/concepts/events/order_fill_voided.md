@@ -42,7 +42,7 @@ For an unapplied non-reopened correction:
 - The event must match the order identity.
 - `voided_qty` cannot exceed the order quantity.
 - The event cannot void a non-zero commission.
-- Nautilus does not reverse position or account exposure without a local fill.
+- Xi Trader does not reverse position or account exposure without a local fill.
 
 ### Adapter requirements
 
@@ -56,7 +56,7 @@ For an unapplied non-reopened correction:
   `VOIDED` does not reopen, and snapshot reconciliation derives corrections only from retained
   fills.
 - Report `OrderUpdated.quantity` gross (see [OrderUpdated](order_updated.md#contract)): inclusive of filled
-  and non-reopened voided quantity. Nautilus already excludes the non-reopened voided quantity from leaves. An
+  and non-reopened voided quantity. Xi Trader already excludes the non-reopened voided quantity from leaves. An
   adapter that also nets it out of `quantity` subtracts it twice. The exception is a reconciliation update
   that closes the order as `FILLED`, whose `quantity` is the effective `filled_qty`.
 

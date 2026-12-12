@@ -16,7 +16,7 @@
 
 //! Order type conversion utilities for Hyperliquid adapter.
 //!
-//! This module provides conversion functions between Nautilus core order types
+//! This module provides conversion functions between Xi Trader core order types
 //! and Hyperliquid-specific order type representations.
 
 use anyhow::Context;
@@ -56,13 +56,13 @@ pub fn outcome_asset_id_to_token(asset_id: HyperliquidAssetId) -> anyhow::Result
     Ok(format!("+{encoding}"))
 }
 
-/// Converts an outcome (HIP-4) asset ID to its canonical Nautilus instrument ID.
+/// Converts an outcome (HIP-4) asset ID to its canonical Xi Trader instrument ID.
 ///
 /// The instrument ID uses the form `{outcome_index}-{YES|NO}-OUTCOME.HYPERLIQUID`,
 /// symmetric with `-PERP` / `-SPOT`, so the human reading the ID can see which
 /// question and side they're trading. The venue wire forms (`#<encoding>` /
 /// `+<encoding>`) are preserved on the instrument's `raw_symbol` and base
-/// alias, not on the Nautilus symbol.
+/// alias, not on the Xi Trader symbol.
 ///
 /// # Errors
 ///
@@ -77,7 +77,7 @@ pub fn outcome_asset_id_to_instrument_id(
     Ok(InstrumentId::new(Symbol::new(symbol), *HYPERLIQUID_VENUE))
 }
 
-/// Parses an outcome (HIP-4) asset ID from a Nautilus instrument ID.
+/// Parses an outcome (HIP-4) asset ID from a Xi Trader instrument ID.
 ///
 /// Accepts the Nautilus symbol form (`{N}-{YES|NO}-OUTCOME.HYPERLIQUID`) and,
 /// for compatibility with venue-wire-derived ids, also the

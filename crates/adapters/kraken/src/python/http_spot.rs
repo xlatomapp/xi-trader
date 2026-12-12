@@ -46,9 +46,9 @@ use crate::{
 impl KrakenSpotHttpClient {
     /// High-level HTTP client for the Kraken Spot REST API.
     ///
-    /// This client wraps the raw client and provides Nautilus domain types.
+    /// This client wraps the raw client and provides Xi Trader domain types.
     /// It maintains an instrument cache and uses it to parse venue responses
-    /// into Nautilus domain objects.
+    /// into Xi Trader domain objects.
     #[new]
     #[pyo3(signature = (api_key=None, api_secret=None, base_url=None, timeout_secs=60, max_retries=None, retry_delay_ms=None, retry_delay_max_ms=None, proxy_url=None, max_requests_per_second=5))]
     #[expect(clippy::too_many_arguments)]

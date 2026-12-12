@@ -1,7 +1,7 @@
 # xi-hyperliquid
 
 
-[XiTrader](https://nautilustrader.io) adapter for the Hyperliquid decentralized exchange.
+Xi Trader adapter for the Hyperliquid decentralized exchange.
 
 The `xi-hyperliquid` crate provides client bindings (HTTP & WebSocket) and data
 models for the official **Hyperliquid API**.
@@ -16,7 +16,7 @@ The official Hyperliquid API reference can be found at
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+Xi Trader is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -58,7 +58,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

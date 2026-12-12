@@ -124,7 +124,7 @@ Reference external documentation when appropriate.
 
 ## Technical terminology
 
-- Base capability matrices on the Nautilus domain model, not exchange-specific terminology.
+- Base capability matrices on the Xi Trader domain model, not exchange-specific terminology.
 - Mention exchange-specific terms in parentheses or notes when necessary for clarity.
 - Use consistent terminology throughout the documentation.
 

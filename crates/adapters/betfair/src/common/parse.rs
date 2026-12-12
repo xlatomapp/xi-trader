@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing utilities that convert Betfair payloads into Nautilus domain models.
+//! Parsing utilities that convert Betfair payloads into Xi Trader domain models.
 
 use anyhow::Context;
 use indexmap::IndexMap;
@@ -101,7 +101,7 @@ pub fn parse_betfair_price(price: Decimal) -> anyhow::Result<Price> {
     Price::from_decimal_dp(price, BETFAIR_PRICE_PRECISION).map_err(Into::into)
 }
 
-/// Normalizes a Betfair price to Nautilus price precision.
+/// Normalizes a Betfair price to Xi Trader price precision.
 #[must_use]
 pub fn normalize_betfair_price(price: Decimal) -> Decimal {
     parse_betfair_price(price).map_or(price, |price| price.as_decimal())
@@ -116,7 +116,7 @@ pub fn parse_betfair_quantity(quantity: Decimal) -> anyhow::Result<Quantity> {
     Quantity::from_decimal_dp(quantity, BETFAIR_QUANTITY_PRECISION).map_err(Into::into)
 }
 
-/// Normalizes a Betfair quantity to Nautilus quantity precision.
+/// Normalizes a Betfair quantity to Xi Trader quantity precision.
 #[must_use]
 pub fn normalize_betfair_quantity(quantity: Decimal) -> Decimal {
     parse_betfair_quantity(quantity).map_or(quantity, |qty| qty.as_decimal())
@@ -470,7 +470,7 @@ pub fn parse_account_state(
     .with_info(info))
 }
 
-/// Extracts the Betfair market ID from a Nautilus instrument ID.
+/// Extracts the Betfair market ID from a Xi Trader instrument ID.
 ///
 /// Instrument IDs follow the format `{market_id}-{selection_id}.BETFAIR`
 /// or `{market_id}-{selection_id}-{handicap}.BETFAIR`.
@@ -488,7 +488,7 @@ pub fn extract_market_id(instrument_id: &InstrumentId) -> anyhow::Result<String>
     }
 }
 
-/// Extracts the selection ID and handicap from a Nautilus instrument ID.
+/// Extracts the selection ID and handicap from a Xi Trader instrument ID.
 ///
 /// # Errors
 ///

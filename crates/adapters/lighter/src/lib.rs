@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the [Lighter](https://lighter.xyz) DEX.
+//! Xi Trader adapter for the [Lighter](https://lighter.xyz) DEX.
 //!
 //! The `xi-lighter` crate provides integration with the Lighter protocol for trading
 //! perpetual futures and spot markets on the Lighter and Robinhood Chain deployments.
@@ -23,7 +23,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -56,8 +56,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/lighter/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/lighter/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/lighter)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/lighter/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/lighter)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

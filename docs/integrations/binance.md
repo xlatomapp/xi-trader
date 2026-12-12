@@ -16,9 +16,9 @@ Supported products:
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/binance/)
-- [Rust spot examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/binance/examples/spot/)
-- [Rust futures examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/binance/examples/futures/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/binance/)
+- [Rust spot examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/binance/examples/spot/)
+- [Rust futures examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/binance/examples/futures/)
 
 ## Overview
 
@@ -254,7 +254,7 @@ and
 [COIN-M common definitions](https://developers.binance.com/en/docs/products/derivatives-trading-coin-futures/common-definition).
 
 USD-M `goodTillDate` is an epoch timestamp in milliseconds, but Binance ignores any sub-second
-part. Nautilus rejects an expiry that is not on a whole-second boundary rather than silently
+part. Xi Trader rejects an expiry that is not on a whole-second boundary rather than silently
 rounding it. The expiry must be strictly greater than the current time plus 600 seconds and
 strictly less than `253402300799000`. Native GTD also rejects market and post-only orders and any
 order without an expiry.
@@ -548,9 +548,9 @@ When an order is submitted with `price_match`:
    request.
 2. Binance accepts the order and determines the actual working price.
 3. Nautilus generates an `OrderAccepted` event.
-4. If the Binance-accepted price differs from the reference price, Nautilus generates an
+4. If the Binance-accepted price differs from the reference price, Xi Trader generates an
    `OrderUpdated` event with the actual working price.
-5. The order price in the Nautilus cache now matches the Binance-accepted price.
+5. The order price in the Xi Trader cache now matches the Binance-accepted price.
 
 #### Example
 
@@ -1792,7 +1792,7 @@ Parsed instruments do not carry maker or taker fee rates.
 
 ### Parser warnings
 
-Some Binance instruments cannot be parsed into Nautilus objects if they contain
+Some Binance instruments cannot be parsed into Xi Trader objects if they contain
 field values beyond what the platform handles. These instruments are skipped
 with a warning.
 
@@ -1911,5 +1911,5 @@ before flipping the setting.
 
 :::info
 To contribute to the Binance adapter, see the
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

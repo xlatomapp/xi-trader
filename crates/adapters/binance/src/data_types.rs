@@ -16,7 +16,7 @@
 
 //! Binance-specific custom data types.
 //!
-//! These types carry Binance domain data through the Nautilus data engine as
+//! These types carry Binance domain data through the Xi Trader data engine as
 //! [`CustomData`](xi_model::data::CustomData).
 
 use std::sync::Arc;

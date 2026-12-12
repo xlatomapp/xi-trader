@@ -63,7 +63,7 @@ pub(crate) struct StreamConversionOptions {
     pub convert_bar_type_to_external: bool,
 }
 
-/// Reads a Feather IPC stream file from object storage without decoding into Nautilus data values.
+/// Reads a Feather IPC stream file from object storage without decoding into Xi Trader data values.
 ///
 /// # Errors
 ///
@@ -286,7 +286,7 @@ fn staged_arrow_metadata(
     Ok((schema_metadata, field_metadata))
 }
 
-/// Applies table-level stream conversion transforms without decoding rows into Nautilus data values.
+/// Applies table-level stream conversion transforms without decoding rows into Xi Trader data values.
 ///
 /// # Errors
 ///
@@ -375,7 +375,7 @@ fn external_bar_type(value: &str) -> String {
 /// Applies stream conversion transforms, concatenates batches, and sorts by `ts_init`.
 ///
 /// This mirrors the existing stream-to-catalog behavior while keeping the conversion on Arrow
-/// batches instead of decoding rows into Nautilus data values.
+/// batches instead of decoding rows into Xi Trader data values.
 ///
 /// # Errors
 ///

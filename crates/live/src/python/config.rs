@@ -1142,7 +1142,7 @@ impl QueueMonitorConfig {
 #[pyo3_stub_gen::derive::gen_stub_pymethods]
 #[pymethods]
 impl LiveNodeConfig {
-    /// Configuration for live Nautilus system nodes.
+    /// Configuration for live Xi Trader system nodes.
     ///
     /// Connection, reconciliation, disconnection, and post-stop durations must fit in an unsigned
     /// 64-bit nanosecond count and in the platform's monotonic timer range.

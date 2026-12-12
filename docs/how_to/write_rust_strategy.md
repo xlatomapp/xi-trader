@@ -187,7 +187,7 @@ The `Strategy` trait provides these facade methods:
 
 ## Full examples
 
-- [`EmaCross`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/trading/src/examples/strategies/ema_cross):
+- [`EmaCross`](https://github.com/xlatomapp/xi-trader/tree/main/crates/trading/src/examples/strategies/ema_cross):
   Dual-EMA crossover with indicator integration.
-- [`GridMarketMaker`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/trading/src/examples/strategies/grid_mm):
+- [`GridMarketMaker`](https://github.com/xlatomapp/xi-trader/tree/main/crates/trading/src/examples/strategies/grid_mm):
   Grid market making with configurable levels and requoting.

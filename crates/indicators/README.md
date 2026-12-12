@@ -1,7 +1,7 @@
 # xi-indicators
 
 
-Technical analysis indicators for [XiTrader](https://nautilustrader.io).
+Technical analysis indicators for Xi Trader.
 
 The `xi-indicators` crate provides a collection of technical analysis indicators
 for quantitative trading and market research. This includes a wide variety of indicators
@@ -21,7 +21,7 @@ usage and Python integration for strategy development and backtesting.
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+Xi Trader is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -44,7 +44,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

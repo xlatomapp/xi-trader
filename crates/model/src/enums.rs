@@ -123,9 +123,9 @@ pub enum AccountType {
     )
 )]
 pub enum AggregationSource {
-    /// The data is externally aggregated (outside the Nautilus system boundary).
+    /// The data is externally aggregated (outside the Xi Trader system boundary).
     External = 1,
-    /// The data is internally aggregated (inside the Nautilus system boundary).
+    /// The data is internally aggregated (inside the Xi Trader system boundary).
     Internal = 2,
 }
 
@@ -1163,7 +1163,7 @@ pub enum OmsType {
     Netting = 1,
     /// The hedging type where there can be multiple positions per instrument.
     /// This can be in LONG/SHORT directions, by position/ticket ID, or tracked virtually by
-    /// Nautilus.
+    /// Xi Trader.
     Hedging = 2,
 }
 
@@ -1520,15 +1520,15 @@ impl OrderSide {
     )
 )]
 pub enum OrderStatus {
-    /// The order is initialized (instantiated) within the Nautilus system.
+    /// The order is initialized (instantiated) within the Xi Trader system.
     Initialized = 1,
-    /// The order was denied by the Nautilus system, either for being invalid, unprocessable, or exceeding a risk limit.
+    /// The order was denied by the Xi Trader system, either for being invalid, unprocessable, or exceeding a risk limit.
     Denied = 2,
     /// The order became emulated by the Nautilus system in the `OrderEmulator` component.
     Emulated = 3,
     /// The order was released by the Nautilus system from the `OrderEmulator` component.
     Released = 4,
-    /// The order was submitted by the Nautilus system to the external service or trading venue (awaiting acknowledgement).
+    /// The order was submitted by the Xi Trader system to the external service or trading venue (awaiting acknowledgement).
     Submitted = 5,
     /// The order was acknowledged by the trading venue as being received and valid (may now be working).
     Accepted = 6,

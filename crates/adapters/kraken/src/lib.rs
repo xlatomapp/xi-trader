@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the
+//! Xi Trader adapter for the
 //! [Kraken](https://www.kraken.com) exchange.
 //!
 //! The `xi-kraken` crate provides separate Spot and Futures data and execution clients over HTTP
@@ -25,7 +25,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -58,8 +58,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/kraken/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/kraken/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/kraken)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/kraken/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/kraken)
 
 // pyo3's `from_py_object` generates `.clone()` on `Copy` fields that clippy flags from the
 // macro expansion; an item-level `allow` cannot reach the expansion

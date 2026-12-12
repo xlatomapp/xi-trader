@@ -311,7 +311,7 @@ rejects `fetch_update`.
 | Item                          | Convention                                                                  |
 | ----------------------------- | --------------------------------------------------------------------------- |
 | `anyhow`.                     | Import only `anyhow::Context`. Fully qualify macros and `Result`.           |
-| Nautilus domain types.        | Import the type, then use its short name.                                   |
+| Xi Trader domain types.        | Import the type, then use its short name.                                   |
 | Tokio time, sync, and tasks.  | Fully qualify the path. Use `std::time::Duration`.                          |
 | `Debug` and `Display`.        | Import the trait.                                                           |
 | `Formatter` and `fmt::Result` | Use `std::fmt::Formatter` and `std::fmt::Result` at the implementation.     |
@@ -320,7 +320,7 @@ rejects `fetch_update`.
 Use `debug_struct(stringify!(TypeName))` in manual `Debug` implementations.
 
 Use `// xi-import-ok` only where a macro, generated path, or conditional import requires a
-fully qualified Nautilus type. Put the marker on the affected line or directly above the narrow
+fully qualified Xi Trader type. Put the marker on the affected line or directly above the narrow
 block.
 
 ## Error handling and contracts
@@ -552,7 +552,7 @@ returns the same `CorrectnessResult` as the internal validation path.
 - Implement `FromStr` for string parsing.
 - Treat generic `From<T: AsRef<str>>` implementations that panic as compatibility surfaces. Do not
   copy that pattern into new APIs.
-- Keep venue wire enums distinct from Nautilus domain enums. Use idiomatic Rust variant names,
+- Keep venue wire enums distinct from Xi Trader domain enums. Use idiomatic Rust variant names,
   express the wire spelling with `serde` or `strum` attributes, and convert explicitly at the
   boundary.
 - Deserialize adapter payloads into wire models before constructing domain objects. Keep parsing

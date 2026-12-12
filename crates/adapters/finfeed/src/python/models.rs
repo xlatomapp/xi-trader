@@ -70,7 +70,7 @@ impl From<Exchange> for PyFinFeedExchange {
     }
 }
 
-/// Provider outcome metadata, with exact decimals and a separate checked Nautilus mapping.
+/// Provider outcome metadata, with exact decimals and a separate checked Xi Trader mapping.
 #[derive(Clone, Debug)]
 #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.finfeed")]
 #[pyclass(
@@ -802,7 +802,7 @@ impl From<MarketStatus> for FinFeedMarketStatus {
     }
 }
 
-/// Provider outcome classifications, independent of Nautilus mapping support.
+/// Provider outcome classifications, independent of Xi Trader mapping support.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[pyo3_stub_gen::derive::gen_stub_pyclass_enum(module = "xi_trader.adapters.finfeed")]
 #[pyclass(

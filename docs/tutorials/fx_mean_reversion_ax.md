@@ -95,7 +95,7 @@ proxy data for AX EURUSD-PERP backtests.
 1. Extract the ZIP. The CSV has no header and contains the columns
    `pair, timestamp, bid, ask`.
 
-### Load into Nautilus quote ticks
+### Load into Xi Trader quote ticks
 
 Define `EURUSD_PERP` and `instrument_id` in the next section before running this snippet.
 
@@ -272,7 +272,7 @@ engine.dispose()
 
 The self-contained runnable example uses the bundled AUD/USD fixture with the
 same strategy and setup pattern. It is at
-[`architect_ax_mean_reversion.py`](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/backtest/architect_ax_mean_reversion.py).
+[`architect_ax_mean_reversion.py`](https://github.com/xlatomapp/xi-trader/tree/main/examples/backtest/architect_ax_mean_reversion.py).
 
 ## What the run produces
 
@@ -341,7 +341,7 @@ Set `TRUEFX_CSV` to the path of your EUR/USD archive.
 
 The same `BBMeanReversion` strategy runs live against AX Exchange. The launch script uses a `LiveNode` with AX
 data and execution clients in place of the `BacktestEngine`. See the live example:
-[`ax_mean_reversion.py`](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/architect_ax/ax_mean_reversion.py).
+[`ax_mean_reversion.py`](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/architect_ax/ax_mean_reversion.py).
 The script targets the AX sandbox (`AxEnvironment.SANDBOX` on both client configs) and places live sandbox
 orders. It also sets `LiveRiskEngineConfig(bypass=True)`, which skips pre-trade risk checks and order rate
 limits.
@@ -351,6 +351,6 @@ For connection setup and API key configuration, see the
 
 ## Further reading
 
-- [`BBMeanReversion` strategy source](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/architect_ax/strategies.py)
+- [`BBMeanReversion` strategy source](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/architect_ax/strategies.py)
 - [Gold perpetual book imbalance tutorial](gold_book_imbalance_ax.md)
 - [Architect Exchange documentation](https://docs.architect.exchange/)

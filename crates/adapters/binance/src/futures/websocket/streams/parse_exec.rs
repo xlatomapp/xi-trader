@@ -14,10 +14,10 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parse functions for converting Binance Futures venue types to Nautilus reports.
+//! Parse functions for converting Binance Futures venue types to Xi Trader reports.
 //!
 //! Pure functions that take venue message + precision + `account_id` + `ts_init`
-//! and return Nautilus report types.
+//! and return Xi Trader report types.
 
 use rust_decimal::Decimal;
 use xi_core::{UUID4, UnixNanos};
@@ -49,7 +49,7 @@ use crate::{
     futures::conversions::{normalize_futures_asset, parse_good_till_date},
 };
 
-/// Converts a Binance Futures order update to a Nautilus order status report.
+/// Converts a Binance Futures order update to a Xi Trader order status report.
 ///
 /// # Errors
 ///
@@ -201,7 +201,7 @@ pub fn resolve_commission(
     }
 }
 
-/// Converts a Binance Futures order update (Trade type) to a Nautilus fill report.
+/// Converts a Binance Futures order update (Trade type) to a Xi Trader fill report.
 ///
 /// # Errors
 ///
@@ -271,7 +271,7 @@ pub fn parse_futures_order_update_to_fill(
     ))
 }
 
-/// Converts a Binance Futures algo order update to a Nautilus order status report.
+/// Converts a Binance Futures algo order update to a Xi Trader order status report.
 ///
 /// Returns `None` for algo statuses that don't map to an order status report
 /// (e.g. New, Triggering, Triggered, Finished, Unknown).
@@ -352,7 +352,7 @@ pub fn parse_futures_algo_update_to_order_status(
     Ok(Some(report))
 }
 
-/// Converts a Binance Futures account update to a Nautilus account state.
+/// Converts a Binance Futures account update to a Xi Trader account state.
 pub fn parse_futures_account_update(
     msg: &BinanceFuturesAccountUpdateMsg,
     account_id: AccountId,

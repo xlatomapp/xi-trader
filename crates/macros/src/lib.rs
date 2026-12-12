@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Procedural macros for Nautilus model and serialization types.
+//! Procedural macros for Xi Trader model and serialization types.
 
 #![warn(clippy::pedantic)]
 #![allow(

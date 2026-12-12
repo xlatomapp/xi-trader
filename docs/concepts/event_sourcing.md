@@ -10,19 +10,19 @@ same log to reconstruct what happened and to rebuild state.
 - The cache is a write-through projection, not the source of truth.
 - Cache replay rebuilds state by applying captured history to cache-owned state.
 - Market data stays in the data catalog. The event store records the messages that affect state.
-- External I/O becomes replayable only when Nautilus captures it as commands, raw reports, or
+- External I/O becomes replayable only when Xi Trader captures it as commands, raw reports, or
   other state-affecting inputs.
 
 :::note
 Event-store capture, replay, verification, recovery, and retention planning have targeted test
 coverage, but the API surface is still evolving. Treat this page as the design contract, and the
-[`xi-event-store` README](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/event_store/README.md)
+[`xi-event-store` README](https://github.com/xlatomapp/xi-trader/blob/main/crates/event_store/README.md)
 plus [docs.rs](https://docs.rs/nautilus-event-store) as the API reference.
 :::
 
 ## Why event sourcing
 
-The cache answers "what is true now". The event store answers "how did Nautilus get here". It gives readers,
+The cache answers "what is true now". The event store answers "how did Xi Trader get here". It gives readers,
 replay tools, and verifiers a run-scoped history. That history explains past state without strategy logic,
 venue queries, or the live cache.
 
@@ -405,13 +405,13 @@ Exact data delivery order is not inferred from catalog timestamps. The marker si
 the message-bus dispatch boundary in `<base>/<instance_id>/<run_id>.markers.redb`, beside the event-store run.
 It does not write full market-data payloads into `EventStoreEntry` rows.
 
-The sidecar supports one audit claim. When marker capture is enabled, Nautilus observed data delivery in
+The sidecar supports one audit claim. When marker capture is enabled, Xi Trader observed data delivery in
 `marker_seq` order at the bus boundary for that run. Each marker carries enough identity to join back to
 candidate catalog rows. It cannot:
 
 - Prove that catalog timestamps alone define bus order.
 - Reconstruct a data point when the catalog row is absent or changed.
-- Prove venue send order before Nautilus observed the message.
+- Prove venue send order before Xi Trader observed the message.
 - Say anything about runs where marker capture was disabled.
 - Guarantee that each observed data message produced a marker.
 
@@ -447,7 +447,7 @@ The sidecar has two marker kinds:
 
 `same_ts_ordinal` and `record_fingerprint` disambiguate duplicate same-timestamp data without storing prices,
 quantities, sizes, or MessagePack payloads. Two catalog rows can be byte-identical for the same key and
-timestamp. In this case, the sidecar can prove that Nautilus observed two deliveries in a specific marker
+timestamp. In this case, the sidecar can prove that Xi Trader observed two deliveries in a specific marker
 order. It cannot name a unique physical catalog row after catalog compaction rewrites row order.
 
 ### Verification and replay boundaries
@@ -666,5 +666,5 @@ Under `cfg(madsim)`, the writer commits synchronously instead of spawning its wr
 harness supplies a `MemoryBackend` opener through lifecycle options, capture stays in-process and does not
 require `redb` files. Redb stays the default durable backend outside that advanced options path.
 
-Adapter network I/O stays outside bit-identical replay unless Nautilus captures the relevant raw inputs and
+Adapter network I/O stays outside bit-identical replay unless Xi Trader captures the relevant raw inputs and
 routes them through deterministic interfaces.

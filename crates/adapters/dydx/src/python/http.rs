@@ -41,7 +41,7 @@ impl DydxHttpClient {
     /// Provides a higher-level HTTP client for the [dYdX v4](https://dydx.trade) Indexer REST API.
     ///
     /// This client wraps the underlying `DydxRawHttpClient` to handle conversions
-    /// into the Nautilus domain model, following the standardized two-layer pattern.
+    /// into the Xi Trader domain model, following the standardized two-layer pattern.
     ///
     /// **Architecture:**
     /// - **Raw client** (`DydxRawHttpClient`): Low-level HTTP methods matching dYdX Indexer API endpoints.
@@ -78,7 +78,7 @@ impl DydxHttpClient {
         self.base_url().to_string()
     }
 
-    /// Requests instruments from the dYdX Indexer API and returns Nautilus domain types.
+    /// Requests instruments from the dYdX Indexer API and returns Xi Trader domain types.
     ///
     /// This method does NOT automatically cache results. Use `fetch_and_cache_instruments()`
     /// for automatic caching, or call `cache_instruments()` manually with the results.
@@ -264,7 +264,7 @@ impl DydxHttpClient {
 
     /// Requests order status reports for a subaccount.
     ///
-    /// Fetches orders from the dYdX Indexer API and converts them to Nautilus
+    /// Fetches orders from the dYdX Indexer API and converts them to Xi Trader
     /// `OrderStatusReport` objects.
     ///
     /// # Errors
@@ -305,7 +305,7 @@ impl DydxHttpClient {
 
     /// Requests fill reports for a subaccount.
     ///
-    /// Fetches fills from the dYdX Indexer API and converts them to Nautilus
+    /// Fetches fills from the dYdX Indexer API and converts them to Xi Trader
     /// `FillReport` objects.
     ///
     /// # Errors
@@ -341,7 +341,7 @@ impl DydxHttpClient {
 
     /// Requests position status reports for a subaccount.
     ///
-    /// Fetches positions from the dYdX Indexer API and converts them to Nautilus
+    /// Fetches positions from the dYdX Indexer API and converts them to Xi Trader
     /// `PositionStatusReport` objects.
     ///
     /// # Errors
@@ -382,7 +382,7 @@ impl DydxHttpClient {
 
     /// Requests account state for a subaccount.
     ///
-    /// Fetches the subaccount from the dYdX Indexer API and converts it to a Nautilus
+    /// Fetches the subaccount from the dYdX Indexer API and converts it to a Xi Trader
     /// `AccountState` with balances and margin calculations.
     ///
     /// # Errors
@@ -409,7 +409,7 @@ impl DydxHttpClient {
 
     /// Requests historical bars for an instrument with optional pagination.
     ///
-    /// Fetches candle data from the dYdX Indexer API and converts to Nautilus
+    /// Fetches candle data from the dYdX Indexer API and converts to Xi Trader
     /// `Bar` objects. Supports time-chunked pagination for large date ranges.
     ///
     /// The resolution is derived internally from `bar_type` (no need to pass
@@ -456,7 +456,7 @@ impl DydxHttpClient {
 
     /// Requests historical trade ticks for an instrument with optional pagination.
     ///
-    /// Fetches trade data from the dYdX Indexer API and converts them to Nautilus
+    /// Fetches trade data from the dYdX Indexer API and converts them to Xi Trader
     /// `TradeTick` objects. Supports cursor-based pagination using block height
     /// and client-side time filtering (the dYdX API has no timestamp filter).
     ///
@@ -537,7 +537,7 @@ impl DydxHttpClient {
 
     /// Requests an order book snapshot for a symbol.
     ///
-    /// Fetches order book data from the dYdX Indexer API and converts it to Nautilus
+    /// Fetches order book data from the dYdX Indexer API and converts it to Xi Trader
     /// `OrderBookDeltas`. The snapshot is represented as a sequence of deltas starting
     /// with a CLEAR action followed by ADD actions for each level.
     ///

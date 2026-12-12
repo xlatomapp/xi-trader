@@ -114,7 +114,7 @@ cargo run -p xi-backtest --features examples --example engine-ema-cross
 ```
 
 Source:
-[`crates/backtest/examples/engine_ema_cross.rs`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/backtest/examples/engine_ema_cross.rs)
+[`crates/backtest/examples/engine_ema_cross.rs`](https://github.com/xlatomapp/xi-trader/tree/main/crates/backtest/examples/engine_ema_cross.rs)
 
 ## BacktestNode (high-level API)
 
@@ -206,4 +206,4 @@ cargo run -p xi-backtest --features examples,streaming --example node-ema-cross
 ```
 
 Source:
-[`crates/backtest/examples/node_ema_cross.rs`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/backtest/examples/node_ema_cross.rs)
+[`crates/backtest/examples/node_ema_cross.rs`](https://github.com/xlatomapp/xi-trader/tree/main/crates/backtest/examples/node_ema_cross.rs)

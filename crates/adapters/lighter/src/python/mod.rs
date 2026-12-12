@@ -156,7 +156,7 @@ async fn submit_integrator_revocation(environment: LighterEnvironment) -> anyhow
     ))
 }
 
-/// Revokes the Nautilus integrator approval when leaving the adapter on mainnet.
+/// Revokes the Xi Trader integrator approval when leaving the adapter on mainnet.
 ///
 /// This cleanup call is not a trading-mode toggle. Mainnet trading through this
 /// adapter requires the approval, and the next mainnet execution-client startup

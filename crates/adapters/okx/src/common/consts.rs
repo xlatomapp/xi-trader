@@ -121,7 +121,7 @@ pub fn validate_okx_client_order_id(cl_ord_id: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Resolves the OKX wire representation for a Nautilus reduce-only instruction.
+/// Resolves the OKX wire representation for a Xi Trader reduce-only instruction.
 ///
 /// A closing `side` and `posSide` pair enforces the same intent in OKX long/short mode, where the
 /// literal `reduceOnly` field is not applicable.

@@ -114,7 +114,7 @@ pub fn parse_ticker_msg(payload: &WsSubscriptionPayload) -> anyhow::Result<Deriv
     })
 }
 
-/// Parses an order book snapshot message into Nautilus snapshot deltas.
+/// Parses an order book snapshot message into Xi Trader snapshot deltas.
 ///
 /// Derive's grouped order book stream sends a full depth snapshot for the
 /// requested grouping and depth, so the output starts with a clear delta and
@@ -241,7 +241,7 @@ pub fn parse_orderbook_depth(
     ))
 }
 
-/// Parses a public trade message into a Nautilus trade tick.
+/// Parses a public trade message into a Xi Trader trade tick.
 ///
 /// Public rows carry the participant's `direction`. It maps directly to the aggressor
 /// side when the participant role is absent or taker. Maker rows use the opposite
@@ -262,7 +262,7 @@ pub fn parse_trade_tick(
     parse_trade_tick_from_rest(trade, price_precision, size_precision, ts_init)
 }
 
-/// Parses a public participant trade row into a Nautilus trade tick.
+/// Parses a public participant trade row into a Xi Trader trade tick.
 ///
 /// Public rows can pair maker and taker participants under the same `trade_id`.
 /// Each row's `direction` is that participant's side: the aggressor side is the
@@ -334,7 +334,7 @@ fn build_trade_tick(
     )
 }
 
-/// Parses a ticker message into a Nautilus top-of-book quote.
+/// Parses a ticker message into a Xi Trader top-of-book quote.
 ///
 /// Pass price and size precision from the instrument definition rather than
 /// inferring them from the wire values, since Derive may trim trailing zeroes.

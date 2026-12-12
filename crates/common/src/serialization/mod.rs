@@ -13,6 +13,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Serialization implementations for Nautilus common types.
+//! Serialization implementations for Xi Trader common types.
 
 mod response;

@@ -405,7 +405,7 @@ and lockfiles unchanged between the check and compilation.
 The Python package and the standalone Nautilus CLI are separate build artifacts. `make build-debug` and
 `make build` install the Python package into `python/.venv`. Neither command updates the `nautilus` binary in
 Cargo's binary directory. See the
-[Nautilus CLI developer guide](#nautilus-cli-developer-guide) when changing or using the CLI.
+[Xi Trader CLI developer guide](#nautilus-cli-developer-guide) when changing or using the CLI.
 
 After changing Rust code used by the Python package, use a debug build for normal development. It
 skips release optimization and LTO, which reduces build time and peak memory use:
@@ -582,7 +582,7 @@ To retain more local parallelism, set an explicit bounded worker count, for exam
 NEXTEST_TEST_THREADS=8 make cargo-test-extras
 ```
 
-The workspace Rust test target defaults to two Nautilus runtime workers per test process. Set
+The workspace Rust test target defaults to two Xi Trader runtime workers per test process. Set
 `XI_WORKER_THREADS` to override this limit.
 
 Local Make targets cap Cargo at 32 build jobs and Nextest at 64 test processes, subject to the
@@ -592,9 +592,9 @@ host's logical CPU count. Lower the Cargo job limit when other builds need memor
 CARGO_BUILD_JOBS=16 make pre-flight
 ```
 
-## Nautilus CLI developer guide
+## Xi Trader CLI developer guide
 
-The Nautilus CLI is a standalone Rust binary for PostgreSQL administration and other repository
+The Xi Trader CLI is a standalone Rust binary for PostgreSQL administration and other repository
 operations. It is independent from the Python package installed by `make build-debug` or `make build`.
 The `xi-blockchain` binary provides block sync, DEX pool discovery, and pool analysis. See the
 [blockchain command-line tool](../integrations/blockchain.md#command-line-tool).

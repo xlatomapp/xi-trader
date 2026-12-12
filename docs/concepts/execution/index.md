@@ -277,7 +277,7 @@ and open orders count toward position-reducing checks only when they belong to t
 ### Whole-position conditional exits
 
 Some execution clients support conditional exits whose venue determines the closing quantity from
-the open position when the trigger fires. Nautilus orders still carry a placeholder quantity for
+the open position when the trigger fires. Xi Trader orders still carry a placeholder quantity for
 local validation. The `full_position_exit_venues` setting on `RiskEngineConfig` and
 `LiveRiskEngineConfig` identifies venues whose execution clients enforce these semantics. It defaults to empty.
 
@@ -643,7 +643,7 @@ and is not a substitute for duplicate-fill detection. Use
 
 ## Fill corrections
 
-Some venues can later reduce or invalidate a fill. Nautilus records this as an
+Some venues can later reduce or invalidate a fill. Xi Trader records this as an
 [`OrderFillVoided`](../events/order_fill_voided.md) event, never as an opposite-side fill. The event
 identifies the original trade and carries the cumulative voided quantity and fee correction.
 

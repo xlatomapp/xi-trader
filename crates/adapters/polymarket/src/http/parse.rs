@@ -496,7 +496,7 @@ pub fn create_instrument_from_def(
     Ok(InstrumentAny::BinaryOption(binary_option))
 }
 
-/// Converts a collection of definitions into Nautilus instruments.
+/// Converts a collection of definitions into Xi Trader instruments.
 #[must_use]
 pub fn instruments_from_defs(
     defs: &[PolymarketInstrumentDef],

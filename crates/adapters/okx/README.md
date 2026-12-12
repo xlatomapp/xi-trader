@@ -1,7 +1,7 @@
 # xi-okx
 
 
-[XiTrader](https://nautilustrader.io) adapter for the [OKX](https://www.okx.com) cryptocurrency exchange.
+Xi Trader adapter for the [OKX](https://www.okx.com) cryptocurrency exchange.
 
 The `xi-okx` crate provides instrument loading, live market data, and order execution through
 the **OKX v5 API**. It includes typed HTTP and WebSocket clients and live-node factories for spot,
@@ -11,7 +11,7 @@ The official OKX API reference can be found at <https://www.okx.com/docs-v5/en/>
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+Xi Trader is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -54,7 +54,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

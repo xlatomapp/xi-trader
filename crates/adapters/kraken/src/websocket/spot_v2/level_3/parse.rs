@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsers for converting Kraken L3 WebSocket messages to Nautilus domain models.
+//! Parsers for converting Kraken L3 WebSocket messages to Xi Trader domain models.
 
 use std::cmp::Ordering;
 

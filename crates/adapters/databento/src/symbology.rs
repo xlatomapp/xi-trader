@@ -261,7 +261,7 @@ pub(crate) fn dataset_uses_futures_symbology(dataset: &str) -> bool {
     )
 }
 
-/// Converts a Databento symbol to a Nautilus symbol.
+/// Converts a Databento symbol to a Xi Trader symbol.
 ///
 /// With `share_class_space`, a share class's dot becomes a space (`BRK.B` -> `BRK B`), since a
 /// dot separates symbol and venue in instrument IDs and Interactive Brokers spells the class with

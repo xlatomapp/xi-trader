@@ -211,7 +211,7 @@ these legacy instrument files and direct users to the migration command; they do
 
 Check the destination carefully when the source contains:
 
-- Data written by an older Nautilus release.
+- Data written by an older Xi Trader release.
 - Instrument types other than `CurrencyPair` and `CryptoPerpetual`.
 - Adapter custom data outside the Binance fixture above, such as Betfair, Deribit, and Hyperliquid.
 - Deltas, mark and index prices, closes, Greeks, current-shape funding, or record families other than
@@ -238,7 +238,7 @@ to the source.
 ## Read the result
 
 Point `ParquetDataCatalog`, backtest data configuration, or the live node's catalog configuration at the destination.
-Use the current Nautilus version to write additional data. PyArrow, pandas, and Polars read the open Arrow values
-without a Nautilus-specific binary decoder.
+Use the current Xi Trader version to write additional data. PyArrow, pandas, and Polars read the open Arrow values
+without a Xi Trader-specific binary decoder.
 
 For new streamed data, see [Parquet streaming](stream_parquet_catalog.md).

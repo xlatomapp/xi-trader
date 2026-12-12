@@ -14,10 +14,10 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parse functions for converting Binance Spot venue types to Nautilus reports.
+//! Parse functions for converting Binance Spot venue types to Xi Trader reports.
 //!
 //! Pure functions that take venue message + instrument + `account_id` + `ts_init`
-//! and return Nautilus report types.
+//! and return Xi Trader report types.
 
 use rust_decimal::Decimal;
 use xi_core::{UUID4, UnixNanos};
@@ -40,7 +40,7 @@ use crate::common::{
     },
 };
 
-/// Converts a Binance Spot execution report to a Nautilus order status report.
+/// Converts a Binance Spot execution report to a Xi Trader order status report.
 ///
 /// # Errors
 ///
@@ -129,7 +129,7 @@ pub fn parse_spot_exec_report_to_order_status(
     Ok(report)
 }
 
-/// Converts a Binance Spot execution report (Trade type) to a Nautilus fill report.
+/// Converts a Binance Spot execution report (Trade type) to a Xi Trader fill report.
 ///
 /// # Errors
 ///
@@ -195,7 +195,7 @@ pub fn parse_spot_exec_report_to_fill(
     ))
 }
 
-/// Converts a Binance Spot account position update to a Nautilus account state.
+/// Converts a Binance Spot account position update to a Xi Trader account state.
 ///
 /// # Errors
 ///

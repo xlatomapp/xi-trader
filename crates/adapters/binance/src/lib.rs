@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the
+//! Xi Trader adapter for the
 //! [Binance](https://www.binance.com) cryptocurrency exchange.
 //!
 //! The `xi-binance` crate provides client bindings (HTTP & WebSocket) and data
@@ -35,7 +35,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -54,7 +54,7 @@
 //!
 //! # Integrator Attribution
 //!
-//! Spot and Futures execution clients and HTTP clients that build orders from Nautilus types encode
+//! Spot and Futures execution clients and HTTP clients that build orders from Xi Trader types encode
 //! supported client order IDs with XiTrader's Link and Trade integration prefix. Raw HTTP and
 //! WebSocket API trading clients preserve caller-supplied IDs.
 //!
@@ -63,8 +63,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/binance/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/binance/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/binance)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/binance/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/binance)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

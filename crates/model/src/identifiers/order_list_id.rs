@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Represents a valid order list ID (assigned by the Nautilus system).
+//! Represents a valid order list ID (assigned by the Xi Trader system).
 
 use std::{
     fmt::{Debug, Display},
@@ -26,7 +26,7 @@ use xi_core::correctness::{
     CorrectnessResult, CorrectnessResultExt, FAILED, check_valid_string_ascii,
 };
 
-/// Represents a valid order list ID (assigned by the Nautilus system).
+/// Represents a valid order list ID (assigned by the Xi Trader system).
 #[repr(C)]
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(

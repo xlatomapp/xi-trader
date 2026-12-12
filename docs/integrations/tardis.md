@@ -6,7 +6,7 @@ updates, trades, open interest, funding rates, option summaries, and liquidation
 XiTrader integrates with the Tardis API, Tardis Machine WebSocket server, and Tardis CSV
 formats. The capabilities of this adapter include:
 
-- CSV loading and streaming functions read Tardis-format files into Nautilus data in bulk or
+- CSV loading and streaming functions read Tardis-format files into Xi Trader data in bulk or
   bounded chunks.
 - `run_tardis_machine_replay` replays historical data and writes Nautilus Parquet catalog files.
 - `TardisDataClientConfig` and `TardisDataClientFactory` connect a Nautilus node to a configured
@@ -44,7 +44,7 @@ XiTrader does not support exchange-native Tardis market data formats in this ada
 The following normalized Tardis Machine formats are supported by XiTrader. See the official
 [Tardis data type reference](https://docs.tardis.dev/tardis-machine/data-types) for field schemas.
 
-| Tardis format       | Nautilus data type                                            |
+| Tardis format       | Xi Trader data type                                            |
 | :------------------ | :------------------------------------------------------------ |
 | `book_change`       | `OrderBookDeltas`                                             |
 | `book_snapshot_*`   | `OrderBookDepth` or `OrderBookDeltas`                         |
@@ -76,7 +76,7 @@ See also the Tardis [Tardis Machine quickstart](https://docs.tardis.dev/tardis-m
 The adapter converts Tardis trade bar intervals and suffixes to Nautilus `BarType`s.
 This includes the following:
 
-| Tardis suffix | Meaning         | Nautilus bar aggregation   |
+| Tardis suffix | Meaning         | Xi Trader bar aggregation   |
 | :------------ | :-------------- | :------------------------- |
 | `ms`          | Milliseconds    | `MILLISECOND`              |
 | `s`           | Seconds         | `SECOND`                   |
@@ -91,7 +91,7 @@ aggregation.
 
 The Tardis integration normalizes symbols consistently for compatibility with XiTrader's crypto exchange
 adapters. XiTrader usually uses the native exchange names supplied by Tardis. For some exchanges, it
-adjusts raw symbols to match Nautilus symbology, as shown below:
+adjusts raw symbols to match Xi Trader symbology, as shown below:
 
 ### Common rules
 
@@ -118,9 +118,9 @@ For detailed symbology documentation per exchange:
 ## Venues
 
 Some exchanges on Tardis are partitioned into multiple venues.
-The table below outlines the mappings between Nautilus venues and corresponding Tardis exchanges:
+The table below outlines the mappings between Xi Trader venues and corresponding Tardis exchanges:
 
-| Nautilus venue     | Tardis exchange(s)                                                                                           |
+| Xi Trader venue     | Tardis exchange(s)                                                                                           |
 | :----------------- | :----------------------------------------------------------------------------------------------------------- |
 | `ASCENDEX`         | `ascendex`                                                                                                   |
 | `BINANCE`          | `binance`, `binance-dex`, `binance-european-options`, `binance-futures`, `binance-jersey`, `binance-options` |
@@ -201,7 +201,7 @@ produces a `DEP0137` warning. It does not fix the upstream file-handle leak.
 :::
 
 You can run complete Tardis Machine WebSocket replays from Python or Rust and write the results in
-Nautilus Parquet format. Both interfaces call the same Rust replay implementation.
+Xi Trader Parquet format. Both interfaces call the same Rust replay implementation.
 
 The end-to-end `run_tardis_machine_replay` data pipeline function uses a specified
 [configuration](#configuration) to execute the following steps:
@@ -230,7 +230,7 @@ You can request data for the first day of each month without a Tardis Machine AP
 dates require `TM_API_KEY`.
 :::
 
-This process is optimized for direct output to a Nautilus Parquet data catalog.
+This process is optimized for direct output to a Xi Trader Parquet data catalog.
 Set `XI_PATH` to the parent directory that contains the `catalog/` subdirectory. Parquet
 files are written under `<XI_PATH>/catalog/data/` in subdirectories by data type and
 instrument or bar type.
@@ -313,7 +313,7 @@ An example configuration file is available at `crates/adapters/tardis/bin/exampl
 The `book_snapshot_output` configuration option controls how Tardis `book_snapshot_*` messages are
 converted and stored.
 
-| Value    | Nautilus type     | Output directory     | Description                             |
+| Value    | Xi Trader type     | Output directory     | Description                             |
 | :------- | :---------------- | :------------------- | :-------------------------------------- |
 | `deltas` | `OrderBookDeltas` | `order_book_deltas/` | Clear and add deltas for each snapshot. |
 | `depth`  | `OrderBookDepth`  | `order_book_depths/` | Snapshots with all price levels.        |
@@ -431,7 +431,7 @@ cargo run -p xi-tardis --features replay --bin tardis-replay <path_to_your_confi
 
 ### Option-chain backtest catalog
 
-An option-chain backtest starts after the Tardis replay has written data to the Nautilus
+An option-chain backtest starts after the Tardis replay has written data to the Xi Trader
 catalog. The backtest loader does not request missing Tardis data during a run, so the
 catalog must contain:
 
@@ -498,7 +498,7 @@ convert_tardis_options_chain_csv(
 ## Loading Tardis CSV data
 
 Tardis-format CSV data can be loaded using either Python or Rust. The loader reads the CSV text data
-from disk and parses it into Nautilus data. Both interfaces call the same Rust loader.
+from disk and parses it into Xi Trader data. Both interfaces call the same Rust loader.
 
 You can also specify a `limit` parameter for the `load_*` functions to control the maximum number
 of rows loaded.
@@ -729,8 +729,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 The replay pipeline and data client request metadata for every exchange in their configured Tardis
 options before connecting to Tardis Machine. They use the
 [Tardis instruments metadata API](https://docs.tardis.dev/api/instruments-metadata-api) to parse
-instrument metadata into Nautilus definitions. The data client also publishes those definitions to
-the Nautilus data engine.
+instrument metadata into Xi Trader definitions. The data client also publishes those definitions to
+the Xi Trader data engine.
 
 :::note
 A `TARDIS_API_KEY` for an active Tardis pro or business subscription is required. The automatic
@@ -818,10 +818,10 @@ Tardis metadata carries neither field. The adapter sets `exercise_style` and `se
 [Option-chain CSV catalog conversion](#option-chain-csv-catalog-conversion) applies the `deribit` row.
 See [Options](../concepts/options.md#exercise-style-and-settlement-type) for the values.
 
-## Nautilus data client
+## Xi Trader data client
 
 `TardisDataClientConfig` and `TardisDataClientFactory` integrate a configured Tardis Machine stream
-with a Nautilus node. The configuration selects one mode:
+with a Xi Trader node. The configuration selects one mode:
 
 - A non-empty `options` list connects to the historical `ws-replay-normalized` endpoint.
 - When `options` is empty, a non-empty `stream_options` list connects to the real-time
@@ -898,5 +898,5 @@ rm -rf "$tardis_test_dir"
 
 :::info
 For additional features or to contribute to the Tardis adapter, please see our
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

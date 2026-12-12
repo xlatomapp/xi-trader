@@ -16,7 +16,7 @@
 
 //! Hyperliquid-specific custom data types.
 //!
-//! These types carry Hyperliquid domain data through the Nautilus data engine as
+//! These types carry Hyperliquid domain data through the Xi Trader data engine as
 //! [`CustomData`](xi_model::data::CustomData).
 
 use std::collections::HashMap;
@@ -119,7 +119,7 @@ pub struct HyperliquidImpactPrices {
 pub struct HyperliquidDexAssetCtx {
     /// Hyperliquid dex identifier. The default perp dex uses the empty string.
     pub dex: String,
-    /// Canonical Nautilus instrument ID.
+    /// Canonical Xi Trader instrument ID.
     pub instrument_id: InstrumentId,
     /// Mark price.
     pub mark_price: Price,
@@ -173,7 +173,7 @@ pub struct HyperliquidTwapHistory {
     pub twap_id: Option<u64>,
     /// Raw Hyperliquid coin symbol from `state.coin`.
     pub coin: String,
-    /// Resolved Nautilus instrument ID when the coin is known in cache.
+    /// Resolved Xi Trader instrument ID when the coin is known in cache.
     #[custom_data_field(serde)]
     pub instrument_id: Option<InstrumentId>,
     /// TWAP order side.
@@ -224,7 +224,7 @@ pub struct HyperliquidTwapSliceFill {
     pub twap_id: u64,
     /// Raw Hyperliquid coin symbol from the fill.
     pub coin: String,
-    /// Resolved Nautilus instrument ID when the coin is known in cache.
+    /// Resolved Xi Trader instrument ID when the coin is known in cache.
     #[custom_data_field(serde)]
     pub instrument_id: Option<InstrumentId>,
     /// Fill price.

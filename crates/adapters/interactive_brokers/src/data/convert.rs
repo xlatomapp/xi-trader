@@ -336,7 +336,7 @@ fn _validate_bar_prices(open: &mut f64, high: &mut f64, low: &mut f64, close: &f
     }
 }
 
-/// Convert IB Bar to Nautilus Bar.
+/// Convert IB Bar to Xi Trader Bar.
 ///
 /// `ts_event` and `ts_init` are set to the bar close ([`bar_close_from_open`]).
 ///

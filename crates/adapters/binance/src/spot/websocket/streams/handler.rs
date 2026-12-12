@@ -54,7 +54,7 @@ use crate::common::{
 ///
 /// Decodes raw SBE binary frames into venue-specific event types without
 /// performing domain conversion. The data client layer owns instrument
-/// lookups and Nautilus type construction.
+/// lookups and Xi Trader type construction.
 pub(super) struct BinanceSpotWsFeedHandler {
     #[allow(dead_code)]
     signal: Arc<AtomicBool>,

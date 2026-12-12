@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! WebSocket message parsers for converting Kraken Futures streaming data to Nautilus domain models.
+//! WebSocket message parsers for converting Kraken Futures streaming data to Xi Trader domain models.
 
 use anyhow::Context;
 use rust_decimal::Decimal;

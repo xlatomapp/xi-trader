@@ -43,7 +43,7 @@ use crate::{
 impl DeribitHttpClient {
     /// High-level Deribit HTTP client with domain-level abstractions.
     ///
-    /// This client wraps the raw HTTP client and provides methods that use Nautilus
+    /// This client wraps the raw HTTP client and provides methods that use Xi Trader
     /// domain types. It maintains an instrument cache for efficient lookups.
     #[new]
     #[pyo3(signature = (
@@ -181,7 +181,7 @@ impl DeribitHttpClient {
         })
     }
 
-    /// Requests a specific instrument by its Nautilus instrument ID.
+    /// Requests a specific instrument by its Xi Trader instrument ID.
     ///
     /// This is a high-level method that fetches the raw instrument data from Deribit
     /// and converts it to a Nautilus `InstrumentAny` type.

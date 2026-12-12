@@ -180,7 +180,7 @@ override what you need.
 For a step-by-step walkthrough, see the
 [Write an Actor (Rust)](../how_to/write_rust_actor.md) how-to guide.
 For an actor with market-data subscriptions, see
-[`DataTester`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/testkit/src/testers/data).
+[`DataTester`](https://github.com/xlatomapp/xi-trader/tree/main/crates/testkit/src/testers/data).
 
 ## Strategies
 
@@ -192,7 +192,7 @@ Normal strategy logic uses `Strategy` methods and facade methods on `self` to re
 also override order event handlers on the `Strategy` trait, such as `on_order_filled` (`OrderFilled`) and
 `on_order_canceled` (`OrderCanceled`).
 
-The built-in [`OrderBookImbalance`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/trading/src/examples/strategies/orderbook_imbalance)
+The built-in [`OrderBookImbalance`](https://github.com/xlatomapp/xi-trader/tree/main/crates/trading/src/examples/strategies/orderbook_imbalance)
 uses the same Rust implementation from Rust and Python. Its managed book subscription reads current best
 sizes, submits capped FOK or IOC limit orders, and supports dry-run signal reporting.
 
@@ -339,9 +339,9 @@ and corrective action.
 For a step-by-step walkthrough, see the
 [Write a Strategy (Rust)](../how_to/write_rust_strategy.md) how-to guide.
 For complete examples, see
-[`EmaCross`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/trading/src/examples/strategies/ema_cross)
+[`EmaCross`](https://github.com/xlatomapp/xi-trader/tree/main/crates/trading/src/examples/strategies/ema_cross)
 and
-[`GridMarketMaker`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/trading/src/examples/strategies/grid_mm).
+[`GridMarketMaker`](https://github.com/xlatomapp/xi-trader/tree/main/crates/trading/src/examples/strategies/grid_mm).
 
 ### Running Rust components
 
@@ -420,7 +420,7 @@ cargo run -p xi-backtest --features examples --example engine-ema-cross
 ```
 
 Source:
-[`crates/backtest/examples/engine_ema_cross.rs`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/backtest/examples/engine_ema_cross.rs)
+[`crates/backtest/examples/engine_ema_cross.rs`](https://github.com/xlatomapp/xi-trader/tree/main/crates/backtest/examples/engine_ema_cross.rs)
 
 ### `BacktestNode` (high-level API)
 
@@ -433,7 +433,7 @@ cargo run -p xi-backtest --features examples,streaming --example node-ema-cross
 ```
 
 Source:
-[`crates/backtest/examples/node_ema_cross.rs`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/backtest/examples/node_ema_cross.rs)
+[`crates/backtest/examples/node_ema_cross.rs`](https://github.com/xlatomapp/xi-trader/tree/main/crates/backtest/examples/node_ema_cross.rs)
 
 ## Live trading
 

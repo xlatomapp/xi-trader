@@ -705,5 +705,5 @@ new file, and change the catalog path. Check the file schema, the opening snapsh
 instrument precision before you load it. The [CoinAPI integration guide](../integrations/coinapi.md#flat-files)
 describes the buckets, the accepted CSV layout, and the timestamp rules.
 
-[rust-program]: https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/tutorials/src/bin/coinapi_lighter_book_imbalance.rs
-[python-program]: https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/backtest/coinapi_lighter_book_imbalance.py
+[rust-program]: https://github.com/xlatomapp/xi-trader/blob/main/examples/tutorials/src/bin/coinapi_lighter_book_imbalance.rs
+[python-program]: https://github.com/xlatomapp/xi-trader/blob/main/examples/backtest/coinapi_lighter_book_imbalance.py

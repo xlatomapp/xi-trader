@@ -16,7 +16,7 @@ Lighter lists real-world asset (RWA) perpetuals that trade continuously, includi
 single-name equity markets. See Lighter's [RWA docs] and [market specifications]
 for current venue details. Databento's [US Equities][Databento US Equities]
 datasets provide US equity top-of-book data for `NVDA`, with `mbp-1` available
-through the Nautilus Databento adapter.
+through the Xi Trader Databento adapter.
 
 `CompositeMarketMaker` is a small two-input market maker:
 
@@ -71,7 +71,7 @@ lifecycle, inventory, and quote state remain inside the same event-driven runtim
 ## Prerequisites
 
 - A Rust toolchain (MSRV 1.100.1 or newer).
-- A Cargo project with the Nautilus, Lighter, and Databento crates as
+- A Cargo project with the Xi Trader, Lighter, and Databento crates as
   dependencies (see [Project setup](#project-setup)).
 - Python 3.13+ to regenerate the rendered panels.
 - A Databento API key with live access to Databento US Equities Mini
@@ -399,16 +399,16 @@ them immediately after the cash session closes.
 For a pure fair-value strategy, use this tutorial's client setup. Write a small variant that anchors bid/ask
 directly on the Databento mid. Then check the Lighter BBO only for post-only and basis limits.
 
-[composite-market-maker]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/trading/src/examples/strategies/composite_market_maker/strategy.rs
+[composite-market-maker]: https://github.com/xlatomapp/xi-trader/blob/main/crates/trading/src/examples/strategies/composite_market_maker/strategy.rs
 [live-node]: ../how_to/run_rust_live_trading.md
 [project-setup]: ../concepts/rust.md#project-setup
 [lighter-get-started]: ../how_to/get_started_lighter.md
 [databento-symbology]: ../integrations/databento.md#instrument-ids-and-symbology
-[databento-publishers]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/databento/publishers.json
+[databento-publishers]: https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/databento/publishers.json
 [RWA docs]: https://docs.lighter.xyz/trading/real-world-assets-rwas
 [market specifications]: https://docs.lighter.xyz/trading/real-world-assets-rwas/market-specifications
 [market details endpoint]: https://mainnet.zklighter.elliot.ai/api/v1/orderBookDetails
 [testnet market details]: https://api.testnet.lighter.xyz/api/v1/orderBookDetails
 [Databento US Equities]: https://databento.com/blog/introducing-databento-us-equities
-[example-script]: https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/tutorials/src/bin/lighter_nvda_composite_mm.rs
-[python-example-script]: https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/lighter/nvda_composite_mm.py
+[example-script]: https://github.com/xlatomapp/xi-trader/blob/main/examples/tutorials/src/bin/lighter_nvda_composite_mm.rs
+[python-example-script]: https://github.com/xlatomapp/xi-trader/blob/main/examples/live/lighter/nvda_composite_mm.py

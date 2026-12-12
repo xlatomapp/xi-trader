@@ -109,7 +109,7 @@ const AX_GLOBAL_RATE_KEY: &str = "architect:global";
 /// Raw HTTP client for low-level AX Exchange API operations.
 ///
 /// This client handles request/response operations with the AX Exchange API,
-/// returning venue-specific response types. It does not parse to Nautilus domain types.
+/// returning venue-specific response types. It does not parse to Xi Trader domain types.
 /// Order-management operations require `orders_base_url` when `base_url` is a custom endpoint.
 pub struct AxRawHttpClient {
     base_url: String,
@@ -1848,7 +1848,7 @@ impl AxHttpClient {
         parse_index_price(latest, &instrument, ts_init).map(Some)
     }
 
-    /// Requests funding rates from Ax and parses them to Nautilus types.
+    /// Requests funding rates from Ax and parses them to Xi Trader types.
     ///
     /// Traverses the provider's cursor chain. This is a best-effort historical
     /// read, not an atomic snapshot if AX corrects rows during the traversal.
@@ -2006,7 +2006,7 @@ impl AxHttpClient {
     /// Requests the funding-slot schedule for a symbol on a trading day.
     ///
     /// AX returns a single response covering the whole trading day, so there
-    /// is no pagination. The schedule has no Nautilus domain equivalent, so
+    /// is no pagination. The schedule has no Xi Trader domain equivalent, so
     /// the venue response is returned verbatim.
     ///
     /// # Errors

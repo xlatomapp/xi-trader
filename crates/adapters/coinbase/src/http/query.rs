@@ -17,7 +17,7 @@
 //!
 //! These types serialize to the exact JSON shape Coinbase expects on its
 //! POST endpoints. The raw HTTP client takes one of these types per endpoint;
-//! the domain HTTP client builds them from Nautilus types.
+//! the domain HTTP client builds them from Xi Trader types.
 
 use jiff::Timestamp;
 use rust_decimal::Decimal;

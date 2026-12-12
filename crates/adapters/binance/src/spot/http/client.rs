@@ -2733,7 +2733,7 @@ fn spot_sbe_stp(mode: Option<BinanceSelfTradePreventionMode>) -> SbeSelfTradePre
 ///
 /// Wraps [`BinanceRawSpotHttpClient`] and provides domain-level methods:
 /// - Simple types (ping, `server_time`): Pass through from raw client.
-/// - Complex types (instruments, orders): Transform to Nautilus domain types.
+/// - Complex types (instruments, orders): Transform to Xi Trader domain types.
 pub struct BinanceSpotHttpClient {
     inner: Arc<BinanceRawSpotHttpClient>,
     clock: &'static AtomicTime,
@@ -2971,7 +2971,7 @@ impl BinanceSpotHttpClient {
         }
     }
 
-    /// Requests Nautilus instruments for all trading symbols.
+    /// Requests Xi Trader instruments for all trading symbols.
     ///
     /// Fetches exchange info via SBE and parses each symbol into a `CurrencyPair`.
     /// Non-trading symbols are skipped with a debug log.
@@ -2984,7 +2984,7 @@ impl BinanceSpotHttpClient {
             .await
     }
 
-    /// Requests configured Nautilus instruments.
+    /// Requests configured Xi Trader instruments.
     ///
     /// Non-trading symbols are skipped with a debug log unless explicitly
     /// selected via `load_ids` or the `symbols` filter.
@@ -3432,7 +3432,7 @@ impl BinanceSpotHttpClient {
             .ok_or_else(|| InstrumentLookupError::not_found(instrument_id).into())
     }
 
-    /// Requests the account state with Nautilus types.
+    /// Requests the account state with Xi Trader types.
     ///
     /// # Errors
     ///
@@ -3768,7 +3768,7 @@ impl BinanceSpotHttpClient {
 
     /// Submits a new order to the venue.
     ///
-    /// Converts Nautilus domain types to Binance-specific parameters
+    /// Converts Xi Trader domain types to Binance-specific parameters
     /// and returns an `OrderStatusReport`.
     ///
     /// # Errors

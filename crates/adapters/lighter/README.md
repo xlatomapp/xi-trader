@@ -1,13 +1,13 @@
 # xi-lighter
 
 
-[XiTrader](https://nautilustrader.io) adapter for the [Lighter](https://lighter.xyz) decentralized spot and perpetuals exchange.
+Xi Trader adapter for the [Lighter](https://lighter.xyz) decentralized spot and perpetuals exchange.
 
 The `xi-lighter` crate implements the Lighter protocol adapter for XiTrader, including
 typed HTTP and WebSocket clients, REST and stream models, venue parsing, data and execution
 client wiring, and an in-tree L2 signer for the official **Lighter API**. It supports the Lighter
 and Robinhood Chain deployments with deployment-specific endpoints, chain IDs, settlement
-currencies, and Nautilus venue defaults.
+currencies, and Xi Trader venue defaults.
 
 Lighter is a high-throughput central-limit-order-book decentralized crypto exchange
 for spot and perpetual futures, settling on Ethereum via a custom zero-knowledge rollup.
@@ -21,7 +21,7 @@ The official Lighter API reference can be found at <https://docs.lighter.xyz/api
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+Xi Trader is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -107,7 +107,7 @@ used by the L2 transaction signer are listed in
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

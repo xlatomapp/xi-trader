@@ -23,8 +23,8 @@ The Rust crate also exposes `CoinApiHttpClient` and `CoinApiWebSocketClient` for
 ## Examples
 
 - [Backtest with Equity Perpetual Order Book Data (CoinAPI)](../tutorials/backtest_orderbook_coinapi.md)
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/coinapi/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/coinapi/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/coinapi/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/coinapi/examples/)
 
 The live examples stream Coinbase BTC/USD quotes, trades, and one-minute bars, and request historical
 bars. Set the instrument, subscriptions, REST credit budget, and price precision for your feed.
@@ -367,7 +367,7 @@ set a [price precision override](#price-precision-overrides). Size precision has
 
 Set `price_precisions` to replace the price precision for a selected instrument. The client
 applies it when it builds the instrument, so the definition, streams, and historical responses all
-use it. An override for an instrument outside the selections, or above the maximum Nautilus
+use it. An override for an instrument outside the selections, or above the maximum Xi Trader
 precision, fails at construction. Size precision has no override.
 
 For Coinbase BTC/USD one-second OHLCV, a price such as `50425.525` requires three decimal places.
@@ -923,5 +923,5 @@ IDs for subscriptions.
 
 :::info
 To contribute to the CoinAPI adapter, see the
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

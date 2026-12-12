@@ -36,7 +36,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For project information, see the [repository](https://github.com/xlatomapp/xi-trader).
 
 See the root LICENSE and project documentation for licensing and usage limitations.

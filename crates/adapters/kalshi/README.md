@@ -1,7 +1,7 @@
 # xi-kalshi
 
 
-[XiTrader](https://nautilustrader.io) adapter for [Kalshi](https://kalshi.com), a regulated event contracts exchange.
+Xi Trader adapter for [Kalshi](https://kalshi.com), a regulated event contracts exchange.
 
 The `xi-kalshi` crate provides instrument loading, live and historical market data, and order execution
 for binary event contracts through the **Kalshi API v2**. It includes typed HTTP and WebSocket clients,
@@ -16,7 +16,7 @@ The official Kalshi API reference can be found at <https://docs.kalshi.com/>.
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+Xi Trader is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -59,7 +59,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

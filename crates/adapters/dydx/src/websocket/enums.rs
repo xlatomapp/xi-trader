@@ -199,7 +199,7 @@ pub enum DydxWsMessage {
 /// Venue-specific message emitted by the handler to consumers.
 ///
 /// The handler deserializes raw WebSocket JSON into these typed variants
-/// without converting to Nautilus domain types. Consumers (data client,
+/// without converting to Xi Trader domain types. Consumers (data client,
 /// execution client, Python bindings) perform the final conversion using
 /// their own instrument caches.
 #[derive(Clone, Debug)]

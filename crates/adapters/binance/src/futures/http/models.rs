@@ -1224,7 +1224,7 @@ impl BinanceFuturesOrderType {
         false // Binance Futures doesn't have a dedicated post-only type
     }
 
-    /// Converts to Nautilus order type.
+    /// Converts to Xi Trader order type.
     ///
     /// # Errors
     ///
@@ -1235,7 +1235,7 @@ impl BinanceFuturesOrderType {
 }
 
 impl BinanceTimeInForce {
-    /// Converts to Nautilus time in force.
+    /// Converts to Xi Trader time in force.
     ///
     /// # Errors
     ///
@@ -1254,7 +1254,7 @@ impl BinanceTimeInForce {
 }
 
 impl BinanceOrderStatus {
-    /// Converts to Nautilus order status.
+    /// Converts to Xi Trader order status.
     ///
     /// # Errors
     ///

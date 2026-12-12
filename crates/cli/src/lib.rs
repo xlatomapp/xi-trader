@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Command-line interface and tools for [XiTrader](https://nautilustrader.io).
+//! Command-line interface and tools for Xi Trader.
 //!
 //! The `xi-cli` crate provides a command-line interface for managing and
 //! operating XiTrader installations. It includes tools for database management,
@@ -35,7 +35,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single

@@ -152,4 +152,4 @@ The first 15 trades warm up both EMAs and establish their initial relation. A re
 and still produce zero crossovers. The renderer expects a crossover for Panel B.
 
 [play-by-play]: https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873007
-[python-program]: https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/backtest/finfeed_kalshi_nfl_ema_cross.py
+[python-program]: https://github.com/xlatomapp/xi-trader/blob/main/examples/backtest/finfeed_kalshi_nfl_ema_cross.py

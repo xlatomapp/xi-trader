@@ -1,7 +1,7 @@
 # xi-common
 
 
-Common componentry for [XiTrader](https://nautilustrader.io).
+Common componentry for Xi Trader.
 
 The `xi-common` crate provides shared components and utilities that form the system foundation for
 XiTrader applications. This includes the actor system, message bus, caching layer, and other
@@ -9,7 +9,7 @@ essential services.
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+Xi Trader is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -43,7 +43,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

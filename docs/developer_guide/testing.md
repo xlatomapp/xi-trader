@@ -264,7 +264,7 @@ tests for additional combinations that illustrate the same rule.
 
 Run changed scenarios and affected existing tests. Use a standard Rust test harness with one
 `#[tokio::test]` per suite so nextest discovers it. Follow the
-[live runner](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/tests/spec/main.rs):
+[live runner](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/tests/spec/main.rs):
 
 - Use `fail_on_skipped()` so unmatched steps fail.
 - Assert that `execution_has_failed()` is false and at least one step passed. Failed assertions,
@@ -387,11 +387,11 @@ doctests and focused tests known to work with the libtest runner.
 
 #### Gherkin reconciliation scenarios
 
-The [startup feature](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/tests/spec/features/reconciliation_startup.feature)
+The [startup feature](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/tests/spec/features/reconciliation_startup.feature)
 exercises `start()` and `run()` with scripted venue responses. It checks what actors and strategies
 observe when they start, and whether replay after a restart preserves the recovered state.
 
-The [runtime feature](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/tests/spec/features/reconciliation_runtime.feature)
+The [runtime feature](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/tests/spec/features/reconciliation_runtime.feature)
 drives individual runtime checks through the execution manager and applies their events through
 the execution engine. It checks the requests sent to scripted clients and the resulting order and
 position state. The tests control when each check runs and advance the clock for in-flight retries.

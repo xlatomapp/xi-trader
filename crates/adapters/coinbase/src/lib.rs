@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for
+//! Xi Trader adapter for
 //! Coinbase Advanced Trade.
 //!
 //! The `xi-coinbase` crate provides instrument loading, live market data, and order execution for
@@ -26,7 +26,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -45,8 +45,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/coinbase/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/coinbase/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/coinbase)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/coinbase/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/coinbase)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

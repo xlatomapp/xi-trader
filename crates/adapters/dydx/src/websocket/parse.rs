@@ -16,7 +16,7 @@
 
 //! Parsing utilities for dYdX WebSocket messages.
 //!
-//! Converts WebSocket-specific message formats into Nautilus domain types
+//! Converts WebSocket-specific message formats into Xi Trader domain types
 //! by transforming them into HTTP-equivalent structures and delegating to
 //! the HTTP parser for consistency.
 

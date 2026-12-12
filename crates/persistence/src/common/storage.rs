@@ -571,7 +571,7 @@ pub fn normalize_storage_location(path: &str) -> anyhow::Result<String> {
     Ok(url.as_str().trim_end_matches('/').to_string())
 }
 
-/// Creates an object-store storage backend from a Nautilus storage URI.
+/// Creates an object-store storage backend from a Xi Trader storage URI.
 ///
 /// # Errors
 ///

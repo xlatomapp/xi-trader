@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! System-level components and orchestration for [XiTrader](https://nautilustrader.io).
+//! System-level components and orchestration for Xi Trader.
 //!
 //! The `xi-system` crate provides the core system architecture for orchestrating trading systems,
 //! including the kernel that manages all engines, configuration management,
@@ -26,7 +26,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -36,7 +36,7 @@
 //!
 //! This crate provides feature flags to control source code inclusion during compilation,
 //! depending on the intended use case, i.e. whether to provide Python bindings
-//! for the [xi_trader](https://pypi.org/project/nautilus_trader) Python package,
+//! for the `xi_trader` Python package,
 //! or as part of a Rust only build.
 //!
 //! - `defi`: Enables DeFi (Decentralized Finance) support.

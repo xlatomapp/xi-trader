@@ -23,8 +23,8 @@ Direct client access is available for lower-level API calls.
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/hyperliquid/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/hyperliquid/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/hyperliquid/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/hyperliquid/examples/)
 
 ## Builder code attribution
 
@@ -505,7 +505,7 @@ Protocol references:
 ### Wildcard character sanitization
 
 HIP-3 venue names can contain `*` or `?`, such as `dex:STREAMABCD****-USD-PERP`.
-These characters mean zero-or-more and one-character matches in Nautilus message bus patterns,
+These characters mean zero-or-more and one-character matches in Xi Trader message bus patterns,
 so leaving them in topic strings would corrupt subscription routing.
 
 The adapter replaces both with `x` in `InstrumentId.symbol`. Subscribe to the sanitized symbol:
@@ -746,7 +746,7 @@ report can prevent startup. See [instrument availability](../concepts/execution/
 
 The loader includes canonical and non-canonical pairs from `spotMeta.universe`. A spot balance identified
 by its base token resolves to the canonical pair when available, then to the pair with the lowest venue
-index. Later definitions with a colliding Nautilus symbol are dropped with a warning and cannot be traded.
+index. Later definitions with a colliding Xi Trader symbol are dropped with a warning and cannot be traded.
 
 Each data connection owns one refresh task. It refetches the universe `update_instruments_interval_mins`
 minutes after connect and after each completed pass. Disconnect, reset, and stop cancel it, including an
@@ -804,7 +804,7 @@ refresh, which polls at the interval set by `update_instruments_interval_mins`.
 
 Mark prices, index prices, and funding rates apply to both standard and HIP-3 perpetuals.
 
-| Data type         | Sub. | Snapshot | Hist. | Nautilus type                 | Notes                                            |
+| Data type         | Sub. | Snapshot | Hist. | Xi Trader type                 | Notes                                            |
 | ----------------- | ---- | -------- | ----- | ----------------------------- | ------------------------------------------------ |
 | Trade ticks       | ✓    | -        | ✓     | `TradeTick`                   | WebSocket trades; `recentTrades`.                |
 | Public trades     | ✓    | -        | ✓     | `HyperliquidPublicTrade`      | Opt-in custom data with counterparties and hash. |
@@ -1228,7 +1228,7 @@ any instrument you intend to trade with quote-denominated quantities.
 significant figures and a per-asset decimal cap (`6 - szDecimals` for perps and
 `8 - szDecimals` for spot). Integer prices are valid at any magnitude. For example, around
 $2,600 the tick is $0.10 even when the instrument has `price_precision=2`. At $123,456 the
-next higher tick is $123,457. Nautilus spot and perpetual instruments expose this grid through
+next higher tick is $123,457. Xi Trader spot and perpetual instruments expose this grid through
 the `SIGNIFICANT_FIGURES_5` tick scheme. See Hyperliquid's
 [tick and lot size rules](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/tick-and-lot-size).
 
@@ -1417,7 +1417,7 @@ Rust exposes `HyperliquidHttpClient::schedule_cancel(Option<u64>)` and
 `HyperliquidExecutionClient::schedule_cancel(Option<u64>)`. The latter requires direct ownership of the
 concrete client and shares its signer and nonce counter. Nodes use the configuration above.
 
-The [scheduled-cancel example](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/hyperliquid/examples/scheduled_cancel.rs)
+The [scheduled-cancel example](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/hyperliquid/examples/scheduled_cancel.rs)
 refuses to run with open orders, arms and replaces a deadline, then attempts to clear it even if an update fails.
 It defaults to testnet. Configure credentials for the chosen environment; API wallets also require
 `HYPERLIQUID_ACCOUNT_ADDRESS` set to their master account. From the repository root, run:
@@ -1450,7 +1450,7 @@ Replacement rules depend on the original order. An executable limit replacement 
 
 The linked API description allows only non-trigger replacements with `always_place` false.
 The venue also accepts same-kind replacements for existing trigger orders with `a` absent.
-Nautilus strategy modifications retain the cached order's kind and time in force.
+Xi Trader strategy modifications retain the cached order's kind and time in force.
 
 The execution client sends one `modify` action per `ModifyOrder`. For direct `batchModify` calls,
 the venue processes each modification separately. An invalid replacement does not roll back
@@ -1468,7 +1468,7 @@ The modify acknowledgement only confirms success. The
 then delivers an `ACCEPTED(new_oid)` status report, followed by a `CANCELED(old_oid)` for the
 original leg.
 
-The execution client's [`WsDispatchState`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/hyperliquid/src/websocket/dispatch.rs)
+The execution client's [`WsDispatchState`](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/hyperliquid/src/websocket/dispatch.rs)
 detects and deduplicates replacements so strategies never see them as new orders:
 
 - Submission registers an `OrderContext` by `client_order_id`, carrying the strategy, instrument, side,
@@ -2221,7 +2221,7 @@ and WebSocket posts.
 On the node builder, register `HyperliquidDataClientConfig` with `HyperliquidDataClientFactory` and
 `HyperliquidExecutionClientConfig` with `HyperliquidExecutionClientFactory`. The node supplies `TraderId`;
 execution config supplies `AccountId`. See the complete `LiveNode.builder(...)` wiring in the
-[Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/hyperliquid/).
+[Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/hyperliquid/).
 
 When `environment=HyperliquidEnvironment.TESTNET`, the adapter uses
 `HYPERLIQUID_TESTNET_PK` and `HYPERLIQUID_TESTNET_VAULT` instead of the mainnet environment
@@ -2231,5 +2231,5 @@ variables.
 
 :::info
 For feature requests or contributions, see the
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

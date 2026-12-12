@@ -572,7 +572,7 @@ pub(crate) fn fills_for_order<'a>(
 /// Responses that carry the hash remove their matching entry directly;
 /// responses without one fall back to FIFO-head attribution, so the queue
 /// order still matches the send order. The `kind` records whether the entry
-/// has an originating Nautilus order that should receive a typed
+/// has an originating Xi Trader order that should receive a typed
 /// order event on a venue rejection.
 #[derive(Clone, Debug)]
 pub(crate) struct PendingSendTx {

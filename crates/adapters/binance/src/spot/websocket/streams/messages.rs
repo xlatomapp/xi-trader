@@ -17,7 +17,7 @@
 //! Binance Spot WebSocket message types.
 //!
 //! The handler emits venue-specific types via [`BinanceSpotWsMessage`].
-//! Data client layers convert these to Nautilus domain types.
+//! Data client layers convert these to Xi Trader domain types.
 
 use serde::{Deserialize, Serialize};
 use xi_network::websocket::WebSocketClient;
@@ -31,7 +31,7 @@ pub use crate::spot::sbe::stream::{
 /// Output message from the Spot WebSocket streams handler.
 ///
 /// Contains venue-specific SBE-decoded event types. The data client layer
-/// converts these to Nautilus domain types using parse functions with
+/// converts these to Xi Trader domain types using parse functions with
 /// instrument context.
 #[derive(Clone, Debug)]
 pub enum BinanceSpotWsMessage {

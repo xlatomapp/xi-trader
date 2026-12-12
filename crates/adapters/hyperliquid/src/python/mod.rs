@@ -58,7 +58,7 @@ use crate::{
     http::{HyperliquidHttpClient, models::Cloid},
 };
 
-/// Approve the Nautilus builder fee for Hyperliquid trading.
+/// Approve the Xi Trader builder fee for Hyperliquid trading.
 ///
 /// One-time setup signing an `ApproveBuilderFee` action at a 0% max fee rate,
 /// enabling the zero-fee builder attribution. Reads the private key from
@@ -87,7 +87,7 @@ fn py_builder_fee_approve() -> PyResult<bool> {
     .map_err(|_| to_pyruntime_err("Thread panicked"))?
 }
 
-/// Revoke the Nautilus builder fee approval for Hyperliquid trading.
+/// Revoke the Xi Trader builder fee approval for Hyperliquid trading.
 ///
 /// Signs an `ApproveBuilderFee` action at a 0% max fee rate, capping any
 /// previously approved builder fee at zero. Reads the private key from

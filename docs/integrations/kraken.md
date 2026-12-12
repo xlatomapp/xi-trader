@@ -26,8 +26,8 @@ for direct API access.
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/kraken/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/kraken/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/kraken/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/kraken/examples/)
 
 ## Kraken documentation
 
@@ -1680,7 +1680,7 @@ To test with Kraken Futures demo (paper trading):
    `environment=KrakenEnvironment.DEMO` and
    `product_type=KrakenProductType.FUTURES`.
 
-The [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/kraken/)
+The [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/kraken/)
 show the complete demo and live `LiveNode` configurations.
 
 ### Production configuration
@@ -1731,5 +1731,5 @@ operation.
 
 :::info
 To contribute to the Kraken adapter, see the
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

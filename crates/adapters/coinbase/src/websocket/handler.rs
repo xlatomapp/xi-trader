@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Feed handler for parsing Coinbase WebSocket messages into Nautilus types.
+//! Feed handler for parsing Coinbase WebSocket messages into Xi Trader types.
 
 use std::{fmt::Debug, sync::Arc};
 
@@ -138,7 +138,7 @@ pub struct UserOrderUpdate {
     pub ts_init: UnixNanos,
 }
 
-/// Nautilus-typed messages produced by the feed handler.
+/// Xi Trader-typed messages produced by the feed handler.
 #[derive(Clone, Debug)]
 pub enum XiWsMessage {
     /// Trade tick from `market_trades` channel.
@@ -179,7 +179,7 @@ struct VenueError {
     message: String,
 }
 
-/// Processes raw WebSocket messages into Nautilus domain types.
+/// Processes raw WebSocket messages into Xi Trader domain types.
 #[derive(Debug)]
 pub struct FeedHandler {
     clock: &'static AtomicTime,

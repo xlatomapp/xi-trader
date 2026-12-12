@@ -27,12 +27,12 @@
 //! All write operations (`insert`, `update`, `delete`, `flush`) are routed
 //! through the command channel so they execute on the WRITE connection. This
 //! avoids cross-runtime I/O issues since the WRITE connection is always
-//! created on the Nautilus runtime.
+//! created on the Xi Trader runtime.
 //!
 //! Synchronous callers (`close`, `flushdb_sync`) use `std::sync::mpsc` reply
 //! channels to wait for the background task. `close` requests cancellation
 //! after five seconds without write progress. Pending writes may not have
-//! been persisted. On the Nautilus runtime, both calls use
+//! been persisted. On the Xi Trader runtime, both calls use
 //! `block_in_place` to let other tasks run while the caller waits.
 
 use std::{
@@ -527,7 +527,7 @@ impl RedisCacheDatabase {
 
     /// Loads custom data from Redis matching the given `data_type` (blocking).
     ///
-    /// Spawns the async query on the global Nautilus runtime and blocks until
+    /// Spawns the async query on the global Xi Trader runtime and blocks until
     /// the result arrives via a channel. Safe from any thread context (Python,
     /// test runtimes, plain threads).
     ///
@@ -814,7 +814,7 @@ fn blocking_recv<T>(rx: &mpsc::Receiver<T>) -> Result<T, mpsc::RecvError> {
     block_for_redis_reply(|| rx.recv())
 }
 
-/// Waits for a reply, handing off the worker first when called from the Nautilus runtime.
+/// Waits for a reply, handing off the worker first when called from the Xi Trader runtime.
 ///
 /// The check is whether a runtime handle is current, not whether this thread is a runtime worker.
 /// Both branches block the caller, so a caller that must not block, such as a live node driven by

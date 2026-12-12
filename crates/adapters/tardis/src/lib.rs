@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for [Tardis](https://tardis.dev).
+//! Xi Trader adapter for [Tardis](https://tardis.dev).
 //!
 //! The `xi-tardis` crate combines Tardis instrument metadata, normalized Tardis Machine streams,
 //! and CSV loaders for cryptocurrency market data across exchanges. It supports live data collection,
@@ -24,7 +24,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -45,8 +45,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/tardis/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/tardis/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/tardis)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/tardis/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/tardis)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

@@ -69,7 +69,7 @@ impl ParquetCompression {
     }
 }
 
-/// Provides a configuration for a Tardis Machine -> Nautilus data -> Parquet replay run.
+/// Provides a configuration for a Tardis Machine -> Xi Trader data -> Parquet replay run.
 #[derive(Clone, Debug, Serialize, Deserialize, bon::Builder)]
 #[serde(deny_unknown_fields)]
 pub struct TardisReplayConfig {
@@ -80,9 +80,9 @@ pub struct TardisReplayConfig {
     /// Optional proxy URL for the Tardis HTTP API client.
     /// The Tardis Machine WebSocket transport does not yet support proxying.
     pub proxy_url: Option<SecretString>,
-    /// If symbols should be normalized with Nautilus conventions.
+    /// If symbols should be normalized with Xi Trader conventions.
     pub normalize_symbols: Option<bool>,
-    /// The output directory for writing Nautilus format Parquet files.
+    /// The output directory for writing Xi Trader format Parquet files.
     pub output_path: Option<String>,
     /// The Tardis Machine replay options.
     #[builder(default)]
@@ -126,7 +126,7 @@ pub struct TardisDataClientConfig {
     /// Optional proxy URL for the Tardis HTTP API client.
     /// The Tardis Machine WebSocket transport does not yet support proxying.
     pub proxy_url: Option<SecretString>,
-    /// Whether to normalize symbols to Nautilus conventions.
+    /// Whether to normalize symbols to Xi Trader conventions.
     #[builder(default = true)]
     pub normalize_symbols: bool,
     /// Output format for `book_snapshot_*` messages.

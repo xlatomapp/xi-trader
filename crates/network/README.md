@@ -1,7 +1,7 @@
 # xi-network
 
 
-Network functionality for [XiTrader](https://nautilustrader.io).
+Network functionality for Xi Trader.
 
 The `xi-network` crate provides networking components including HTTP, WebSocket, and raw TCP socket
 clients, rate limiting, backoff strategies, and socket TLS utilities for connecting to
@@ -9,7 +9,7 @@ trading venues and data providers.
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+Xi Trader is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -88,7 +88,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

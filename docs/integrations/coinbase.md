@@ -31,8 +31,8 @@ Python surface available from `xi_trader.adapters.coinbase`:
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/coinbase/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/coinbase/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/coinbase/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/coinbase/examples/)
 
 ## Coinbase documentation
 
@@ -85,7 +85,7 @@ The adapter resolves the product type structurally from API metadata
 `future_product_details.funding_rate` as a perpetual-only structural signal). The fallback heuristic checks
 `display_name` for `PERP` or `Perpetual` substrings.
 
-Examples of full Nautilus instrument IDs:
+Examples of full Xi Trader instrument IDs:
 
 - `BTC-USD.COINBASE` (spot Bitcoin/USD).
 - `ETH-USDC.COINBASE` (spot Ether/USDC).
@@ -346,7 +346,7 @@ from WebSocket channels. Coinbase Advanced Trade does not publish index
 prices or funding rates on any WebSocket channel, so those two streams are
 sourced from REST polling instead.
 
-| Nautilus subscription | Source                      | Notes                                                                       |
+| Xi Trader subscription | Source                      | Notes                                                                       |
 | --------------------- | --------------------------- | --------------------------------------------------------------------------- |
 | Book deltas           | `level2` channel            | `L2_MBP` only; other book types are rejected.                               |
 | Quotes                | `ticker` channel            | Top-of-book from the venue's ticker payload.                                |
@@ -484,7 +484,7 @@ pass the intended `client_id`.
 
 ### Order types
 
-The matrix lists order types as exposed through the Nautilus model. The
+The matrix lists order types as exposed through the Xi Trader model. The
 right column shows the corresponding `order_configuration` keys the adapter
 emits. Coinbase order types not in this table (TWAP, Bracket, Scaled, SOR
 LIMIT IOC) are documented under [Advanced order features](#advanced-order-features)
@@ -590,12 +590,12 @@ rather than from the live stream.
 ## Execution client behavior
 
 This section documents how `CoinbaseExecutionClient` translates Nautilus
-order commands and Coinbase venue events into Nautilus execution events.
+order commands and Coinbase venue events into Xi Trader execution events.
 
 ### Order submission
 
 `submit_order` builds the Coinbase `order_configuration` shape directly from
-Nautilus order fields:
+Xi Trader order fields:
 
 - `MARKET` IOC and GTC (the Nautilus default) -> `market_market_ioc`. FOK -> `market_market_fok`. `Day` and
   `Gtd` are rejected before the HTTP call so callers do not silently receive IOC semantics. A `MARKET` order
@@ -658,7 +658,7 @@ For updates with nonzero cumulative filled quantity and for terminal updates, it
 For orders with reported or discovered fills, it also fetches the complete per-order fill history.
 Recovery retains discovered trade IDs across failed reads and empty scans. It waits until REST reaches
 every pending user-channel target, includes every discovered trade, and each order's unique fill
-quantities sum exactly to its REST filled quantity. For an order not yet tracked from the Nautilus
+quantities sum exactly to its REST filled quantity. For an order not yet tracked from the Xi Trader
 cache, recovery publishes an accepted (or rejected) order status with zero filled quantity before
 the real fill reports, then its final REST status after those fills. The preceding status establishes
 order context without inferring fills. Recovery publishes individual fills across orders in trade-time order. Known orders use native
@@ -929,5 +929,5 @@ The two authenticated binaries read `COINBASE_API_KEY` and
 
 :::info
 For additional features or to contribute to the Coinbase adapter, please see
-our [contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+our [contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

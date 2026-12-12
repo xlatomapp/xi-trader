@@ -263,7 +263,7 @@ impl MakerRebates {
 /// Raw HTTP client for low-level Bybit API operations.
 ///
 /// This client handles request/response operations with the Bybit API,
-/// returning venue-specific response types. It does not parse to Nautilus domain types.
+/// returning venue-specific response types. It does not parse to Xi Trader domain types.
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(module = "xi_trader.adapters.bybit", from_py_object)
@@ -2011,10 +2011,10 @@ impl BybitRawHttpClient {
     feature = "python",
     pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.bybit")
 )]
-/// High-level HTTP client that wraps the raw client and provides Nautilus domain types.
+/// High-level HTTP client that wraps the raw client and provides Xi Trader domain types.
 ///
 /// This client maintains an instrument cache and uses it to parse venue responses
-/// into Nautilus domain objects.
+/// into Xi Trader domain objects.
 pub struct BybitHttpClient {
     pub(crate) inner: Arc<BybitRawHttpClient>,
     pub(crate) instruments_cache: Arc<AtomicMap<Ustr, InstrumentAny>>,

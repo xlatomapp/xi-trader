@@ -55,7 +55,7 @@ impl BybitRawHttpClient {
     /// Raw HTTP client for low-level Bybit API operations.
     ///
     /// This client handles request/response operations with the Bybit API,
-    /// returning venue-specific response types. It does not parse to Nautilus domain types.
+    /// returning venue-specific response types. It does not parse to Xi Trader domain types.
     #[new]
     #[pyo3(signature = (api_key=None, api_secret=None, base_url=None, demo=false, testnet=false, timeout_secs=60, max_retries=3, retry_delay_ms=1000, retry_delay_max_ms=10_000, recv_window_ms=5_000, proxy_url=None))]
     #[expect(clippy::too_many_arguments)]
@@ -198,10 +198,10 @@ impl BybitRawHttpClient {
 #[pymethods]
 impl BybitHttpClient {
     /// Provides a HTTP client for connecting to the [Bybit](https://bybit.com) REST API.
-    /// High-level HTTP client that wraps the raw client and provides Nautilus domain types.
+    /// High-level HTTP client that wraps the raw client and provides Xi Trader domain types.
     ///
     /// This client maintains an instrument cache and uses it to parse venue responses
-    /// into Nautilus domain objects.
+    /// into Xi Trader domain objects.
     #[new]
     #[pyo3(signature = (api_key=None, api_secret=None, base_url=None, demo=false, testnet=false, timeout_secs=60, max_retries=3, retry_delay_ms=1000, retry_delay_max_ms=10_000, recv_window_ms=5_000, proxy_url=None))]
     #[expect(clippy::too_many_arguments)]

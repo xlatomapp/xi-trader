@@ -21,9 +21,9 @@ use xi_model::identifiers::InstrumentId;
 
 use super::{consts::BINANCE_VENUE, enums::BinanceProductType};
 
-/// Converts a Binance symbol to a Nautilus instrument ID.
+/// Converts a Binance symbol to a Xi Trader instrument ID.
 ///
-/// For USD-M perpetuals, appends "-PERP" to match Nautilus symbology.
+/// For USD-M perpetuals, appends "-PERP" to match Xi Trader symbology.
 /// Dated USD-M delivery symbols are preserved.
 /// For COIN-M futures, keeps the symbol as-is (uses "_PERP" format).
 ///
@@ -53,7 +53,7 @@ pub fn format_instrument_id(symbol: &Ustr, product_type: BinanceProductType) -> 
 
 /// Converts a Nautilus instrument ID to a Binance-compatible symbol.
 ///
-/// This function strips common suffixes like "-PERP" that Nautilus uses for
+/// This function strips common suffixes like "-PERP" that Xi Trader uses for
 /// internal symbology but Binance doesn't recognize.
 ///
 /// # Examples
@@ -72,7 +72,7 @@ pub fn format_binance_symbol(instrument_id: &InstrumentId) -> String {
     }
 }
 
-/// Converts a Nautilus instrument ID to a lowercase Binance WebSocket stream symbol.
+/// Converts a Xi Trader instrument ID to a lowercase Binance WebSocket stream symbol.
 ///
 /// This is used for constructing WebSocket stream names which require lowercase symbols.
 #[must_use]

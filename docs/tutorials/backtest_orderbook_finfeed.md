@@ -18,7 +18,7 @@ a losing share for nothing, so share prices lie between 0 and 1 pUSD.
 FinFeed assigns each outcome its own ID. For one outcome, the tutorial loads the instrument
 definition and the order book history:
 
-| FinFeed data                    | Example                                   | Nautilus object                  |
+| FinFeed data                    | Example                                   | Xi Trader object                  |
 | ------------------------------- | ----------------------------------------- | -------------------------------- |
 | Outcome: one side of the market | `BITCOIN-ABOVE-76K-ON-NOVEMBER-3-2026_NO` | `BinaryOption` instrument.       |
 | Book history of that outcome    | Snapshots and level updates by UTC hour   | List of `OrderBookDelta` values. |
@@ -662,5 +662,5 @@ an open position, extend the replay past the last signal and use a new catalog.
 Leave more than `ORDER_DELAY_MS` between the final book update and expiration so the closing
 market order can reach the simulated exchange before trading stops.
 
-[rust-program]: https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/tutorials/src/bin/finfeed_polymarket_book_imbalance.rs
-[python-program]: https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/backtest/finfeed_polymarket_book_imbalance.py
+[rust-program]: https://github.com/xlatomapp/xi-trader/blob/main/examples/tutorials/src/bin/finfeed_polymarket_book_imbalance.rs
+[python-program]: https://github.com/xlatomapp/xi-trader/blob/main/examples/backtest/finfeed_polymarket_book_imbalance.py

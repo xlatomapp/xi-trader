@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Configuration types for live Nautilus system nodes.
+//! Configuration types for live Xi Trader system nodes.
 
 use std::{collections::HashMap, str::FromStr, time::Duration};
 
@@ -743,7 +743,7 @@ impl Default for PluginConfig {
     }
 }
 
-/// Configuration for live Nautilus system nodes.
+/// Configuration for live Xi Trader system nodes.
 ///
 /// Connection, reconciliation, disconnection, and post-stop durations must fit in an unsigned
 /// 64-bit nanosecond count and in the platform's monotonic timer range.

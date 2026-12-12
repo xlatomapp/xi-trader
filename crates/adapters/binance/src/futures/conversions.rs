@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Value conversions between Nautilus domain types and Binance Futures venue types.
+//! Value conversions between Xi Trader domain types and Binance Futures venue types.
 
 use rust_decimal::Decimal;
 use xi_core::UnixNanos;

@@ -200,7 +200,7 @@ separate `raw_symbol` field preserves the venue's native symbol.
 ETHUSDT-PERP.BINANCE
 ```
 
-Native symbols should be unique for a venue, but not all exchanges guarantee this. The Nautilus
+Native symbols should be unique for a venue, but not all exchanges guarantee this. The Xi Trader
 `{symbol}.{venue}` pair must be unique inside a system.
 
 :::warning
@@ -329,7 +329,7 @@ For deeper accounting behavior, see [Accounting](../accounting.md).
 
 The `info` field preserves raw or adapter-specific metadata as a JSON-serializable
 dictionary. Use it when the venue publishes useful details that do not belong in the
-unified Nautilus instrument API.
+unified Xi Trader instrument API.
 
 ## Related guides
 

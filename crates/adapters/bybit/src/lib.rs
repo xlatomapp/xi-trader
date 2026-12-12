@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the
+//! Xi Trader adapter for the
 //! [Bybit](https://www.bybit.com) cryptocurrency exchange.
 //!
 //! The `xi-bybit` crate provides instrument loading, live market data, and order execution for
@@ -27,7 +27,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -52,8 +52,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/bybit/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/bybit/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/bybit)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/bybit/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/bybit)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

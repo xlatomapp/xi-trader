@@ -17,12 +17,12 @@ Review the [Actors](actors.md) guide before developing a strategy. It covers the
 request, and callback behavior a strategy inherits.
 :::
 
-Add strategies to a Nautilus system in any [environment context](architecture.md#environment-contexts). They
+Add strategies to a Xi Trader system in any [environment context](architecture.md#environment-contexts). They
 start sending commands and receiving events based on their logic as soon as the system starts. Data ingest,
 event handling, and order management support any strategy type, including directional, momentum, re-balancing,
 pairs, and market making.
 
-A Nautilus trading strategy has two main parts:
+A Xi Trader trading strategy has two main parts:
 
 - The strategy implementation itself, defined by inheriting the `Strategy` class.
 - The *optional* strategy configuration, defined by inheriting the `StrategyConfig` class.

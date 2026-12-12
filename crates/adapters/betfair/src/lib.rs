@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the [Betfair](https://www.betfair.com) betting exchange.
+//! Xi Trader adapter for the [Betfair](https://www.betfair.com) betting exchange.
 //!
 //! The `xi-betfair` crate connects Betfair market data and order execution to XiTrader.
 //! It includes REST and streaming clients, instrument discovery, and historical file loading for
@@ -24,7 +24,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -50,8 +50,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/betfair/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/betfair/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/betfair)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/betfair/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/betfair)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

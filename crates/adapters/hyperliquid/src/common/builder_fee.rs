@@ -78,7 +78,7 @@ pub struct BuilderFeeApprovalResult {
     pub is_testnet: bool,
 }
 
-/// Approves the Nautilus builder fee using environment variables.
+/// Approves the Xi Trader builder fee using environment variables.
 ///
 /// Reads private key from environment:
 /// - Testnet: `HYPERLIQUID_TESTNET_PK`
@@ -120,7 +120,7 @@ pub async fn approve_from_env(non_interactive: bool) -> bool {
     )
 }
 
-/// Revokes the Nautilus builder fee using environment variables.
+/// Revokes the Xi Trader builder fee using environment variables.
 ///
 /// Reads private key from environment:
 /// - Testnet: `HYPERLIQUID_TESTNET_PK`
@@ -158,7 +158,7 @@ pub async fn revoke_from_env(non_interactive: bool) -> bool {
     )
 }
 
-/// Approves the Nautilus builder fee for a wallet.
+/// Approves the Xi Trader builder fee for a wallet.
 ///
 /// This signs an EIP-712 `ApproveBuilderFee` action with a 0% max fee rate and
 /// submits it to Hyperliquid, permitting the zero-fee builder attribution.
@@ -174,7 +174,7 @@ pub async fn approve_builder_fee(
     submit_builder_fee_update(private_key, is_testnet).await
 }
 
-/// Revokes the Nautilus builder fee approval for a wallet.
+/// Revokes the Xi Trader builder fee approval for a wallet.
 ///
 /// This signs an EIP-712 `ApproveBuilderFee` action with a 0% max fee rate and
 /// submits it to Hyperliquid, capping any previously approved builder fee at

@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! WebSocket message parsers for converting Kraken streaming data to Nautilus domain models.
+//! WebSocket message parsers for converting Kraken streaming data to Xi Trader domain models.
 
 use anyhow::Context;
 use jiff::Timestamp;
@@ -45,7 +45,7 @@ use crate::common::{
     parse::{echoed_client_order_id, get_currency, parse_trigger_type, parse_venue_order_id},
 };
 
-/// Parses Kraken WebSocket ticker data into a Nautilus quote tick.
+/// Parses Kraken WebSocket ticker data into a Xi Trader quote tick.
 ///
 /// # Errors
 ///
@@ -89,7 +89,7 @@ pub fn parse_quote_tick(
     ))
 }
 
-/// Parses Kraken WebSocket trade data into a Nautilus trade tick.
+/// Parses Kraken WebSocket trade data into a Xi Trader trade tick.
 ///
 /// # Errors
 ///
@@ -130,7 +130,7 @@ pub fn parse_trade_tick(
     .context("Failed to construct TradeTick from Kraken WebSocket trade")
 }
 
-/// Parses Kraken WebSocket book data into Nautilus order book deltas.
+/// Parses Kraken WebSocket book data into Xi Trader order book deltas.
 ///
 /// Returns a vector of deltas, one for each bid and ask level.
 ///
@@ -290,7 +290,7 @@ pub(super) fn datetime_to_nanos(value: Timestamp, field: &str) -> anyhow::Result
     Ok(UnixNanos::from(nanos))
 }
 
-/// Parses Kraken WebSocket OHLC data into a Nautilus bar.
+/// Parses Kraken WebSocket OHLC data into a Xi Trader bar.
 ///
 /// The bar's `ts_event` is computed as `interval_begin` + `interval` minutes.
 ///
@@ -325,7 +325,7 @@ pub fn parse_ws_bar(
     Bar::new_checked(bar_type, open, high, low, close, volume, ts_event, ts_init)
 }
 
-/// Converts a Kraken OHLC interval (minutes) to a Nautilus bar specification.
+/// Converts a Kraken OHLC interval (minutes) to a Xi Trader bar specification.
 fn interval_to_bar_spec(interval: u32) -> anyhow::Result<BarSpecification> {
     let (step, aggregation) = match interval {
         1 => (1, BarAggregation::Minute),
@@ -343,7 +343,7 @@ fn interval_to_bar_spec(interval: u32) -> anyhow::Result<BarSpecification> {
     Ok(BarSpecification::new(step, aggregation, PriceType::Last))
 }
 
-/// Parses Kraken execution type and order status to Nautilus order status.
+/// Parses Kraken execution type and order status to Xi Trader order status.
 fn parse_order_status(
     exec_type: KrakenExecType,
     order_status: Option<KrakenWsOrderStatus>,
@@ -368,7 +368,7 @@ fn parse_order_status(
     }
 }
 
-/// Parses Kraken order type to Nautilus order type.
+/// Parses Kraken order type to Xi Trader order type.
 fn parse_order_type(order_type: Option<KrakenOrderType>) -> OrderType {
     match order_type {
         Some(KrakenOrderType::Market) => OrderType::Market,
@@ -386,7 +386,7 @@ fn parse_order_type(order_type: Option<KrakenOrderType>) -> OrderType {
     }
 }
 
-/// Parses Kraken time-in-force to Nautilus time-in-force.
+/// Parses Kraken time-in-force to Xi Trader time-in-force.
 fn parse_time_in_force(time_in_force: Option<KrakenTimeInForce>) -> TimeInForce {
     match time_in_force {
         Some(KrakenTimeInForce::GoodTilCancelled) => TimeInForce::Gtc,

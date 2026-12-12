@@ -108,7 +108,7 @@ impl AperiodicInstrument {
         (exchange, symbol)
     }
 
-    /// Returns the instrument's native Nautilus ID.
+    /// Returns the instrument's native Xi Trader ID.
     #[must_use]
     pub fn instrument_id(self) -> InstrumentId {
         IDS[self as usize]

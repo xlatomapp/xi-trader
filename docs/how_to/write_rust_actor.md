@@ -154,5 +154,5 @@ the full threading and registry model.
 ## Full example
 
 See
-[`DataTester`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/testkit/src/testers/data)
+[`DataTester`](https://github.com/xlatomapp/xi-trader/tree/main/crates/testkit/src/testers/data)
 for a complete actor with market-data subscriptions and lifecycle callbacks.

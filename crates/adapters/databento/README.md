@@ -1,18 +1,18 @@
 # xi-databento
 
 
-[XiTrader](https://nautilustrader.io) adapter for [Databento](https://databento.com).
+Xi Trader adapter for [Databento](https://databento.com).
 
 The `xi-databento` crate provides live and historical market data across venues and asset classes
 through Databento's official Rust client. It loads Databento Binary Encoding (DBN) files, decodes
-market events and instrument definitions into Nautilus types, and supports live-node integration
+market events and instrument definitions into Xi Trader types, and supports live-node integration
 and optional Python bindings. It provides no order execution.
 
 The official Databento API reference can be found at <https://databento.com/docs>.
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+Xi Trader is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -47,7 +47,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

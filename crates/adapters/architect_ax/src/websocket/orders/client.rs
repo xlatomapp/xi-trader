@@ -642,7 +642,7 @@ impl AxOrdersWebSocketClient {
         Err(AxOrdersWsClientError::AuthenticationError(error))
     }
 
-    /// Submits the AX priced order shape using Nautilus domain types.
+    /// Submits the AX priced order shape using Xi Trader domain types.
     ///
     /// Retains `order_init` for event correlation and the original order type and side.
     /// The remaining arguments describe the current wire order, including a market order's

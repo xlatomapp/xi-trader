@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Enumerations mapping OKX concepts onto idiomatic Nautilus variants.
+//! Enumerations mapping OKX concepts onto idiomatic Xi Trader variants.
 
 use serde::{Deserialize, Serialize};
 use strum::{AsRefStr, Display, EnumIter, EnumString};
@@ -1427,7 +1427,7 @@ pub fn is_advance_algo_order(order_type: OrderType) -> bool {
     OKX_ADVANCE_ALGO_ORDER_TYPES.contains(&order_type)
 }
 
-/// Converts Nautilus conditional order types to OKX algo order type.
+/// Converts Xi Trader conditional order types to OKX algo order type.
 ///
 /// # Errors
 ///

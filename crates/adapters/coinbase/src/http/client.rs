@@ -782,7 +782,7 @@ impl CoinbaseRawHttpClient {
 /// Provides a domain-level HTTP client for the Coinbase Advanced Trade API.
 ///
 /// Wraps [`CoinbaseRawHttpClient`] in an `Arc` and adds instrument caching
-/// and Nautilus type conversions. This is the primary HTTP interface for the
+/// and Xi Trader type conversions. This is the primary HTTP interface for the
 /// data and execution clients.
 #[derive(Clone, Debug)]
 #[cfg_attr(
@@ -1086,7 +1086,7 @@ impl CoinbaseHttpClient {
     /// Returns the full [`crate::http::models::Product`] so callers can read
     /// derivatives-specific fields (`future_product_details.index_price`,
     /// `funding_rate`, `funding_time`) that are stripped when parsing to a
-    /// Nautilus instrument.
+    /// Xi Trader instrument.
     ///
     /// # Errors
     ///
@@ -1385,7 +1385,7 @@ impl CoinbaseHttpClient {
             .unwrap_or(fetched))
     }
 
-    /// Submits a new order built from Nautilus domain types.
+    /// Submits a new order built from Xi Trader domain types.
     ///
     /// Maps the order side, order type, and time-in-force to Coinbase's
     /// `order_configuration` shape and posts to `/orders`. Returns the
@@ -1505,7 +1505,7 @@ impl CoinbaseHttpClient {
         parse_cfm_account_state(&summary, account_id, true, ts_event, ts_event)
     }
 
-    /// Fetches all CFM futures positions and returns Nautilus position reports.
+    /// Fetches all CFM futures positions and returns Xi Trader position reports.
     ///
     /// # Errors
     ///

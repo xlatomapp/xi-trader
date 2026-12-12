@@ -1933,7 +1933,7 @@ impl BinanceFuturesInstrument {
         Ok((price_precision, quantity_precision))
     }
 
-    /// Returns the Nautilus-formatted instrument ID.
+    /// Returns the Xi Trader-formatted instrument ID.
     #[must_use]
     pub fn id(&self) -> InstrumentId {
         match self {
@@ -2266,7 +2266,7 @@ impl BinanceFuturesHttpClient {
         }
     }
 
-    /// Fetches exchange information and returns parsed Nautilus instruments.
+    /// Fetches exchange information and returns parsed Xi Trader instruments.
     ///
     /// # Errors
     ///
@@ -4236,7 +4236,7 @@ const BINANCE_FUTURES_SUPPORTED_ORDER_TYPES: &[(OrderType, BinanceFuturesOrderTy
     ),
 ];
 
-/// Converts a Nautilus order type to a Binance Futures order type.
+/// Converts a Xi Trader order type to a Binance Futures order type.
 pub(crate) fn order_type_to_binance_futures(
     order_type: OrderType,
 ) -> Result<BinanceFuturesOrderType, OrderDeniedReason> {

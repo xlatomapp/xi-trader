@@ -50,7 +50,7 @@ use crate::{
     symbology::MetadataCache,
 };
 
-/// A Nautilus data loader for Databento Binary Encoding (DBN) format data.
+/// A Xi Trader data loader for Databento Binary Encoding (DBN) format data.
 ///
 /// # Supported Schemas
 ///  - `MBO` -> `OrderBookDelta`

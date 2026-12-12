@@ -308,7 +308,7 @@ pub fn parse_ws_candle(
 
 /// Parses a WebSocket order update message into an [`OrderStatusReport`].
 ///
-/// This converts Hyperliquid order data from WebSocket into Nautilus order status reports.
+/// This converts Hyperliquid order data from WebSocket into Xi Trader order status reports.
 /// Handles both regular and conditional orders (stop/limit-if-touched).
 pub fn parse_ws_order_status_report(
     order: &WsOrderData,
@@ -394,7 +394,7 @@ pub fn parse_ws_order_status_report(
 
 /// Parses a WebSocket fill message into a [`FillReport`].
 ///
-/// This converts Hyperliquid fill data from WebSocket user events into Nautilus fill reports.
+/// This converts Hyperliquid fill data from WebSocket user events into Xi Trader fill reports.
 pub fn parse_ws_fill_report(
     fill: &WsFillData,
     instrument: &InstrumentAny,
@@ -475,7 +475,7 @@ pub fn parse_ws_fill_report(
 
 /// Parses a WebSocket `ActiveAssetCtx` message into mark price, index price, and funding rate updates.
 ///
-/// This converts Hyperliquid asset context data into Nautilus price and funding rate updates.
+/// This converts Hyperliquid asset context data into Xi Trader price and funding rate updates.
 /// Returns a tuple of (`MarkPriceUpdate`, `Option<IndexPriceUpdate>`, `Option<FundingRateUpdate>`).
 /// Index price and funding rate are only present for perpetual contracts.
 pub fn parse_ws_asset_context(

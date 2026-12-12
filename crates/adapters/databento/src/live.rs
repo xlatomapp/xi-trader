@@ -1012,7 +1012,7 @@ impl DatabentoFeedHandler {
         }
     }
 
-    /// Handles instrument definition messages and decodes them into Nautilus instruments.
+    /// Handles instrument definition messages and decodes them into Xi Trader instruments.
     ///
     /// # Errors
     ///

@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the [Polymarket](https://polymarket.com) prediction market.
+//! Xi Trader adapter for the [Polymarket](https://polymarket.com) prediction market.
 //!
 //! The `xi-polymarket` crate provides market data and order execution for binary outcome contracts
 //! through the Polymarket CLOB APIs. It includes market discovery, authenticated HTTP and WebSocket
@@ -25,7 +25,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -51,8 +51,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/polymarket/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/polymarket/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/polymarket)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/polymarket/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/polymarket)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

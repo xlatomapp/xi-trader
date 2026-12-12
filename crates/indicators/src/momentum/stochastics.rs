@@ -94,7 +94,7 @@ pub struct Stochastics {
     pub period_k: usize,
     /// The smoothing period for %D calculation.
     pub period_d: usize,
-    /// The slowing period for %K smoothing (1 = no slowing (Nautilus original).
+    /// The slowing period for %K smoothing (1 = no slowing (Xi Trader original).
     pub slowing: usize,
     /// The moving average type used for slowing and MA-based %D.
     pub ma_type: MovingAverageType,

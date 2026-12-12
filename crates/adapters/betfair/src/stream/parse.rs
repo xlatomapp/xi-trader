@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing utilities that convert Betfair stream messages into Nautilus domain models.
+//! Parsing utilities that convert Betfair stream messages into Xi Trader domain models.
 //!
 //! MCM (Market Change Messages) are parsed into order book deltas, trade ticks,
 //! and instrument status updates. OCM (Order Change Messages) are parsed into
@@ -1001,7 +1001,7 @@ pub fn is_resting_sp_bet(uo: &UnmatchedOrder) -> bool {
 
 /// Parses a streaming [`UnmatchedOrder`] into a Nautilus [`OrderStatusReport`].
 ///
-/// Resolves the Nautilus order status from the Betfair streaming status
+/// Resolves the Xi Trader order status from the Betfair streaming status
 /// plus matched/cancelled quantities.
 ///
 /// # Errors

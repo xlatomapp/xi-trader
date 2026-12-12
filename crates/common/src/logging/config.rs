@@ -16,7 +16,7 @@
 
 //! Logging configuration types and parsing.
 //!
-//! This module provides configuration for the Nautilus logging subsystem via
+//! This module provides configuration for the Xi Trader logging subsystem via
 //! the `LoggerConfig` and `FileWriterConfig` types.
 //!
 //! # Spec String Format
@@ -68,7 +68,7 @@ use ustr::Ustr;
 use super::writer::FileWriterConfig;
 use crate::config::ConfigResult;
 
-/// Configuration for the Nautilus logger.
+/// Configuration for the Xi Trader logger.
 #[cfg_attr(
     feature = "python",
     pyo3::pyclass(module = "xi_trader.common", from_py_object)

@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Blockchain data adapter for [XiTrader](https://nautilustrader.io).
+//! Blockchain data adapter for Xi Trader.
 //!
 //! The `xi-blockchain` crate loads DEX pools and token definitions and ingests real-time and
 //! historical on-chain data for analytics and trading strategies. It connects RPC and optional
@@ -25,7 +25,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -43,8 +43,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/blockchain/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/blockchain/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/blockchain)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/blockchain/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/blockchain)
 
 #![warn(rustc::all)]
 #![warn(clippy::clone_on_ref_ptr)]

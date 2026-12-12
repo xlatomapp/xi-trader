@@ -368,7 +368,7 @@ impl AxHttpClient {
         })
     }
 
-    /// Requests funding rates from Ax and parses them to Nautilus types.
+    /// Requests funding rates from Ax and parses them to Xi Trader types.
     ///
     /// Traverses the provider's cursor chain. This is a best-effort historical
     /// read, not an atomic snapshot if AX corrects rows during the traversal.

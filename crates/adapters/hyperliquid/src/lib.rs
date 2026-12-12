@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the Hyperliquid decentralized exchange.
+//! Xi Trader adapter for the Hyperliquid decentralized exchange.
 //!
 //! The `xi-hyperliquid` crate provides integration with the Hyperliquid API for
 //! market data and trading in perpetual futures, HIP-3 builder-deployed perpetuals, spot markets,
@@ -27,7 +27,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -54,8 +54,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/hyperliquid/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/hyperliquid/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/hyperliquid)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/hyperliquid/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/hyperliquid)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

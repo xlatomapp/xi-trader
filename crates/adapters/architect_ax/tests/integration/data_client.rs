@@ -17,7 +17,7 @@
 //! Integration tests for data client handlers.
 //!
 //! These tests verify the end-to-end flow from WebSocket messages through handlers
-//! to parsed Nautilus data types. Handler-level tests use the WebSocket stream directly,
+//! to parsed Xi Trader data types. Handler-level tests use the WebSocket stream directly,
 //! while full client tests use the event sender channel.
 
 #[path = "../stress/initial_replacements.rs"]

@@ -1927,7 +1927,7 @@ impl BybitWebSocketClient {
         })
     }
 
-    /// Submits an order using Nautilus domain objects.
+    /// Submits an order using Xi Trader domain objects.
     ///
     /// # Errors
     ///
@@ -1980,7 +1980,7 @@ impl BybitWebSocketClient {
         self.place_order(params).await
     }
 
-    /// Modifies an existing order using Nautilus domain objects.
+    /// Modifies an existing order using Xi Trader domain objects.
     ///
     /// # Errors
     ///
@@ -2006,7 +2006,7 @@ impl BybitWebSocketClient {
         self.amend_order(params).await
     }
 
-    /// Cancels an order using Nautilus domain objects.
+    /// Cancels an order using Xi Trader domain objects.
     ///
     /// # Errors
     ///

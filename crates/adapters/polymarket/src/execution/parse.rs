@@ -55,7 +55,7 @@ pub const fn parse_liquidity_side(side: PolymarketLiquiditySide) -> LiquiditySid
     }
 }
 
-/// Resolves the Nautilus order status from Polymarket status and event type.
+/// Resolves the Xi Trader order status from Polymarket status and event type.
 ///
 /// Venue-initiated cancellations arrive as `status=Invalid, event_type=Cancellation`
 /// (e.g. sport market resolution). These map to `Canceled`, not `Rejected`.

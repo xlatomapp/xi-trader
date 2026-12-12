@@ -51,7 +51,7 @@ flowchart LR
 Each adapter exposes configuration types and factories for the clients it supports. Configs select
 venue-specific settings such as the product, environment, credentials, and instrument loading
 policy. Factories construct the clients when a `LiveNode` is built. Actors and strategies then use
-the common Nautilus APIs rather than calling adapter transports directly.
+the common Xi Trader APIs rather than calling adapter transports directly.
 
 A node can register multiple data and execution clients. Pass `client_id` from an actor or strategy
 when a specific client must handle a request, subscription, or order. Without an explicit client,
@@ -68,14 +68,14 @@ A custom package can implement its clients in Python or delegate venue operation
 extension. Both use the [Python client interface](../developer_guide/python_adapters.md).
 
 An independent extension exchanges Python objects from the installed XiTrader wheel through PyO3 and the
-GIL. It does not require a shared Rust ABI or a second copy of the Nautilus model types. Choose a package
+GIL. It does not require a shared Rust ABI or a second copy of the Xi Trader model types. Choose a package
 version tested against your installed XiTrader release.
 
 Register the package's factories and configs with the node under distinct client names. Custom configs can
 keep venue-specific fields, and importable configs support loading factories from package paths. Set venue and
 default routes as you would for built-in clients, or select a client explicitly from a strategy.
 
-The [deterministic Python template](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/_template/README.md) demonstrates data delivery,
+The [deterministic Python template](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/_template/README.md) demonstrates data delivery,
 execution reconciliation, and an order fill without a venue connection.
 
 ### Cache and state ownership
@@ -194,7 +194,7 @@ is not loaded, see
 ## Data clients
 
 Data clients handle market data subscriptions and requests for a venue. They connect to venue APIs
-and normalize incoming data into Nautilus types.
+and normalize incoming data into Xi Trader types.
 
 ### Requesting data
 
@@ -257,8 +257,8 @@ request and subscription methods with their corresponding callbacks.
 
 ## Execution clients
 
-Execution clients handle order management for a venue. They translate Nautilus order commands
-into venue-specific API calls and process execution reports back into Nautilus events.
+Execution clients handle order management for a venue. They translate Xi Trader order commands
+into venue-specific API calls and process execution reports back into Xi Trader events.
 
 Responsibilities:
 

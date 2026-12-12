@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the [Deribit](https://www.deribit.com) cryptocurrency exchange.
+//! Xi Trader adapter for the [Deribit](https://www.deribit.com) cryptocurrency exchange.
 //!
 //! The `xi-deribit` crate provides live market data, historical requests, and order execution for
 //! options, futures, perpetuals, spot, and combo instruments. It includes typed HTTP and WebSocket
@@ -27,7 +27,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -47,8 +47,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/deribit/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/deribit/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/deribit)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/deribit/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/deribit)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

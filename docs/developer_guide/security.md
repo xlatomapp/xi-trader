@@ -301,7 +301,7 @@ Review boundaries in this order unless evidence shows a more urgent reachable ri
 |        6 | Configuration and diagnostics    | Environment selection, credential fallback, unsafe defaults, log injection, and redaction.     |
 
 Supply-chain controls remain important, but the existing
-[security policy](https://github.com/nautechsystems/nautilus_trader/blob/develop/SECURITY.md) and
+[security policy](https://github.com/xlatomapp/xi-trader/blob/main/SECURITY.md) and
 [release security](#release-security) already define their threat model and verification paths.
 
 ### Assurance requirements

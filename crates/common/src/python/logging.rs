@@ -39,7 +39,7 @@ use crate::{
 #[pyo3_stub_gen::derive::gen_stub_pymethods]
 #[pymethods]
 impl LoggerConfig {
-    /// Configuration for the Nautilus logger.
+    /// Configuration for the Xi Trader logger.
     #[new]
     #[pyo3(signature = (
         stdout_level=None,
@@ -227,7 +227,7 @@ impl FileWriterConfig {
 /// Initialize logging.
 ///
 /// Logging should be used for Python and sync Rust logic which is most of
-/// the components in the [xi_trader](https://pypi.org/project/nautilus_trader) package.
+/// the components in the `xi_trader` package.
 /// Logging can be configured to filter components and write up to a specific level only
 /// by passing a configuration using the `XI_LOG` environment variable.
 ///
@@ -359,7 +359,7 @@ pub fn py_logger_log(level: LogLevel, color: LogColor, component: &str, message:
     logger::log(level, color, Ustr::from(component), message);
 }
 
-/// Logs the Nautilus startup header with system, identifier, and version details.
+/// Logs the Xi Trader startup header with system, identifier, and version details.
 #[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "xi_trader.common")]
 #[pyfunction]
 #[pyo3(name = "log_header")]
@@ -413,7 +413,7 @@ pub fn py_tracing_is_initialized() -> bool {
 ///
 /// This sets up a standard tracing subscriber that outputs to stdout with
 /// the format controlled by `RUST_LOG` environment variable. The output
-/// format uses nanosecond timestamps to align with Nautilus logging.
+/// format uses nanosecond timestamps to align with Xi Trader logging.
 ///
 /// # Environment Variables
 ///
@@ -435,7 +435,7 @@ pub fn py_init_tracing() -> PyResult<()> {
 /// Python wrapper around the global Rust logger.
 ///
 /// It mirrors the familiar Python `logging` interface while forwarding
-/// all records through the Nautilus logging infrastructure so that log levels
+/// all records through the Xi Trader logging infrastructure so that log levels
 /// and formatting remain consistent across Rust and Python.
 #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.common")]
 #[pyclass(

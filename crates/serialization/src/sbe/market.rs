@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Hand-written SBE codecs for Nautilus market data types.
+//! Hand-written SBE codecs for Xi Trader market data types.
 
 mod bars;
 mod book;

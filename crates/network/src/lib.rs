@@ -14,14 +14,14 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Network clients and connection policy for [XiTrader](https://nautilustrader.io).
+//! Network clients and connection policy for Xi Trader.
 //!
 //! The crate provides asynchronous HTTP, reconnecting WebSocket, and suffix-framed TCP clients,
 //! together with rate limiting, retry, backoff, proxy, and TLS support.
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single

@@ -1,7 +1,7 @@
 # xi-execution
 
 
-Order execution engine for [XiTrader](https://nautilustrader.io).
+Order execution engine for Xi Trader.
 
 The `xi-execution` crate provides an order execution system that handles the complete
 order lifecycle from submission to fill processing. This includes sophisticated order matching,
@@ -21,7 +21,7 @@ development, and backtesting.
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+Xi Trader is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -49,7 +49,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

@@ -23,7 +23,7 @@
 //!
 //! - Environment
 //! - Deployment
-//! - Nautilus identity
+//! - Xi Trader identity
 //! - Authentication
 //! - Connectivity
 //! - Operational behavior
@@ -67,7 +67,7 @@ pub struct LighterDataClientConfig {
     /// Lighter protocol deployment, which controls endpoint defaults and protocol settings.
     #[builder(default)]
     pub deployment: LighterDeployment,
-    /// Optional Nautilus venue identifier override.
+    /// Optional Xi Trader venue identifier override.
     ///
     /// This scopes instruments, cache entries, and message routing without changing the
     /// deployment's signing or settlement settings.
@@ -233,7 +233,7 @@ pub struct LighterExecutionClientConfig {
     /// Lighter protocol deployment, which controls endpoint defaults and protocol settings.
     #[builder(default)]
     pub deployment: LighterDeployment,
-    /// Optional Nautilus venue identifier override.
+    /// Optional Xi Trader venue identifier override.
     ///
     /// This scopes instruments, cache entries, and execution routing without changing the
     /// deployment's signing, settlement, or protocol behavior.

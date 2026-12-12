@@ -85,7 +85,7 @@ pub fn tracing_is_initialized() -> bool {
 ///
 /// This sets up a standard tracing subscriber that outputs to stdout with
 /// the format controlled by `RUST_LOG` environment variable. The output
-/// format uses nanosecond timestamps to align with Nautilus logging.
+/// format uses nanosecond timestamps to align with Xi Trader logging.
 ///
 /// # Environment Variables
 ///

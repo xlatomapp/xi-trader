@@ -340,7 +340,7 @@ pub struct LogLine {
     pub level: Level,
     /// The color for the log message content.
     pub color: LogColor,
-    /// The Nautilus system component the log event originated from.
+    /// The Xi Trader system component the log event originated from.
     pub component: Ustr,
     /// The log message content.
     pub message: String,

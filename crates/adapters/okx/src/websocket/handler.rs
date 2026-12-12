@@ -20,7 +20,7 @@
 //! `WebSocketClient`, deserializes raw venue messages into `OKXWsMessage` events, and handles
 //! subscription management, authentication, and retry logic.
 //!
-//! All domain parsing (venue types to Nautilus types) occurs outside the handler:
+//! All domain parsing (venue types to Xi Trader types) occurs outside the handler:
 //! - Data parsing in `PyOKXWebSocketClient` (uses an instruments cache)
 //! - Execution parsing in `execution.rs` (uses the system Cache)
 

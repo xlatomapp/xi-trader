@@ -3,7 +3,7 @@
 ## Introduction
 
 Use this guide to build or extend a Rust-native adapter for XiTrader. Adapters connect the
-platform to venues and data providers, preserve venue semantics, produce valid Nautilus domain
+platform to venues and data providers, preserve venue semantics, produce valid Xi Trader domain
 events, and make uncertain outcomes explicit. They implement the platform data and execution
 client traits in Rust, then expose configs, factories, and selected low-level APIs to Python
 through PyO3.
@@ -103,8 +103,8 @@ the same contract through its own implementation.
 The baseline does not apply to two execution clients that implement the same trait without trading
 through a venue API:
 
-- [Sandbox](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/sandbox/src/execution.rs) simulates fills locally.
-- [Blockchain](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/blockchain/src/execution/client.rs) executes on-chain behind
+- [Sandbox](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/sandbox/src/execution.rs) simulates fills locally.
+- [Blockchain](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/blockchain/src/execution/client.rs) executes on-chain behind
   the `defi` feature.
 
 Deterministic simulation is mandatory for maintained adapters. Each maintained adapter must satisfy the
@@ -113,20 +113,20 @@ Deterministic simulation is mandatory for maintained adapters. Each maintained a
 
 | Target                     | Shared piece                                                                                                                                                                                                             | Contract                                                                      |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| Command outcome evidence   | [`CommandFailure`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/src/execution/failure.rs)                                                                                                  | [Naming the evidence classes](#naming-the-evidence-classes)                   |
-| Order identity and context | [`OrderIdentity` and `OrderContext`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/src/execution/context.rs)                                                                                | [Tracked and external updates](#tracked-and-external-execution-updates)       |
-| Replay deduplication       | [`FifoCache` and `FifoCacheMap`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/cache/fifo.rs)                                                                                         | [Event ordering and deduplication](#event-ordering-and-deduplication)         |
-| Order denial reasons       | [`OrderDeniedReason`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/model/src/events/order/denied_reason.rs)                                                                                     | [Diagnostics and reasons](#separate-diagnostics-from-strategy-facing-reasons) |
-| Task lifecycle             | [`TaskGroup`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/src/task.rs) and [`TaskHandles`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/live/task.rs) | [Task management](#task-management)                                           |
+| Command outcome evidence   | [`CommandFailure`](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/src/execution/failure.rs)                                                                                                  | [Naming the evidence classes](#naming-the-evidence-classes)                   |
+| Order identity and context | [`OrderIdentity` and `OrderContext`](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/src/execution/context.rs)                                                                                | [Tracked and external updates](#tracked-and-external-execution-updates)       |
+| Replay deduplication       | [`FifoCache` and `FifoCacheMap`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/cache/fifo.rs)                                                                                         | [Event ordering and deduplication](#event-ordering-and-deduplication)         |
+| Order denial reasons       | [`OrderDeniedReason`](https://github.com/xlatomapp/xi-trader/blob/main/crates/model/src/events/order/denied_reason.rs)                                                                                     | [Diagnostics and reasons](#separate-diagnostics-from-strategy-facing-reasons) |
+| Task lifecycle             | [`TaskGroup`](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/src/task.rs) and [`TaskHandles`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/live/task.rs) | [Task management](#task-management)                                           |
 | Ingestion precision        | [Domain numeric types](rust.md#domain-numeric-types)                                                                                                                                                                     | [Venue payload modeling](#modeling-venue-payloads)                            |
-| HTTP transport             | [`HttpClient`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/http/client.rs)                                                                                                         | [Request flow](#request-flow)                                                 |
-| Authentication state       | [`AuthTracker`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/websocket/auth.rs)                                                                                                     | [Authentication](#authentication)                                             |
-| Subscription identity      | [`SubscriptionState`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/websocket/subscription.rs)                                                                                       | [Subscription management](#subscription-management)                           |
-| Reconnect requests         | [`request_reconnect`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/websocket/client.rs)                                                                                             | [Reconnection and shutdown](#reconnection-and-shutdown)                       |
-| Retry machinery            | [`RetryManager`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/retry.rs)                                                                                                             | [Error handling and retry logic](#error-handling-and-retry-logic)             |
-| Inferred fill commission   | [`ExecutionClient`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/clients/execution.rs)                                                                                               | [Commission failure handling](#commission-failure-handling)                   |
-| Time, tasks, and runtime   | [`xi_common::live::dst`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/live/dst.rs)                                                                                             | [Deterministic simulation](#deterministic-simulation)                         |
-| Wall-clock reads           | [`duration_since_unix_epoch`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/core/src/time.rs)                                                                                                    | [Deterministic simulation](#deterministic-simulation)                         |
+| HTTP transport             | [`HttpClient`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/http/client.rs)                                                                                                         | [Request flow](#request-flow)                                                 |
+| Authentication state       | [`AuthTracker`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/websocket/auth.rs)                                                                                                     | [Authentication](#authentication)                                             |
+| Subscription identity      | [`SubscriptionState`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/websocket/subscription.rs)                                                                                       | [Subscription management](#subscription-management)                           |
+| Reconnect requests         | [`request_reconnect`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/websocket/client.rs)                                                                                             | [Reconnection and shutdown](#reconnection-and-shutdown)                       |
+| Retry machinery            | [`RetryManager`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/retry.rs)                                                                                                             | [Error handling and retry logic](#error-handling-and-retry-logic)             |
+| Inferred fill commission   | [`ExecutionClient`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/clients/execution.rs)                                                                                               | [Commission failure handling](#commission-failure-handling)                   |
+| Time, tasks, and runtime   | [`xi_common::live::dst`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/live/dst.rs)                                                                                             | [Deterministic simulation](#deterministic-simulation)                         |
+| Wall-clock reads           | [`duration_since_unix_epoch`](https://github.com/xlatomapp/xi-trader/blob/main/crates/core/src/time.rs)                                                                                                    | [Deterministic simulation](#deterministic-simulation)                         |
 
 A venue can transmit a discrete value as an IEEE-754 field, rather than a decimal string or JSON number. For
 this case, document the exception at the parsing boundary. Keep `f64` inside that boundary.
@@ -138,7 +138,7 @@ codes and rate-limit semantics differ. The shared machinery around it is not. Se
 ### Deterministic simulation
 
 Every maintained adapter, an Official-tier adapter per
-[ADAPTERS.md](https://github.com/nautechsystems/nautilus_trader/blob/develop/ADAPTERS.md#adapter-tiers), must satisfy the
+[ADAPTERS.md](https://github.com/xlatomapp/xi-trader/blob/main/ADAPTERS.md#adapter-tiers), must satisfy the
 [adapter DST contract](../concepts/dst.md#adapter-dst-contract). An adapter that does not yet
 conform carries a venue-scoped migration record tracking the gap. Unclaimed capabilities stay
 outside the contract until a slice proves them.
@@ -247,16 +247,16 @@ A new adapter crate must be discoverable by each build surface that owns it:
 
 | Surface                       | Required change                                                                                                                                                           | Enforcement or proof                                                                                                                                                    |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Root Rust workspace           | Add the crate to the members and workspace dependencies in [`Cargo.toml`](https://github.com/nautechsystems/nautilus_trader/blob/develop/Cargo.toml).                     | Workspace metadata and targeted Cargo checks discover the crate.                                                                                                        |
-| Workspace test inventory      | Add the crate to `ADAPTER_CRATES` in the [`Makefile`](https://github.com/nautechsystems/nautilus_trader/blob/develop/Makefile).                                           | The [workspace coverage check](https://github.com/nautechsystems/nautilus_trader/blob/develop/scripts/ci/check-workspace-test-coverage.sh) requires one test inventory. |
-| PyO3 crate                    | Add the optional dependency and feature propagation in [`crates/pyo3/Cargo.toml`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/pyo3/Cargo.toml). | Building the matching PyO3 feature compiles the adapter projection.                                                                                                     |
-| PyO3 root module              | Register the adapter module in [`crates/pyo3/src/lib.rs`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/pyo3/src/lib.rs).                         | The conventions hook treats this module list as the public API allowlist.                                                                                               |
+| Root Rust workspace           | Add the crate to the members and workspace dependencies in [`Cargo.toml`](https://github.com/xlatomapp/xi-trader/blob/main/Cargo.toml).                     | Workspace metadata and targeted Cargo checks discover the crate.                                                                                                        |
+| Workspace test inventory      | Add the crate to `ADAPTER_CRATES` in the [`Makefile`](https://github.com/xlatomapp/xi-trader/blob/main/Makefile).                                           | The [workspace coverage check](https://github.com/xlatomapp/xi-trader/blob/main/scripts/ci/check-workspace-test-coverage.sh) requires one test inventory. |
+| PyO3 crate                    | Add the optional dependency and feature propagation in [`crates/pyo3/Cargo.toml`](https://github.com/xlatomapp/xi-trader/blob/main/crates/pyo3/Cargo.toml). | Building the matching PyO3 feature compiles the adapter projection.                                                                                                     |
+| PyO3 root module              | Register the adapter module in [`crates/pyo3/src/lib.rs`](https://github.com/xlatomapp/xi-trader/blob/main/crates/pyo3/src/lib.rs).                         | The conventions hook treats this module list as the public API allowlist.                                                                                               |
 | Adapter PyO3 registry         | Register each applicable factory and config extractor with `get_global_pyo3_registry()`.                                                                                  | Factory boundary tests prove Python config objects reach the Rust factories.                                                                                            |
 | Python package and user guide | Add package projection, tests, examples, and an integration guide only for capabilities the adapter exposes.                                                              | Import, generated drift, example build, and documentation checks cover these surfaces.                                                                                  |
 
 The [Nautilus conventions hook](https://github.com/nautechsystems/nautilus_trader/blob/develop/.pre-commit-hooks/check_nautilus_conventions.sh) treats the
 PyO3 module list as a public API allowlist. The
-[PyO3 conventions hook](https://github.com/nautechsystems/nautilus_trader/blob/develop/.pre-commit-hooks/check_pyo3_conventions.sh) also enforces:
+[PyO3 conventions hook](https://github.com/xlatomapp/xi-trader/blob/main/.pre-commit-hooks/check_pyo3_conventions.sh) also enforces:
 
 - Stub metadata uses `xi_trader.adapters.<adapter>`.
 - Runtime extension imports use `xi_trader._libxi.<adapter>`.
@@ -309,7 +309,7 @@ controlled requests complete any required authentication and exchange raw venue 
 | 2.4  | Instrument updates | Implement fresh instrument requests and any supported definition or status updates.                      |
 
 **Exit**: Distinct fixtures cover every supported instrument family, invalid definitions fail
-clearly, and the data client emits or returns complete Nautilus instruments. Verify that live
+clearly, and the data client emits or returns complete Xi Trader instruments. Verify that live
 changes follow the [instrument definition update contract](#instrument-definition-updates).
 
 ### Phase 3: Implement market data
@@ -411,7 +411,7 @@ invariants, and no mandatory categories that the adapter does not use.
 
 ## Rust adapter patterns
 
-Repository-wide import policy applies to adapter code: import Nautilus types and use their short
+Repository-wide import policy applies to adapter code: import Xi Trader types and use their short
 names instead of fully qualifying them at call sites. The
 [Nautilus conventions hook](https://github.com/nautechsystems/nautilus_trader/blob/develop/.pre-commit-hooks/check_nautilus_conventions.sh) enforces this
 rule and documents its scoped exception marker.
@@ -615,21 +615,21 @@ Test the secret-handling contract as well as successful authentication:
 Separate venue symbols from Nautilus `InstrumentId` values. A symbol module commonly owns:
 
 - Parsing and formatting venue symbols.
-- Product or contract suffixes required for a unique Nautilus symbol.
+- Product or contract suffixes required for a unique Xi Trader symbol.
 - Validation of venue and product identity.
 - Round-trip tests for supported forms and rejection tests for ambiguous forms.
 
 Choose the mapping from the venue's identity scheme:
 
-| Venue identity                                      | Nautilus representation                         | Example                                             |
+| Venue identity                                      | Xi Trader representation                         | Example                                             |
 | --------------------------------------------------- | ----------------------------------------------- | --------------------------------------------------- |
 | Native symbol distinguishes the product             | Preserve the symbol and add the venue.          | `BTC-USDT-SWAP` -> `BTC-USDT-SWAP.OKX`.             |
 | Raw symbol is reused across product families        | Add and validate a stable product suffix.       | Bybit linear `BTCUSDT` -> `BTCUSDT-LINEAR.BYBIT`.   |
 | Nautilus and the venue use different contract marks | Implement both directions at one boundary.      | Binance USD-M `BTCUSDT` -> `BTCUSDT-PERP.BINANCE`.  |
 | Transport casing differs from canonical identity    | Convert only when building the transport value. | Binance stream `BTCUSDT-PERP.BINANCE` -> `btcusdt`. |
 
-The [`BybitSymbol`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/bybit/src/common/symbol.rs) wrapper and
-[Binance symbol conversions](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/binance/src/common/symbol.rs) show the suffix
+The [`BybitSymbol`](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/bybit/src/common/symbol.rs) wrapper and
+[Binance symbol conversions](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/binance/src/common/symbol.rs) show the suffix
 and bidirectional conversion patterns. Treat them as examples, not a shared suffix scheme.
 
 Do not normalize distinct venue instruments to the same `InstrumentId`. Give test fixtures distinct
@@ -652,7 +652,7 @@ Model the wire format, not an imagined stable subset:
 - Reject unknown values for closed sets whose meaning affects domain behavior.
 - Preserve or explicitly classify unknown values for open venue sets that may expand without a
   protocol version change.
-- Keep raw models separate from Nautilus domain objects. Convert at one auditable boundary.
+- Keep raw models separate from Xi Trader domain objects. Convert at one auditable boundary.
 - Pass required parsing context explicitly, including instrument precision, currencies, account
   identity, and `ts_init`. Keep live client state outside parsers.
 - Treat missing, null, and empty values according to the venue schema. Do not collapse them into one
@@ -724,9 +724,9 @@ authoritative model strict.
 
 ### Client traits and factories (`data.rs`, `execution.rs`, `factories.rs`)
 
-The shared [`DataClient`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/clients/data.rs),
-[`ExecutionClient`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/clients/execution.rs), and
-[client factory](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/factories/client.rs) traits define the adapter boundary.
+The shared [`DataClient`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/clients/data.rs),
+[`ExecutionClient`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/clients/execution.rs), and
+[client factory](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/factories/client.rs) traits define the adapter boundary.
 Implement the supported methods and leave unsupported capabilities explicit in the integration
 guide.
 
@@ -764,7 +764,7 @@ APIs.
 #### Factory inputs and cache ownership
 
 Factories receive a downcast `ClientConfig` and a read-only
-[`CacheView`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/cache/mod.rs). Data factories also receive the shared clock.
+[`CacheView`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/cache/mod.rs). Data factories also receive the shared clock.
 Use the view to resolve instruments and existing state. Engine cache writes stay in the engines:
 emit domain events and reports instead of mutating the engine cache from an adapter. A private
 protocol cache is valid when parsing, subscription replay, or response correlation needs it.
@@ -819,7 +819,7 @@ or disposal.
 #### Execution event sender setup
 
 For an execution client that uses
-[`ExecutionEventEmitter`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/src/execution/emitter.rs), install the sender at both stages:
+[`ExecutionEventEmitter`](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/src/execution/emitter.rs), install the sender at both stages:
 
 1. **Factory creation**: Resolve the sender with `try_get_exec_event_sender`. When it returns `Some`, install
    the sender in `create` before returning the client. `LiveNodeBuilder` binds the runner's senders to
@@ -880,7 +880,7 @@ Keep their freshness semantics distinct:
 - Emit a response only for data that satisfies the request identity and filters.
 - Preserve the request correlation ID and original parameters in response events.
 
-The shared [`DataEvent`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/messages/mod.rs) envelope determines how data
+The shared [`DataEvent`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/messages/mod.rs) envelope determines how data
 enters the engine:
 
 | Variant                                      | Use                                                            | Contract to preserve                                                                |
@@ -970,7 +970,7 @@ Cover these cases in regression tests.
 
 ### Order book recovery ownership
 
-[`xi_live::book`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/src/book/mod.rs) provides shared recovery machinery. Keep
+[`xi_live::book`](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/src/book/mod.rs) provides shared recovery machinery. Keep
 venue-specific book synchronization and recovery in each adapter's `src/book/`, with stream handlers
 dispatching commands and frames.
 
@@ -1136,23 +1136,23 @@ Keep deterministic adapter-specific checks in one `validate_order` function that
 `OrderDeniedReason`. Call it before emitting `OrderSubmitted` from single-order and order-list
 submission paths.
 
-Do not infer support from a venue API alone. Implement and test the Nautilus command and event
+Do not infer support from a venue API alone. Implement and test the Xi Trader command and event
 semantics, then advertise the capability.
 
 ### Reconciliation reports
 
 Reconciliation reads venue state through five
-[`ExecutionClient`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/clients/execution.rs) report methods. They return
+[`ExecutionClient`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/clients/execution.rs) report methods. They return
 reports rather than emitting order events, leaving the execution engine to decide what a difference
 between cached state and venue state means.
 
 | Method                             | Produces                                                                                                                                      | Driven by                                                            |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `generate_order_status_report`     | One optional [`OrderStatusReport`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/model/src/reports/order.rs).         | A targeted probe for one order the open-order check left unresolved. |
-| `generate_order_status_reports`    | [`OrderStatusReport`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/model/src/reports/order.rs) values.               | Mass status and the periodic open-order check.                       |
-| `generate_fill_reports`            | [`FillReport`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/model/src/reports/fill.rs) values.                       | Mass status.                                                         |
-| `generate_position_status_reports` | [`PositionStatusReport`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/model/src/reports/position.rs) values.         | Mass status and the periodic position check.                         |
-| `generate_mass_status`             | One optional [`ExecutionMassStatus`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/model/src/reports/mass_status.rs). | Startup reconciliation, once per execution client.                   |
+| `generate_order_status_report`     | One optional [`OrderStatusReport`](https://github.com/xlatomapp/xi-trader/blob/main/crates/model/src/reports/order.rs).         | A targeted probe for one order the open-order check left unresolved. |
+| `generate_order_status_reports`    | [`OrderStatusReport`](https://github.com/xlatomapp/xi-trader/blob/main/crates/model/src/reports/order.rs) values.               | Mass status and the periodic open-order check.                       |
+| `generate_fill_reports`            | [`FillReport`](https://github.com/xlatomapp/xi-trader/blob/main/crates/model/src/reports/fill.rs) values.                       | Mass status.                                                         |
+| `generate_position_status_reports` | [`PositionStatusReport`](https://github.com/xlatomapp/xi-trader/blob/main/crates/model/src/reports/position.rs) values.         | Mass status and the periodic position check.                         |
+| `generate_mass_status`             | One optional [`ExecutionMassStatus`](https://github.com/xlatomapp/xi-trader/blob/main/crates/model/src/reports/mass_status.rs). | Startup reconciliation, once per execution client.                   |
 
 [Execution reconciliation](../concepts/execution/reconciliation.md) documents what the engine does with these
 reports, including the startup procedure, the runtime checks that drive the periodic and targeted
@@ -1199,7 +1199,7 @@ applying them would misstate a position, for example when they miss balance chan
 Pass the venue's average entry price through unrounded as `avg_px_open`, and state how
 reconciliation may use it:
 
-- Nautilus computes a quantity-weighted average of opening fills. For non-premium inverse instruments
+- Xi Trader computes a quantity-weighted average of opening fills. For non-premium inverse instruments
   it uses the harmonic mean. Reductions preserve the average and reversals reset it. Keep the defaults
   when the venue follows those rules.
 - Call `with_avg_px_open_reconciliation(AvgPxReconciliation::OpeningOnly)` when the venue computes
@@ -1320,7 +1320,7 @@ Include the result in the pull request description.
 ### Commission failure handling
 
 Commission is part of a fill's economic record. Calculate it with exact decimal arithmetic, then
-construct the venue currency's [`Money`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/model/src/types/money.rs) value. The shared
+construct the venue currency's [`Money`](https://github.com/xlatomapp/xi-trader/blob/main/crates/model/src/types/money.rs) value. The shared
 `ExecutionClient::calculate_commission` hook distinguishes these outcomes:
 
 | Result                 | Meaning                                                                                  |
@@ -1526,9 +1526,9 @@ the wait cannot succeed.
   generation still applies the scope rules above to the missing instrument.
 - **Timing**: The lookup sees only records that exist at connect. A later record whose instrument is not
   loaded is a miss like any other.
-- **Examples**: [Polymarket](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/polymarket/src/execution/lifecycle.rs) loads wallet
+- **Examples**: [Polymarket](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/polymarket/src/execution/lifecycle.rs) loads wallet
   instruments from Gamma, and
-  [Interactive Brokers](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/interactive_brokers/src/execution/order_state.rs) publishes
+  [Interactive Brokers](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/interactive_brokers/src/execution/order_state.rs) publishes
   position instruments.
 
 ### Tracked and external execution updates
@@ -1557,7 +1557,7 @@ Model tracked ownership with two conceptual layers:
 Keep venue order bindings, request correlation, cumulative fills, and replace state in adapter-owned
 context around that common surface.
 
-[`OrderIdentity` and `OrderContext`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/src/execution/context.rs) provide that
+[`OrderIdentity` and `OrderContext`](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/src/execution/context.rs) provide that
 surface. Start from them, and keep an adapter-local structure only where it proves the same routing
 decision.
 
@@ -1575,7 +1575,7 @@ Make every execution update take one explicit route:
 | Suppressed | The update is proven duplicated, stale, or superseded.             | Emit neither an event nor a report.                            |
 
 Missing tracked metadata, a parse failure, or an unresolved venue binding does not prove that an
-update is external. A tracked status with no corresponding Nautilus lifecycle event is a tracked
+update is external. A tracked status with no corresponding Xi Trader lifecycle event is a tracked
 no-op or deferred update unless the adapter documents and tests a report exception.
 
 #### Triggered parent and child orders
@@ -1622,7 +1622,7 @@ the update:
   reserves first, release the key after a failure so a replay can recover the event.
 - Bound long-lived deduplication state, but retain enough history across reconnects to cover venue
   replay. Reset it only when the protocol proves old identifiers cannot return.
-- Reuse the shared [`FifoCache` and `FifoCacheMap`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/cache/fifo.rs) when
+- Reuse the shared [`FifoCache` and `FifoCacheMap`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/cache/fifo.rs) when
   first-in, first-out eviction matches the replay contract. Keep adapter-specific locking where
   several state changes must remain atomic.
 - Make repeated acknowledgements and order snapshots idempotent. They must not regress state or
@@ -1725,7 +1725,7 @@ the order. See [Lighter outcome recovery](../integrations/lighter.md#outcome-rec
 
 Use consistent names so command failure classifications can be compared across adapters and the
 same wire condition is classified consistently. Classify every state-changing order command failure as one
-[`CommandFailure`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/src/execution/failure.rs) variant:
+[`CommandFailure`](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/src/execution/failure.rs) variant:
 
 | Evidence class             | `CommandFailure` variant | Definitive event from this evidence |
 | -------------------------- | ------------------------ | ----------------------------------- |
@@ -1773,7 +1773,7 @@ parameter for caller compatibility and omit its text.
 | Strategy-facing reason | Rejection events consumed by strategies            | Bounded venue meaning without HTTP prefixes, response envelopes, markup, control characters, or secrets. |
 
 Format standardized local denial messages from
-[`OrderDeniedReason`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/model/src/events/order/denied_reason.rs) with the minimum suffix
+[`OrderDeniedReason`](https://github.com/xlatomapp/xi-trader/blob/main/crates/model/src/events/order/denied_reason.rs) with the minimum suffix
 needed to identify the diagnostic context:
 
 - Emit `CODE` when the denial needs no diagnostic suffix.
@@ -1810,8 +1810,8 @@ A common design separates three responsibilities:
 | Layer            | Accepts                                 | Produces                                      | Owns                                                                           |
 | ---------------- | --------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------ |
 | Raw client       | Venue request and query types.          | Venue response models and transport errors.   | Transport, authentication, rate limits, and exact wire encoding.               |
-| Domain client    | Nautilus identifiers and domain values. | Domain objects, reports, or acknowledgements. | Operation semantics, parsing context, caching, and domain mapping.             |
-| Execution client | Nautilus execution commands.            | Lifecycle events and execution reports.       | Command lifecycle, failure evidence classification, and terminal event policy. |
+| Domain client    | Xi Trader identifiers and domain values. | Domain objects, reports, or acknowledgements. | Operation semantics, parsing context, caching, and domain mapping.             |
+| Execution client | Xi Trader execution commands.            | Lifecycle events and execution reports.       | Command lifecycle, failure evidence classification, and terminal event policy. |
 
 The execution client is the shared command outcome boundary. Raw and domain clients preserve enough
 adapter-specific evidence to distinguish a failure before transmission from one after the venue may have
@@ -1834,7 +1834,7 @@ Name low-level methods after the venue operation when practical, such as `get_in
 
 Whether one client or two own these responsibilities, keep their boundaries explicit:
 
-1. At a domain boundary, validate Nautilus inputs and build typed venue parameters.
+1. At a domain boundary, validate Xi Trader inputs and build typed venue parameters.
 1. At the transport boundary, select the HTTP method and path, then serialize the exact query or
    body.
 1. Allocate any required request identity, timestamp, or nonce. Sign the exact wire representation
@@ -1959,9 +1959,9 @@ keep the outcome ambiguous and reconcile it against venue state.
 #### Handle backoff and termination
 
 Respect venue backoff and rate-limit signals, and stop retries on cancellation. Use the shared
-[`RetryManager`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/retry.rs) when its cancellation and backoff model fits.
+[`RetryManager`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/retry.rs) when its cancellation and backoff model fits.
 
-`RetryManager` passes a typed [`RetryError`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/retry.rs) to the caller's error
+`RetryManager` passes a typed [`RetryError`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/retry.rs) to the caller's error
 callback: `Canceled`, `OperationTimeout`, `ElapsedBudgetExceeded`, or `InvalidConfiguration`. Match a variant
 when the adapter must distinguish its control reason. Never branch on display text. The error returned for
 `OperationTimeout` is evaluated by `should_retry`, so map it to the adapter's transient timeout variant when
@@ -2026,7 +2026,7 @@ The status column uses these definitions:
 
 ### Rate limiting
 
-The shared [`HttpClient`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/http/client.rs) supports one or more rate
+The shared [`HttpClient`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/http/client.rs) supports one or more rate
 limiters. Scope limiter state to the venue quota, not to a convenient Rust object:
 
 - Share a bucket across clients and operations that consume the same allowance.
@@ -2128,7 +2128,7 @@ silently drop it. Also test that the client remains inactive while sender public
 
 ### Authentication
 
-Use [`AuthTracker`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/websocket/auth.rs) when authentication state must be
+Use [`AuthTracker`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/websocket/auth.rs) when authentication state must be
 shared across the client, handler, and reconnect path. The adapter still owns protocol details:
 
 - Begin one authentication attempt and correlate the response.
@@ -2143,7 +2143,7 @@ rotation or expiry with focused tests.
 
 ### Subscription management
 
-Use [`SubscriptionState`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/network/src/websocket/subscription.rs) when the venue has
+Use [`SubscriptionState`](https://github.com/xlatomapp/xi-trader/blob/main/crates/network/src/websocket/subscription.rs) when the venue has
 acknowledged subscriptions or reconnect replay. It separates intent from confirmation and includes
 reference counts for duplicate subscribers.
 
@@ -2283,10 +2283,10 @@ explicit ambiguous outcome. Do not let transport shutdown silently reclassify th
 
 ### Task storage and observation
 
-[`TaskHandles`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/live/task.rs) stores unit task handles without setting
+[`TaskHandles`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/live/task.rs) stores unit task handles without setting
 spawn, cancellation, generation, or join policy. Use it inside a component that defines those rules.
 
-[`TaskGroup`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/live/src/task.rs) supplies the shared live-client policy for unit-output
+[`TaskGroup`](https://github.com/xlatomapp/xi-trader/blob/main/crates/live/src/task.rs) supplies the shared live-client policy for unit-output
 session and command tasks. Use `TaskGroup::spawn_named` when client state must observe a grouped
 task's logical name, instance identity, or terminal state. Its `TaskRef` is read-only: the group
 remains the sole owner of cancellation and joining. Read-only observation does not make the task
@@ -2308,7 +2308,7 @@ the asynchronous operation, and return the local validation result. Register cli
 through its `TaskGroup`. The group stores the handle before opening the task's start gate, so a
 concurrent shutdown either owns the task or rejects its admission.
 
-The [Tokio usage hook](https://github.com/nautechsystems/nautilus_trader/blob/develop/.pre-commit-hooks/check_tokio_usage.sh) rejects `tokio::spawn` in
+The [Tokio usage hook](https://github.com/xlatomapp/xi-trader/blob/main/.pre-commit-hooks/check_tokio_usage.sh) rejects `tokio::spawn` in
 adapter production code and requires fully qualified Tokio spawn, time, and sync paths.
 
 Keep the synchronous boundary small:
@@ -2418,7 +2418,7 @@ mutated inputs stay useful for negative, property, and fuzz tests when the test 
 
 Shared repository test policy uses `#[rstest]` for Rust test functions, permits
 `#[tokio::test]` for async tests, and rejects arrange/act/assert comments. The
-[testing conventions hook](https://github.com/nautechsystems/nautilus_trader/blob/develop/.pre-commit-hooks/check_testing_conventions.sh) enforces these
+[testing conventions hook](https://github.com/xlatomapp/xi-trader/blob/main/.pre-commit-hooks/check_testing_conventions.sh) enforces these
 repository-wide rules.
 
 Exercise adapter behavior through the same entry points production uses. Keep fixtures and private
@@ -2459,7 +2459,7 @@ a later retry can become ready.
 Prefer a notification owned by the test or mock when the operation exposes one. Subscribe before
 reading authoritative state, then recheck it after every notification so a transition between the
 read and the await cannot be missed. When no suitable signal exists, use
-[`wait_until_async`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/common/src/testing.rs). A short sleep is valid when the time window
+[`wait_until_async`](https://github.com/xlatomapp/xi-trader/blob/main/crates/common/src/testing.rs). A short sleep is valid when the time window
 itself is under test, but it should not mask a missing synchronization point.
 
 ### Functional and integration testing
@@ -2475,7 +2475,7 @@ Exercise each public boundary with both successful and adverse protocol evidence
 
 Mock transports should expose enough state to assert requests, connection count, authentication,
 subscriptions, and emitted events. Wait for those observable conditions instead of sleeping.
-Assert both sides of the boundary: the exact venue request and the resulting Nautilus event or
+Assert both sides of the boundary: the exact venue request and the resulting Xi Trader event or
 report.
 
 Data tests cover each advertised request and subscription, plus:
@@ -2556,7 +2556,7 @@ Use `instrument_any_to_pyobject` and `pyobject_to_instrument_any` at Python inst
 to preserve the concrete instrument variant in both directions.
 
 Regenerate stubs with `make py-stubs` after changing exported Rust types or signatures. The
-[generated drift check](https://github.com/nautechsystems/nautilus_trader/blob/develop/scripts/ci/check-generated-drift.bash) verifies that generator
+[generated drift check](https://github.com/xlatomapp/xi-trader/blob/main/scripts/ci/check-generated-drift.bash) verifies that generator
 inputs and committed `.pyi` output agree.
 
 ## Performance and robustness
@@ -2571,8 +2571,8 @@ important. The Lighter and Derive suites provide the reference structure:
 
 | Suite               | Canonical boundary                                                                                                   | Reference                                                                                                                                                                                                                                              |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `benches/data.rs`   | Raw venue frame or payload through decoding, parsing, cache lookup where required, and Nautilus domain construction. | [Lighter data](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/lighter/benches/data.rs), [Derive data](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/derive/benches/data.rs)           |
-| `benches/exec.rs`   | Order command through serialization and signing. Where applicable, inbound execution payload through event dispatch. | [Lighter execution](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/lighter/benches/exec.rs), [Derive execution](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/derive/benches/exec.rs) |
+| `benches/data.rs`   | Raw venue frame or payload through decoding, parsing, cache lookup where required, and Nautilus domain construction. | [Lighter data](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/lighter/benches/data.rs), [Derive data](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/derive/benches/data.rs)           |
+| `benches/exec.rs`   | Order command through serialization and signing. Where applicable, inbound execution payload through event dispatch. | [Lighter execution](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/lighter/benches/exec.rs), [Derive execution](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/derive/benches/exec.rs) |
 | `benches/micros.rs` | Decode-only, parse-only, and focused component costs that localize a regression found at a pipeline boundary.        | [Lighter micros](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/lighter/benches/micros.rs), [Derive micros](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/derive/benches/micros.rs)   |
 
 Put shared realistic instruments, payloads, signer state, and other fixtures in
@@ -2588,9 +2588,9 @@ Add venue-specific suites for confirmed hot paths such as signing, hashing, bina
 authentication. Lighter has focused cryptographic suites, and Derive has a signing suite. Do not
 require a category that the adapter does not use. Recorded Lighter signing numbers and the official
 Go comparison live in the
-[Lighter adapter benchmarks](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/lighter/benches/BENCHMARKS.md).
+[Lighter adapter benchmarks](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/lighter/benches/BENCHMARKS.md).
 
-Follow the repository [benchmarking guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/BENCHMARKING.md) for tool choice, baselines, noise
+Follow the repository [benchmarking guide](https://github.com/xlatomapp/xi-trader/blob/main/BENCHMARKING.md) for tool choice, baselines, noise
 control, and result reporting. Use the
 [Criterion practitioner guide](benchmarking.md#writing-criterion-benchmarks) for benchmark
 structure and local commands.
@@ -2633,10 +2633,10 @@ Canonical adapter wiring is:
 | Adapter `[package.metadata]`                                                                                        | `cargo-fuzz = true`                                                                | Lets `cargo fuzz` treat the adapter manifest as a fuzz package.               |
 | Adapter `[[bin]]`                                                                                                   | One entry per target with the `fuzz` feature and `test`, `doc`, and `bench` false. | Registers discoverable binaries without adding them to ordinary test runs.    |
 | `fuzz/fuzz_targets/`                                                                                                | Focused targets below live network and runtime layers.                             | Keeps arbitrary input at the parser, codec, normalization, or model boundary. |
-| [`scripts/fuzz-adapter.sh`](https://github.com/nautechsystems/nautilus_trader/blob/develop/scripts/fuzz-adapter.sh) | Adapter target discovery and repeated time-sliced runs.                            | Uses the registered binaries and preserves corpus and artifact locations.     |
+| [`scripts/fuzz-adapter.sh`](https://github.com/xlatomapp/xi-trader/blob/main/scripts/fuzz-adapter.sh) | Adapter target discovery and repeated time-sliced runs.                            | Uses the registered binaries and preserves corpus and artifact locations.     |
 
 Adapter crates must not depend directly on `libfuzzer-sys`. The
-[Cargo conventions hook](https://github.com/nautechsystems/nautilus_trader/blob/develop/.pre-commit-hooks/check_cargo_conventions.sh) enforces the shared
+[Cargo conventions hook](https://github.com/xlatomapp/xi-trader/blob/main/.pre-commit-hooks/check_cargo_conventions.sh) enforces the shared
 feature path. Use the focused [Lighter fuzz README][lighter-fuzz] and
 [Derive fuzz README][derive-fuzz] for setup, corpus, artifact, and target commands instead of
 copying every invocation here.
@@ -2653,7 +2653,7 @@ Create or update `docs/integrations/<adapter>.md` with:
 - Links to venue protocol documentation used by the implementation.
 
 Keep capability claims testable and name legitimate exceptions. Link to shared
-[configuration](../concepts/configuration.md), [benchmarking](https://github.com/nautechsystems/nautilus_trader/blob/develop/BENCHMARKING.md), and testing
+[configuration](../concepts/configuration.md), [benchmarking](https://github.com/xlatomapp/xi-trader/blob/main/BENCHMARKING.md), and testing
 guides instead of copying their policy.
 
 Follow the repository [documentation guide](docs.md) and
@@ -2666,11 +2666,11 @@ Use these shared specifications to plan and report adapter conformance:
 - [Data client testing specification](spec_data_testing.md).
 - [Execution client testing specification](spec_exec_testing.md).
 
-[binance]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/binance/src/lib.rs
-[bybit]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/bybit/src/lib.rs
-[derive]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/derive/src/lib.rs
-[derive-fuzz]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/derive/fuzz/README.md
-[kraken]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/kraken/src/lib.rs
-[lighter]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/lighter/src/lib.rs
-[lighter-fuzz]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/lighter/fuzz/README.md
-[okx]: https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/okx/src/lib.rs
+[binance]: https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/binance/src/lib.rs
+[bybit]: https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/bybit/src/lib.rs
+[derive]: https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/derive/src/lib.rs
+[derive-fuzz]: https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/derive/fuzz/README.md
+[kraken]: https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/kraken/src/lib.rs
+[lighter]: https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/lighter/src/lib.rs
+[lighter-fuzz]: https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/lighter/fuzz/README.md
+[okx]: https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/okx/src/lib.rs

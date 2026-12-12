@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsers from Lighter REST payloads to Nautilus domain types.
+//! Parsers from Lighter REST payloads to Xi Trader domain types.
 
 use ahash::AHashMap;
 use anyhow::Context;
@@ -74,7 +74,7 @@ pub fn register_spot_order_book_details(
     }
 }
 
-/// Parses Lighter order book metadata into Nautilus instruments and registers their market ids.
+/// Parses Lighter order book metadata into Xi Trader instruments and registers their market ids.
 ///
 /// Skips markets with an unsupported market type.
 ///
@@ -96,7 +96,7 @@ pub fn parse_order_book_details_instruments(
         })
 }
 
-/// Parses Lighter order book metadata into Nautilus instruments and market statuses.
+/// Parses Lighter order book metadata into Xi Trader instruments and market statuses.
 ///
 /// Skips markets with an unsupported market type.
 ///
@@ -252,7 +252,7 @@ pub fn parse_candle_bar(
 /// Parses a Lighter historical funding row into a Nautilus [`FundingRateUpdate`].
 ///
 /// Lighter returns `rate` as a magnitude and `direction` as the side paying
-/// the funding. Nautilus uses the conventional signed rate: positive when
+/// the funding. Xi Trader uses the conventional signed rate: positive when
 /// longs pay shorts and negative when shorts pay longs.
 ///
 /// # Errors
@@ -283,7 +283,7 @@ pub fn parse_funding_rate_update(
     ))
 }
 
-/// Parses an HTTP order book snapshot response into Nautilus order book deltas.
+/// Parses an HTTP order book snapshot response into Xi Trader order book deltas.
 ///
 /// # Errors
 ///

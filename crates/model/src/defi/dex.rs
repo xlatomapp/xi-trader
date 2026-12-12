@@ -75,7 +75,7 @@ pub enum AmmType {
     ComposablePool,
 }
 
-/// Represents different types of decentralized exchanges (DEXes) supported by Nautilus.
+/// Represents different types of decentralized exchanges (DEXes) supported by Xi Trader.
 #[derive(
     Clone,
     Copy,

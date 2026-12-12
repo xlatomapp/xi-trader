@@ -17,14 +17,14 @@ Reusing or predicting that nonce can expose your API private key and put your fu
 :::
 
 For L2 signing benchmarks and the official Go SDK comparison, see
-[`crates/adapters/lighter/benches/BENCHMARKS.md`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/lighter/benches/BENCHMARKS.md).
+[`crates/adapters/lighter/benches/BENCHMARKS.md`](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/lighter/benches/BENCHMARKS.md).
 Compare benchmark deltas only on the same machine; absolute timings vary.
 
 ## Overview
 
 - `LighterRawHttpClient`: low-level REST client for public and account endpoints.
 - `LighterHttpClient`: domain REST client that parses instruments, trades, bars, funding, and books
-  into Nautilus model types and returns typed venue order and account payloads.
+  into Xi Trader model types and returns typed venue order and account payloads.
 - `LighterWebSocketClient`: reconnecting public market and private account streams.
 - `LighterDataClient`: instruments, trades, quotes, and L2 market-by-price (MBP) books.
 - `LighterExecutionClient`: Nautilus execution client for account streams, order submission,
@@ -46,7 +46,7 @@ deployment. Review the instrument, quantity, deployment, and environment, or ena
 without submitting orders.
 :::
 
-Run the [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/lighter/)
+Run the [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/lighter/)
 from the repository root:
 
 ```bash
@@ -100,7 +100,7 @@ establish support. The adapter also skips unfamiliar market types in venue metad
 ## Limitations
 
 - Native OTO, OCO, and OTOCO groups require the [supported shapes](#contingent-orders). Native groups do not
-  support Nautilus OUO relationships.
+  support Xi Trader OUO relationships.
 - Non-contingent lists, batch modifications, and explicit batch cancellations split into WebSocket batches
   of up to 15 transactions. Native contingent lists use one grouped transaction.
 - `CancelAllOrders` cancels cached open orders across strategies on the client's account, preserving each
@@ -122,7 +122,7 @@ next free index at or above `4095`.
 Product type comes only from `market_type`. The adapter loads `GET /api/v1/orderBookDetails` and maps
 venue symbols to Nautilus `InstrumentId` values.
 
-| Deployment product  | Nautilus symbol format                  | Example                            | Notes                    |
+| Deployment product  | Xi Trader symbol format                  | Example                            | Notes                    |
 | ------------------- | --------------------------------------- | ---------------------------------- | ------------------------ |
 | Lighter perpetual   | `{BASE}-PERP.LIGHTER`                   | `BTC-PERP.LIGHTER`                 | Raw venue symbol `BTC`.  |
 | Lighter spot        | `{BASE}/{QUOTE}-SPOT.LIGHTER`           | `ETH/USDC-SPOT.LIGHTER`            | Raw symbol `ETH/USDC`.   |
@@ -279,7 +279,7 @@ cargo run -p xi-lighter --bin lighter-integrator-revoke           # Lighter Main
 ```
 
 Script source:
-[`crates/adapters/lighter/bin/integrator_revoke.rs`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/lighter/bin/integrator_revoke.rs).
+[`crates/adapters/lighter/bin/integrator_revoke.rs`](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/lighter/bin/integrator_revoke.rs).
 
 ```python
 # Python (PyO3 binding) - reads the same env vars as the Rust bin
@@ -293,7 +293,7 @@ if it is wrong. The Python binding does not prompt; review the active environmen
 
 ## Data subscriptions
 
-| Data type            | Sub.         | Snapshot | Hist. | Nautilus type       | Notes                                                 |
+| Data type            | Sub.         | Snapshot | Hist. | Xi Trader type       | Notes                                                 |
 | -------------------- | ------------ | -------- | ----- | ------------------- | ----------------------------------------------------- |
 | Instrument metadata  | Cache replay | ✓        | -     | `InstrumentAny`     | Loaded from `orderBookDetails`.                       |
 | Order book deltas    | ✓            | ✓        | -     | `OrderBookDeltas`   | `L2_MBP`; history *Not supported by Lighter*.         |
@@ -331,7 +331,7 @@ shorter periods: subscriptions reject `1w` locally. REST requests accept it, but
 `20001 invalid param`, and the [REST schema](https://apidocs.lighter.xyz/reference/candles) omits it.
 
 REST history skips gap rows with missing, null, or nonpositive OHLC values: they cannot form valid
-Nautilus bars. Later valid rows still load.
+Xi Trader bars. Later valid rows still load.
 
 ### Instrument status and trades
 
@@ -497,16 +497,16 @@ local denial before signing or dispatch. An absent override uses the config valu
 
 Use `submit_order_list` for native groups. Lighter's
 [`CreateGroupedOrders`](https://apidocs.lighter.xyz/docs/trading#stop-loss-and-take-profit)
-relationships map to Nautilus as follows:
+relationships map to Xi Trader as follows:
 
-| Lighter grouping | Venue code | Nautilus parent | Nautilus children or siblings                                      |
+| Lighter grouping | Venue code | Xi Trader parent | Xi Trader children or siblings                                      |
 | ---------------- | ---------- | --------------- | ------------------------------------------------------------------ |
 | OTO              | 1          | `OTO`           | One child referencing the parent, with no sibling contingency.     |
 | OCO              | 2          | None            | Two reciprocally linked `OCO` siblings.                            |
 | OTOCO            | 3          | `OTO`           | Two children referencing the parent, reciprocally linked as `OCO`. |
 
-Nautilus has no separate OTOCO type. OTO and OCO relationships require explicit mapping because the venue
-and Nautilus numeric codes differ.
+Xi Trader has no separate OTOCO type. OTO and OCO relationships require explicit mapping because the venue
+and Xi Trader numeric codes differ.
 
 #### Group requirements
 
@@ -529,7 +529,7 @@ The adapter denies groups with different nonzero expiries, such as a `DAY` limit
 A `DAY` bracket's untriggered exits expire at UTC midnight, even if its position remains open.
 
 The wire shapes follow the [Go SDK validation](https://github.com/elliottech/lighter-go/blob/9d38261d1a4cc5c7211b383ba07a4d6e41604708/types/txtypes/create_grouped_orders.go).
-The adapter also requires reduce-only OTO children and matching requested quantities to preserve Nautilus exit semantics.
+The adapter also requires reduce-only OTO children and matching requested quantities to preserve Xi Trader exit semantics.
 
 For a native bracket, select `OCO` exits and a conditional take-profit. The default `OrderFactory.bracket`
 uses `OUO` exits and a plain `LIMIT` take-profit, so the adapter rejects it. It does not replace quantity
@@ -542,7 +542,7 @@ these exit types; enable brackets to test them.
 #### Child activation and sizing
 
 Parent execution activates and sizes OTO/OTOCO children. Until then, their wire base amount is zero,
-but reports for Nautilus-submitted held children retain the requested quantity. Venue quantity changes
+but reports for Xi Trader-submitted held children retain the requested quantity. Venue quantity changes
 emit `OrderUpdated`.
 
 Held children cannot be modified at zero venue quantity. The adapter provides neither full-fill
@@ -550,7 +550,7 @@ release control nor independent pro rata sizing.
 
 #### Cancellation behavior
 
-Lighter OCO cancels the sibling when an SL/TP order **triggers**, even if unfilled. Nautilus OCO requests
+Lighter OCO cancels the sibling when an SL/TP order **triggers**, even if unfilled. Xi Trader OCO requests
 peer cancellation on fill or cancellation. The adapter preserves venue timing without recreating the sibling.
 Event ordering can delay cancellation delivery. See
 [Native child fills and position reconciliation](#native-child-fills-and-position-reconciliation).
@@ -572,13 +572,13 @@ unfilled exit when the venue cancels its OCO peer.
 Conditional orders use
 [mark-price triggers](https://docs.lighter.xyz/trading/order-types-and-matching#trigger-conditions).
 Conditional limits emit `OrderTriggered`. Market-style conditionals fill without an intermediate `TRIGGERED`
-state, following Nautilus semantics.
+state, following Xi Trader semantics.
 
-Local order context or cached venue bindings preserve Nautilus client, parent, and linked IDs after Lighter
+Local order context or cached venue bindings preserve Xi Trader client, parent, and linked IDs after Lighter
 clears parent links on activation. A fresh client restores cached ownership before its first private-stream
 order or fill.
 
-Triggered conditional limits retain their Nautilus type and last known trigger price. External
+Triggered conditional limits retain their Xi Trader type and last known trigger price. External
 ones without a recoverable trigger price report as working `LIMIT` orders.
 
 After triggering, price and quantity modifications send zero trigger price. Changing it again is unsupported.
@@ -647,7 +647,7 @@ a resting order from the same account, price-only and combined price/quantity ch
 market-style `GoodTillTime`. Nautilus time-in-force support and expiry depend on order type:
 
 - Plain `MARKET` accepts only Nautilus `GTC` or `IOC` and uses `OrderExpiry = 0`.
-- Conditional market orders retain positive expiry until triggering. The adapter rejects Nautilus
+- Conditional market orders retain positive expiry until triggering. The adapter rejects Xi Trader
   `IOC` for them because Lighter reserves IOC for post-trigger execution.
 - Conditional limit orders accept Nautilus `IOC`: the trigger rests with positive expiry, then
   the child executes as `ImmediateOrCancel`.
@@ -703,7 +703,7 @@ reduce-only opens without an order report. See [Outcome recovery](#outcome-recov
 | Iceberg orders     | -          | -    | *Not supported by Lighter*.                                 |
 | Trailing stops     | -          | -    | *Not supported by Lighter*.                                 |
 | Pegged orders      | -          | -    | *Not supported by Lighter*; no native pegged API type.      |
-| TWAP orders        | -          | -    | *Not currently implemented*; no Nautilus mapping.           |
+| TWAP orders        | -          | -    | *Not currently implemented*; no Xi Trader mapping.           |
 | Chase limit orders | -          | -    | *Not currently implemented*.                                |
 | Atomic baskets     | -          | -    | *Not currently implemented*.                                |
 | Leverage update    | ✓          | -    | Perp only; submits a signed `UpdateLeverage` tx.            |
@@ -1071,7 +1071,7 @@ Create, cancel, modify, grouped orders, and leverage updates include market IDs 
 - **`trades` filters**: the raw `LighterTradesQuery` also accepts `integrator_account_index` and
   `order_index_str` (Lighter Core, per [API update 184](https://t.me/lighter_api_updates/184)). The venue
   gives `order_index_str` precedence over `order_index`; use it for indexes above `i64::MAX`.
-- **Unmapped orders**: orders whose venue type, status, or time in force has no Nautilus equivalent
+- **Unmapped orders**: orders whose venue type, status, or time in force has no Xi Trader equivalent
   produce no order status report; the adapter logs the failure. This includes literal `Unknown`
   time in force and unrecognized values.
 - **Report collection**: WebSocket and REST processing continue with other orders. Bulk REST order
@@ -1179,7 +1179,7 @@ and retain omitted markets. Empty updates retain all positions.
 | ----------------------- | ---------- | ---- | ----------------------------------------------------------- |
 | Account balances        | ✓          | ✓    | Merged assets + `user_stats`, replayed from cache on query. |
 | Position state          | ✓          | -    | Perp only; initial snapshot plus live updates.              |
-| Netting positions       | ✓          | -    | One Nautilus position per perpetual market.                 |
+| Netting positions       | ✓          | -    | One Xi Trader position per perpetual market.                 |
 | Cross margin            | ✓          | -    | Passed through `LighterPositionMarginMode::Cross`.          |
 | Isolated margin         | ✓          | -    | Passed through `LighterPositionMarginMode::Isolated`.       |
 | Leverage updates        | ✓          | -    | Signed `UpdateLeverage` transaction.                        |
@@ -1651,5 +1651,5 @@ Set `LiveExecutionEngineConfig.reconciliation_instrument_ids` to scope reconcili
 
 :::info
 To contribute to the Lighter adapter or request a feature, see the
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

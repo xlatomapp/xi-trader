@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! The centralized Tokio runtime for a running Nautilus system.
+//! The centralized Tokio runtime for a running Xi Trader system.
 //!
 //! # Design Rationale
 //!
@@ -104,7 +104,7 @@ fn initialize_runtime() -> XiRuntime {
     }
 }
 
-/// Sets a custom pre-built Tokio runtime as the global Nautilus runtime.
+/// Sets a custom pre-built Tokio runtime as the global Xi Trader runtime.
 ///
 /// Must be called before the first [`get_runtime`] invocation (i.e. before
 /// `LiveNode::build()` or any adapter/client usage). This gives callers who
@@ -138,7 +138,7 @@ pub fn set_runtime(runtime: tokio::runtime::Runtime) -> Result<(), tokio::runtim
         .map_err(|runtime| runtime.runtime)
 }
 
-/// Returns a reference to the global Nautilus Tokio runtime.
+/// Returns a reference to the global Xi Trader Tokio runtime.
 ///
 /// The runtime is lazily initialized on the first call and reused thereafter.
 /// If a custom runtime was previously installed via [`set_runtime`], that
@@ -198,9 +198,9 @@ where
     tokio::task::block_in_place(|| get_runtime().block_on(future))
 }
 
-/// Constructs and blocks on a future using the global Nautilus runtime.
+/// Constructs and blocks on a future using the global Xi Trader runtime.
 ///
-/// The factory runs after entering the Nautilus runtime so Tokio resources created by the
+/// The factory runs after entering the Xi Trader runtime so Tokio resources created by the
 /// operation bind to that runtime rather than an ambient caller runtime. Resources captured by
 /// the factory must not depend on the ambient runtime making progress.
 ///
@@ -213,7 +213,7 @@ where
 /// Panics if called from a `LocalSet` driven on a Nautilus-owned thread. Tokio does not expose
 /// whether the current multi-thread runtime context is polling local tasks, so the bridge cannot
 /// both preserve scheduler progress with `block_in_place` and support that context. A `LocalSet`
-/// hosted by a foreign runtime, or driven from an external thread against the default Nautilus
+/// hosted by a foreign runtime, or driven from an external thread against the default Xi Trader
 /// runtime, is supported. Same-runtime `LocalSet` calls are not supported with an injected runtime
 /// because its already-built runtime has no thread-ownership callbacks.
 pub fn block_on_xi_with<C, F>(create_future: C) -> F::Output

@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing utilities that convert Betfair HTTP/REST responses into Nautilus domain models.
+//! Parsing utilities that convert Betfair HTTP/REST responses into Xi Trader domain models.
 
 use rust_decimal::Decimal;
 use xi_core::UnixNanos;

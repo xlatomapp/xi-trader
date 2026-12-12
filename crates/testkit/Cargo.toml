@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Testing utilities for the Nautilus trading engine"
+description = "Testing utilities for the Xi Trader trading engine"
 categories.workspace = true
 keywords.workspace = true
 

@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Data serialization and format conversion for [XiTrader](https://nautilustrader.io).
+//! Data serialization and format conversion for Xi Trader.
 //!
 //! The `xi-serialization` crate provides data serialization capabilities for converting
 //! trading data between different formats including Apache Arrow, JSON, MessagePack, and SBE.
@@ -29,7 +29,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -39,7 +39,7 @@
 //!
 //! This crate provides feature flags to control source code inclusion during compilation,
 //! depending on the intended use case, i.e. whether to provide Python bindings
-//! for the [xi_trader](https://pypi.org/project/nautilus_trader) Python package,
+//! for the `xi_trader` Python package,
 //! or as part of a Rust only build.
 //!
 //! - `arrow`: Enables Apache Arrow schema definitions and RecordBatch encoding/decoding.

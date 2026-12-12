@@ -11,7 +11,7 @@ Typical transition: `PENDING_UPDATE` -> previous status (for example `ACCEPTED`)
 ## Contract
 
 `quantity` is the order's **gross** quantity: inclusive of filled quantity and any non-reopened
-voided quantity (see [OrderFillVoided](order_fill_voided.md)). Nautilus derives working leaves as
+voided quantity (see [OrderFillVoided](order_fill_voided.md)). Xi Trader derives working leaves as
 
 ```text
 leaves_qty = max(quantity - filled_qty - non_reopened_voided_qty, 0)

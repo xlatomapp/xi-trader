@@ -3,7 +3,7 @@
 Status: planned, not M0 scope. Schedule after the inherited baseline is validated,
 during packaging and architecture planning (M1/M2 or a later dedicated milestone).
 
-Goal: existing strategies from NautilusTrader should require as little source
+Goal: existing strategies from Xi Trader should require as little source
 change as practical, without making Xi Trader depend on the reference package.
 
 - Preserve strategy-facing callbacks, configuration and order APIs where practical.

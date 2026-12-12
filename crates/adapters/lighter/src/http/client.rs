@@ -160,7 +160,7 @@ impl_lighter_response_check!(
 /// Raw HTTP client for Lighter REST API operations.
 ///
 /// This client owns the transport, base URL, default headers, and rate limit. Methods map directly
-/// to venue endpoints and return venue response models without converting to Nautilus domain types.
+/// to venue endpoints and return venue response models without converting to Xi Trader domain types.
 #[derive(Clone, Debug)]
 pub struct LighterRawHttpClient {
     base_url: String,
@@ -1432,7 +1432,7 @@ impl LighterHttpClient {
             .ok_or_else(|| LighterHttpError::Parse(format!("instrument {instrument_id} not found")))
     }
 
-    /// Requests an HTTP order book snapshot and parses it into Nautilus order book deltas.
+    /// Requests an HTTP order book snapshot and parses it into Xi Trader order book deltas.
     ///
     /// # Errors
     ///

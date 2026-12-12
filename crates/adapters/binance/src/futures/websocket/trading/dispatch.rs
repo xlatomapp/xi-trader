@@ -17,7 +17,7 @@
 //! Trading API response dispatch for the Binance Futures adapter.
 //!
 //! Maps responses from the WebSocket Trading API (order accepted, rejected,
-//! canceled, modified) into Nautilus order events. Accepted/canceled/modified
+//! canceled, modified) into Xi Trader order events. Accepted/canceled/modified
 //! responses only clear the pending-request state because the corresponding
 //! order events arrive via the user data stream. Rejections emit events
 //! directly since the stream never reports them.

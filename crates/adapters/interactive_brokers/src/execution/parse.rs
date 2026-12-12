@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing utilities for converting IB execution data to Nautilus reports.
+//! Parsing utilities for converting IB execution data to Xi Trader reports.
 
 use std::str::FromStr;
 

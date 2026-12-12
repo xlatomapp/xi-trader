@@ -280,7 +280,7 @@ Press **Ctrl+C** to stop the node. The shutdown sequence:
 ## Code walkthrough
 
 The `main` function lives at
-[`crates/adapters/dydx/examples/node_grid_mm.rs`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/dydx/examples/node_grid_mm.rs).
+[`crates/adapters/dydx/examples/node_grid_mm.rs`](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/dydx/examples/node_grid_mm.rs).
 This simplified copy inlines the example's constants:
 
 ```rust
@@ -376,7 +376,7 @@ flowchart TB
 ## Strategy internals
 
 The following Rust snippets simplify the strategy source in
-[`crates/trading/src/examples/strategies/grid_mm/strategy.rs`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/trading/src/examples/strategies/grid_mm/strategy.rs),
+[`crates/trading/src/examples/strategies/grid_mm/strategy.rs`](https://github.com/xlatomapp/xi-trader/blob/main/crates/trading/src/examples/strategies/grid_mm/strategy.rs),
 which includes error handling and state tracking that these snippets omit.
 
 ### Trade size resolution (`on_start`)

@@ -66,7 +66,7 @@ flowchart TB
     TRACE --> EF --> FMT --> STDOUT
 ```
 
-- **Python and Nautilus components**: Log directly through the Nautilus Logger.
+- **Python and Xi Trader components**: Log directly through the Xi Trader Logger.
 - **External `log` crate users**: Filtered by `stdout_level`/`fileout_level` in `LoggerConfig`.
 - **External `tracing` crate users**: When enabled, output goes directly to stdout (separate from Nautilus logging), filtered by the `RUST_LOG` environment variable.
 - **Logging thread**: XiTrader sends all log events through an MPSC channel to a dedicated thread. Thus,
@@ -400,8 +400,8 @@ If `RUST_LOG` is not set, the default filter level is `warn`.
 ### How it works
 
 The tracing subscriber uses a `tracing-subscriber` fmt layer with a custom formatter to output
-directly to stdout. This is separate from the Nautilus logging infrastructure - tracing output
-uses a Nautilus-aligned format with nanosecond timestamps.
+directly to stdout. This is separate from the Xi Trader logging infrastructure - tracing output
+uses a Xi Trader-aligned format with nanosecond timestamps.
 
 Example tracing output:
 
@@ -410,10 +410,10 @@ Example tracing output:
 2026-01-24T05:51:42.810543000Z [DEBUG] hyper_util::client::legacy::pool: pooling idle connection for ("https", api.example.com)
 ```
 
-**Differences from Nautilus logging**:
+**Differences from Xi Trader logging**:
 
-- Tracing output goes directly to stdout, not through the Nautilus logging thread.
-- Tracing events are not written to Nautilus log files.
+- Tracing output goes directly to stdout, not through the Xi Trader logging thread.
+- Tracing events are not written to Xi Trader log files.
 - Filtering is controlled exclusively by `RUST_LOG`, independent of `LoggerConfig`.
 
 For external libraries that use the `log` crate (such as `rustls`), their events go through

@@ -86,7 +86,7 @@ self-recorded market. To run with the bundled sample used for the panels below, 
 ## Loading the data
 
 `BetfairDataLoader` reads gzip- or bzip2-compressed Betfair Exchange Streaming API files and parses
-each line into Nautilus domain objects:
+each line into Xi Trader domain objects:
 
 ```rust
 use xi_betfair::loader::{BetfairDataItem, BetfairDataLoader};
@@ -155,7 +155,7 @@ in the replay when testing order placement.
 ## The strategy
 
 XiTrader ships `OrderBookImbalance` and `OrderBookImbalanceConfig` in
-[`crates/trading/src/examples/strategies/orderbook_imbalance`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/trading/src/examples/strategies/orderbook_imbalance).
+[`crates/trading/src/examples/strategies/orderbook_imbalance`](https://github.com/xlatomapp/xi-trader/tree/main/crates/trading/src/examples/strategies/orderbook_imbalance).
 Its runtime state lives in `state.rs`.
 
 Each instance subscribes to one runner with `managed: true`. The data engine updates the cached
@@ -313,7 +313,7 @@ cargo run -p xi-betfair --features examples --release --example betfair-backtest
 ## Complete source
 
 The complete example is at
-[`crates/adapters/betfair/examples/betfair_backtest.rs`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/betfair/examples/betfair_backtest.rs).
+[`crates/adapters/betfair/examples/betfair_backtest.rs`](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/betfair/examples/betfair_backtest.rs).
 
 ## Next steps
 

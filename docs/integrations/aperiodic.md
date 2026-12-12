@@ -112,8 +112,8 @@ CARGO_BUILD_JOBS=8 cargo run --locked -p xi-aperiodic --features examples --exam
 uv run --project python --no-sync python examples/live/aperiodic/data_tester.py
 ```
 
-See the [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/aperiodic/examples)
-and [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/aperiodic)
+See the [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/aperiodic/examples)
+and [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/aperiodic)
 for the full loader and actor setup.
 
 ## Authentication and environments

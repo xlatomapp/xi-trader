@@ -34,7 +34,7 @@ use crate::{
     types::{Currency, Money, Price, Quantity},
 };
 
-/// Represents an event where an order has become emulated by the Nautilus system.
+/// Represents an event where an order has become emulated by the Xi Trader system.
 #[repr(C)]
 #[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "type")]

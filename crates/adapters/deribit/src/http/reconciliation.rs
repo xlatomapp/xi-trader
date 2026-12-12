@@ -83,7 +83,7 @@ impl<T> ReportRead<T> {
     }
 }
 
-/// Builds the Nautilus instrument id for a Deribit instrument name.
+/// Builds the Xi Trader instrument id for a Deribit instrument name.
 #[must_use]
 pub(crate) fn instrument_id_from_name(instrument_name: Ustr) -> InstrumentId {
     InstrumentId::new(Symbol::from_ustr_unchecked(instrument_name), *DERIBIT_VENUE)

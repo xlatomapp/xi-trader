@@ -190,7 +190,7 @@ pub struct PreparedTransaction {
 /// submission request, similar to Deribit's `order_contexts` pattern.
 #[derive(Clone, Debug)]
 pub struct OrderContext {
-    /// Nautilus client order ID.
+    /// Xi Trader client order ID.
     pub client_order_id: ClientOrderId,
     /// Trader ID from the order.
     pub trader_id: TraderId,

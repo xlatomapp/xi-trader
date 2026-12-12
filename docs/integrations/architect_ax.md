@@ -31,8 +31,8 @@ directly.
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/architect_ax/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/architect_ax/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/architect_ax/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/architect_ax/examples/)
 
 ## AX Exchange documentation
 
@@ -44,7 +44,7 @@ Refer to the AX Exchange documentation in conjunction with this XiTrader integra
 
 The production catalog lists perpetual and dated futures contracts in these venue categories:
 
-| Venue category   | Examples                     | Nautilus asset class |
+| Venue category   | Examples                     | Xi Trader asset class |
 | ---------------- | ---------------------------- | -------------------- |
 | Foreign exchange | `EURUSD-PERP`, `JPYUSD-PERP` | FX                   |
 | Equities         | `AAPL-PERP`, `NVDA-PERP`     | Equity               |
@@ -85,7 +85,7 @@ asset class. The adapter uses `MARGIN` account type and `NETTING` order manageme
 The adapter preserves each AX symbol and appends the Nautilus venue identifier `.AX`. Perpetual
 symbols use the `-PERP` suffix. Dated symbols include their year and contract month.
 
-| Contract     | AX Symbol      | Nautilus InstrumentId |
+| Contract     | AX Symbol      | Xi Trader InstrumentId |
 | ------------ | -------------- | --------------------- |
 | EUR/USD perp | `EURUSD-PERP`  | `EURUSD-PERP.AX`      |
 | Gold perp    | `XAU-PERP`     | `XAU-PERP.AX`         |
@@ -134,7 +134,7 @@ export AX_API_SECRET="your-sandbox-api-secret"
 #### 4. Configure the live node
 
 Set `environment=AxEnvironment.SANDBOX` on the data and execution client configs. See the
-[Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/architect_ax/)
+[Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/architect_ax/)
 for complete `LiveNode` setup.
 
 ### Production
@@ -159,7 +159,7 @@ historical backfill.
 
 ### Data types
 
-| AX Data           | Nautilus Data Type  | Notes                                                          |
+| AX Data           | Xi Trader Data Type  | Notes                                                          |
 | ----------------- | ------------------- | -------------------------------------------------------------- |
 | Order book        | `QuoteTick`         | Best bid and ask from the active L1, L2, or L3 book stream.    |
 | Order book (L2)   | `OrderBookDelta`    | Aggregated price levels.                                       |
@@ -209,7 +209,7 @@ deduplicate market data on `trade_id`, because fills carry the venue's own trade
 ### WebSocket subscription behavior
 
 AX market data WebSocket subscriptions use one active stream per symbol. The adapter selects the
-smallest stream that covers the active Nautilus subscriptions:
+smallest stream that covers the active Xi Trader subscriptions:
 
 - A trades-only subscription uses AX `level: "TRADES"`, which delivers trade prints only.
 - Book-only and quote-only subscriptions set AX `trades: false` and `ticker: false` to suppress
@@ -218,7 +218,7 @@ smallest stream that covers the active Nautilus subscriptions:
   delivery on the active book stream. If no book subscription exists, it opens an L1 stream.
 - Book deltas subscribe at the AX level matching the Nautilus book type. `L1_MBP` has no
   delta-capable AX equivalent, so the adapter logs a warning and subscribes at L2 instead.
-- If multiple Nautilus data types are active for a symbol, the adapter resubscribes only for these changes:
+- If multiple Xi Trader data types are active for a symbol, the adapter resubscribes only for these changes:
 
   - The required AX level or delivery flags change.
   - An order book needs a fresh snapshot (see [Order book recovery](#order-book-recovery)).
@@ -226,7 +226,7 @@ smallest stream that covers the active Nautilus subscriptions:
   followed by a resubscribe leaves the stream subscribed.
 
 AX documents estimated funding rates on ticker events and an estimated-funding request on the orders
-WebSocket. Ticker models retain estimated-funding metadata. Nautilus exposes settled funding-rate updates
+WebSocket. Ticker models retain estimated-funding metadata. Xi Trader exposes settled funding-rate updates
 through HTTP polling. The adapter does not emit a separate estimated-funding data type or request standalone
 estimates.
 
@@ -366,7 +366,7 @@ and output format.
 The AX order-entry API has no order-type selector. Its single native order shape requires a price,
 which the adapter maps to a Nautilus `LIMIT` order. The adapter simulates a Nautilus `MARKET` order
 by previewing an aggressive price and submitting that priced shape with IOC.
-Tracked fills retain the submitted Nautilus order type and side, including simulated market orders.
+Tracked fills retain the submitted Xi Trader order type and side, including simulated market orders.
 
 The official [REST place-order](https://docs.architect.exchange/api-reference/order-management/place-order)
 and [orders WebSocket](https://docs.architect.exchange/api-reference/order-management/orders-ws) request
@@ -374,7 +374,7 @@ schemas contain no `order_type` or `trigger_price` field. Sandbox stop-limit sub
 triggers executed immediately at the active limit price. With conditional execution unconfirmed, the adapter
 rejects venue-native stop-limit orders before sending them.
 
-Nautilus can still emulate a stop-limit order locally. The common order emulator waits for the
+Xi Trader can still emulate a stop-limit order locally. The common order emulator waits for the
 configured trigger, then sends a plain limit order to this adapter.
 
 ### Order types
@@ -584,7 +584,7 @@ collection instead of implying that its instrument is flat.
 Non-flat position reports divide the signed fill-ledger cost basis, `signed_cost_basis`, by signed net
 quantity; flat reports omit the average. The calculation ignores `signed_notional`, which the
 [AX gateway schema](https://docs.architect.exchange/openapi/api-gateway.json) marks as a deprecated
-alias. This ledger average can change on reductions and reversals independently of Nautilus's
+alias. This ledger average can change on reductions and reversals independently of Xi Trader's
 opening-fill average, and it can be zero or negative.
 
 Reports use [`AvgPxReconciliation::OpeningOnly`](../concepts/execution/reconciliation.md#reported-entry-averages),
@@ -822,5 +822,5 @@ credentials are valid and have trading permissions.
 
 :::info
 For additional features or to contribute to the AX Exchange adapter, please see our
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

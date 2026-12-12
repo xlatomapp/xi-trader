@@ -49,7 +49,7 @@ const DATA_FLUSH_ROWS: usize = 100_000;
 pub struct TardisOptionsChainCSVConverterConfig {
     /// Tardis daily `options_chain` CSV file paths, processed in order.
     pub filepaths: Vec<PathBuf>,
-    /// Nautilus catalog path.
+    /// Xi Trader catalog path.
     pub catalog_path: PathBuf,
     /// Optional underlying prefixes, such as `BTC-`.
     pub underlyings: Option<Vec<String>>,

@@ -1,9 +1,9 @@
 # How-to Guides
 
 Goal-oriented recipes for common tasks. Each guide assumes familiarity with
-Nautilus concepts and focuses on achieving a specific outcome.
+Xi Trader concepts and focuses on achieving a specific outcome.
 
-New to Nautilus? Start with the [getting started](../getting_started/)
+New to Xi Trader? Start with the [getting started](../getting_started/)
 path and [tutorials](../tutorials/) first.
 
 ## Data workflows
@@ -29,5 +29,5 @@ path and [tutorials](../tutorials/) first.
 | [Run a Backtest (Rust)](run_rust_backtest)       | Use BacktestEngine or BacktestNode with a catalog.  |
 | [Run Live Trading (Rust)](run_rust_live_trading) | Connect to a venue with LiveNode.                   |
 
-[loading_external_data]: https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/how_to/loading_external_data.py
-[data_catalog_databento]: https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/how_to/data_catalog_databento.py
+[loading_external_data]: https://github.com/xlatomapp/xi-trader/blob/main/docs/how_to/loading_external_data.py
+[data_catalog_databento]: https://github.com/xlatomapp/xi-trader/blob/main/docs/how_to/data_catalog_databento.py

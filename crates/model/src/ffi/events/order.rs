@@ -24,7 +24,7 @@ use crate::{
     types::Price,
 };
 
-/// Represents an event where an order has been denied by the Nautilus system.
+/// Represents an event where an order has been denied by the Xi Trader system.
 ///
 /// This could be due an unsupported feature, a risk limit exceedance, or for
 /// any other reason that an otherwise valid order is not able to be submitted.
@@ -49,7 +49,7 @@ pub struct OrderDeniedFfi {
     pub ts_init: UnixNanos,
 }
 
-/// Represents an event where an order has become emulated by the Nautilus system.
+/// Represents an event where an order has become emulated by the Xi Trader system.
 #[repr(C)]
 #[derive(Clone, Copy, Debug)]
 pub struct OrderEmulatedFfi {

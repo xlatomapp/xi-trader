@@ -221,7 +221,7 @@ impl IbOptionRight {
         }
     }
 
-    /// Converts this option right to a Nautilus option kind.
+    /// Converts this option right to a Xi Trader option kind.
     #[must_use]
     pub const fn option_kind(self) -> OptionKind {
         match self {

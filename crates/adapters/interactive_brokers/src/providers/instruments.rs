@@ -389,7 +389,7 @@ impl InteractiveBrokersInstrumentProvider {
         }
     }
 
-    /// Adds instruments already held by the Nautilus cache into the provider cache.
+    /// Adds instruments already held by the Xi Trader cache into the provider cache.
     ///
     /// This mirrors the Python provider's use of `client._cache` for venue resolution and for
     /// recovering stored IB contract metadata from `instrument.info["contract"]`.
@@ -899,7 +899,7 @@ impl InteractiveBrokersInstrumentProvider {
         Some(magnifier)
     }
 
-    /// Seeds an instrument's IB contract and price magnifier from the Nautilus cache when the
+    /// Seeds an instrument's IB contract and price magnifier from the Xi Trader cache when the
     /// provider holds no price magnifier for it, and returns the magnifier the provider then
     /// holds.
     ///

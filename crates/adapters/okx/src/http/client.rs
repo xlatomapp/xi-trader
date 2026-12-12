@@ -2529,7 +2529,7 @@ struct TradeQuoteCurrencyList {
 /// Provides a higher-level HTTP client for the [OKX](https://okx.com) REST API.
 ///
 /// This client wraps the underlying `OKXHttpInnerClient` to handle conversions
-/// into the Nautilus domain model.
+/// into the Xi Trader domain model.
 #[derive(Debug)]
 #[cfg_attr(
     feature = "python",
@@ -6923,7 +6923,7 @@ impl OKXHttpClient {
 
     /// Amends an algo order using domain types.
     ///
-    /// This is a convenience method that accepts Nautilus domain types
+    /// This is a convenience method that accepts Xi Trader domain types
     /// and builds the appropriate OKX request structure internally.
     ///
     /// # Errors
@@ -6972,7 +6972,7 @@ impl OKXHttpClient {
 
     /// Places an algo order using domain types.
     ///
-    /// This is a convenience method that accepts Nautilus domain types
+    /// This is a convenience method that accepts Xi Trader domain types
     /// and builds the appropriate OKX request structure internally.
     ///
     /// # Errors
@@ -7466,7 +7466,7 @@ impl OKXHttpClient {
 
     /// Cancels an algo order using domain types.
     ///
-    /// This is a convenience method that accepts Nautilus domain types
+    /// This is a convenience method that accepts Xi Trader domain types
     /// and builds the appropriate OKX request structure internally.
     ///
     /// # Errors

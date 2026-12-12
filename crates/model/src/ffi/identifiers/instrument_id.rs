@@ -44,7 +44,7 @@ pub unsafe extern "C" fn instrument_id_check_parsing(ptr: *const c_char) -> *con
     }
 }
 
-/// Returns a Nautilus identifier from a C string pointer.
+/// Returns a Xi Trader identifier from a C string pointer.
 ///
 /// # Safety
 ///

@@ -391,7 +391,7 @@ impl BinanceFuturesExecutionClient {
         self.http_client.instruments_cache()
     }
 
-    /// Converts Binance futures account info to Nautilus account state.
+    /// Converts Binance futures account info to Xi Trader account state.
     fn create_account_state(&self, account_info: &BinanceFuturesAccountInfo) -> AccountState {
         Self::create_account_state_from(
             account_info,

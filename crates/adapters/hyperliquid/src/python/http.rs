@@ -44,8 +44,8 @@ impl HyperliquidHttpClient {
     /// Provides a high-level HTTP client for the [Hyperliquid](https://hyperliquid.xyz/) REST API.
     ///
     /// This domain client wraps `HyperliquidRawHttpClient` and provides methods that work
-    /// with Nautilus domain types. It maintains an instrument cache and handles conversions
-    /// between Hyperliquid API responses and Nautilus domain models.
+    /// with Xi Trader domain types. It maintains an instrument cache and handles conversions
+    /// between Hyperliquid API responses and Xi Trader domain models.
     #[new]
     #[pyo3(signature = (private_key=None, vault_address=None, account_address=None, environment=HyperliquidEnvironment::Mainnet, timeout_secs=60, proxy_url=None, normalize_prices=true, include_builder_attribution=true))]
     #[expect(clippy::too_many_arguments)]
@@ -321,7 +321,7 @@ impl HyperliquidHttpClient {
 
     /// Request historical bars for an instrument.
     ///
-    /// Fetches candle data from the Hyperliquid API and converts it to Nautilus bars.
+    /// Fetches candle data from the Hyperliquid API and converts it to Xi Trader bars.
     /// Incomplete bars (where `end_timestamp` >= current time) are filtered out.
     ///
     /// # Errors
@@ -885,7 +885,7 @@ impl HyperliquidHttpClient {
     /// network latency, and clock skew. The venue can still reject a delayed request.
     /// The schedule remains at the venue after disconnect or process exit; this method
     /// does not start a refresh loop or close positions.
-    /// Convert Nautilus nanosecond timestamps to milliseconds before passing them here.
+    /// Convert Xi Trader nanosecond timestamps to milliseconds before passing them here.
     /// The venue requires $1,000,000 trading volume and permits at most ten schedule triggers
     /// per day, resetting the trigger count at 00:00 UTC.
     ///

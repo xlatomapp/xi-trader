@@ -19,7 +19,7 @@
 //! Futures streams use standard JSON encoding (not SBE like Spot).
 //!
 //! The handler emits venue-specific types via [`BinanceFuturesWsStreamsMessage`].
-//! Data and execution client layers convert these to Nautilus domain types.
+//! Data and execution client layers convert these to Xi Trader domain types.
 
 use rust_decimal::Decimal;
 use serde::{Deserialize, Serialize};
@@ -41,7 +41,7 @@ use crate::{
 /// Output message from the Futures WebSocket streams handler.
 ///
 /// Contains venue-specific types for both market data and user data stream
-/// events. The data and execution client layers convert these to Nautilus
+/// events. The data and execution client layers convert these to Xi Trader
 /// domain types using parse functions with instrument context.
 #[derive(Clone, Debug)]
 pub enum BinanceFuturesWsStreamsMessage {

@@ -16,8 +16,8 @@ compiled into the core `xi_trader` package automatically during the build.
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/dydx/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/dydx/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/dydx/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/dydx/examples/)
 
 ## Overview
 
@@ -277,12 +277,12 @@ The tiers are governance-adjustable. Query the live values from a node's
 ### MIT and LIT round-tripping
 
 dYdX's protocol uses a single `TAKE_PROFIT` order type with a price (`subticks`) and trigger price. Whether it
-behaves as market-on-trigger or limit-on-trigger is implicit in the price. The adapter submits Nautilus
+behaves as market-on-trigger or limit-on-trigger is implicit in the price. The adapter submits Xi Trader
 `MARKET_IF_TOUCHED` as a take-profit with the price set to the 5% pay-through worst-case, and
 `LIMIT_IF_TOUCHED` as a take-profit at the user's limit price. Both forms are returned by the Indexer as
 `"type":"TAKE_PROFIT"`.
 
-On reconciliation, the adapter recovers the original Nautilus order type from how far the reported price sits
+On reconciliation, the adapter recovers the original Xi Trader order type from how far the reported price sits
 from the trigger price. A drift of **2% or more** means the price came from the 5% pay-through buffer. Thus,
 the order is reconciled as `MARKET_IF_TOUCHED`. Anything closer is treated as a user-chosen limit and
 reconciled as `LIMIT_IF_TOUCHED`. The 2% threshold separates the pay-through band from typical take-profit
@@ -336,7 +336,7 @@ configuration is required.
 | Conditional | On-chain  | Timestamp (UTC) | Stop-loss and take-profit triggers.               |
 
 At the protocol level, **all dYdX orders are limit orders**. The `MARKET` order type
-is a Nautilus convenience that the adapter implements as an aggressive IOC limit order
+is a Xi Trader convenience that the adapter implements as an aggressive IOC limit order
 priced well through the book. This means market orders follow the same
 `Submitted > Accepted > Filled` lifecycle as limit orders (an `OrderAccepted` event is
 expected before the fill).
@@ -431,7 +431,7 @@ session.
 
 #### Restart collision prevention
 
-On restart, Nautilus resets the internal order counter based on the number of reconciled orders,
+On restart, Xi Trader resets the internal order counter based on the number of reconciled orders,
 which may be lower than the highest counter value used in the previous session (e.g., if some
 orders have expired from the API response). This can cause a new order to produce the same
 `client_id` as a previous session's order, resulting in a duplicate venue order UUID.
@@ -571,7 +571,7 @@ channel. It uses those prices to value account state and positions, not to price
 ### Automatic handling
 
 All price and size quantization is handled automatically by `OrderMessageBuilder`.
-No manual conversion is needed when submitting orders through Nautilus.
+No manual conversion is needed when submitting orders through Xi Trader.
 
 ## Data subscriptions
 
@@ -770,7 +770,7 @@ wallet credentials.
 
 Register `DydxDataClientConfig` with `DydxDataClientFactory` and `DydxExecutionClientConfig` with
 `DydxExecutionClientFactory` on the node builder. The
-[Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/dydx/)
+[Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/dydx/)
 show the complete `LiveNode.builder(...)` wiring for both clients.
 
 ### API credentials
@@ -849,5 +849,5 @@ Only L2 (MBP) book type is supported.
 
 :::info
 For additional features or to contribute to the dYdX adapter, please see our
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

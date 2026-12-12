@@ -112,7 +112,7 @@ pub const ARROW_ENUM_DICTIONARY: &str = "Dictionary(Int8, Utf8)";
 /// Arrow schema-map name for UTC nanosecond instants.
 pub const ARROW_TIMESTAMP_NANOSECOND: &str = "Timestamp(Nanosecond, Some(\"UTC\"))";
 
-/// A built-in Nautilus data type.
+/// A built-in Xi Trader data type.
 ///
 /// Not recommended for storing large amounts of data, as the largest variant is significantly
 /// larger (~10x) than the smallest.
@@ -1224,7 +1224,7 @@ impl From<InstrumentAny> for Data {
 /// Marker trait for types that carry a creation timestamp.
 ///
 /// `ts_init` is the moment (UNIX nanoseconds) when this value was first generated or
-/// ingested by Nautilus. It can be used for sequencing, latency measurements,
+/// ingested by Xi Trader. It can be used for sequencing, latency measurements,
 /// or monitoring data-pipeline delays.
 pub trait HasTsInit {
     /// Returns the UNIX timestamp (nanoseconds) when the instance was created.

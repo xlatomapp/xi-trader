@@ -45,7 +45,7 @@ use crate::{
 /// Market data WebSocket message emitted by the data handler.
 ///
 /// Contains raw venue types for downstream consumers to parse
-/// into Nautilus domain objects.
+/// into Xi Trader domain objects.
 #[derive(Clone, Debug)]
 pub enum AxDataWsMessage {
     /// Parsed market data message from the venue.
@@ -927,7 +927,7 @@ pub(crate) enum AxOrdersWsFrame {
 /// Messages from the Ax orders WebSocket handler.
 ///
 /// Contains venue-level events and responses for downstream consumers
-/// to parse into Nautilus domain objects.
+/// to parse into Xi Trader domain objects.
 #[derive(Clone, Debug)]
 pub enum AxOrdersWsMessage {
     /// Venue-level order event.
@@ -1031,8 +1031,8 @@ pub struct OrderMetadata {
     pub instrument_id: InstrumentId,
     /// Client order ID for correlation.
     pub client_order_id: ClientOrderId,
-    /// Submitted Nautilus order, before AX-specific transformations.
-    /// Absent for external orders registered without a cached Nautilus order.
+    /// Submitted Xi Trader order, before AX-specific transformations.
+    /// Absent for external orders registered without a cached Xi Trader order.
     pub order_init: Option<OrderInitialized>,
     /// Whether acceptance is already known.
     pub is_accepted: bool,

@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! TLS configuration and cryptographic provider management for [XiTrader](https://nautilustrader.io).
+//! TLS configuration and cryptographic provider management for Xi Trader.
 //!
 //! The `xi-cryptography` crate supports secure communication with trading venues,
 //! data providers, and infrastructure services:
@@ -24,7 +24,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single

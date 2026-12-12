@@ -34,7 +34,7 @@ pub trait StreamingSink: Debug {
     /// Returns an error if any item cannot be serialized or persisted.
     fn write_batch(&mut self, data: Vec<Data>) -> anyhow::Result<()>;
 
-    /// Writes any supported Nautilus message value.
+    /// Writes any supported Xi Trader message value.
     /// # Errors
     ///
     /// Returns an error if the supported message cannot be serialized or persisted.

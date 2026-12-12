@@ -22,7 +22,7 @@
 //! and heartbeats. Messages are sent via an unbounded `tokio::sync::mpsc`
 //! channel to the publish task, which buffers and writes them to Redis
 //! streams. Each background task owns its own Redis connection created on
-//! the Nautilus runtime.
+//! the Xi Trader runtime.
 //!
 //! Handles are stored as `Option<JoinHandle>` for idempotent shutdown via
 //! `close_async()`. The synchronous `close()` uses `block_in_place` to

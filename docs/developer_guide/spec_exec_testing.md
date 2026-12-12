@@ -1923,7 +1923,7 @@ ExecTesterConfig::builder()
 **Considerations**:
 
 - Similar to TC-E72 but for time-in-force options.
-- Test with TIF values from the Nautilus enum that the adapter does not map.
+- Test with TIF values from the Xi Trader enum that the adapter does not map.
 
 ---
 

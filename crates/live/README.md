@@ -1,7 +1,7 @@
 # xi-live
 
 
-Live system node for [XiTrader](https://nautilustrader.io).
+Live system node for Xi Trader.
 
 The `xi-live` crate provides high-level abstractions and infrastructure for running live trading
 systems, including data streaming, execution management, and system lifecycle handling.
@@ -13,7 +13,7 @@ It builds on top of the system kernel to provide simplified interfaces for live 
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+Xi Trader is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -47,7 +47,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

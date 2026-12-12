@@ -1,7 +1,7 @@
 # Betting Instrument
 
 `BettingInstrument` represents one selection in a sports or gaming market. It carries
-event, competition, market, and selection metadata so Nautilus can treat the selection
+event, competition, market, and selection metadata so Xi Trader can treat the selection
 as an instrument with prices, sizes, limits, margins, and fees.
 
 Examples include Betfair match-odds selections and handicap market selections.

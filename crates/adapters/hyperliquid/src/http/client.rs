@@ -1000,8 +1000,8 @@ impl HyperliquidRawHttpClient {
 /// Provides a high-level HTTP client for the [Hyperliquid](https://hyperliquid.xyz/) REST API.
 ///
 /// This domain client wraps [`HyperliquidRawHttpClient`] and provides methods that work
-/// with Nautilus domain types. It maintains an instrument cache and handles conversions
-/// between Hyperliquid API responses and Nautilus domain models.
+/// with Xi Trader domain types. It maintains an instrument cache and handles conversions
+/// between Hyperliquid API responses and Xi Trader domain models.
 #[derive(Clone, Debug)]
 #[cfg_attr(
     feature = "python",
@@ -1895,7 +1895,7 @@ impl HyperliquidHttpClient {
         );
     }
 
-    /// Converts instrument definitions into Nautilus instruments.
+    /// Converts instrument definitions into Xi Trader instruments.
     pub fn convert_defs(&self, defs: Vec<HyperliquidInstrumentDef>) -> Vec<InstrumentAny> {
         let ts_init = self.clock.get_time_ns();
         instruments_from_defs_owned(defs, ts_init)
@@ -2607,7 +2607,7 @@ impl HyperliquidHttpClient {
     /// network latency, and clock skew. The venue can still reject a delayed request.
     /// The schedule remains at the venue after disconnect or process exit; this method
     /// does not start a refresh loop or close positions.
-    /// Convert Nautilus nanosecond timestamps to milliseconds before passing them here.
+    /// Convert Xi Trader nanosecond timestamps to milliseconds before passing them here.
     /// The venue requires $1,000,000 trading volume and permits at most ten schedule triggers
     /// per day, resetting the trigger count at 00:00 UTC.
     ///
@@ -3665,7 +3665,7 @@ impl HyperliquidHttpClient {
 
     /// Request historical bars for an instrument.
     ///
-    /// Fetches candle data from the Hyperliquid API and converts it to Nautilus bars.
+    /// Fetches candle data from the Hyperliquid API and converts it to Xi Trader bars.
     /// Incomplete bars (where `end_timestamp` >= current time) are filtered out.
     ///
     /// # Errors

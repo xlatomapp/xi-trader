@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing functions to convert Ax WebSocket messages to Nautilus domain types.
+//! Parsing functions to convert Ax WebSocket messages to Xi Trader domain types.
 
 use anyhow::Context;
 use rust_decimal::Decimal;

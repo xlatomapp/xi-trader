@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing utilities that convert Hyperliquid payloads into Nautilus domain models.
+//! Parsing utilities that convert Hyperliquid payloads into Xi Trader domain models.
 //!
 //! # Conditional Order Support
 //!
@@ -344,12 +344,12 @@ fn parse_outcome_symbol_encoding(symbol: &str) -> anyhow::Result<u32> {
 
 /// Suffix shared by every Nautilus outcome symbol, mirroring `-PERP` / `-SPOT`.
 pub const OUTCOME_SYMBOL_SUFFIX: &str = "-OUTCOME";
-/// Yes-side label on Nautilus outcome symbols.
+/// Yes-side label on Xi Trader outcome symbols.
 pub const OUTCOME_SIDE_YES: &str = "YES";
-/// No-side label on Nautilus outcome symbols.
+/// No-side label on Xi Trader outcome symbols.
 pub const OUTCOME_SIDE_NO: &str = "NO";
 
-/// Parses a Nautilus outcome instrument symbol of the form
+/// Parses a Xi Trader outcome instrument symbol of the form
 /// `{outcome_index}-{YES|NO}-OUTCOME` into `(outcome_index, side)` where side
 /// is `0` for Yes and `1` for No.
 ///
@@ -396,7 +396,7 @@ pub fn outcome_token_from_nautilus_symbol(symbol: &str) -> Option<String> {
     Some(format!("+{encoding}"))
 }
 
-/// Returns the secondary cache-alias key for a Nautilus instrument symbol.
+/// Returns the secondary cache-alias key for a Xi Trader instrument symbol.
 ///
 /// For outcome symbols, this is the `+<encoding>` token form (matching the
 /// `coin` field on `spotClearinghouseState` balances). For perp / spot
@@ -526,7 +526,7 @@ pub fn bar_type_to_interval(bar_type: &BarType) -> anyhow::Result<HyperliquidBar
     Ok(interval)
 }
 
-/// Converts a Nautilus order to Hyperliquid request using a pre-resolved asset index.
+/// Converts a Xi Trader order to Hyperliquid request using a pre-resolved asset index.
 ///
 /// This variant is used when the caller has already resolved the asset index
 /// from the instrument cache (e.g., for SPOT instruments where the index
@@ -549,7 +549,7 @@ pub fn order_to_hyperliquid_request_with_asset(
     )
 }
 
-/// Converts a Nautilus order to Hyperliquid request with an explicit CLOID.
+/// Converts a Xi Trader order to Hyperliquid request with an explicit CLOID.
 pub fn order_to_hyperliquid_request_with_asset_and_cloid(
     order: &OrderAny,
     asset: u32,
@@ -568,7 +568,7 @@ pub fn order_to_hyperliquid_request_with_asset_and_cloid(
     )
 }
 
-/// Converts a Nautilus order to Hyperliquid request when the instrument
+/// Converts a Xi Trader order to Hyperliquid request when the instrument
 /// decimal cap may be unknown. A `None` cap disables local wire-price
 /// validation and falls back to the default two-decimal normalization.
 pub(crate) fn order_to_hyperliquid_request_with_optional_decimals(
@@ -1010,7 +1010,7 @@ pub fn parse_trigger_price(trigger_px: &str) -> anyhow::Result<Decimal> {
         .with_context(|| format!("Failed to parse trigger price: {trigger_px}"))
 }
 
-/// Parses Hyperliquid clearinghouse state into Nautilus account balances and margins.
+/// Parses Hyperliquid clearinghouse state into Xi Trader account balances and margins.
 ///
 /// Uses the same field selection as the HTTP account-state path
 /// (`cross_margin_summary.total_raw_usd` for total, top-level `state.withdrawable`
@@ -1161,7 +1161,7 @@ fn push_zeroed_balances(balances: &mut Vec<AccountBalance>, spot_state: &SpotCle
     }
 }
 
-/// Parses Hyperliquid spot clearinghouse state into Nautilus account balances.
+/// Parses Hyperliquid spot clearinghouse state into Xi Trader account balances.
 ///
 /// Emits one [`AccountBalance`] per non-zero spot token, deriving free from
 /// `total - hold`. Tokens unknown to the global currency registry are registered

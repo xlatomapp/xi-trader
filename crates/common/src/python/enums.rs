@@ -28,7 +28,7 @@ use crate::enums::{
 #[pyo3_stub_gen::derive::gen_stub_pymethods]
 #[pymethods]
 impl Environment {
-    /// Represents the environment context for a Nautilus system.
+    /// Represents the environment context for a Xi Trader system.
     #[new]
     fn py_new(py: Python<'_>, value: &Bound<'_, PyAny>) -> PyResult<Self> {
         let t = Self::type_object(py);

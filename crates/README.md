@@ -1,7 +1,7 @@
 # xi-trading
 
 
-Container crate for [XiTrader](https://nautilustrader.io).
+Container crate for Xi Trader.
 
 This crate re-exports the core, model, and common component crates as a small
 stable entry point. Use the individual `nautilus-*` crates for adapter,
@@ -27,7 +27,7 @@ Venue adapters publish as separate crates.
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade,
+Xi Trader is an open-source, production-grade,
 Rust-native engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a

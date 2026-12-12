@@ -16,7 +16,7 @@
 
 //! Polymarket-specific custom data types.
 //!
-//! These types carry Polymarket PolyBolt reference-price data through the Nautilus data engine
+//! These types carry Polymarket PolyBolt reference-price data through the Xi Trader data engine
 //! as [`CustomData`](xi_model::data::CustomData). Values use the venue's exact
 //! `full_accuracy_value` decimal (up to 18 fractional digits), which exceeds the `Price`
 //! precision limit, so values are carried as `Decimal`. Spot prices fall back to the display

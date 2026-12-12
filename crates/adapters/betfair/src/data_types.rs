@@ -16,7 +16,7 @@
 
 //! Betfair-specific custom data types.
 //!
-//! These types carry Betfair domain data through the Nautilus data engine as
+//! These types carry Betfair domain data through the Xi Trader data engine as
 //! [`CustomData`](xi_model::data::CustomData). Each type uses the
 //! `#[custom_data(pyo3)]` and `#[arrow_custom_data(pyo3)]` macros, which generate the model and
 //! Arrow persistence implementations respectively. The Arrow implementations require the `arrow`

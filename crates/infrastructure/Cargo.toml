@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Infrastructure components for the Nautilus trading engine"
+description = "Infrastructure components for the Xi Trader trading engine"
 categories.workspace = true
 keywords.workspace = true
 

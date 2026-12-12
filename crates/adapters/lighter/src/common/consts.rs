@@ -63,10 +63,10 @@ pub const LIGHTER_TESTNET_CHAIN_ID: u32 = 300;
 #[allow(clippy::unreadable_literal, reason = "chain IDs")]
 pub const LIGHTER_ROBINHOOD_CHAIN_ID: u32 = 466324;
 
-/// Nautilus integrator account index on Lighter.
+/// Xi Trader integrator account index on Lighter.
 pub const LIGHTER_XI_INTEGRATOR_ACCOUNT_INDEX: u64 = 723_813;
 
-/// Nautilus integrator account index on Robinhood Chain.
+/// Xi Trader integrator account index on Robinhood Chain.
 pub const LIGHTER_ROBINHOOD_XI_INTEGRATOR_ACCOUNT_INDEX: u64 = 17_725;
 
 /// Nautilus referral code shared by both mainnets.

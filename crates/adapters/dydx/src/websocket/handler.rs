@@ -18,7 +18,7 @@
 //!
 //! The handler owns the `WebSocketClient` exclusively and runs in a dedicated
 //! Tokio task within the lock-free I/O boundary. It deserializes raw messages
-//! into venue-specific types without converting to Nautilus domain objects.
+//! into venue-specific types without converting to Xi Trader domain objects.
 
 use std::{
     collections::VecDeque,

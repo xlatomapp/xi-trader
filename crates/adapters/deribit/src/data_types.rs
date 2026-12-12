@@ -16,7 +16,7 @@
 
 //! Deribit-specific custom data types.
 //!
-//! These types carry Deribit domain data through the Nautilus data engine as
+//! These types carry Deribit domain data through the Xi Trader data engine as
 //! [`CustomData`](xi_model::data::CustomData).
 
 use rust_decimal::Decimal;
@@ -60,7 +60,7 @@ pub struct DeribitVolatilityIndex {
 )]
 #[custom_data(pyo3, stub_module = "xi_trader.adapters.deribit")]
 pub struct DeribitBookSummary {
-    /// Nautilus instrument identifier (venue-qualified).
+    /// Xi Trader instrument identifier (venue-qualified).
     pub instrument_id: InstrumentId,
     /// Venue instrument name (e.g. `"BTC-28MAR25-90000-C"`).
     pub instrument_name: String,

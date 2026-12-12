@@ -132,7 +132,7 @@ pub fn schema_fingerprint(schema: &Schema) -> SchemaFingerprint {
 ///
 /// # Errors
 ///
-/// Returns an error if a registered Nautilus type matches neither its current schema nor a known v1
+/// Returns an error if a registered Xi Trader type matches neither its current schema nor a known v1
 /// schema. Returns an error if a known v1 batch contains values that cannot be converted without
 /// loss.
 pub fn transcode_legacy_record_batch(
@@ -152,7 +152,7 @@ pub fn transcode_legacy_record_batch(
 ///
 /// # Errors
 ///
-/// Returns an error if a registered Nautilus type matches neither its current schema nor a known v1
+/// Returns an error if a registered Xi Trader type matches neither its current schema nor a known v1
 /// schema. Returns an error if a known v1 batch contains values that cannot be converted without
 /// loss.
 pub fn transcode_legacy_record_batch_with_state(
@@ -1108,7 +1108,7 @@ pub fn is_nautilus_legacy_schema(schema: &Schema) -> bool {
         || legacy_fixed_list_depth_fingerprint_matches(schema)
 }
 
-/// Returns whether timestamp annotations belong to a recognized Nautilus schema.
+/// Returns whether timestamp annotations belong to a recognized Xi Trader schema.
 #[must_use]
 pub fn is_nautilus_timestamp_schema(schema: &Schema) -> bool {
     if schema.metadata().contains_key("type_name") || schema.metadata().contains_key("type") {

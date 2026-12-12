@@ -124,7 +124,7 @@ pub struct DeriveOrderParams {
         deserialize_with = "deserialize_decimal"
     )]
     pub max_fee: Decimal,
-    /// User label, mapped from Nautilus client order id.
+    /// User label, mapped from Xi Trader client order id.
     pub label: String,
     /// Nautilus referral code.
     pub referral_code: String,

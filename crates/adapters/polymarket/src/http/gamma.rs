@@ -535,7 +535,7 @@ pub(crate) fn flatten_event_markets(events: Vec<GammaEvent>) -> Vec<GammaMarket>
 /// Provides a domain HTTP client for Polymarket instrument fetching.
 ///
 /// Wraps [`PolymarketGammaRawHttpClient`] with instrument parsing: fetch from
-/// the Gamma API and parse into Nautilus types. Stateless with respect to
+/// the Gamma API and parse into Xi Trader types. Stateless with respect to
 /// instrument storage; caching is handled by the instrument provider.
 #[derive(Clone, Debug)]
 pub struct PolymarketGammaHttpClient {
@@ -666,7 +666,7 @@ impl PolymarketGammaHttpClient {
         .await
     }
 
-    /// Fetches instruments from the Gamma API and returns Nautilus domain types.
+    /// Fetches instruments from the Gamma API and returns Xi Trader domain types.
     ///
     /// # Errors
     ///

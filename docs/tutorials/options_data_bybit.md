@@ -488,8 +488,8 @@ GREEKS_LOG=/tmp/bybit_greeks.log CHAIN_LOG=/tmp/bybit_chain.log \
 
 ## Complete source
 
-- [`crates/adapters/bybit/examples/node_greeks.rs`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/bybit/examples/node_greeks.rs)
-- [`crates/adapters/bybit/examples/node_option_chain.rs`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/bybit/examples/node_option_chain.rs)
+- [`crates/adapters/bybit/examples/node_greeks.rs`](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/bybit/examples/node_greeks.rs)
+- [`crates/adapters/bybit/examples/node_option_chain.rs`](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/bybit/examples/node_option_chain.rs)
 
 ## Next steps
 

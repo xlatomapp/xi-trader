@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Conversion of CoinAPI REST responses into Nautilus instruments and market data.
+//! Conversion of CoinAPI REST responses into Xi Trader instruments and market data.
 //!
 //! Price and size increments come from CoinAPI `price_precision` and `size_precision`. These
 //! are provider data resolutions, not venue trading increments. Market data values finer than

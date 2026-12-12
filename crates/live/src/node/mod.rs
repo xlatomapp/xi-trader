@@ -193,7 +193,7 @@ impl Debug for StreamProcessor {
     }
 }
 
-/// High-level abstraction for a live Nautilus system node.
+/// High-level abstraction for a live Xi Trader system node.
 ///
 /// Provides a simplified interface for running live systems
 /// with automatic client management and lifecycle handling.

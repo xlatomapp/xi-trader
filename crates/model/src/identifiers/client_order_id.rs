@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Represents a valid client order ID (assigned by the Nautilus system).
+//! Represents a valid client order ID (assigned by the Xi Trader system).
 
 use std::{
     fmt::{Debug, Display},
@@ -28,7 +28,7 @@ use xi_core::correctness::{
 
 const EXTERNAL_CLIENT_ORDER_ID: &str = "EXTERNAL";
 
-/// Represents a valid client order ID (assigned by the Nautilus system).
+/// Represents a valid client order ID (assigned by the Xi Trader system).
 #[repr(C)]
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(

@@ -792,7 +792,7 @@ impl From<KrakenFillType> for LiquiditySide {
 }
 
 impl From<KrakenOrderType> for OrderType {
-    /// Maps Kraken order types to Nautilus order types for reconciliation.
+    /// Maps Kraken order types to Xi Trader order types for reconciliation.
     ///
     /// Trailing stops map to their non-trailing equivalents because
     /// Kraken reports lack the offset fields required to reconstruct

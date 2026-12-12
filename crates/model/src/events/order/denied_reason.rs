@@ -43,7 +43,7 @@ pub enum OrderPriceField {
     TriggerPrice,
 }
 
-/// A standardized reason an order was denied locally by the Nautilus system.
+/// A standardized reason an order was denied locally by the Xi Trader system.
 ///
 /// A denial is a local rejection: the order never reached a venue. Each variant carries the
 /// context needed to render its message and maps to a stable [`OrderDeniedCode`].

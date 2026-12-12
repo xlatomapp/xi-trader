@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! The logging framework for Nautilus systems.
+//! The logging framework for Xi Trader systems.
 //!
 //! This module implements a high-performance logging subsystem that operates in a separate thread
 //! using an MPSC channel for log message delivery. The system uses reference counting to track
@@ -221,7 +221,7 @@ pub fn logging_clock_set_static_time(time_ns: u64) {
 /// Initialize logging.
 ///
 /// Logging should be used for Python and sync Rust logic which is most of
-/// the components in the [xi_trader](https://pypi.org/project/nautilus_trader) package.
+/// the components in the `xi_trader` package.
 /// Logging can be configured to filter components and write up to a specific level only
 /// by passing a configuration using the `XI_LOG` environment variable.
 ///

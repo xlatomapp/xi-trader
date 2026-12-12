@@ -32,8 +32,8 @@ is included in the Python package. No adapter-specific extra is required.
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/betfair/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/betfair/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/betfair/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/betfair/examples/)
 - [Book imbalance backtest tutorial](../tutorials/backtest_book_imbalance_betfair.md)
 
 ## Betfair documentation
@@ -496,7 +496,7 @@ Minimum price is 1.01, maximum is 1000.00.
 - Size reduction uses `CancelOrders` with a `size_reduction` parameter.
 - Size increase is not supported. Submit a new order instead.
 
-A successful price replacement remains the same logical Nautilus order. The adapter maps the old and new Bet
+A successful price replacement remains the same logical Xi Trader order. The adapter maps the old and new Bet
 IDs to the same `client_order_id`. It suppresses the old bet's cancel and emits exactly one `OrderUpdated`
 with the new Bet ID. This holds whether the REST response or order change message (OCM) arrives first. If the
 replacement OCM already contains a fill, `OrderUpdated` precedes `OrderFilled`.
@@ -685,7 +685,7 @@ removal settle instead of streaming, so they do not reach this path.
 
 The adapter allocates each `sv` increase to locally applied fill lots newest-first and emits one
 cumulative [`OrderFillVoided`](../concepts/events/order_fill_voided.md) per affected `trade_id`. A
-first-seen snapshot seeds its cumulative void state without reversing exposure Nautilus never
+first-seen snapshot seeds its cumulative void state without reversing exposure Xi Trader never
 applied, so a reconnect does not double-correct. Any `sv` increase also triggers an account refresh.
 
 An `EXECUTION_COMPLETE` update with no locally applied fill lots takes the terminal path instead: one
@@ -796,7 +796,7 @@ because it skips all other parsing.
 Trade ticks are derived from cumulative traded volumes, so the loader keeps that state across lines
 within a file. Call `reset` before loading an unrelated file to clear cached volumes and instruments.
 See the
-[Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/betfair/examples/)
+[Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/betfair/examples/)
 for loading a file and running it through a backtest.
 
 ## Multi-node deployment
@@ -912,5 +912,5 @@ receive every price update.
 
 :::info
 For additional features or to contribute to the Betfair adapter, please see our
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

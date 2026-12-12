@@ -48,7 +48,7 @@ const DERIVE_POST_ONLY_CROSS_MARKET_MESSAGE: &str = "post only order cannot cros
 /// JSON-RPC error code returned when a post-only order crosses the market.
 pub const DERIVE_POST_ONLY_CROSS_MARKET_ERROR_CODE: i64 = 11008;
 
-/// Converts a Derive venue symbol to a Nautilus instrument ID.
+/// Converts a Derive venue symbol to a Xi Trader instrument ID.
 ///
 /// # Errors
 ///
@@ -59,7 +59,7 @@ pub fn format_instrument_id(venue_symbol: impl AsRef<str>) -> anyhow::Result<Ins
     Ok(InstrumentId::new(symbol, *DERIVE_VENUE))
 }
 
-/// Converts a Nautilus Derive instrument ID back to the venue symbol.
+/// Converts a Xi Trader Derive instrument ID back to the venue symbol.
 ///
 /// # Errors
 ///
@@ -135,7 +135,7 @@ pub(crate) fn deserialize_decimal<'de, D: Deserializer<'de>>(
         .map(|value| value.unwrap_or(Decimal::ZERO))
 }
 
-/// Maps a Nautilus order side to the Derive direction string.
+/// Maps a Xi Trader order side to the Derive direction string.
 pub fn order_side_to_derive(side: OrderSide) -> DeriveOrderSide {
     match side {
         OrderSide::Buy => DeriveOrderSide::Buy,
@@ -143,7 +143,7 @@ pub fn order_side_to_derive(side: OrderSide) -> DeriveOrderSide {
     }
 }
 
-/// Maps a Nautilus order type to the Derive order type string.
+/// Maps a Xi Trader order type to the Derive order type string.
 ///
 /// # Errors
 ///
@@ -156,7 +156,7 @@ pub fn order_type_to_derive(order_type: OrderType) -> anyhow::Result<DeriveOrder
     }
 }
 
-/// Maps a supported Nautilus trigger order type to the child Derive order type.
+/// Maps a supported Xi Trader trigger order type to the child Derive order type.
 ///
 /// # Errors
 ///
@@ -171,7 +171,7 @@ pub fn trigger_order_type_to_derive(order_type: OrderType) -> anyhow::Result<Der
     }
 }
 
-/// Maps a Nautilus trigger order type to Derive's stop-loss/take-profit flag.
+/// Maps a Xi Trader trigger order type to Derive's stop-loss/take-profit flag.
 ///
 /// # Errors
 ///
@@ -186,7 +186,7 @@ pub fn trigger_type_to_derive(order_type: OrderType) -> anyhow::Result<DeriveTri
     }
 }
 
-/// Maps Nautilus trigger price source to Derive.
+/// Maps Xi Trader trigger price source to Derive.
 ///
 /// # Errors
 ///
@@ -209,7 +209,7 @@ pub fn trigger_price_type_to_derive(
     }
 }
 
-/// Maps a Nautilus time-in-force flag to the Derive TIF.
+/// Maps a Xi Trader time-in-force flag to the Derive TIF.
 ///
 /// # Errors
 ///
@@ -230,7 +230,7 @@ pub fn time_in_force_to_derive(
     }
 }
 
-/// Maps a Derive order side back to Nautilus.
+/// Maps a Derive order side back to Xi Trader.
 #[must_use]
 pub fn derive_order_side_to_xi(side: DeriveOrderSide) -> OrderSide {
     match side {
@@ -239,7 +239,7 @@ pub fn derive_order_side_to_xi(side: DeriveOrderSide) -> OrderSide {
     }
 }
 
-/// Maps a Derive order type back to Nautilus.
+/// Maps a Derive order type back to Xi Trader.
 ///
 /// # Errors
 ///
@@ -252,7 +252,7 @@ pub fn derive_order_type_to_xi(order_type: DeriveOrderType) -> anyhow::Result<Or
     }
 }
 
-/// Maps a Derive trigger order record back to the Nautilus order type.
+/// Maps a Derive trigger order record back to the Xi Trader order type.
 ///
 /// # Errors
 ///
@@ -275,7 +275,7 @@ pub fn derive_order_type_to_xi_for_order(
     }
 }
 
-/// Maps a Derive trigger price source back to Nautilus.
+/// Maps a Derive trigger price source back to Xi Trader.
 ///
 /// # Errors
 ///
@@ -290,7 +290,7 @@ pub fn derive_trigger_price_type_to_xi(
     }
 }
 
-/// Maps a Derive TIF back to Nautilus.
+/// Maps a Derive TIF back to Xi Trader.
 ///
 /// # Errors
 ///
@@ -304,7 +304,7 @@ pub fn derive_tif_to_xi(tif: DeriveTimeInForce) -> anyhow::Result<TimeInForce> {
     }
 }
 
-/// Maps a Derive order status to the Nautilus equivalent, given the current
+/// Maps a Derive order status to the Xi Trader equivalent, given the current
 /// filled quantity.
 ///
 /// # Errors
@@ -346,7 +346,7 @@ pub fn derive_rejection_due_post_only(code: Option<i64>, reason: &str) -> bool {
     }
 }
 
-/// Parses a Derive instrument definition into a Nautilus instrument.
+/// Parses a Derive instrument definition into a Xi Trader instrument.
 ///
 /// Perpetuals are normalized to USDC quote and settlement: the wire quotes
 /// perps in `"USD"` index terms, while all Derive collateral, fees, and PnL

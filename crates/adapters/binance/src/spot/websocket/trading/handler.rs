@@ -64,7 +64,7 @@ use crate::{
 /// Binance Spot WebSocket API handler.
 ///
 /// Runs in a dedicated Tokio task, processing commands from the client
-/// and transforming raw WebSocket messages into Nautilus domain events.
+/// and transforming raw WebSocket messages into Xi Trader domain events.
 /// Messages are sent to the client via the output channel.
 pub struct BinanceSpotWsTradingHandler {
     signal: Arc<AtomicBool>,

@@ -4,7 +4,7 @@ Use this guide to write, run, and profile XiTrader benchmarks. It contains bench
 examples, local commands, and the measurement procedure for published results.
 
 For benchmark scope, evidence requirements, and CI policy, see
-[`/BENCHMARKING.md`](https://github.com/nautechsystems/nautilus_trader/blob/develop/BENCHMARKING.md) at the repository root.
+[`/BENCHMARKING.md`](https://github.com/xlatomapp/xi-trader/blob/main/BENCHMARKING.md) at the repository root.
 
 ---
 
@@ -204,7 +204,7 @@ duration. The `load_build_run` cases include CSV loading, engine setup, data reg
 `BacktestEngine::run`. Both exclude result projection and reference verification from the
 reported duration, while still checking the result after every measured iteration.
 
-See [`crates/backtest/benches/BENCHMARKS.md`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/backtest/benches/BENCHMARKS.md) for the
+See [`crates/backtest/benches/BENCHMARKS.md`](https://github.com/xlatomapp/xi-trader/blob/main/crates/backtest/benches/BENCHMARKS.md) for the
 published baseline, measurement record, and current profile target.
 
 

@@ -1,7 +1,7 @@
 # xi-binance
 
 
-[XiTrader](https://nautilustrader.io) adapter for the
+Xi Trader adapter for the
 [Binance](https://www.binance.com) cryptocurrency exchange.
 
 The `xi-binance` crate provides client bindings (HTTP & WebSocket) and data models
@@ -19,7 +19,7 @@ The official Binance API reference can be found at <https://developers.binance.c
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+Xi Trader is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -66,7 +66,7 @@ Feature flags control code inclusion for Rust builds and Python bindings:
 
 ## Integrator attribution
 
-Spot and Futures execution clients and HTTP clients that build orders from Nautilus types encode
+Spot and Futures execution clients and HTTP clients that build orders from Xi Trader types encode
 supported client order IDs with XiTrader's Link and Trade integration prefix. Raw HTTP and
 WebSocket API trading clients preserve caller-supplied IDs.
 
@@ -85,7 +85,7 @@ The source code for XiTrader is available on GitHub under the [GNU Lesser Genera
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

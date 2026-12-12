@@ -284,7 +284,7 @@ where
     value.clone().into_py_any(py)
 }
 
-/// Trait for typed custom data that can be used within the Nautilus domain model.
+/// Trait for typed custom data that can be used within the Xi Trader domain model.
 pub trait CustomDataTrait: HasTsInit + Send + Sync + Debug {
     /// Returns the type name for the custom data.
     fn type_name(&self) -> &'static str;

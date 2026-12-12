@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the [OKX](https://www.okx.com) cryptocurrency exchange.
+//! Xi Trader adapter for the [OKX](https://www.okx.com) cryptocurrency exchange.
 //!
 //! The `xi-okx` crate provides instrument loading, live market data, and order execution through
 //! the **OKX v5 API**. It includes typed HTTP and WebSocket clients and live-node factories for spot,
@@ -26,7 +26,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -52,8 +52,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/okx/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/okx/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/okx)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/okx/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/okx)
 
 #![warn(rustc::all)]
 #![warn(clippy::pedantic)]

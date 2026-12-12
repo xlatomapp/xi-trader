@@ -56,7 +56,7 @@ For development wheels and source-build prerequisites, see the
 
 ## Setup
 
-For public market data, start with the [data tester](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/polymarket/data_tester.py).
+For public market data, start with the [data tester](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/polymarket/data_tester.py).
 CLOB trading credentials are required only for execution and PolyBolt reference prices.
 
 Before enabling execution:
@@ -78,10 +78,10 @@ Before enabling execution:
 ## Examples
 
 The maintained examples are available in
-[`crates/adapters/polymarket/examples`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/polymarket/examples)
-for Rust. For Python, use the Rust-native [data tester](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/polymarket/data_tester.py),
-[execution tester](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/polymarket/exec_tester.py),
-or [Up/Down smoke tester](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/polymarket/updown_smoke_tester.py).
+[`crates/adapters/polymarket/examples`](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/polymarket/examples)
+for Rust. For Python, use the Rust-native [data tester](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/polymarket/data_tester.py),
+[execution tester](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/polymarket/exec_tester.py),
+or [Up/Down smoke tester](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/polymarket/updown_smoke_tester.py).
 The exec tester configurations apply the
 [close precision](#exec-tester-close-residuals) needed for Polymarket market SELL orders.
 
@@ -1154,7 +1154,7 @@ Ambiguous failures include:
 - HTTP 425 responses.
 - HTTP 429 responses that lack CLOB signer-limiter headers.
 
-| Outcome                                                                                   | Nautilus result             | Reason                                    |
+| Outcome                                                                                   | Xi Trader result             | Reason                                    |
 | ----------------------------------------------------------------------------------------- | --------------------------- | ----------------------------------------- |
 | `success=false`, a documented processing error, or another non-retryable client/API error | `OrderRejected`             | The response proves rejection.            |
 | Single or batch `FOK`: `success=true`, no status, and the unfilled error                  | Immediate `OrderRejected`   | The venue proves it killed the order.     |
@@ -1896,8 +1896,8 @@ is as follows:
   [missing reports](#missing-reports).
 - In owner mode, generate position reports from current user positions reported by Polymarket's Data API.
   Session mode omits these wallet-wide positions. See [session keys](#session-keys).
-- Compare these reports with Nautilus execution state.
-- Generate missing orders to bring Nautilus execution state in line with positions reported by
+- Compare these reports with Xi Trader execution state.
+- Generate missing orders to bring Xi Trader execution state in line with positions reported by
   Polymarket.
 
 ### Position reports
@@ -3064,7 +3064,7 @@ The response payload is custom data with this dictionary shape:
 | `error`                      | First summary error, if one occurred.                                     |
 
 Redemption is a separate account or execution workflow. Do not extend the data client resolution path to claim
-funds. It only publishes market-outcome close events into Nautilus.
+funds. It only publishes market-outcome close events into Xi Trader.
 
 ### Purging instruments at runtime
 
@@ -3759,4 +3759,4 @@ Only live instruments carry this state. The historical data loader reports termi
 ## Contributing
 
 To contribute features or fixes to the Polymarket adapter, see the
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).

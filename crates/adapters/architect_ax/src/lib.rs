@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for Ax's [AX Exchange](https://architect.exchange).
+//! Xi Trader adapter for Ax's [AX Exchange](https://architect.exchange).
 //!
 //! [AX Exchange](https://architect.exchange) is the world's first centralized and regulated
 //! exchange for perpetual futures on traditional underlying asset classes (FX, rates, metals,
@@ -30,7 +30,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -51,8 +51,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/architect_ax/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/architect_ax/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/architect_ax)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/architect_ax/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/architect_ax)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

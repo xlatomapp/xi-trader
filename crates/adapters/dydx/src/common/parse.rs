@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing utilities that convert dYdX payloads into Nautilus domain models.
+//! Parsing utilities that convert dYdX payloads into Xi Trader domain models.
 
 use std::str::FromStr;
 
@@ -31,7 +31,7 @@ use crate::proto::dydxprotocol::clob::order::{
     Side as ProtoOrderSide, TimeInForce as ProtoTimeInForce,
 };
 
-/// Extracts the raw dYdX ticker from a Nautilus symbol.
+/// Extracts the raw dYdX ticker from a Xi Trader symbol.
 ///
 /// Removes both the venue suffix (`.DYDX`) and the perpetual suffix (`-PERP`).
 /// This produces the base ticker format required by dYdX WebSocket subscriptions.
@@ -92,7 +92,7 @@ pub fn time_in_force_to_proto_with_post_only(
 /// Parses a dYdX instrument ID from a ticker string.
 ///
 /// dYdX v4 only lists perpetual markets, with tickers in the format
-/// "BASE-QUOTE" (e.g., "BTC-USD"). Nautilus standardizes perpetual
+/// "BASE-QUOTE" (e.g., "BTC-USD"). Xi Trader standardizes perpetual
 /// instrument symbols by appending the product suffix "-PERP".
 ///
 /// This function converts a dYdX ticker into a Nautilus `InstrumentId`

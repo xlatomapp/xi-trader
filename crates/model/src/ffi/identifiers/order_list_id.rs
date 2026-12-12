@@ -20,7 +20,7 @@ use xi_core::ffi::string::cstr_as_str;
 
 use crate::identifiers::order_list_id::OrderListId;
 
-/// Returns a Nautilus identifier from a C string pointer.
+/// Returns a Xi Trader identifier from a C string pointer.
 ///
 /// # Safety
 ///

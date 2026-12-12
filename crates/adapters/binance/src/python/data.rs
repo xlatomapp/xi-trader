@@ -25,7 +25,7 @@ use serde::Deserialize;
 use xi_core::python::to_pyruntime_err;
 use xi_model::enums::RecordFlag;
 
-/// Loads Binance order book CSV data for wrangling into Nautilus deltas.
+/// Loads Binance order book CSV data for wrangling into Xi Trader deltas.
 ///
 /// # Errors
 ///

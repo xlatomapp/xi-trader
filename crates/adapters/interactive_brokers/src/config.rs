@@ -228,7 +228,7 @@ impl Default for InteractiveBrokersExecutionClientConfig {
     }
 }
 
-/// Symbology method for converting between IB contracts and Nautilus instrument IDs.
+/// Symbology method for converting between IB contracts and Xi Trader instrument IDs.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(
     feature = "python",

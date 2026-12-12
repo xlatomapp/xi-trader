@@ -24,7 +24,7 @@ use xi_core::StackStr;
 
 use crate::identifiers::TradeId;
 
-/// Returns a Nautilus identifier from a C string pointer.
+/// Returns a Xi Trader identifier from a C string pointer.
 ///
 /// # Safety
 ///

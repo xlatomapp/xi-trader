@@ -109,7 +109,7 @@ impl OKXHttpClient {
     /// Provides a higher-level HTTP client for the [OKX](https://okx.com) REST API.
     ///
     /// This client wraps the underlying `OKXHttpInnerClient` to handle conversions
-    /// into the Nautilus domain model.
+    /// into the Xi Trader domain model.
     #[new]
     #[pyo3(signature = (
         api_key=None,

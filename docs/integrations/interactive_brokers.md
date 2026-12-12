@@ -6,7 +6,7 @@ market data, execution, instrument discovery, historical requests, and optional 
 Dockerized IB Gateway.
 
 The Python package includes the adapter. Follow the [installation guide](../getting_started/installation.md),
-then use the examples under [`examples/live/interactive_brokers`](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/interactive_brokers/).
+then use the examples under [`examples/live/interactive_brokers`](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/interactive_brokers/).
 
 ## Connect to TWS or IB Gateway
 
@@ -77,7 +77,7 @@ exec_factory = ib.InteractiveBrokersExecutionClientFactory()
 ```
 
 Pass these factories and configs to `LiveNode.builder`. The
-[`connect_with_tws.py`](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/interactive_brokers/connect_with_tws.py)
+[`connect_with_tws.py`](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/interactive_brokers/connect_with_tws.py)
 example shows the complete node setup. Its default invocation constructs the node offline. Set
 `IB_V2_RUN_NODE=1` to connect.
 
@@ -178,7 +178,7 @@ connection, and the registry removes it after the final client releases its hand
 | `config`     | Typed data, execution, provider, and gateway configuration.                       |
 | `factories`  | `DataClientFactory` and `ExecutionClientFactory` implementations.                 |
 
-The integration surface with the rest of Nautilus is deliberately thin. The node builder hands each factory a
+The integration surface with the rest of Xi Trader is deliberately thin. The node builder hands each factory a
 typed config. The factory builds the client and seeds the instrument provider from the engine cache, which the
 adapter never writes.
 
@@ -266,7 +266,7 @@ The execution client is split along message direction: outbound commands (submit
 venue updates, combo-fill assembly, and account streams are separate modules sharing one order-state owner.
 That owner holds the client-to-venue ID maps, active orders, and a bounded terminal-order cache behind a
 single lock. The terminal cache absorbs IB's execution replays after a reconnect. Thus, a completed order's
-re-sent fills deduplicate instead of duplicating. The client converts each Nautilus order once, applies
+re-sent fills deduplicate instead of duplicating. The client converts each Xi Trader order once, applies
 optional IB tags, and then submits it through `ibapi`.
 
 ```mermaid
@@ -440,13 +440,13 @@ instruments fails the request. A `conId` must be a JSON integer in the range [0,
 unspecified and requires another contract selector, such as a symbol. If a spec fails, the response includes
 instruments loaded from the other specs and any usable rows from the failed spec. A row with invalid venue
 data or an invalid price increment fails individually, and later valid definitions still appear in the response.
-When the request specifies a venue, only instruments with that Nautilus venue appear in the response.
+When the request specifies a venue, only instruments with that Xi Trader venue appear in the response.
 
 ## Execution capabilities
 
 ### Order types
 
-| Nautilus order type    | IB order type       | Price inputs                          |
+| Xi Trader order type    | IB order type       | Price inputs                          |
 | ---------------------- | ------------------- | ------------------------------------- |
 | `MARKET`               | Market              | None.                                 |
 | `LIMIT`                | Limit               | Limit price.                          |
@@ -468,7 +468,7 @@ reload the instruments from IB.
 
 The adapter maps `DAY`, `GTC`, `IOC`, `FOK`, `GTD`, and `AT_THE_OPEN` time in force values. A market
 or limit order with `AT_THE_CLOSE` becomes the corresponding market-on-close or limit-on-close IB
-order. GTD orders include their Nautilus expiry time in the IB order.
+order. GTD orders include their Xi Trader expiry time in the IB order.
 
 The adapter rejects post-only and reduce-only orders. Quote quantity is valid only for inverse
 instruments, and only on BUY `MARKET` orders, which IB sizes by `cashQty` (IB rejects a cash
@@ -813,14 +813,14 @@ causes an error, as does an unresolved contract in a standalone order status req
 IB prices some contracts in a sub-unit of their currency, such as CBOT grains in cents and LSE
 stocks in pence, and reports a `priceMagnifier` for them (100 for both). The adapter divides every
 price IB reports for such a contract by the magnifier (market data, historical data, fills, and
-order reports), and multiplies the prices of orders it sends by it. Nautilus prices are therefore
+order reports), and multiplies the prices of orders it sends by it. Xi Trader prices are therefore
 in the contract's currency, so a ZC bar IB reports at 486.25 is 4.8625, and `price * multiplier`
 is the contract value. IB's `minTick` is already in the contract's currency, so the instrument's
 price increment is the `minTick` as reported. A magnified option's strike is divided by the
 magnifier too. Prices given in `IBOrderTags` (for example `starting_price`, `stock_ref_price`,
 `discretionary_amt`, and `delta_neutral_aux_price`) and in order conditions are passed to IB as
 given, in IB's units, so a magnified contract's tag or condition price is the price IB reports for
-it, not the Nautilus price.
+it, not the Xi Trader price.
 
 Position average cost is a price in the contract's currency times the multiplier, so the adapter
 divides it by the multiplier only. IB reports a magnified option's computation (the underlying price

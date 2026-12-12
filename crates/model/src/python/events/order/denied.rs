@@ -31,7 +31,7 @@ use crate::{
 #[pyo3_stub_gen::derive::gen_stub_pymethods]
 #[pymethods]
 impl OrderDenied {
-    /// Represents an event where an order has been denied by the Nautilus system.
+    /// Represents an event where an order has been denied by the Xi Trader system.
     ///
     /// This could be due an unsupported feature, a risk limit exceedance, or for
     /// any other reason that an otherwise valid order is not able to be submitted.

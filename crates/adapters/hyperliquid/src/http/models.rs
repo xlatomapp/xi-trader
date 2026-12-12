@@ -1041,7 +1041,7 @@ pub enum HyperliquidExchangeModifyTarget {
 }
 
 impl HyperliquidExchangeModifyTarget {
-    /// Creates a numeric modify target from a Nautilus venue order ID.
+    /// Creates a numeric modify target from a Xi Trader venue order ID.
     ///
     /// # Errors
     ///

@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing utilities for converting Interactive Brokers data to Nautilus types.
+//! Parsing utilities for converting Interactive Brokers data to Xi Trader types.
 
 use ibapi::contracts::{OptionComputation, tick_types::TickType};
 use thiserror::Error;
@@ -174,7 +174,7 @@ pub fn parse_index_price(
     ))
 }
 
-/// Parse an IB option computation into Nautilus option greeks when the tick carries model greeks.
+/// Parse an IB option computation into Xi Trader option greeks when the tick carries model greeks.
 #[must_use]
 pub fn parse_option_computation_to_option_greeks(
     instrument_id: InstrumentId,

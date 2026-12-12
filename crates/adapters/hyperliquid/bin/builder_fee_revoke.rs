@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Revoke the Nautilus builder fee approval for Hyperliquid trading.
+//! Revoke the Xi Trader builder fee approval for Hyperliquid trading.
 //!
 //! Signs an `ApproveBuilderFee` action at a 0% max fee rate, capping any
 //! previously approved builder fee at zero so no fee can be charged.

@@ -905,7 +905,7 @@ impl From<DeribitJsonRpcError> for DeribitWebSocketError {
     }
 }
 
-/// Normalized Nautilus domain message after parsing.
+/// Normalized Xi Trader domain message after parsing.
 #[derive(Clone, Debug)]
 pub enum XiWsMessage {
     /// Market data (trades, bars, quotes).

@@ -244,7 +244,7 @@ impl TardisHttpClient {
     }
 
     /// Fetches instruments for the given exchanges, builds the mini-info map
-    /// for WS message parsing, and parses Nautilus instrument definitions.
+    /// for WS message parsing, and parses Xi Trader instrument definitions.
     ///
     /// Returns a tuple of `(instrument_map, nautilus_instruments)`. The caller
     /// decides how to use each half: `data.rs` emits instruments via the data

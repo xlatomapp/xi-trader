@@ -86,9 +86,9 @@ Commands:
 
 Runnable data-client examples are available for both public language surfaces:
 
-- [Rust LiveNode data tester](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/blockchain/examples/node_data_tester.rs).
-- [Python data tester](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/blockchain/data_tester.py).
-- [Python LiveNode example](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/blockchain/node_test.py).
+- [Rust LiveNode data tester](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/blockchain/examples/node_data_tester.rs).
+- [Python data tester](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/blockchain/data_tester.py).
+- [Python LiveNode example](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/blockchain/node_test.py).
 
 The repository does not provide a maintained runnable execution setup example. Build execution
 integrations in Rust and apply the constraints in [Execution](#execution).
@@ -130,7 +130,7 @@ DEX integrations register:
 - AMM type.
 
 Pool definitions bind the chain and DEX to a pool contract address or protocol pool ID to form a
-stable Nautilus instrument ID. The token pair, fee tier, tick spacing, and creation block remain
+stable Xi Trader instrument ID. The token pair, fee tier, tick spacing, and creation block remain
 pool metadata.
 
 When the data engine processes a pool definition, it caches and publishes a `CurrencyPair` under the same pool
@@ -584,7 +584,7 @@ Replay rules:
 - Replay every pool event from the snapshot block forward. Starting after the snapshot block can leave
   the profiler stale.
 
-Cached block timestamps load into Nautilus data objects as UNIX nanoseconds. Cache rows written with
+Cached block timestamps load into Xi Trader data objects as UNIX nanoseconds. Cache rows written with
 second-resolution block timestamps are normalized to nanoseconds when snapshots and pool events are
 loaded, while nanosecond rows preserve their stored precision.
 
@@ -918,7 +918,7 @@ swap `Submitted` instead of rejecting it. Thus, the finalized fill or rejection 
 If the node stops before finality, shutdown reports incomplete submission recovery for each swap submitted
 during that run, and the persisted intent reconciles on the next connect. Leave open-order checks off.
 
-Execution routing follows Nautilus's multi-venue broker pattern. The client represents a wallet and RPC
+Execution routing follows Xi Trader's multi-venue broker pattern. The client represents a wallet and RPC
 connection for one chain. Each instrument venue identifies both its chain and DEX.
 
 A strategy may select the client explicitly through `client_id`. Node configuration may instead register the
@@ -1192,7 +1192,7 @@ evidence, and replacement-scan ledgers:
 | Scan cursor       | Last fully scanned finalized replacement-search height. | Resumes multi-window scans and rescans the unfinalized tail.        |
 
 `purpose` is an adapter-local execution field with the values `wrap`, `approve`, and `swap`. It
-tells reconciliation whether the intent also owns a Nautilus order lifecycle. It is not a field in
+tells reconciliation whether the intent also owns a Xi Trader order lifecycle. It is not a field in
 the generic Nautilus order or `SubmitOrder` specification.
 
 The schema keeps the legacy execution transaction table. Its connect-time migration:

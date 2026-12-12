@@ -31,7 +31,7 @@ The strategy closes the position when the Hurst estimate decreases through a low
 holding-time cap is reached.
 
 The strategy is shipped as
-[`HurstVpinDirectional`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/trading/src/examples/strategies/hurst_vpin_directional)
+[`HurstVpinDirectional`](https://github.com/xlatomapp/xi-trader/tree/main/crates/trading/src/examples/strategies/hurst_vpin_directional)
 in the `xi_trading::examples::strategies` module. As with all
 shipped example strategies, it is intentionally simple and has no alpha
 advantage.
@@ -120,7 +120,7 @@ rejects a quote tick whose precision does not match the instrument's declared pr
 
 This tutorial loads CSV data directly, without the live Kraken adapter. It therefore defines `PF_XBTUSD`
 manually as a
-[`CryptoPerpetual`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/model/src/instruments/crypto_perpetual.rs).
+[`CryptoPerpetual`](https://github.com/xlatomapp/xi-trader/blob/main/crates/model/src/instruments/crypto_perpetual.rs).
 Linear perpetuals on Kraken Futures are quoted and margined in USD:
 
 ```rust
@@ -461,7 +461,7 @@ The example then reads `KRAKEN_FUTURES_DEMO_API_KEY` and `KRAKEN_FUTURES_DEMO_AP
 
 ## Further reading
 
-- [`HurstVpinDirectional` strategy source](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/trading/src/examples/strategies/hurst_vpin_directional)
+- [`HurstVpinDirectional` strategy source](https://github.com/xlatomapp/xi-trader/tree/main/crates/trading/src/examples/strategies/hurst_vpin_directional)
 - [Data concepts: bar types and aggregation](../concepts/data/index.md#bars-and-aggregation)
 - [Tardis integration guide](../integrations/tardis.md)
 - [Kraken integration guide](../integrations/kraken.md)

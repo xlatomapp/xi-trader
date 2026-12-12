@@ -312,7 +312,7 @@ impl CoinApiHttpClient {
     /// # Errors
     ///
     /// Returns an error if validation fails, the credit budget is exhausted, the transport or HTTP
-    /// request fails, or decoding fails. Validation rejects a price precision beyond the Nautilus
+    /// request fails, or decoding fails. Validation rejects a price precision beyond the Xi Trader
     /// maximum.
     pub async fn request_instruments(
         &self,

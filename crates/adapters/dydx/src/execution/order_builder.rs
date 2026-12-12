@@ -64,11 +64,11 @@ use crate::{
     },
 };
 
-/// Builds dYdX proto messages from Nautilus orders.
+/// Builds dYdX proto messages from Xi Trader orders.
 ///
 /// # Responsibilities
 ///
-/// - Convert Nautilus order types to dYdX protocol messages
+/// - Convert Xi Trader order types to dYdX protocol messages
 /// - Determine short-term vs long-term routing via `OrderLifetime`
 /// - Handle price/quantity quantization via `OrderMarketParams`
 /// - Use dynamic block time estimation from `BlockTimeMonitor`

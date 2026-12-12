@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Display-mode Arrow encoders for Nautilus types.
+//! Display-mode Arrow encoders for Xi Trader types.
 //!
 //! These encoders emit schemas suited to display pipelines rather than exact decimal analysis.
 //! Prices and quantities render as `Float64`, `instrument_id` becomes a `Utf8` column rather

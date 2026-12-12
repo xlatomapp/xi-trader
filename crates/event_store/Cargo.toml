@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Event store and authoritative log of state-affecting messages for the Nautilus trading engine"
+description = "Event store and authoritative log of state-affecting messages for the Xi Trader trading engine"
 categories.workspace = true
 keywords.workspace = true
 

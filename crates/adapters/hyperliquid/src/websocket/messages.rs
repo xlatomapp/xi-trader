@@ -1107,11 +1107,11 @@ pub struct WsBboData {
     pub bbo: [Option<WsLevelData>; 2], // [bid, ask]
 }
 
-/// Nautilus WebSocket message wrapper for routing to execution engine.
+/// Xi Trader WebSocket message wrapper for routing to execution engine.
 ///
 /// Wraps parsed messages from the handler.
 ///
-/// All parsing happens in the handler layer, with parsed Nautilus domain objects.
+/// All parsing happens in the handler layer, with parsed Xi Trader domain objects.
 /// passed through to the Python layer.
 #[derive(Clone, Debug)]
 pub enum XiWsMessage {

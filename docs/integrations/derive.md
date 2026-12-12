@@ -33,8 +33,8 @@ Python surface available from `xi_trader.adapters.derive`:
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/derive/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/derive/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/derive/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/derive/examples/)
 
 ## Derive documentation
 
@@ -366,7 +366,7 @@ zero price or size, the adapter clears that instrument's internal quote state an
 `QuoteTick` (logged at DEBUG). Quotes resume when a snapshot supplies both sides with nonzero
 prices and sizes.
 
-The last published quote remains in the Nautilus cache with its original timestamps. Suppressing
+The last published quote remains in the Xi Trader cache with its original timestamps. Suppressing
 quote output does not withdraw that cached quote. For decoded tickers, other subscribed fields, including mark
 and index prices, funding rates, and option greeks, continue to emit independently.
 
@@ -378,7 +378,7 @@ the precision and increment fields used by later quote, trade, book, and bar par
 
 The quantity fields map as follows for perpetuals, options, and spot:
 
-| Derive field     | Nautilus field           | Handling                                                |
+| Derive field     | Xi Trader field           | Handling                                                |
 | ---------------- | ------------------------ | ------------------------------------------------------- |
 | `minimum_amount` | `info["minimum_amount"]` | Retained as venue metadata; `min_quantity` stays unset. |
 | `amount_step`    | `size_increment`         | Order quantity increment.                               |
@@ -473,7 +473,7 @@ The adapter ingests live and historical fills using `trade_id` and `order_id` as
 Quantity, price, and fee decode as `Decimal`. Commission rounds to USDC's Nautilus precision.
 
 Order status and private fill reports use the optional order label as `client_order_id` when it is a valid
-Nautilus identifier. The adapter omits unrepresentable labels with a warning and retains venue identities and
+Xi Trader identifier. The adapter omits unrepresentable labels with a warning and retains venue identities and
 financial values. Reconciliation can resolve these fills by venue order ID.
 
 Null, empty, or missing required financial values fail decoding. Private trade arrays skip malformed rows with
@@ -519,7 +519,7 @@ classes except for the reduce-only guard described below.
 
 The adapter supports ordinary `private/order` requests: `LIMIT` and `MARKET` orders with
 `GTC`, `IOC`, or `FOK` time-in-force values. It also supports Derive trigger orders for the
-Nautilus-native stop and if-touched order types listed below. Unsupported Nautilus order
+Xi Trader-native stop and if-touched order types listed below. Unsupported Xi Trader order
 types are denied locally with `OrderDenied` before submission, so they cannot fill at the venue.
 
 :::warning
@@ -664,7 +664,7 @@ The default native risk engine checks per-instrument initial margin against free
 required currency. The adapter retains venue perpetual margin rates, when present, in instrument metadata
 under `perp_details.srm_perp_margin_requirements`. Those rates do not populate Nautilus instrument margin
 fields. The risk engine does not use Derive's PM2 net-health metadata for order admission or portfolio
-sizing. With collateral in another currency, Nautilus can deny an order even when Derive reports positive
+sizing. With collateral in another currency, Xi Trader can deny an order even when Derive reports positive
 PM2 health. Live behavior with cross-currency collateral and nonzero maintenance-margin credits (`mm_credits`)
 remains unverified.
 [Derive instrument definition](https://docs.derive.xyz/api-reference/market-data/publicget_instrument)
@@ -686,7 +686,7 @@ margin requirements, and net account health.
 
 The adapter emits one account-wide `MarginBalance`:
 
-| Nautilus field | Derived USD requirement                                           |
+| Xi Trader field | Derived USD requirement                                           |
 | -------------- | ----------------------------------------------------------------- |
 | `initial`      | `positions_value - positions_initial_margin - open_orders_margin` |
 | `maintenance`  | `positions_value - positions_maintenance_margin`                  |
@@ -742,7 +742,7 @@ Position reports preserve the venue's average entry price. For perpetuals and op
 and can differ from the average reconstructed from real fill prices. The adapter uses
 [`AvgPxReconciliation::OpeningOnly`](../concepts/execution/reconciliation.md#reported-entry-averages) for
 perpetuals and options: a matching position quantity does not require the fill-derived average to equal the reported
-average. Real fill prices, quantities, and commissions remain intact. Nautilus keeps commissions out of the
+average. Real fill prices, quantities, and commissions remain intact. Xi Trader keeps commissions out of the
 position's average entry price and deducts them from realized PnL. Spot positions retain the default
 average-price reconciliation.
 

@@ -46,7 +46,7 @@ use crate::{
     websocket::parse::bar_spec_to_period_id,
 };
 
-/// Loads Nautilus data using retained instruments and CoinAPI symbol mappings.
+/// Loads Xi Trader data using retained instruments and CoinAPI symbol mappings.
 ///
 /// Local file operations require no credentials. The first network request resolves credentials
 /// and creates a shared HTTP client with the configured credit allowance. Register definitions

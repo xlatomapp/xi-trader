@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing functions to convert Ax HTTP responses to Nautilus domain types.
+//! Parsing functions to convert Ax HTTP responses to Xi Trader domain types.
 
 use std::collections::HashMap;
 
@@ -83,7 +83,7 @@ fn get_currency(code: &str) -> Currency {
     })
 }
 
-/// Converts an Ax candle width to a Nautilus bar specification.
+/// Converts an Ax candle width to a Xi Trader bar specification.
 #[must_use]
 pub fn candle_width_to_bar_spec(width: AxCandleWidth) -> BarSpecification {
     match width {
@@ -107,7 +107,7 @@ pub fn candle_width_to_bar_spec(width: AxCandleWidth) -> BarSpecification {
     }
 }
 
-/// Parses an Ax candle into a Nautilus Bar.
+/// Parses an Ax candle into a Xi Trader Bar.
 ///
 /// # Errors
 ///
@@ -178,7 +178,7 @@ pub fn parse_funding_rate(
     ))
 }
 
-/// Parses an Ax instrument into a Nautilus perpetual or dated futures contract.
+/// Parses an Ax instrument into a Xi Trader perpetual or dated futures contract.
 ///
 /// # Errors
 ///

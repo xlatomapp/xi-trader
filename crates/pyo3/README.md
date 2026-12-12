@@ -1,14 +1,14 @@
 # xi-pyo3
 
 
-Python bindings for [XiTrader](https://nautilustrader.io).
+Python bindings for Xi Trader.
 
 The `xi-pyo3` crate provides all [PyO3](https://pyo3.rs) Python bindings for the
 main `xi_trader` Python package, built via [maturin](https://github.com/PyO3/maturin).
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+Xi Trader is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
@@ -69,7 +69,7 @@ The `hypersync` feature includes MPL-2.0 code. See the [blockchain adapter notic
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

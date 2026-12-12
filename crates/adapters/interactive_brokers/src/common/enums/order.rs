@@ -54,7 +54,7 @@ pub enum IbAction {
 }
 
 impl IbAction {
-    /// Converts the IB action to a Nautilus order side.
+    /// Converts the IB action to a Xi Trader order side.
     #[must_use]
     pub const fn order_side(self) -> OrderSide {
         match self {
@@ -162,7 +162,7 @@ pub enum IbOrderStatus {
 }
 
 impl IbOrderStatus {
-    /// Converts the IB order status to a Nautilus order status.
+    /// Converts the IB order status to a Xi Trader order status.
     #[must_use]
     pub const fn nautilus_status(self) -> XiOrderStatus {
         match self {
@@ -329,7 +329,7 @@ impl IbOrderType {
         }
     }
 
-    /// Converts the IB order type to a Nautilus order type.
+    /// Converts the IB order type to a Xi Trader order type.
     #[must_use]
     pub const fn nautilus_order_type(self) -> XiOrderType {
         match self {
@@ -359,7 +359,7 @@ impl IbOrderType {
         }
     }
 
-    /// Converts a Nautilus order type and time-in-force pair to the IB order type.
+    /// Converts a Xi Trader order type and time-in-force pair to the IB order type.
     #[must_use]
     pub const fn from_nautilus(order_type: XiOrderType, time_in_force: XiTimeInForce) -> Self {
         match order_type {
@@ -465,7 +465,7 @@ pub enum IbTimeInForce {
 }
 
 impl IbTimeInForce {
-    /// Converts this IB time-in-force to a Nautilus time-in-force.
+    /// Converts this IB time-in-force to a Xi Trader time-in-force.
     #[must_use]
     pub const fn nautilus_time_in_force(self) -> XiTimeInForce {
         match self {
@@ -478,7 +478,7 @@ impl IbTimeInForce {
         }
     }
 
-    /// Converts a Nautilus time-in-force to the corresponding IB time-in-force.
+    /// Converts a Xi Trader time-in-force to the corresponding IB time-in-force.
     #[must_use]
     pub const fn from_nautilus(time_in_force: XiTimeInForce) -> Self {
         match time_in_force {

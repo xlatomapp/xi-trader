@@ -16,7 +16,7 @@
 
 //! Binance Spot User Data Stream message types.
 //!
-//! Pure venue types with no Nautilus model imports. Execution reports and account
+//! Pure venue types with no Xi Trader model imports. Execution reports and account
 //! updates map to JSON payloads. List-status events decode from SBE template 606.
 
 use rust_decimal::Decimal;

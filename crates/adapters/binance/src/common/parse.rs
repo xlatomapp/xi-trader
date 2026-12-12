@@ -17,7 +17,7 @@
 //! Parsing utilities for Binance API responses.
 //!
 //! Provides conversion functions to transform raw Binance exchange data
-//! into Nautilus domain objects such as instruments and market data.
+//! into Xi Trader domain objects such as instruments and market data.
 
 use std::str::FromStr;
 
@@ -283,7 +283,7 @@ pub(crate) fn should_warn_on_instrument_parse_error(
     log_warnings
 }
 
-/// Parses a USD-M Futures symbol definition into a Nautilus futures instrument.
+/// Parses a USD-M Futures symbol definition into a Xi Trader futures instrument.
 ///
 /// # Errors
 ///
@@ -463,7 +463,7 @@ pub(crate) fn parse_usdm_instrument_with_fees(
     }
 }
 
-/// Parses a COIN-M Futures symbol definition into a Nautilus crypto futures instrument.
+/// Parses a COIN-M Futures symbol definition into a Xi Trader crypto futures instrument.
 ///
 /// COIN-M perpetuals are inverse contracts settled in base currency (e.g., BTC).
 ///
@@ -1092,7 +1092,7 @@ pub fn parse_spot_trades_sbe(
     Ok(result)
 }
 
-/// Maps Binance SBE order status to Nautilus order status.
+/// Maps Binance SBE order status to Xi Trader order status.
 ///
 /// # Errors
 ///
@@ -1113,7 +1113,7 @@ pub fn map_order_status_sbe(status: SbeOrderStatus) -> anyhow::Result<OrderStatu
     })
 }
 
-/// Maps Binance SBE order type to Nautilus order type.
+/// Maps Binance SBE order type to Xi Trader order type.
 ///
 /// # Errors
 ///
@@ -1132,7 +1132,7 @@ pub fn map_order_type_sbe(order_type: SbeOrderType) -> anyhow::Result<OrderType>
     })
 }
 
-/// Maps Binance SBE order side to Nautilus order side.
+/// Maps Binance SBE order side to Xi Trader order side.
 #[must_use]
 pub const fn map_order_side_sbe(side: SbeOrderSide) -> Option<OrderSide> {
     match side {
@@ -1142,7 +1142,7 @@ pub const fn map_order_side_sbe(side: SbeOrderSide) -> Option<OrderSide> {
     }
 }
 
-/// Maps Binance SBE time in force to Nautilus time in force.
+/// Maps Binance SBE time in force to Xi Trader time in force.
 ///
 /// # Errors
 ///
@@ -1506,7 +1506,7 @@ pub fn parse_fill_report_sbe(
     ))
 }
 
-/// Parses Binance klines (candlesticks) into Nautilus Bar objects.
+/// Parses Binance klines (candlesticks) into Xi Trader Bar objects.
 ///
 /// # Errors
 ///
@@ -1596,7 +1596,7 @@ pub fn parse_klines_to_bars(
     )
 }
 
-/// Converts a Nautilus bar specification to a Binance kline interval.
+/// Converts a Xi Trader bar specification to a Binance kline interval.
 ///
 /// # Errors
 ///

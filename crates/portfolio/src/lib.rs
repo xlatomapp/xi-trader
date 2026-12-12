@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Portfolio management and risk analysis for [XiTrader](https://nautilustrader.io).
+//! Portfolio management and risk analysis for Xi Trader.
 //!
 //! The `xi-portfolio` crate provides portfolio management capabilities including
 //! real-time position tracking, performance calculations, and risk management. This includes
@@ -32,7 +32,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -42,7 +42,7 @@
 //!
 //! This crate provides feature flags to control source code inclusion during compilation,
 //! depending on the intended use case, i.e. whether to provide Python bindings
-//! for the [xi_trader](https://pypi.org/project/nautilus_trader) Python package,
+//! for the `xi_trader` Python package,
 //! or as part of a Rust only build.
 //!
 //! - `extension-module`: Builds as a Python extension module.

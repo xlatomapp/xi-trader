@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Defines the Apache Arrow schema for Nautilus types.
+//! Defines the Apache Arrow schema for Xi Trader types.
 
 pub mod account_state;
 pub mod bar;

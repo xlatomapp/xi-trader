@@ -86,7 +86,7 @@ should still be recorded for user-fetched datasets.
 
 ## Storage format
 
-New datasets should be stored as **Nautilus Parquet** (not raw vendor formats).
+New datasets should be stored as **Xi Trader Parquet** (not raw vendor formats).
 This ensures:
 
 - Consistent data types across all test datasets.
@@ -95,7 +95,7 @@ This ensures:
 
 Use ZSTD compression (level 3) with 1M row groups.
 
-User-fetched datasets should also end up as Nautilus Parquet after the local transform step.
+User-fetched datasets should also end up as Xi Trader Parquet after the local transform step.
 Raw vendor files should stay outside the repo and outside the public R2 bucket.
 
 ## Naming convention
@@ -141,7 +141,7 @@ For datasets that XiTrader cannot redistribute:
    Parquet output.
 2. Provide a local fetch command or script that uses the user's own vendor credentials,
    entitlements, or purchased historical files.
-3. Convert the vendor data locally into Nautilus Parquet.
+3. Convert the vendor data locally into Xi Trader Parquet.
 4. Store the resulting files in a local cache path that is ignored by git.
 5. Make tests and examples opt in. They should skip cleanly when the dataset is missing.
 

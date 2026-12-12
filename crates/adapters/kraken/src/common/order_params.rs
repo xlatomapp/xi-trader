@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Pure builder functions that convert Nautilus execution commands into Kraken WS param structs.
+//! Pure builder functions that convert Xi Trader execution commands into Kraken WS param structs.
 
 use jiff::tz::Offset;
 use xi_common::messages::execution::{CancelOrder, ModifyOrder, SubmitOrder};

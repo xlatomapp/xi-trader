@@ -1,6 +1,6 @@
 # Greeks
 
-Nautilus provides two paths for working with option Greeks, which measure how option prices respond
+Xi Trader provides two paths for working with option Greeks, which measure how option prices respond
 to changes in market variables:
 
 1. **Venue-provided Greeks**: real-time Greeks streamed from supported venues through the

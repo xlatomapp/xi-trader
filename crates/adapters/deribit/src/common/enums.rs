@@ -278,7 +278,7 @@ pub enum DeribitEnvironment {
     Testnet,
 }
 
-/// Resolves an optional Nautilus trigger type to a Deribit trigger string.
+/// Resolves an optional Xi Trader trigger type to a Deribit trigger string.
 pub fn resolve_trigger_type(trigger_type: Option<TriggerType>) -> Option<String> {
     trigger_type.and_then(|tt| match tt {
         TriggerType::LastPrice | TriggerType::Default => Some("last_price".to_string()),

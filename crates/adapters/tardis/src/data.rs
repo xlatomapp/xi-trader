@@ -676,7 +676,7 @@ impl DataClient for TardisDataClient {
     }
 }
 
-/// Builds a Tardis Machine WebSocket handshake request carrying the Nautilus
+/// Builds a Tardis Machine WebSocket handshake request carrying the Xi Trader
 /// user agent.
 fn build_ws_request(url: &str) -> anyhow::Result<tungstenite::http::Request<()>> {
     let mut request = url

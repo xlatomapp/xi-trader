@@ -17,7 +17,7 @@
 //! File-based loader for historical Betfair Exchange Streaming data.
 //!
 //! Reads compressed (gzip or bzip2) or plain JSON files containing
-//! newline-delimited Betfair ESA messages and produces Nautilus domain
+//! newline-delimited Betfair ESA messages and produces Xi Trader domain
 //! objects. The parsing logic mirrors the live data client handler in
 //! [`crate::data`].
 
@@ -132,7 +132,7 @@ impl BetfairDataLoader {
     ///
     /// Supports gzip-compressed (`.gz`), bzip2-compressed (`.bz2`), and plain JSON files.
     /// Each line is deserialized as a Betfair stream message. MCM and RCM
-    /// messages are parsed into Nautilus domain objects; other message types
+    /// messages are parsed into Xi Trader domain objects; other message types
     /// are skipped.
     ///
     /// # Errors

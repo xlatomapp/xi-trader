@@ -1,7 +1,7 @@
 # Index Instrument
 
 `IndexInstrument` represents a reference index such as an equity index, volatility index,
-or benchmark price series. It carries precision and increment metadata so Nautilus can
+or benchmark price series. It carries precision and increment metadata so Xi Trader can
 store and route prices consistently, but it is not a directly tradable contract.
 
 Examples include `SPX.XCBO`, `VIX.XCBO`, and venue-specific reference indexes.

@@ -35,10 +35,10 @@ use super::{consts::LIGHTER_VENUE, enums::LighterProductType};
 
 pub(crate) const MARKET_ID_INFO_KEY: &str = "market_id";
 
-/// Suffix applied to perpetual instrument symbols on the Nautilus side.
+/// Suffix applied to perpetual instrument symbols on the Xi Trader side.
 pub const PERP_SUFFIX: &str = "-PERP";
 
-/// Suffix applied to spot instrument symbols on the Nautilus side.
+/// Suffix applied to spot instrument symbols on the Xi Trader side.
 pub const SPOT_SUFFIX: &str = "-SPOT";
 
 /// Builds a Nautilus [`InstrumentId`] from a venue symbol and product type.

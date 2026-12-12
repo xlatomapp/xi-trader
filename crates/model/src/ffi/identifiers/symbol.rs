@@ -20,7 +20,7 @@ use xi_core::ffi::string::{cstr_as_str, str_to_cstr};
 
 use crate::identifiers::Symbol;
 
-/// Returns a Nautilus identifier from a C string pointer.
+/// Returns a Xi Trader identifier from a C string pointer.
 ///
 /// # Safety
 ///

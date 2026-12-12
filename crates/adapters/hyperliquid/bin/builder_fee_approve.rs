@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Approve the Nautilus builder fee for Hyperliquid trading.
+//! Approve the Xi Trader builder fee for Hyperliquid trading.
 //!
 //! This is a ONE-TIME setup step for wallets that have never approved a builder
 //! fee. Hyperliquid rejects orders carrying an unapproved builder address, even

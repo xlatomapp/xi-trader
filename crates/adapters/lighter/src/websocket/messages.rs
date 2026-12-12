@@ -56,7 +56,7 @@ pub(crate) const TX_ID_PREFIX: &str = "tx:";
 /// Inbound message produced by the Lighter feed handler and consumed by the
 /// data and execution clients.
 ///
-/// Account-stream variants carry typed Nautilus reports so that the execution
+/// Account-stream variants carry typed Xi Trader reports so that the execution
 /// client can route them without re-parsing. Fills can arrive on both
 /// `account_orders` (as the embedded fill quantity) and `account_all_trades`
 /// (as discrete trade prints); the handler emits both untouched and the

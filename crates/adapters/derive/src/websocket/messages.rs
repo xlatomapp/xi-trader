@@ -457,7 +457,7 @@ pub struct DeriveOrderbookData {
 }
 
 impl DeriveOrderbookData {
-    /// Returns the Nautilus instrument ID for this Derive symbol.
+    /// Returns the Xi Trader instrument ID for this Derive symbol.
     ///
     /// # Errors
     ///
@@ -765,7 +765,7 @@ impl DeriveTickerData {
         Ok(())
     }
 
-    /// Returns the Nautilus instrument ID for this Derive symbol.
+    /// Returns the Xi Trader instrument ID for this Derive symbol.
     ///
     /// # Errors
     ///

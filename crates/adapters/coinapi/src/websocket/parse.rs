@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Conversion of CoinAPI WebSocket messages into Nautilus market data.
+//! Conversion of CoinAPI WebSocket messages into Xi Trader market data.
 //!
 //! Instrument precisions come from CoinAPI data resolutions, which can lag the stream. A value
 //! with more decimal places than its instrument precision is rejected, except for bounded

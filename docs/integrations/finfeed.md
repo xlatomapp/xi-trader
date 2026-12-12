@@ -76,8 +76,8 @@ CARGO_BUILD_JOBS=8 cargo run --locked -p xi-finfeed --example node_data_tester -
 uv run --project python --no-sync python examples/live/finfeed/data_tester.py "$MARKET_ID"
 ```
 
-The [Rust](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/finfeed/examples/node_data_tester.rs)
-and [Python](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/finfeed/data_tester.py)
+The [Rust](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/finfeed/examples/node_data_tester.rs)
+and [Python](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/finfeed/data_tester.py)
 examples register the factory with `LiveNode` and route `DataTester` through `FINFEED`.
 
 ### Defaults and request cost
@@ -106,7 +106,7 @@ Polymarket ID. The adapter rejects subscriptions for closed or resolved outcomes
 
 ### Discovering an outcome in Python
 
-The [discovery example](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/finfeed/discovery.py)
+The [discovery example](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/finfeed/discovery.py)
 reads one active-ID page, checks at most three full definitions, and selects the first open outcome
 accepted by `to_instrument()`. It creates an explicit selection, requests its definition, and subscribes to quotes.
 
@@ -999,5 +999,5 @@ and usage before raising the allowance or reducing pacing.
 
 :::info
 To contribute to the FinFeed adapter, see the
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

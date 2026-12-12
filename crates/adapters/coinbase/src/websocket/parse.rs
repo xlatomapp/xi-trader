@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing functions for converting Coinbase WebSocket messages to Nautilus domain types.
+//! Parsing functions for converting Coinbase WebSocket messages to Xi Trader domain types.
 
 use std::str::FromStr;
 
@@ -225,7 +225,7 @@ fn parse_l2_delta(
     )
 }
 
-/// Converts a Coinbase WebSocket book side to a Nautilus order side.
+/// Converts a Coinbase WebSocket book side to a Xi Trader order side.
 fn ws_book_side_to_order_side(side: WsBookSide) -> OrderSide {
     match side {
         WsBookSide::Bid => OrderSide::Buy,

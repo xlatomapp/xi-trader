@@ -54,7 +54,7 @@ use crate::{
 /// Binance Futures WebSocket Trading API handler.
 ///
 /// Runs in a dedicated Tokio task, processing commands from the client
-/// and transforming raw WebSocket JSON messages into Nautilus domain events.
+/// and transforming raw WebSocket JSON messages into Xi Trader domain events.
 pub struct BinanceFuturesWsTradingHandler {
     signal: Arc<AtomicBool>,
     inner: Option<WebSocketClient>,

@@ -42,7 +42,7 @@ use crate::{
 ///
 /// Construction resolves credentials but sends no requests. Instrument selections and polling
 /// settings are not used. Results retain raw provider semantics; `FinFeedMarket.to_instrument`
-/// performs the separate checked Nautilus mapping. Timestamps use RFC 3339 strings to retain
+/// performs the separate checked Xi Trader mapping. Timestamps use RFC 3339 strings to retain
 /// sub-microsecond precision. Canceling an awaitable cancels that call; `cancel` permanently
 /// cancels all pending and future calls on this client.
 #[derive(Debug)]

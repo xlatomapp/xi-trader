@@ -106,7 +106,7 @@ if not data_path.exists():
 
 This request downloads one trading day. Subsequent runs use the same file.
 
-### Load into Nautilus quote ticks
+### Load into Xi Trader quote ticks
 
 `DatabentoDataLoader.load_quotes` parses the `.dbn.zst` archive and emits `QuoteTick` objects. The
 `instrument_id` argument overrides Databento symbology, so every tick uses `XAU-PERP.AX`. The loader cannot
@@ -183,7 +183,7 @@ The strategy subscribes to quotes and compares bid and ask sizes on each
 | `min_seconds_between_triggers` | `5.0`  | Cooldown between consecutive triggers.        |
 
 The AX examples define the strategy in
-[`examples/live/architect_ax/strategies.py`](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/architect_ax/strategies.py).
+[`examples/live/architect_ax/strategies.py`](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/architect_ax/strategies.py).
 From the repository root:
 
 ```python
@@ -259,7 +259,7 @@ engine.dispose()
 ```
 
 The runnable example is at
-[`architect_ax_book_imbalance.py`](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/backtest/architect_ax_book_imbalance.py).
+[`architect_ax_book_imbalance.py`](https://github.com/xlatomapp/xi-trader/tree/main/examples/backtest/architect_ax_book_imbalance.py).
 
 ## What the run produces
 
@@ -323,14 +323,14 @@ GC_DBN=gc_gold_quotes.dbn.zst \
 The same `OrderBookImbalance` strategy runs live against the AX sandbox. The launch script uses a `LiveNode`
 in place of the `BacktestEngine`. It configures AX data and execution clients for `AxEnvironment.SANDBOX`. See
 the live example:
-[`ax_book_imbalance.py`](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/architect_ax/ax_book_imbalance.py).
+[`ax_book_imbalance.py`](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/architect_ax/ax_book_imbalance.py).
 
 For connection setup and API key configuration, see the
 [AX Exchange integration guide](../integrations/architect_ax.md).
 
 ## Further reading
 
-- [`OrderBookImbalance` strategy source](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/architect_ax/strategies.py)
+- [`OrderBookImbalance` strategy source](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/architect_ax/strategies.py)
 - [Mean Reversion with Proxy FX Data tutorial](fx_mean_reversion_ax.md)
 - [Architect Exchange documentation](https://docs.architect.exchange/)
 - [Databento: HFT signals with sklearn](https://databento.com/blog/hft-sklearn-python)

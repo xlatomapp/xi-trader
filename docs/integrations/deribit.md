@@ -41,8 +41,8 @@ directly.
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/deribit/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/deribit/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/deribit/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/deribit/examples/)
 
 ## Deribit documentation
 
@@ -85,7 +85,7 @@ All instrument IDs should include the `.DERIBIT` suffix when referencing them
 Nautilus quantities map to Deribit's `amount` field, not the optional `contracts` field. Deribit reports
 perpetual and inverse futures amounts in USD units, and reports options and linear futures amounts in the
 underlying base currency. The Deribit `contract_size` field converts between `amount` and contract count. The
-adapter does not apply it again as the Nautilus multiplier.
+adapter does not apply it again as the Xi Trader multiplier.
 
 ### Perpetual futures
 
@@ -260,7 +260,7 @@ plus one leg tick for that combo trade. It does not receive duplicate ticks agai
 
 To have the Deribit data client open the real leg trade channels alongside a combo trade
 subscription, pass `params={"subscribe_combo_legs": True}` to `subscribe_trades`. When
-unsubscribing that combo trade stream, Nautilus also closes the leg subscriptions opened by
+unsubscribing that combo trade stream, Xi Trader also closes the leg subscriptions opened by
 this opt-in.
 
 Deribit already publishes block trades and Block RFQs per leg, so the adapter forwards
@@ -328,7 +328,7 @@ rules described under [Order book subscriptions](#order-book-subscriptions).
 The adapter rejects trade and bar subscriptions and history requests for [routed spot pairs](#spot).
 Order book data remains available.
 
-| Nautilus subscription | Deribit channel                                                           | Notes                                                                      |
+| Xi Trader subscription | Deribit channel                                                           | Notes                                                                      |
 | --------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Instruments           | `instrument.state.{kind}.{currency}`                                      | `kind` and `currency` params both default to `any`.                        |
 | Instrument status     | `instrument.state.{kind}.{currency}`                                      | Channel derived from the instrument ID; every instrument on it is emitted. |
@@ -343,7 +343,7 @@ Order book data remains available.
 | Funding rates         | `perpetual.{instrument}.{interval}`                                       | Perpetuals only; other instruments are rejected.                           |
 | Volatility index      | `deribit_volatility_index.{index_name}`                                   | Custom data; see [Volatility index](#volatility-index).                    |
 
-| Nautilus request             | Deribit endpoint                                | Notes                                               |
+| Xi Trader request             | Deribit endpoint                                | Notes                                               |
 | ---------------------------- | ----------------------------------------------- | --------------------------------------------------- |
 | Instruments                  | `public/get_instruments`                        | Scoped to the configured `product_types`.           |
 | Trades                       | `public/get_last_trades_by_instrument_and_time` | Accepts combo instrument names.                     |
@@ -408,7 +408,7 @@ book, including when they share a channel with a depth subscription.
 
 ### Subscription parameters
 
-The Nautilus adapter supports both feed types via subscription parameters:
+The Xi Trader adapter supports both feed types via subscription parameters:
 
 | Parameter  | Values                 | Notes                                                                     |
 | ---------- | ---------------------- | ------------------------------------------------------------------------- |
@@ -547,7 +547,7 @@ Deribit because this continuous model does not map to a discrete period.
 ### Book summaries
 
 Request `DeribitBookSummary` custom data to fetch one bulk snapshot filtered by currency and product
-kind. Each response item includes the Nautilus instrument ID, implied volatility, open interest,
+kind. Each response item includes the Xi Trader instrument ID, implied volatility, open interest,
 prices, volume, and other fields returned by `public/get_book_summary_by_currency`.
 
 The actor or strategy receives the complete response through one `on_historical_data` callback.
@@ -635,7 +635,7 @@ under [Spot](#spot).
 
 ### Order types
 
-| Nautilus order type    | Deribit order type | Supported | Notes                                   |
+| Xi Trader order type    | Deribit order type | Supported | Notes                                   |
 | ---------------------- | ------------------ | --------- | --------------------------------------- |
 | `MARKET`               | `market`           | ✓         | Immediate execution at market price.    |
 | `LIMIT`                | `limit`            | ✓         | Execution at specified price or better. |
@@ -683,7 +683,7 @@ Conditional orders (stop orders) support different trigger price sources:
 | `mark_price`  | ✓         | Uses the mark price.                                 |
 | `index_price` | ✓         | Uses the underlying index price.                     |
 
-Any other Nautilus trigger type is dropped from the request rather than mapped. Deribit requires
+Any other Xi Trader trigger type is dropped from the request rather than mapped. Deribit requires
 `trigger` on stop-loss and take-profit orders, so use one of the three above for conditional
 orders.
 
@@ -778,15 +778,15 @@ Live position state is maintained by Nautilus from the fills on `user.trades`, a
 While connected, the execution client checks for confirmed delivery of expired options with open
 positions every 30 seconds, independently of startup reconciliation.
 
-- Nautilus **closes positions** at the intrinsic payout when the signed delivery quantity matches
+- Xi Trader **closes positions** at the intrinsic payout when the signed delivery quantity matches
   cached account exposure. On a mismatch, it logs a discrepancy and leaves positions open.
-- Nautilus calculates **realized PnL** from trades and commissions recorded through normal
+- Xi Trader calculates **realized PnL** from trades and commissions recorded through normal
   execution and reconciliation, using the payout as the exit price. Missing offsetting trades can
   skew PnL. Deribit includes delivery fees in account balance updates.
 - **Delivery polling** follows `load_ids`. Match `reconciliation_instrument_ids` to that list to
-  align both scopes. Nautilus logs missing position reports for unexpired options with cached
+  align both scopes. Xi Trader logs missing position reports for unexpired options with cached
   open positions.
-- Nautilus blocks **late fills** from updating positions until the settled position is purged from
+- Xi Trader blocks **late fills** from updating positions until the settled position is purged from
   the cache.
 
 ### Order querying
@@ -863,7 +863,7 @@ the envelope. Restored subscriptions use the same size bound after reconnect.
 | Order operations      | 5 req/sec, 20 burst | Buy, sell, edit, and cancel via WebSocket.                     |
 
 :::note
-The Nautilus adapter uses WebSocket for order submission (not HTTP) for lower latency.
+The Xi Trader adapter uses WebSocket for order submission (not HTTP) for lower latency.
 Order operations are rate-limited by `DERIBIT_WS_ORDER_QUOTA` (5 req/sec, 20 burst).
 :::
 
@@ -895,7 +895,7 @@ Some Deribit endpoints have stricter method-specific limits. For example, curren
 at about 3.3 requests per second with a 10 request burst. Keep `product_types` scoped to the
 families you need and avoid repeated full instrument reloads in live systems.
 
-The Nautilus adapter implements broad token bucket rate limiters configured as:
+The Xi Trader adapter implements broad token bucket rate limiters configured as:
 
 - `DERIBIT_HTTP_REST_QUOTA`: 20 req/sec with 100 burst (global and per-method HTTP)
 - `DERIBIT_HTTP_ORDER_QUOTA`: 5 req/sec with 20 burst (matching-engine HTTP)
@@ -1255,5 +1255,5 @@ For more details, see the [Server Infrastructure article](https://support.deribi
 
 :::info
 For additional features or to contribute to the Deribit adapter, please see our
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

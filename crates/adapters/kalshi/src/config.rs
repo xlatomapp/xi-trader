@@ -202,7 +202,7 @@ impl KalshiDataClientConfig {
     pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.kalshi")
 )]
 pub struct KalshiExecutionClientConfig {
-    /// Nautilus account ID; use a distinct value for each subaccount and shard client in the runtime.
+    /// Xi Trader account ID; use a distinct value for each subaccount and shard client in the runtime.
     #[builder(default = AccountId::from("KALSHI-001"))]
     pub account_id: AccountId,
     /// Kalshi API key ID; supply with `private_key` or leave both absent.

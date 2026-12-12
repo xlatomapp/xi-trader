@@ -98,7 +98,7 @@ fn subscription_send(
 ///
 /// Deserializes raw JSON into venue-specific types without performing
 /// domain conversion. The data and execution client layers own instrument
-/// lookups and Nautilus type construction.
+/// lookups and Xi Trader type construction.
 pub struct BinanceFuturesDataWsFeedHandler {
     #[allow(dead_code)]
     signal: Arc<AtomicBool>,

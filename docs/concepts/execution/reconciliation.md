@@ -5,7 +5,7 @@ Execution reconciliation aligns the venue's order and position state with the sy
 - [Startup reconciliation](reconciliation_startup.md) covers recovery before actors and strategies start.
 - [Runtime reconciliation](reconciliation_runtime.md) covers polling, late evidence, and query limits.
 
-Unresolved live command outcomes are one source of state divergence. For how Nautilus classifies
+Unresolved live command outcomes are one source of state divergence. For how Xi Trader classifies
 local failures, definitive results, and unknown outcomes, see [Command outcomes](policies.md#command-outcomes).
 
 For the complete node lifecycle, see [Live trading](../live.md). For the available settings and

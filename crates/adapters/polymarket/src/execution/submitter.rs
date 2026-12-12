@@ -16,7 +16,7 @@
 
 //! HTTP order submission and cancellation facade for the Polymarket execution client.
 //!
-//! Accepts Nautilus-native types, handles conversion to Polymarket types,
+//! Accepts Xi Trader-native types, handles conversion to Polymarket types,
 //! order building, signing, and HTTP posting.
 //!
 //! Uses [`RetryManager`] from `xi-network` with exponential backoff for
@@ -91,7 +91,7 @@ pub(super) enum SubmitResponseOutcome {
 
 /// HTTP order submission and cancellation facade.
 ///
-/// Provides a clean API accepting Nautilus-native types, internally handling:
+/// Provides a clean API accepting Xi Trader-native types, internally handling:
 /// - Side/TIF conversion to Polymarket types
 /// - Order building and EIP-712 signing (via [`PolymarketOrderBuilder`])
 /// - HTTP posting to the CLOB API with automatic retry on transient failures

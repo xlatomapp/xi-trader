@@ -167,7 +167,7 @@ pub enum HyperliquidTradeKey {
     Seq(u64),
 }
 
-/// Manages precision configuration and converts Hyperliquid data to standard Nautilus formats
+/// Manages precision configuration and converts Hyperliquid data to standard Xi Trader formats
 #[derive(Debug)]
 pub struct HyperliquidDataConverter {
     /// Configuration by instrument symbol
@@ -587,9 +587,9 @@ impl std::error::Error for ConversionError {}
 
 /// Raw position data from Hyperliquid API for parsing position status reports.
 ///
-/// This struct is used only for parsing API responses and converting to Nautilus
+/// This struct is used only for parsing API responses and converting to Xi Trader
 /// `PositionStatusReport` events. The actual position tracking is handled by the
-/// Nautilus platform, not the adapter.
+/// Xi Trader platform, not the adapter.
 ///
 /// See Hyperliquid API documentation:
 /// - [User State Info](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals#retrieve-users-perpetuals-account-summary)
@@ -662,7 +662,7 @@ impl HyperliquidBalance {
 /// Simplified account state for Hyperliquid adapter.
 ///
 /// This tracks only the essential state needed for generating Nautilus `AccountState` events.
-/// Position tracking is handled by the Nautilus platform, not the adapter.
+/// Position tracking is handled by the Xi Trader platform, not the adapter.
 ///
 /// See Hyperliquid API documentation:
 /// - [User State Info](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals#retrieve-users-perpetuals-account-summary)
@@ -692,7 +692,7 @@ impl HyperliquidAccountState {
 
     /// Calculate total account value from balances only.
     /// Note: This doesn't include unrealized PnL from positions as those are
-    /// tracked by the Nautilus platform, not the adapter.
+    /// tracked by the Xi Trader platform, not the adapter.
     pub fn account_value(&self) -> Decimal {
         self.balances.values().map(|balance| balance.total).sum()
     }
@@ -748,7 +748,7 @@ impl HyperliquidAccountState {
 ///
 /// This enum represents balance update events that can be received from Hyperliquid
 /// via WebSocket streams or HTTP responses. Position tracking is handled by the
-/// Nautilus platform, so this only processes balance changes.
+/// Xi Trader platform, so this only processes balance changes.
 ///
 /// See Hyperliquid documentation:
 /// - [WebSocket API](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket)
@@ -798,7 +798,7 @@ impl HyperliquidAccountState {
 ///
 /// This function converts raw position data from Hyperliquid API responses into
 /// the standardized Nautilus `PositionStatusReport` format. The actual position
-/// tracking and management is handled by the Nautilus platform.
+/// tracking and management is handled by the Xi Trader platform.
 ///
 /// See Hyperliquid API documentation:
 /// - [User State Info](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals#retrieve-users-perpetuals-account-summary)

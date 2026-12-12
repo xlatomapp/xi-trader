@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for the
+//! Xi Trader adapter for the
 //! [CoinAPI Market Data API](https://www.coinapi.io/products/market-data-api?ref=nautilus),
 //! provided by API Bricks.
 //!
@@ -42,7 +42,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -72,8 +72,8 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/coinapi/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/coinapi/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/coinapi)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/coinapi/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/coinapi)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

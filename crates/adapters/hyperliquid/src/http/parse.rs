@@ -104,7 +104,7 @@ pub struct HyperliquidOutcomeMetadata {
 
 /// Normalized instrument definition produced by this parser.
 ///
-/// This deliberately avoids any tight coupling to Nautilus domain types.
+/// This deliberately avoids any tight coupling to Xi Trader domain types.
 /// The `InstrumentProvider` can later convert this into Nautilus `Instrument`s.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HyperliquidInstrumentDef {
@@ -360,7 +360,7 @@ pub(crate) const DEFAULT_OUTCOME_QUOTE_CURRENCY: &str = "USDC";
 /// Parse outcome instrument definitions from Hyperliquid `outcomeMeta` response.
 ///
 /// Each [`OutcomeMarket`] yields two definitions, one per side (`0` and `1`),
-/// modeled as binary outcome side tokens. The Nautilus internal symbol uses
+/// modeled as binary outcome side tokens. The Xi Trader internal symbol uses
 /// the form `{outcome_index}-{YES|NO}-OUTCOME` (symmetric with `-PERP` /
 /// `-SPOT`), and the wire `raw_symbol` uses the spot-coin form
 /// (`#<encoding>`) which is what `l2Book`, `trades`, and `bbo` subscriptions
@@ -737,7 +737,7 @@ pub fn get_usdh_currency() -> Currency {
 /// Resolves the commission currency for a fill given the venue's `feeToken` field.
 ///
 /// HIP-4 outcome fills can echo the side token (e.g. `+50`) as `feeToken` when
-/// the fee is zero. The side token is not a Nautilus currency and emitting it as
+/// the fee is zero. The side token is not a Xi Trader currency and emitting it as
 /// the commission currency would leak into `OrderFilled` events and persistence;
 /// for outcome side tokens the instrument's quote currency is always used, even
 /// when another adapter path (such as spot-balance parsing) has registered the
@@ -936,7 +936,7 @@ pub(crate) fn get_outcome_currency(code: &str) -> Currency {
     }
 }
 
-/// Convert a collection of Hyperliquid instrument definitions into Nautilus instruments,
+/// Convert a collection of Hyperliquid instrument definitions into Xi Trader instruments,
 /// discarding any definitions that fail to convert.
 #[must_use]
 pub fn instruments_from_defs(
@@ -948,7 +948,7 @@ pub fn instruments_from_defs(
         .collect()
 }
 
-/// Convert owned definitions into Nautilus instruments, consuming the input vector.
+/// Convert owned definitions into Xi Trader instruments, consuming the input vector.
 #[must_use]
 pub fn instruments_from_defs_owned(
     defs: Vec<HyperliquidInstrumentDef>,

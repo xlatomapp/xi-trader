@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Revoke the Nautilus integrator approval when leaving the adapter.
+//! Revoke the Xi Trader integrator approval when leaving the adapter.
 //!
 //! This cleanup utility is not a trading-mode toggle. Live trading through this
 //! adapter requires the approval; the next execution-client startup records a

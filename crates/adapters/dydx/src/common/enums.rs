@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Enumerations mapping dYdX v4 concepts onto idiomatic Nautilus variants.
+//! Enumerations mapping dYdX v4 concepts onto idiomatic Xi Trader variants.
 
 use serde::{Deserialize, Serialize};
 use strum::{AsRefStr, Display, EnumIter, EnumString, IntoStaticStr};

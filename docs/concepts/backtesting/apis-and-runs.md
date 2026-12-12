@@ -8,7 +8,7 @@ XiTrader provides a **low-level** `BacktestEngine` API for direct control and a 
 Use the low-level API when:
 
 - The data fits in memory or you will stream batches manually.
-- You want to load data from formats other than a Nautilus Parquet catalog.
+- You want to load data from formats other than a Xi Trader Parquet catalog.
 - You need direct control over venues, instruments, actors, strategies, or execution algorithms.
 - You want to rerun the same loaded data with selected components changed.
 

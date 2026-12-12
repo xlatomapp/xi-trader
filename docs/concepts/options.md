@@ -1,6 +1,6 @@
 # Options
 
-Nautilus supports options trading across traditional and crypto markets. It provides option-specific
+Xi Trader supports options trading across traditional and crypto markets. It provides option-specific
 instrument types, venue-provided Greeks streaming, option chain aggregation, and a local Black-Scholes Greeks
 calculator for risk management.
 
@@ -289,7 +289,7 @@ Chain subscription APIs accept neither type.
 ## Subscribing to Greeks
 
 Venues like Deribit, Bybit, and OKX publish real-time Greeks alongside their options markets.
-Nautilus provides two subscription levels:
+Xi Trader provides two subscription levels:
 
 - **Per-instrument Greeks**: subscribe to individual option contracts.
 - **Option chain slices**: subscribe to an aggregated view of an entire option series.
@@ -454,7 +454,7 @@ The `snapshot_interval_ms` parameter controls publishing behavior:
 ## Backtesting option chains
 
 Option-chain backtests use the same `OptionChainManager` and `OptionChainAggregator`
-path as live subscriptions. The prerequisite is a Nautilus Parquet catalog that
+path as live subscriptions. The prerequisite is a Xi Trader Parquet catalog that
 already contains the option instruments and the per-instrument data needed for the
 chain:
 

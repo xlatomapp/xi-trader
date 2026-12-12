@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Order transformation utilities for converting Nautilus orders to IB orders.
+//! Order transformation utilities for converting Xi Trader orders to IB orders.
 
 use std::str::FromStr;
 
@@ -43,7 +43,7 @@ use self::{
     tags::apply_ib_order_tags,
 };
 
-/// Transform a Nautilus order to an IB order.
+/// Transform a Xi Trader order to an IB order.
 ///
 /// # Errors
 ///
@@ -106,7 +106,7 @@ pub fn xi_order_to_ib_order(
     Ok(ib_order)
 }
 
-/// Transform Nautilus order type to IB order type string and prices.
+/// Transform Xi Trader order type to IB order type string and prices.
 fn transform_order_type(
     order_type: XiOrderType,
     time_in_force: XiTimeInForce,
@@ -133,7 +133,7 @@ fn transform_order_type(
     (ib_order_type.as_str(), limit_price, aux_price)
 }
 
-/// Transform Nautilus time in force to IB time in force.
+/// Transform Xi Trader time in force to IB time in force.
 fn transform_time_in_force(tif: XiTimeInForce) -> TimeInForce {
     IbTimeInForce::from_nautilus(tif).ibapi_time_in_force()
 }
@@ -145,7 +145,7 @@ pub(super) fn format_ib_datetime(value: UnixNanos) -> String {
         .to_string()
 }
 
-/// Converts a Nautilus price into the price IB expects for the contract.
+/// Converts a Xi Trader price into the price IB expects for the contract.
 ///
 /// IB takes order prices in the same unit as its market data (the contract's currency times the
 /// price magnifier), so the price is multiplied by the magnifier. The product is computed in
@@ -182,7 +182,7 @@ pub(super) fn convert_f64(amount: f64, magnifier: i32) -> f64 {
         .unwrap_or_else(|_| amount * f64::from(magnifier))
 }
 
-/// Converts a price IB reports for the contract into the Nautilus price, the inverse of
+/// Converts a price IB reports for the contract into the Xi Trader price, the inverse of
 /// [`convert_price`].
 pub(super) fn from_ib_price(price: f64, magnifier: i32) -> f64 {
     price / f64::from(magnifier.max(1))

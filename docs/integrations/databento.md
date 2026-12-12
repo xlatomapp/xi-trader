@@ -13,7 +13,7 @@ The adapter supports:
 
 - Loading historical data from DBN files and decoding to Nautilus objects for backtesting or catalog storage.
 - Requesting historical data decoded to Nautilus objects for live trading and backtesting.
-- Subscribing to real-time data feeds decoded to Nautilus objects for live trading and sandbox environments.
+- Subscribing to real-time data feeds decoded to Xi Trader objects for live trading and sandbox environments.
 
 :::tip
 [Databento](https://databento.com/signup) offers $125 in free data credits for new sign-ups.
@@ -51,10 +51,10 @@ these components directly.
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/databento/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/databento/)
 
 Rust examples live under
-[`crates/adapters/databento/examples/`](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/databento/examples/).
+[`crates/adapters/databento/examples/`](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/databento/examples/).
 The data tester subscribes to live quotes and trades for the configured instrument when run:
 
 ```bash
@@ -73,7 +73,7 @@ normalized market data. The [DBN spec](https://databento.com/docs/conventions/da
 includes a self-describing metadata header and a fixed set of struct definitions
 that standardize how market data is normalized.
 
-The adapter decodes DBN data to Nautilus objects. The same Rust decoder handles:
+The adapter decodes DBN data to Xi Trader objects. The same Rust decoder handles:
 
 - Loading and decoding DBN files from disk.
 - Decoding historical and live data in real time.
@@ -82,7 +82,7 @@ The adapter decodes DBN data to Nautilus objects. The same Rust decoder handles:
 
 The following Databento schemas are supported by XiTrader:
 
-| Databento schema                                                                         | Nautilus data type            | Description                      |
+| Databento schema                                                                         | Xi Trader data type            | Description                      |
 | :--------------------------------------------------------------------------------------- | :---------------------------- | :------------------------------- |
 | [`mbo`](https://databento.com/docs/schemas/mbo)                                          | `OrderBookDelta`, `TradeTick` | Market by order (L3).            |
 | [`mbp-1`](https://databento.com/docs/schemas/mbp-1)                                      | `QuoteTick`, `TradeTick`      | Market by price (L1).            |
@@ -123,7 +123,7 @@ in [Databento Core Indices](https://databento.com/docs/datasets/dbix-cgif), whic
 Indices Feed. The bundled `publishers.json` maps publisher IDs to datasets and venues. It includes the legacy
 Cboe `MAIN.CGIF` entries and lacks the IDs for `DBIX.CORE`. With the bundled file, the DBN loader and
 historical client can fail at publisher lookup before the instrument-class check. Open an issue if you
-need Nautilus modeling for these instrument classes.
+need Xi Trader modeling for these instrument classes.
 
 For `GLBX.MDP3`, the adapter skips outright futures and options with a zero or undefined `unit_of_measure_qty`
 (the contract multiplier). The warning includes the raw symbol and Databento instrument ID. A skipped definition
@@ -163,7 +163,7 @@ also skipped with a warning. This includes the venue-specific values
 - **OHLCV**: Aggregated bars from trades. Use them for higher-timeframe analytics. Bars carry close timestamps
   by default. Set `bars_timestamp_on_close=False` to timestamp on the interval open. Daily bars use
   `ohlcv-1d`. Use `statistics` for official settlements and open interest.
-- **Imbalance and statistics**: Venue operational data with no built-in Nautilus
+- **Imbalance and statistics**: Venue operational data with no built-in Xi Trader
   equivalent. Subscribe through `subscribe_data()`, or reach them through the
   historical client, the data loader, or the direct live client (see
   [Imbalance and statistics](#imbalance-and-statistics)).
@@ -181,7 +181,7 @@ See also the Databento [Schemas and data formats](https://databento.com/docs/sch
 
 ## Dataset availability and selection
 
-Databento dataset IDs are separate from Nautilus venue identifiers. The adapter
+Databento dataset IDs are separate from Xi Trader venue identifiers. The adapter
 supports the schemas listed above, but each Databento dataset exposes its own
 subset. Check the metadata endpoints before adding a new dataset or schema to a
 live configuration:
@@ -239,9 +239,9 @@ already carries the data needed by the strategy.
 
 ## Subscriptions and requests
 
-Nautilus subscription methods map to Databento schemas as follows:
+Xi Trader subscription methods map to Databento schemas as follows:
 
-| Nautilus subscription method    | Default schema | Available Databento schemas                                                  | Nautilus data type                          |
+| Xi Trader subscription method    | Default schema | Available Databento schemas                                                  | Xi Trader data type                          |
 | :------------------------------ | :------------- | :--------------------------------------------------------------------------- | :------------------------------------------ |
 | `subscribe_instrument()`        | `definition`   | `definition`                                                                 | `Instrument`                                |
 | `subscribe_quotes()`            | `mbp-1`        | `mbp-1`, `bbo-1s`, `bbo-1m`, `cmbp-1`, `cbbo-1s`, `cbbo-1m`, `tbbo`, `tcbbo` | `QuoteTick`                                 |
@@ -273,7 +273,7 @@ use Databento's start-inclusive, end-exclusive bounds on the schema's index time
 
 :::warning
 The "Available Databento schemas" column lists adapter-supported choices for
-that Nautilus subscription method. The selected dataset must also support the
+that Xi Trader subscription method. The selected dataset must also support the
 schema. For example, `EQUS.MINI` cannot serve `mbo`, `mbp-10`, `statistics`, or
 `status`.
 :::
@@ -641,7 +641,7 @@ See these Databento docs for details:
 
 ## Data types
 
-This section maps Databento schemas to Nautilus data types.
+This section maps Databento schemas to Xi Trader data types.
 
 :::info
 See Databento [schemas and data formats](https://databento.com/docs/schemas).
@@ -652,7 +652,7 @@ See Databento [schemas and data formats](https://databento.com/docs/schemas).
 Databento uses a single schema for all instrument classes. The decoder maps each
 to the appropriate Nautilus `Instrument` type.
 
-| Databento instrument class | Code | Nautilus instrument type |
+| Databento instrument class | Code | Xi Trader instrument type |
 | -------------------------- | ---- | ------------------------ |
 | Stock                      | `K`  | `Equity`                 |
 | Future                     | `F`  | `FuturesContract`        |
@@ -835,7 +835,7 @@ price is undefined. TCBBO provides consolidated data across venues.
 
 The CMBP-1 and TCBBO schemas do not publish a native trade identifier. The decoder derives a deterministic
 `TradeId` by FNV-1a hashing the instrument ID, `ts_event`, `ts_recv`, price, size, and aggressor side of the
-trade. The same record yields the same trade ID across replays when it resolves to the same Nautilus
+trade. The same record yields the same trade ID across replays when it resolves to the same Xi Trader
 instrument ID. This lets consumers deduplicate replayed trades. Distinct trades with identical input fields
 also share an ID.
 
@@ -947,19 +947,19 @@ Use the Rust catalog API to write those records to Parquet, or process the loade
 Two options for backtesting with DBN data:
 
 - Store data as DBN (`.dbn.zst`) files and decode to Nautilus objects every run.
-- Convert DBN files to Nautilus objects once and write to the data catalog (Nautilus Parquet format).
+- Convert DBN files to Xi Trader objects once and write to the data catalog (Xi Trader Parquet format).
 
 For repeated backtests, convert the data once and replay from the Parquet catalog. [DataFusion](https://datafusion.apache.org/)
 streams the converted data from disk, so each run avoids decoding DBN again.
 
 :::note
 Measured decode and client throughput for this adapter is recorded in
-[`crates/adapters/databento/benches/BENCHMARKS.md`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/databento/benches/BENCHMARKS.md),
+[`crates/adapters/databento/benches/BENCHMARKS.md`](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/databento/benches/BENCHMARKS.md),
 along with the command that reproduces it. Absolute numbers vary by machine, so
 only same-machine deltas are meaningful.
 :::
 
-For live data, decoded delivery from the feed handler to Nautilus uses an unbounded queue so slow consumers
+For live data, decoded delivery from the feed handler to Xi Trader uses an unbounded queue so slow consumers
 do not stall decoding. If a consumer falls behind for long enough, queued data can exhaust memory and stop
 the process.
 
@@ -1067,7 +1067,7 @@ config = DatabentoDataClientConfig(
 ```
 
 Download the canonical
-[`publishers.json`](https://github.com/nautechsystems/nautilus_trader/blob/develop/crates/adapters/databento/publishers.json)
+[`publishers.json`](https://github.com/xlatomapp/xi-trader/blob/main/crates/adapters/databento/publishers.json)
 and point `publishers_filepath` at the local copy.
 
 | Option                    | Default  | Description                                             |
@@ -1083,7 +1083,7 @@ and point `publishers_filepath` at the local copy.
 | `live_gateway_addr`       | `None`   | Override the live gateway socket address (`host:port`). |
 
 Use `DatabentoDataClientConfig` with `DatabentoDataClientFactory`. The current
-[Python example](https://github.com/nautechsystems/nautilus_trader/blob/develop/examples/live/databento/data_tester.py)
+[Python example](https://github.com/xlatomapp/xi-trader/blob/main/examples/live/databento/data_tester.py)
 shows the complete `LiveNode.builder(...)` configuration.
 
 Historical requests fail on HTTP redirects. If `historical_base_url` points to a reverse proxy,
@@ -1176,5 +1176,5 @@ retry window can expire during maintenance. If it expires, restart the live node
 
 :::info
 To contribute, see the
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

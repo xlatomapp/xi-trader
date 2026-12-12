@@ -1,7 +1,7 @@
 # xi-blockchain
 
 
-[XiTrader](https://nautilustrader.io) blockchain adapter for DeFi data ingestion.
+Xi Trader blockchain adapter for DeFi data ingestion.
 
 The `xi-blockchain` crate loads DEX pools and token definitions and ingests real-time and
 historical on-chain data for analytics and trading strategies. It connects RPC and optional
@@ -12,7 +12,7 @@ and [Envio HyperSync](https://docs.envio.dev/docs/HyperSync/overview).
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+Xi Trader is an open-source, production-grade, Rust-native trading engine
 with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 
 The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -107,7 +107,7 @@ The `hypersync` feature includes MPL-2.0 code. See the [third-party notices](lic
 
 ---
 
-Xi Trader is an independent derivative of NautilusTrader, originally developed by Nautech Systems.
+Xi Trader is an independent derivative of Xi Trader, originally developed by Nautech Systems.
 For more information, visit <https://nautilustrader.io>.
 
 Use of this software is subject to the [Disclaimer](https://nautilustrader.io/legal/disclaimer/).

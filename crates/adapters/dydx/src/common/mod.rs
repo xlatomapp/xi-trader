@@ -21,7 +21,7 @@
 //! - **Authentication**: Wallet credential storage and message signing for dYdX v4.
 //! - **Common enumerations**: dYdX-specific enums mirrored from REST/WebSocket payloads.
 //! - **Constants**: Venue identifiers, integration addresses, and scaling factors.
-//! - **Parsing utilities**: Converters from dYdX data to Nautilus types.
+//! - **Parsing utilities**: Converters from dYdX data to Xi Trader types.
 //! - **URL management**: Environment-aware base URL resolvers for testnet and mainnet.
 //! - **Common models**: Shared data structures used across HTTP and WebSocket layers.
 //! - **Testing support**: Fixtures and utilities for unit tests.

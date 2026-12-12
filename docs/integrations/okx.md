@@ -25,8 +25,8 @@ directly.
 
 ## Examples
 
-- [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/okx/)
-- [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/okx/examples/)
+- [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/okx/)
+- [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/okx/examples/)
 
 ## Product support
 
@@ -405,7 +405,7 @@ Use Retail Price Improvement (RPI) for these tasks:
 - Place RPI maker orders.
 - Let standard orders take RPI liquidity.
 
-The adapter maps these features to existing Nautilus order book, order, and lifecycle types. RPI routing is
+The adapter maps these features to existing Xi Trader order book, order, and lifecycle types. RPI routing is
 opt-in, so standard subscriptions and orders remain unchanged.
 
 ### RPI market data
@@ -665,7 +665,7 @@ OKX requires client order IDs to be alphanumeric (letters and numbers only) and 
 use_hyphens_in_client_order_ids = False
 ```
 
-Nautilus client order IDs longer than 32 characters are also rejected. When you need UUID-based
+Xi Trader client order IDs longer than 32 characters are also rejected. When you need UUID-based
 identifiers, combine `use_uuid_client_order_ids=True` with `use_hyphens_in_client_order_ids=False`
 so the generated value fits within the OKX limit.
 
@@ -757,7 +757,7 @@ For spot closes, pass `reduce_only=False` to `close_position()` or set
 **GTD (Good Till Date) time in force**: OKX supports request expiry through `expTime`,
 but that is a request timeout rather than a native order expiry instruction.
 
-If you need GTD functionality, use Nautilus's strategy-managed GTD feature. It handles
+If you need GTD functionality, use Xi Trader's strategy-managed GTD feature. It handles
 order expiration by canceling the order at the specified expiry time.
 :::
 
@@ -984,7 +984,7 @@ Keep auto-borrow off in modes 3 and 4 to prevent borrowing beyond the cash balan
 
 Activate each account mode first on the OKX website or app. Later switches can use the
 [OKX account-mode API](https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-account-mode).
-Nautilus HTTP clients do not expose account-mode switching, auto-borrow changes, or repayment.
+Xi Trader HTTP clients do not expose account-mode switching, auto-borrow changes, or repayment.
 
 [Auto-borrow (`autoLoan`)](https://www.okx.com/docs-v5/en/#trading-account-rest-api-set-auto-loan)
 applies only to Multi-currency and Portfolio margin modes. Outstanding liabilities can block mode changes.
@@ -1023,8 +1023,8 @@ exec_config = OKXExecutionClientConfig(
 Cash spot requires Spot or Futures account mode. For Multi-currency or Portfolio margin, enable spot
 margin and select `CROSS`; `None` defaults to `ISOLATED`, which these account modes do not support.
 Selecting `MARGIN` or setting `use_spot_margin=True` applies `margin_mode` to spot orders throughout that
-client and selects Nautilus margin accounting. Use separate clients if cash and margin spot orders need
-different defaults. The factory derives the Nautilus account type for accounting; it does not change OKX's
+client and selects Xi Trader margin accounting. Use separate clients if cash and margin spot orders need
+different defaults. The factory derives the Xi Trader account type for accounting; it does not change OKX's
 `acctLv`. Rust configs follow the same rules.
 
 :::warning
@@ -1071,7 +1071,7 @@ Conditional orders (OKX algo orders) use HTTP for commands and WebSocket for sta
 For standard algo orders, cancellation and modification use the regular child's order ID and the
 regular WebSocket route once the child becomes authoritative. For a [chase trigger](#chase-trigger-orders),
 the adapter cancels the spawned chase algo through HTTP and denies modification after the chase
-spawns. The Nautilus order identity stays unchanged in both cases.
+spawns. The Xi Trader order identity stays unchanged in both cases.
 
 The `orders-algo` channel sends updates only, while `algo-advance` also sends a snapshot on
 subscription. The adapter keeps tracked order context across transport reconnects and deduplicates
@@ -2092,5 +2092,5 @@ default `high-precision` feature.
 
 :::info
 For additional features or to contribute to the OKX adapter, please see our
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

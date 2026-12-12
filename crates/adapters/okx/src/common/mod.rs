@@ -20,7 +20,7 @@
 //!
 //! - Authentication credentials and signing.
 //! - Common enumerations and constants.
-//! - Parsing utilities for converting OKX data to Nautilus types.
+//! - Parsing utilities for converting OKX data to Xi Trader types.
 //! - URL management for different endpoints.
 //! - Shared data models.
 

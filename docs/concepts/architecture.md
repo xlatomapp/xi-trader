@@ -4,7 +4,7 @@ This page describes XiTrader's components, runtime boundaries, and data flows.
 The [design principles and policies](../developer_guide/design_principles.md) guide this structure.
 
 :::note
-For this guide, the **Nautilus system boundary** means the runtime of one Nautilus node instance.
+For this guide, the **Xi Trader system boundary** means the runtime of one Xi Trader node instance.
 :::
 
 ## Architectural style

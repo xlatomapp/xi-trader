@@ -33,7 +33,7 @@ pub use crate::machine::client::TardisMachineClient;
     pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.adapters.tardis")
 )]
 pub struct TardisInstrumentMiniInfo {
-    /// The instrument ID with optionally Nautilus normalized symbol.
+    /// The instrument ID with optionally Xi Trader normalized symbol.
     pub instrument_id: InstrumentId,
     /// The Tardis symbol.
     pub raw_symbol: Ustr,

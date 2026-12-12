@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! [XiTrader](https://nautilustrader.io) adapter for [Kalshi](https://kalshi.com), a regulated event contracts exchange.
+//! Xi Trader adapter for [Kalshi](https://kalshi.com), a regulated event contracts exchange.
 //!
 //! The `xi-kalshi` crate provides instrument loading, live and historical market data, and order execution
 //! for binary event contracts through the **Kalshi API v2**. It includes typed HTTP and WebSocket clients,
@@ -28,7 +28,7 @@
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native trading engine
+//! Xi Trader is an open-source, production-grade, Rust-native trading engine
 //! with a deterministic, event-driven architecture for multi-asset, multi-venue systems.
 //!
 //! The system spans research, simulation, and live execution, providing research-to-live semantic parity.
@@ -50,9 +50,9 @@
 //! # Documentation
 //!
 //! - [Integration guide](https://nautilustrader.io/docs/nightly/integrations/kalshi/)
-//! - [Rust examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/kalshi/examples)
-//! - [Python examples](https://github.com/nautechsystems/nautilus_trader/tree/develop/examples/live/kalshi)
-//! - [Data and execution benchmarks](https://github.com/nautechsystems/nautilus_trader/tree/develop/crates/adapters/kalshi/benches/BENCHMARKS.md)
+//! - [Rust examples](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/kalshi/examples)
+//! - [Python examples](https://github.com/xlatomapp/xi-trader/tree/main/examples/live/kalshi)
+//! - [Data and execution benchmarks](https://github.com/xlatomapp/xi-trader/tree/main/crates/adapters/kalshi/benches/BENCHMARKS.md)
 
 #![warn(rustc::all)]
 #![deny(unsafe_code)]

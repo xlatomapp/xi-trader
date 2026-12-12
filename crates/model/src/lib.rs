@@ -14,14 +14,14 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Trading domain model for [XiTrader](https://nautilustrader.io).
+//! Trading domain model for Xi Trader.
 //!
 //! The `xi-model` crate provides a type-safe domain model that forms the backbone of the
 //! framework and can serve as the foundation for building algorithmic trading systems.
 //!
 //! # XiTrader
 //!
-//! [XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+//! Xi Trader is an open-source, production-grade, Rust-native
 //! engine for multi-asset, multi-venue trading systems.
 //!
 //! The system spans research, deterministic simulation, and live execution within a single
@@ -31,7 +31,7 @@
 //!
 //! This crate provides feature flags to control source code inclusion during compilation,
 //! depending on the intended use case, i.e. whether to provide Python bindings
-//! for the [xi_trader](https://pypi.org/project/nautilus_trader) Python package,
+//! for the `xi_trader` Python package,
 //! or as part of a Rust only build.
 //!
 //! - `arrow`: Enables Apache Arrow schema and `RecordBatch` registries for custom data.

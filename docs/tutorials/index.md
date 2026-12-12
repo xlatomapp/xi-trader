@@ -4,7 +4,7 @@ These tutorials give step-by-step instructions for XiTrader features and workflo
 
 :::info
 Most Python tutorials are Jupytext percent-format files in the docs
-[tutorials directory](https://github.com/nautechsystems/nautilus_trader/tree/develop/docs/tutorials).
+[tutorials directory](https://github.com/xlatomapp/xi-trader/tree/main/docs/tutorials).
 You can run these files directly as scripts or open them as notebooks with Jupytext.
 Rust tutorials use the commands shown on their pages.
 :::
@@ -71,8 +71,8 @@ For task-oriented data recipes, see the [how-to guides](../how_to/):
 | [Delta-Neutral Options Strategy (Bybit)](delta_neutral_options_bybit)   | Short strangle with perpetual delta hedging.   | Rust     | Live API         |
 | [Delta-Neutral Options Strategy (Derive)](delta_neutral_options_derive) | Derive ETH strangle hedger with premium entry. | Rust     | Live API         |
 
-[backtest_fx_bars]: https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/tutorials/backtest_fx_bars.py
-[backtest_orderbook_binance]: https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/tutorials/backtest_orderbook_binance.py
-[backtest_orderbook_bybit]: https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/tutorials/backtest_orderbook_bybit.py
-[loading_external_data]: https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/how_to/loading_external_data.py
-[data_catalog_databento]: https://github.com/nautechsystems/nautilus_trader/blob/develop/docs/how_to/data_catalog_databento.py
+[backtest_fx_bars]: https://github.com/xlatomapp/xi-trader/blob/main/docs/tutorials/backtest_fx_bars.py
+[backtest_orderbook_binance]: https://github.com/xlatomapp/xi-trader/blob/main/docs/tutorials/backtest_orderbook_binance.py
+[backtest_orderbook_bybit]: https://github.com/xlatomapp/xi-trader/blob/main/docs/tutorials/backtest_orderbook_bybit.py
+[loading_external_data]: https://github.com/xlatomapp/xi-trader/blob/main/docs/how_to/loading_external_data.py
+[data_catalog_databento]: https://github.com/xlatomapp/xi-trader/blob/main/docs/how_to/data_catalog_databento.py

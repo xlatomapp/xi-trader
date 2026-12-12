@@ -96,7 +96,7 @@ pub enum BinanceSpotUserDataEventType {
     Unknown,
 }
 
-/// Converts a Nautilus order type to Binance Spot order type.
+/// Converts a Xi Trader order type to Binance Spot order type.
 ///
 /// # Errors
 ///
@@ -117,10 +117,10 @@ pub fn order_type_to_binance_spot(
     }
 }
 
-/// Converts a Nautilus time in force to Binance Spot time in force.
+/// Converts a Xi Trader time in force to Binance Spot time in force.
 ///
 /// Binance Spot only supports GTC, IOC, and FOK. When native GTD is disabled,
-/// GTD maps to GTC so a Nautilus strategy can manage expiry locally.
+/// GTD maps to GTC so a Xi Trader strategy can manage expiry locally.
 ///
 /// # Errors
 ///

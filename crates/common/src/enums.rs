@@ -163,7 +163,7 @@ pub enum ComponentTrigger {
     FaultCompleted = 15,
 }
 
-/// Represents the environment context for a Nautilus system.
+/// Represents the environment context for a Xi Trader system.
 #[repr(C)]
 #[derive(
     Clone,

@@ -1370,5 +1370,5 @@ cached orders. Keep clients active until their positions settle.
 
 :::info
 To contribute to the Kalshi adapter or request a feature, see the
-[contributing guide](https://github.com/nautechsystems/nautilus_trader/blob/develop/CONTRIBUTING.md).
+[contributing guide](https://github.com/xlatomapp/xi-trader/blob/main/CONTRIBUTING.md).
 :::

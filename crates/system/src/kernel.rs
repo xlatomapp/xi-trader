@@ -92,7 +92,7 @@ use crate::{
     trader::Trader,
 };
 
-/// Core Nautilus system kernel.
+/// Core Xi Trader system kernel.
 ///
 /// Orchestrates data and execution engines, cache, clock, and messaging across environments.
 pub struct XiKernel {
@@ -751,7 +751,7 @@ impl XiKernel {
         &self.trader
     }
 
-    /// Starts the Nautilus system kernel synchronously (for backtest use).
+    /// Starts the Xi Trader system kernel synchronously (for backtest use).
     pub fn start(&mut self) {
         arm_shutdown_on_error(self.config.shutdown_on_error());
         log::info!("Starting");
@@ -841,7 +841,7 @@ impl XiKernel {
         components
     }
 
-    /// Starts the Nautilus system kernel asynchronously.
+    /// Starts the Xi Trader system kernel asynchronously.
     #[expect(
         clippy::unused_async,
         reason = "keeps the public async kernel API shape stable"
@@ -1015,7 +1015,7 @@ impl XiKernel {
             .is_some_and(KernelEventStore::is_event_store_replay_configured)
     }
 
-    /// Resets the Nautilus system kernel to its initial state.
+    /// Resets the Xi Trader system kernel to its initial state.
     pub fn reset(&mut self) {
         disarm_shutdown_on_error();
         log::info!("Resetting");
@@ -1044,7 +1044,7 @@ impl XiKernel {
         self.reset_shutdown_flag();
     }
 
-    /// Disposes of the Nautilus system kernel, releasing resources.
+    /// Disposes of the Xi Trader system kernel, releasing resources.
     pub fn dispose(&mut self) {
         disarm_shutdown_on_error();
         log::info!("Disposing");

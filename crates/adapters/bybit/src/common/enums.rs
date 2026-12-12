@@ -709,7 +709,7 @@ impl From<TriggerType> for BybitTriggerType {
     }
 }
 
-/// Resolves an optional Nautilus trigger type to a Bybit trigger type,
+/// Resolves an optional Xi Trader trigger type to a Bybit trigger type,
 /// defaulting to `LastPrice` when absent.
 pub fn resolve_trigger_type(trigger_type: Option<TriggerType>) -> BybitTriggerType {
     trigger_type.map_or(BybitTriggerType::LastPrice, BybitTriggerType::from)

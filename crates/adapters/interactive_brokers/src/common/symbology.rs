@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Symbology for converting between Interactive Brokers contracts and Nautilus identifiers.
+//! Symbology for converting between Interactive Brokers contracts and Xi Trader identifiers.
 
 use std::{collections::HashMap, str::FromStr, sync::LazyLock};
 
@@ -34,7 +34,7 @@ use crate::{
     config::SymbologyMethod,
 };
 
-/// Converts between IB contracts and Nautilus instrument IDs using one configured method.
+/// Converts between IB contracts and Xi Trader instrument IDs using one configured method.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Symbology {
     method: SymbologyMethod,
@@ -72,7 +72,7 @@ impl Symbology {
         self.method
     }
 
-    /// Converts an IB contract to a Nautilus instrument ID.
+    /// Converts an IB contract to a Xi Trader instrument ID.
     ///
     /// # Errors
     ///
@@ -106,7 +106,7 @@ impl Symbology {
         Ok(instrument_id)
     }
 
-    /// Converts a Nautilus instrument ID to an IB contract.
+    /// Converts a Xi Trader instrument ID to an IB contract.
     ///
     /// # Errors
     ///

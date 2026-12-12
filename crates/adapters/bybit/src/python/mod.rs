@@ -62,7 +62,7 @@ fn py_bybit_extract_raw_symbol(symbol: &str) -> &str {
     extract_raw_symbol(symbol)
 }
 
-/// Converts a Nautilus bar aggregation and step to a Bybit kline interval string.
+/// Converts a Xi Trader bar aggregation and step to a Bybit kline interval string.
 ///
 /// # Errors
 ///

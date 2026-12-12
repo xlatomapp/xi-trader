@@ -7,7 +7,7 @@
 //  You may obtain a copy of the License at https://www.gnu.org/licenses/lgpl-3.0.en.html
 // -------------------------------------------------------------------------------------------------
 
-//! Tracks distinct venue orders sharing a Nautilus order reference.
+//! Tracks distinct venue orders sharing a Xi Trader order reference.
 
 use super::{core::*, parse::parse_order_data_to_report};
 use crate::common::enums::IbAction;

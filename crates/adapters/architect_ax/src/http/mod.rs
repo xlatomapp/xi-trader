@@ -17,14 +17,14 @@
 //!
 //! This module provides a two-layer HTTP client architecture:
 //! - Raw client: Low-level API methods matching venue endpoints
-//! - Domain client: High-level methods using Nautilus types
+//! - Domain client: High-level methods using Xi Trader types
 //!
 //! Features:
 //! - Bearer token authentication
 //! - Automatic retry with backoff
 //! - Rate limit handling
 //! - Request/response models
-//! - Parsing to Nautilus domain types
+//! - Parsing to Xi Trader domain types
 
 pub mod client;
 pub mod error;

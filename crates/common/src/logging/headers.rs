@@ -77,7 +77,7 @@ pub fn register_allocator_mimalloc() {
     MIMALLOC_REGISTERED.store(true, Ordering::Release);
 }
 
-/// Logs the Nautilus startup header with system, identifier, and version details.
+/// Logs the Xi Trader startup header with system, identifier, and version details.
 #[rustfmt::skip]
 pub fn log_header(trader_id: TraderId, machine_id: &str, instance_id: UUID4, component: Ustr) {
     let mut sys = match System::new() {
