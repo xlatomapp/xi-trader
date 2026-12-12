@@ -74,7 +74,7 @@ type ClockBridge = (Rc<RefCell<dyn Clock>>, Arc<AtomicU64>);
 
 /// Python binding for the Rust `FeatherWriter`.
 ///
-/// This provides a streaming writer of Nautilus objects into feather files with rotation
+/// This provides a streaming writer of Xi Trader objects into feather files with rotation
 /// capabilities, matching the interface of Python's `StreamingFeatherWriter`.
 #[pyo3_stub_gen::derive::gen_stub_pyclass(module = "xi_trader.persistence")]
 #[pyclass(
@@ -247,7 +247,7 @@ impl PyStreamingFeatherWriter {
     ///
     /// # Parameters
     ///
-    /// - `data`: The data object to write (must be a Nautilus data type from pyo3).
+    /// - `data`: The data object to write (must be a Xi Trader data type from pyo3).
     #[expect(
         clippy::needless_pass_by_value,
         reason = "PyO3 writer binding must downcast supported data variants inline"
