@@ -2129,25 +2129,25 @@ def test_standalone_builders_apply_theme_colors() -> None:
     """
     Test standalone builders apply theme colors.
     """
-    theme = get_theme("nautilus_dark")
+    theme = get_theme("xi_dark")
     colors = theme["colors"]
 
-    equity = create_equity_curve(_sample_returns(), theme="nautilus_dark")
+    equity = create_equity_curve(_sample_returns(), theme="xi_dark")
     assert equity.data[0].line.color == colors["primary"]
 
-    drawdown = create_drawdown_chart(_sample_returns(), theme="nautilus_dark")
+    drawdown = create_drawdown_chart(_sample_returns(), theme="xi_dark")
     assert drawdown.data[0].line.color == colors["negative"]
 
-    heatmap = create_monthly_returns_heatmap(_sample_returns(), theme="nautilus_dark").data[0]
+    heatmap = create_monthly_returns_heatmap(_sample_returns(), theme="xi_dark").data[0]
     assert heatmap.zmin == pytest.approx(-heatmap.zmax)
 
-    distribution = create_returns_distribution(_sample_returns(), theme="nautilus_dark")
+    distribution = create_returns_distribution(_sample_returns(), theme="xi_dark")
     assert distribution.data[0].marker.color == colors["neutral"]
 
-    rolling = create_rolling_sharpe(_sample_returns(), window=2, theme="nautilus_dark")
+    rolling = create_rolling_sharpe(_sample_returns(), window=2, theme="xi_dark")
     assert rolling.data[0].line.color == colors["primary"]
 
-    yearly = create_yearly_returns(_yearly_returns(), theme="nautilus_dark").data[0]
+    yearly = create_yearly_returns(_yearly_returns(), theme="xi_dark").data[0]
     assert list(yearly.marker.color) == [colors["positive"], colors["negative"]]
 
 
@@ -2417,7 +2417,7 @@ def test_heatmap_colorscale_derives_muted_theme_scale() -> None:
     """
     Test heatmap colorscale derives muted theme scale.
     """
-    theme = tearsheet._normalize_theme_config(get_theme("nautilus"))
+    theme = tearsheet._normalize_theme_config(get_theme("xi"))
     scale = tearsheet._heatmap_colorscale(theme)
     colors = theme["colors"]
 
