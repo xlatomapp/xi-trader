@@ -587,7 +587,7 @@ fn develop_catalog_migrates_to_final_arrow_without_changing_source() {
         )
         .unwrap();
         let schema = reader.schema();
-        assert!(schema.index_of("_nautilus_cluster_key").is_err());
+        assert!(schema.index_of("_xi_cluster_key").is_err());
 
         for name in ["ts_event", "ts_init"] {
             assert_eq!(
