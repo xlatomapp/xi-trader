@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Extract a Cargo tool version from the shared catalog or local Cargo metadata
+# Extract a Cargo tool version from the local tools catalog or local Cargo metadata
 #
 # Usage: cargo-tool-version.sh <tool-name>
 # Example: cargo-tool-version.sh cargo-vet
@@ -11,7 +11,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 CARGO_TOML="${REPO_ROOT}/Cargo.toml"
 
-SHARED_TOOLS_TOML="${REPO_ROOT}/tools.toml"
+TOOLS_TOML="${REPO_ROOT}/tools.toml"
 
 if [[ $# -ne 1 ]]; then
   echo "Usage: $0 <tool-name>" >&2
@@ -26,12 +26,12 @@ if [[ ! "$TOOL_NAME" =~ ^[a-z0-9][a-z0-9_-]*$ ]]; then
   exit 1
 fi
 
-if [[ ! -f "$SHARED_TOOLS_TOML" ]]; then
-  echo "Error: shared tools catalog not found at $SHARED_TOOLS_TOML" >&2
+if [[ ! -f "$TOOLS_TOML" ]]; then
+  echo "Error: local tools catalog not found at $TOOLS_TOML" >&2
   exit 1
 fi
 
-SHARED_VERSION=$(awk -v section="[$TOOL_NAME]" '
+CATALOG_VERSION=$(awk -v section="[$TOOL_NAME]" '
   $0 == section { in_section=1; next }
   /^\[/ { in_section=0 }
   in_section && /^version[[:space:]]*=/ {
@@ -40,7 +40,7 @@ SHARED_VERSION=$(awk -v section="[$TOOL_NAME]" '
     print
     exit
   }
-' "$SHARED_TOOLS_TOML")
+' "$TOOLS_TOML")
 
 LOCAL_VERSION=""
 if [[ -f "$CARGO_TOML" ]]; then
@@ -51,15 +51,15 @@ if [[ -f "$CARGO_TOML" ]]; then
   ' "$CARGO_TOML")
 fi
 
-if [[ -n "$SHARED_VERSION" && -n "$LOCAL_VERSION" ]]; then
-  echo "Error: Duplicate Cargo tool version for $TOOL_NAME in shared catalog and Cargo.toml" >&2
+if [[ -n "$CATALOG_VERSION" && -n "$LOCAL_VERSION" ]]; then
+  echo "Error: Duplicate Cargo tool version for $TOOL_NAME in local tools catalog and Cargo.toml" >&2
   exit 1
 fi
 
-VERSION=${SHARED_VERSION:-$LOCAL_VERSION}
+VERSION=${CATALOG_VERSION:-$LOCAL_VERSION}
 
 if [[ -z "$VERSION" ]]; then
-  echo "Error: Could not find $TOOL_NAME in the shared catalog or [workspace.metadata.tools]" >&2
+  echo "Error: Could not find $TOOL_NAME in the local tools catalog or [workspace.metadata.tools]" >&2
   exit 1
 fi
 
