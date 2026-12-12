@@ -2,7 +2,7 @@
 name = "xi-trader"
 version = "2.0.0rc11"
 description = "Xi Trader: independent Rust-native trading and execution research platform"
-authors = [{ name = "Nautech Systems", email = "info@nautechsystems.io" }]
+authors = [{ name = "Xi Trader contributors" }]
 classifiers = [
   "Operating System :: OS Independent",
   "Development Status :: 3 - Alpha",
@@ -34,6 +34,7 @@ visualization = [
 ]
 
 [project.urls]
+Repository = "https://github.com/xlatomapp/xi-trader"
 "Upstream source" = "https://github.com/nautechsystems/nautilus_trader"
 "Upstream documentation" = "https://nautilustrader.io/docs"
 
