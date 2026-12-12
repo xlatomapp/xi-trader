@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd)
-CASE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/nautilus-typos.XXXXXX")
+CASE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/xi-typos.XXXXXX")
 trap 'rm -rf "$CASE_ROOT"' EXIT
 mkdir -p "$CASE_ROOT/bin" "$CASE_ROOT/repo/.pre-commit-hooks"
 cp "$REPO_ROOT/.pre-commit-hooks/check_typos.sh" "$CASE_ROOT/repo/.pre-commit-hooks/"
