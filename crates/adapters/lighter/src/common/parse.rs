@@ -20,7 +20,7 @@
 //! of a per-market tick. The number of decimal places (`price_decimals` and
 //! `size_decimals`) is published once per market in the `orderBookDetails`
 //! REST response. These parsers turn the mantissa/precision pairs into
-//! Nautilus [`Price`] and [`Quantity`] without a floating-point round-trip.
+//! Xi Trader [`Price`] and [`Quantity`] without a floating-point round-trip.
 
 use std::str::FromStr;
 
@@ -31,10 +31,10 @@ use xi_core::{
 };
 use xi_model::types::{Price, Quantity, fixed::FIXED_PRECISION};
 
-/// Maximum decimal places that fit into Nautilus [`Price`] / [`Quantity`].
+/// Maximum decimal places that fit into Xi Trader [`Price`] / [`Quantity`].
 pub const MAX_DECIMALS: u8 = FIXED_PRECISION;
 
-/// Converts a Lighter price tick count into a Nautilus [`Price`].
+/// Converts a Lighter price tick count into a Xi Trader [`Price`].
 ///
 /// Lighter encodes limit and trigger prices as `u32` multiples of `10^-decimals`
 /// quote-asset units. The conversion uses pure integer arithmetic via
@@ -56,10 +56,10 @@ pub fn parse_price_from_ticks(ticks: u32, decimals: u8) -> anyhow::Result<Price>
     ))
 }
 
-/// Converts a Lighter base-amount tick count into a Nautilus [`Quantity`].
+/// Converts a Lighter base-amount tick count into a Xi Trader [`Quantity`].
 ///
 /// Order sizes on the wire are signed `i64` multiples of `10^-decimals`
-/// base-asset units. Nautilus [`Quantity`] is non-negative, so a negative
+/// base-asset units. Xi Trader [`Quantity`] is non-negative, so a negative
 /// `ticks` value is rejected: callers (e.g. position parsers) extract the
 /// sign separately before invoking this parser.
 ///
@@ -83,7 +83,7 @@ pub fn parse_quantity_from_ticks(ticks: i64, decimals: u8) -> anyhow::Result<Qua
     })
 }
 
-/// Converts a decimal string into a Nautilus [`Price`] at the requested precision.
+/// Converts a decimal string into a Xi Trader [`Price`] at the requested precision.
 ///
 /// # Errors
 ///
@@ -100,7 +100,7 @@ pub fn parse_price(value: &str, precision: u8) -> anyhow::Result<Price> {
         .map_err(|e| anyhow::anyhow!("invalid price `{value}` at precision {precision}: {e}"))
 }
 
-/// Converts a decimal string into a non-negative Nautilus [`Quantity`].
+/// Converts a decimal string into a non-negative Xi Trader [`Quantity`].
 ///
 /// Zero is allowed because Lighter sends zero-size book levels to delete
 /// existing orders.
@@ -122,7 +122,7 @@ pub fn parse_quantity(value: &str, precision: u8) -> anyhow::Result<Quantity> {
         .map_err(|e| anyhow::anyhow!("invalid quantity `{value}` at precision {precision}: {e}"))
 }
 
-/// Converts a [`Decimal`] into a Nautilus [`Price`] at the requested precision.
+/// Converts a [`Decimal`] into a Xi Trader [`Price`] at the requested precision.
 ///
 /// Use this when the wire value has already been deserialized as a [`Decimal`]
 /// (the standard pattern for model fields tagged with `deserialize_decimal`).
@@ -140,7 +140,7 @@ pub fn price_from_decimal(value: Decimal, precision: u8) -> anyhow::Result<Price
         .map_err(|e| anyhow::anyhow!("invalid price `{value}` at precision {precision}: {e}"))
 }
 
-/// Converts a [`Decimal`] into a non-negative Nautilus [`Quantity`] at the
+/// Converts a [`Decimal`] into a non-negative Xi Trader [`Quantity`] at the
 /// requested precision.
 ///
 /// Zero is allowed because Lighter sends zero-size book levels to delete
@@ -279,7 +279,7 @@ mod tests {
 
     #[rstest]
     fn parse_quantity_rejects_oversized_ticks() {
-        // i64::MAX at 0 decimals exceeds the Nautilus Quantity range.
+        // i64::MAX at 0 decimals exceeds the Xi Trader Quantity range.
         let err = parse_quantity_from_ticks(i64::MAX, 0).unwrap_err();
         assert!(err.to_string().contains("Quantity overflow"));
     }
