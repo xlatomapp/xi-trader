@@ -9948,9 +9948,9 @@ fn assert_query_symbol(query: &HashMap<String, String>) {
     assert_query_symbol_eq(query, "BTCUSDT", "BTCUSDT-PERP");
 }
 
-fn assert_query_symbol_eq(query: &HashMap<String, String>, expected: &str, nautilus_symbol: &str) {
+fn assert_query_symbol_eq(query: &HashMap<String, String>, expected: &str, xi_symbol: &str) {
     assert_eq!(query.get("symbol").map(String::as_str), Some(expected));
-    assert!(!query.values().any(|value| value.contains(nautilus_symbol)));
+    assert!(!query.values().any(|value| value.contains(xi_symbol)));
 }
 
 async fn assert_no_order_event_matching<F>(
