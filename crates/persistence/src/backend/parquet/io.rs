@@ -2119,7 +2119,7 @@ mod tests {
     #[rstest]
     fn test_create_object_store_from_path_local() {
         // Create a temporary directory for testing
-        let temp_dir = std::env::temp_dir().join("nautilus_test");
+        let temp_dir = std::env::temp_dir().join("xi_test");
         std::fs::create_dir_all(&temp_dir).unwrap();
 
         let result = create_object_store_from_path(temp_dir.to_str().unwrap(), None);
@@ -2309,7 +2309,7 @@ mod tests {
     #[rstest]
     #[cfg(feature = "cloud")]
     #[case::bucket_root("s3://test-bucket", "")]
-    #[case::trailing_slash("s3://test-bucket/nautilus-data/", "xi-data/")]
+    #[case::trailing_slash("s3://test-bucket/xi-data/", "xi-data/")]
     #[case::unreserved(
         "s3://test-bucket/team_a/v2.catalog/year=2026",
         "team_a/v2.catalog/year=2026"
@@ -2366,7 +2366,7 @@ mod tests {
 
     #[rstest]
     #[case::default(None, XI_USER_AGENT)]
-    #[case::caller_override(Some("nautilus-catalog-test"), "nautilus-catalog-test")]
+    #[case::caller_override(Some("xi-catalog-test"), "xi-catalog-test")]
     #[tokio::test]
     #[cfg(feature = "cloud")]
     async fn test_create_object_store_http_user_agent(
