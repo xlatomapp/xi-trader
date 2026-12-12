@@ -39,7 +39,7 @@ use super::{
         MboDeltaBuffer, decode_imbalance_msg, decode_mbo_msg, decode_record, decode_statistics_msg,
         decode_status_msg, is_supported_stat_type,
     },
-    symbology::{decode_nautilus_instrument_id, nautilus_symbol, resolve_futures_instrument_id},
+    symbology::{decode_xi_instrument_id, xi_symbol, resolve_futures_instrument_id},
     types::{DatabentoImbalance, DatabentoPublisher, DatabentoStatistics, Dataset, PublisherId},
 };
 use crate::{
@@ -294,7 +294,7 @@ impl DatabentoDataLoader {
                     let raw_symbol = rec
                         .raw_symbol()
                         .map_err(|e| anyhow::anyhow!("Error decoding `raw_symbol`: {e}"))?;
-                    let symbol = nautilus_symbol(raw_symbol, self.share_class_space);
+                    let symbol = xi_symbol(raw_symbol, self.share_class_space);
 
                     let publisher = rec
                         .hd
@@ -1009,7 +1009,7 @@ impl DatabentoDataLoader {
             .as_mut()
             .ok_or_else(|| anyhow::anyhow!("missing metadata cache for dynamic instrument id"))?;
 
-        decode_nautilus_instrument_id(
+        decode_xi_instrument_id(
             record,
             metadata_cache,
             &self.publisher_venue_map,
