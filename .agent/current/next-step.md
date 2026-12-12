@@ -37,10 +37,10 @@ EC-004, EC-005 and EC-007 are the remaining M0 exit criteria; no higher-priority
 
 1. Verify GetDone composition and prerequisite versions. Namespace migration run 48900350982 passed (3221 changed files); confirm resulting source and remaining naming audit. Native validation uses process-isolated nextest, not shared-process cargo test.
 2. Resolve locked dependencies without changing versions or disabling tests.
-3. Batch implementation commits on a branch, perform available static checks, open a PR and squash merge without waiting for full CI. Full CI runs on pushes to main or manual dispatch. On continuation inspect the exact merged SHA and failed job logs.
+3. Keep all implementation commits on the milestone branch. Do not merge at iteration boundaries. Open and squash merge only when the milestone implementation scope is complete; full CI runs after the milestone merge or manual dispatch. Inspect exact commit SHA and failure logs on continuation.
 4. Run deterministic backtest and compare results to inherited expectations.
 5. Complete retained-tooling and documentation audit (EC-007); do not delete functional tests or protocol compatibility.
-6. Record evidence and update criteria after main CI succeeds. Failed main CI requires corrective branch work; it blocks milestone acceptance and release, not ordinary squash merges.
+6. Record evidence and update criteria after CI succeeds. Failed validation blocks verified milestone acceptance and release. Corrections stay on the milestone branch until a coherent milestone-completion batch is ready.
 
 ## Expected outputs
 
