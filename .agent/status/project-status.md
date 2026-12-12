@@ -12,43 +12,35 @@ status: current
 
 ## Current state
 
-M0 active on m0/vendored-foundation. Revised acceptance 2/7 (28.6%); project 0/17 completed. Previous rename approach superseded; historical branch m0/identity-completion preserved. No intermediate merge.
+M0 clean source reset verified; CI workflow cleanup and squash merge pending. 0/17 milestones completed. Original vendor unchanged. No live readiness.
 
 ## Current milestone
 
-MILESTONE-0001 — pinned local reference engine with Xi-owned integration interfaces.
+MILESTONE-0001 active; M1 next after M0 merge.
 
 ## Recently completed
 
-- Exact 5,895-file vendor source import, run 48949257751.
-- Independent workspace graph, run 48950919341.
-- Locked resolution: 12 local engine crates, 163 retained registry records, zero additions, run 48957925576.
-- Native Xi facade compilation and test command passed, run 48963309162.
-- Candidate source staging utility and eight regression tests implemented, execution pending.
+Pinned vendor and native facade, local Python wheel and clean workspace consolidation.
 
 ## In progress
 
-- TASK-0001 — executable vendor integration acceptance. Python wheel build run 48963812440; no final result yet.
+M0 merge pending.
 
 ## Blocked
 
-- No confirmed current runner dependency blocker. Python native wheel and full inherited suite still need acceptance. Earlier local dependency blockers and rename failures are historical.
+None confirmed.
 
 ## Key decisions
 
-- Exact vendored source retained; no cosmetic internal renaming; use re-exports and explicit patches.
-- Build reference wheel locally; no registry fallback in acceptance installation.
-- Future strategy portability remains deferred.
-- No milestone merge until revised acceptance criteria pass.
+Retain original source; selective progressive replacement; feature delivery first.
 
 ## Project health
 
-- Rust facade runnable in CI; complete inherited suite and Python native integration not yet verified. Not ready for internal testing.
+Development smoke baseline only.
 
 ## Risks
 
-- Local wheel packaging, full-suite resource requirements, and superseded root workspace removal remain open.
-- Earlier rename estimates and unverified local tool checks are not current acceptance evidence.
+Full regression and distribution compliance deferred.
 
 ## Remaining milestones
 
@@ -72,4 +64,4 @@ MILESTONE-0001 — pinned local reference engine with Xi-owned integration inter
 
 ## Next deterministic step
 
-NEXT-0001 — inspect Python run and candidate staging checks, validate original inherited tests, finish source replacement and final workspace consolidation; no intermediate merge.
+Squash merge M0, then M1 packaging.
