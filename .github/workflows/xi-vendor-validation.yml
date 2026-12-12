@@ -1,0 +1,54 @@
+name: Xi vendor integration validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [m0/vendored-foundation]
+    paths: [.github/vendor-validation-request.json]
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify pinned checkout and workspace boundaries
+        run: |
+          mkdir -p ci-evidence
+          set -o pipefail
+          python3 scripts/bootstrap-vendor.py --verify | tee ci-evidence/vendor.json
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 metadata --manifest-path xi/Cargo.toml --no-deps --format-version 1 > ci-evidence/xi-workspace.json
+          cargo +1.100.1 metadata --manifest-path vendor/nautilus/Cargo.toml --no-deps --locked --format-version 1 > ci-evidence/vendor-workspace.json
+      - name: Resolve Xi integration against original lock
+        shell: bash
+        run: |
+          set -o pipefail
+          cp vendor/nautilus/Cargo.lock xi/Cargo.lock
+          cargo +1.100.1 metadata --manifest-path xi/Cargo.toml --format-version 1 > ci-evidence/xi-resolved.json 2> ci-evidence/resolution.log || { cat ci-evidence/resolution.log; exit 1; }
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          data = json.loads(Path("ci-evidence/xi-resolved.json").read_text())
+          local = [p for p in data["packages"] if p["name"].startswith("nautilus-")]
+          assert local
+          for p in local:
+              assert p["source"] is None, p["name"]
+              assert Path(p["manifest_path"]).resolve().is_relative_to(root / "vendor/nautilus"), p
+          print("Verified local reference dependencies:", len(local))
+          PY
+          cp xi/Cargo.lock ci-evidence/xi-Cargo.lock
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vendor-integration-evidence
+          path: ci-evidence/
