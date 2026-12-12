@@ -82,7 +82,7 @@ pub fn instrument_id_to_symbol_string(
 /// - The publisher ID is not found in the venue map.
 /// - The underlying instrument ID mapping fails.
 #[expect(clippy::too_many_arguments)]
-pub fn decode_nautilus_instrument_id(
+pub fn decode_xi_instrument_id(
     record: &dbn::RecordRef,
     metadata: &mut MetadataCache,
     publisher_venue_map: &IndexMap<PublisherId, Venue>,
@@ -99,7 +99,7 @@ pub fn decode_nautilus_instrument_id(
     let venue = publisher_venue_map
         .get(&publisher_id)
         .ok_or_else(|| anyhow::anyhow!("`Venue` not found for `publisher_id` {publisher_id}"))?;
-    let mut instrument_id = get_nautilus_instrument_id_for_record(
+    let mut instrument_id = get_xi_instrument_id_for_record(
         record,
         metadata,
         *venue,
@@ -135,7 +135,7 @@ pub fn decode_nautilus_instrument_id(
 /// - Symbol metadata lookup fails.
 /// - No raw symbol is found for the instrument ID.
 #[expect(clippy::too_many_arguments)]
-pub fn get_nautilus_instrument_id_for_record(
+pub fn get_xi_instrument_id_for_record(
     record: &dbn::RecordRef,
     metadata: &mut MetadataCache,
     venue: Venue,
@@ -182,7 +182,7 @@ pub fn get_nautilus_instrument_id_for_record(
         return Ok(InstrumentId::new(*symbol, venue));
     }
 
-    let symbol = nautilus_symbol(raw_symbol, share_class_space);
+    let symbol = xi_symbol(raw_symbol, share_class_space);
     let instrument_id = InstrumentId::new(symbol, venue);
     resolve_futures_instrument_id(
         record,
@@ -267,15 +267,15 @@ pub(crate) fn dataset_uses_futures_symbology(dataset: &str) -> bool {
 /// dot separates symbol and venue in instrument IDs and Interactive Brokers spells the class with
 /// a space. Parent (`ES.FUT`) and continuous (`ES.c.0`) symbols keep their dots.
 #[must_use]
-pub fn nautilus_symbol(raw_symbol: &str, share_class_space: bool) -> Symbol {
-    Symbol::from_str_unchecked(nautilus_symbol_str(raw_symbol, share_class_space))
+pub fn xi_symbol(raw_symbol: &str, share_class_space: bool) -> Symbol {
+    Symbol::from_str_unchecked(xi_symbol_str(raw_symbol, share_class_space))
 }
 
 /// Borrows `raw_symbol` when its spelling does not change.
 ///
 /// A dotted letter-only share class is recognized before symbology inference, so ordinary
 /// symbols such as `AAPL` return without allocating on the historical and DBN record path.
-fn nautilus_symbol_str<'a>(raw_symbol: &'a str, share_class_space: bool) -> Cow<'a, str> {
+fn xi_symbol_str<'a>(raw_symbol: &'a str, share_class_space: bool) -> Cow<'a, str> {
     if !share_class_space || !is_share_class_symbol(raw_symbol, '.') {
         return Cow::Borrowed(raw_symbol);
     }
@@ -538,13 +538,13 @@ mod tests {
     #[case("SPX.OPT", true, "SPX.OPT")]
     #[case("ES.c.0", true, "ES.c.0")]
     #[case("ES.n.0", true, "ES.n.0")]
-    fn test_nautilus_symbol_spells_share_class_with_space(
+    fn test_xi_symbol_spells_share_class_with_space(
         #[case] raw: &str,
         #[case] share_class_space: bool,
         #[case] expected: &str,
     ) {
         assert_eq!(
-            nautilus_symbol(raw, share_class_space),
+            xi_symbol(raw, share_class_space),
             Symbol::from(expected)
         );
     }
@@ -560,12 +560,12 @@ mod tests {
     #[case("ES.c.0", true)]
     #[case("ES.n.0", true)]
     #[case("BRK.B", false)]
-    fn test_nautilus_symbol_borrows_when_unchanged(
+    fn test_xi_symbol_borrows_when_unchanged(
         #[case] raw: &str,
         #[case] share_class_space: bool,
     ) {
         assert!(matches!(
-            nautilus_symbol_str(raw, share_class_space),
+            xi_symbol_str(raw, share_class_space),
             Cow::Borrowed(value) if value == raw
         ));
     }
@@ -573,9 +573,9 @@ mod tests {
     #[rstest]
     #[case("BRK.B", "BRK B")]
     #[case("BF.B", "BF B")]
-    fn test_nautilus_symbol_owns_spelled_share_class(#[case] raw: &str, #[case] expected: &str) {
+    fn test_xi_symbol_owns_spelled_share_class(#[case] raw: &str, #[case] expected: &str) {
         assert!(matches!(
-            nautilus_symbol_str(raw, true),
+            xi_symbol_str(raw, true),
             Cow::Owned(value) if value == expected
         ));
     }
