@@ -152,7 +152,7 @@ def generate_stubs() -> bool:
     maturin_features = pyproject.get("tool", {}).get("maturin", {}).get("features", [])
     cmd = stub_generator_command(maturin_features)
 
-    with TemporaryDirectory(prefix="nautilus-stubs-") as output:
+    with TemporaryDirectory(prefix="xi-stubs-") as output:
         generated_root = Path(output) / module_root
         run_command(
             [*cmd, "--", output],
