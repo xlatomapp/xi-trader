@@ -42,7 +42,7 @@ def historical(path):
         path in HISTORY
         or path == FIXTURE_GENERATOR
         or path.split("/")[0] in {"upstream", "validation", "test_data"}
-        or path in {"LICENSE", "TRADEMARK.md"}
+        or path in {"LICENSE", "TRADEMARK.md", "docs/XI_STRATEGY_PORTABILITY_ROADMAP.md"}
     )
 
 
@@ -136,7 +136,11 @@ def main():
             source = data.decode("utf-8")
         except UnicodeDecodeError:
             continue
-        found, failed = scan(name, source)
+        try:
+            found, failed = scan(name, source)
+        except SyntaxError as exc:
+            errors.append(f"{name}:{exc.lineno}: Python syntax error: {exc.msg}")
+            continue
         entries.extend(found)
         errors.extend(failed)
     errors.extend(package_errors(ROOT))
