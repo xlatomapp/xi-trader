@@ -17,15 +17,15 @@
 # 13. Member [package] sections must omit the redundant readme key
 # 14. All [workspace.package] fields must be inherited by at least one workspace member
 # 15. [[bin]] target names must be kebab-case
-# 16. Optional crates must sit in their own group, except all-nautilus-* groups
+# 16. Optional crates must sit in their own group, except all-xi-* groups
 #
 # Dependency groups are typically organized as:
-# - Internal nautilus-* dependencies
+# - Internal xi-* dependencies
 # - External dependencies
 # - Optional dependencies
 # Each group is separated by a blank line
 # Optional crates must not share a group with required crates unless every crate
-# in the group is a nautilus-* crate
+# in the group is a xi-* crate
 
 set -euo pipefail
 
@@ -156,7 +156,7 @@ if [[ -n "$dep_violations" ]]; then
 fi
 
 # Check 16: Optional crates must sit in their own blank-line group
-# Internal nautilus-* crates may mix optional and required in one group
+# Internal xi-* crates may mix optional and required in one group
 # shellcheck disable=SC2016
 optional_group_violations=$(rg_workspace --files -g "Cargo.toml" --glob "!target/*" 2> /dev/null | sort | xargs awk '
 BEGIN {
@@ -214,7 +214,7 @@ function check_group() {
       has_req = 1
       if (first_req_name == "") first_req_name = g_name[i]
     }
-    if (g_name[i] !~ /^nautilus-/) all_nau = 0
+    if (g_name[i] !~ /^xi-/) all_nau = 0
   }
 
   if (has_opt && has_req && !all_nau) {
@@ -889,7 +889,7 @@ if [[ $VIOLATIONS -gt 0 ]]; then
   echo
   echo -e "${YELLOW}To fix:${NC}"
   echo "  - Sort dependencies alphabetically within each group (groups separated by blank lines)"
-  echo "  - Keep optional crates in their own group; mix with required crates only in all-nautilus-* groups"
+  echo "  - Keep optional crates in their own group; mix with required crates only in all-xi-* groups"
   echo "  - Order sections: [package], [lints], [lib], [features],"
   echo "    [package.metadata.cargo-machete], [package.metadata.docs.rs],"
   echo "    [dependencies], [dev-dependencies], [build-dependencies], [[bench]], [[bin]], [[example]]"
