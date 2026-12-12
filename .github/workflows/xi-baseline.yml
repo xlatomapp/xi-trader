@@ -35,7 +35,18 @@ jobs:
           rustc --version
           cargo --version
           uv --version
-          cargo install cargo-nextest --locked --version "$(bash scripts/cargo-tool-version.sh cargo-nextest)"
+      - name: Restore pinned test runner
+        id: nextest
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/cargo-nextest
+          key: ${{ runner.os }}-${{ runner.arch }}-nextest-${{ hashFiles('tools.toml', 'rust-toolchain.toml') }}
+      - name: Install pinned test runner
+        run: |
+          version="$(bash scripts/cargo-tool-version.sh cargo-nextest)"
+          if ! cargo nextest --version | grep -Fq "cargo-nextest $version"; then
+            cargo install cargo-nextest --locked --version "$version" --force
+          fi
           cargo nextest --version
       - name: Restore dependency downloads
         id: deps
