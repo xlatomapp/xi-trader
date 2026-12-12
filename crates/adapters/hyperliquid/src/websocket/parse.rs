@@ -40,7 +40,7 @@ use super::messages::{
 };
 use crate::{
     common::{
-        converters::hyperliquid_time_in_force_to_nautilus,
+        converters::hyperliquid_time_in_force_to_xi,
         enums::{HyperliquidFillDirection, HyperliquidTimeInForce},
         parse::{
             is_conditional_order_data, make_fill_trade_id, millis_to_nanos,
@@ -336,7 +336,7 @@ pub fn parse_ws_order_status_report(
     let time_in_force = order
         .order
         .tif
-        .map_or(TimeInForce::Gtc, hyperliquid_time_in_force_to_nautilus);
+        .map_or(TimeInForce::Gtc, hyperliquid_time_in_force_to_xi);
     let order_status = OrderStatus::from(order.status);
 
     // orig_sz is the original order quantity, sz is the remaining quantity
