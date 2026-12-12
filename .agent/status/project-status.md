@@ -12,16 +12,19 @@ status: current
 
 ## Current state
 
-M0 migration source and static checks are delivered; the engine has not compiled or run tests in this environment. M0 remains active with 4/7 exit criteria satisfied on verified archive delivery; 0/17 proposed/active roadmap milestones complete.
+M0 is active on m0/identity-completion. Estimated weighted implementation progress: 76% (previous 75%); verified exit criteria 4/7, completed milestones 0/17. The estimate is not acceptance evidence. Latest main CI run 48914407645 failed on a pinned historical fixture import audit; branch correction is committed but unverified. Earlier native compilation reached backtest tests; complete native and Python acceptance remains pending.
 
 ## Current milestone
 
-MILESTONE-0001 — M0, active. EC-004 native compilation/test and EC-007 cleanup audit are unmet criteria.
+MILESTONE-0001 — M0, active. EC-004 native compilation/test, EC-005 Python and deterministic backtest, and EC-007 cleanup audit are unmet criteria.
 
 ## Recently completed
 
 - Source migration and static graph verification; docs/XI_BASELINE_MIGRATION.md.
 - Iteration 2 removed obsolete migration/release/governance copies and publishing tools; docs/XI_M0_CLEANUP.md.
+
+- Namespace migration run 48900350982 succeeded; main squash commit 11b6fa8621daa388062cf64dd8c3faaba8a14990.
+- M0 branch implements Xi result schema, catalog metadata, streaming and promotion names, visualization and runtime API cleanup. See docs/XI_IDENTITY_COMPATIBILITY.md.
 
 ## In progress
 
@@ -38,7 +41,7 @@ MILESTONE-0001 — M0, active. EC-004 native compilation/test and EC-007 cleanup
 
 ## Project health
 
-- Static checks pass; native build and test gates blocked; not ready for internal or live testing.
+- Historical static checks passed; current branch static and executable gates not yet verified. No internal or live testing readiness.
 
 ## Risks
 
@@ -66,4 +69,4 @@ MILESTONE-0001 — M0, active. EC-004 native compilation/test and EC-007 cleanup
 
 ## Next deterministic step
 
-NEXT-0001 — Resolve locked dependencies and execute full baseline validation.
+NEXT-0001 — Complete repository-wide identity audit, reconcile callers and documentation, then validate the milestone batch. No intermediate merges.
