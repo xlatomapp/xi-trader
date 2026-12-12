@@ -110,7 +110,7 @@ fn outcome_encoding(asset_id: HyperliquidAssetId) -> anyhow::Result<u32> {
 ///
 /// Returns an error if the order type is unsupported, a required trigger price
 /// is missing, or the time in force is not supported.
-pub fn nautilus_order_type_to_hyperliquid(
+pub fn xi_order_type_to_hyperliquid(
     order_type: OrderType,
     time_in_force: Option<TimeInForce>,
     trigger_price: Option<Decimal>,
@@ -119,7 +119,7 @@ pub fn nautilus_order_type_to_hyperliquid(
         // Regular limit order
         OrderType::Limit => {
             let tif = match time_in_force {
-                Some(t) => nautilus_time_in_force_to_hyperliquid(t)?,
+                Some(t) => xi_time_in_force_to_hyperliquid(t)?,
                 None => HyperliquidTimeInForce::Gtc,
             };
             HyperliquidOrderType::Limit { tif }
@@ -204,7 +204,7 @@ pub fn nautilus_order_type_to_hyperliquid(
 }
 
 /// Converts a Hyperliquid order type to a Nautilus `OrderType`.
-pub fn hyperliquid_order_type_to_nautilus(hl_order_type: &HyperliquidOrderType) -> OrderType {
+pub fn hyperliquid_order_type_to_xi(hl_order_type: &HyperliquidOrderType) -> OrderType {
     match hl_order_type {
         HyperliquidOrderType::Limit { .. } => OrderType::Limit,
         HyperliquidOrderType::Trigger {
@@ -219,7 +219,7 @@ pub fn hyperliquid_order_type_to_nautilus(hl_order_type: &HyperliquidOrderType) 
 }
 
 /// Converts a Hyperliquid conditional order type to a Nautilus `OrderType`.
-pub fn hyperliquid_conditional_to_nautilus(
+pub fn hyperliquid_conditional_to_xi(
     conditional_type: HyperliquidConditionalOrderType,
 ) -> OrderType {
     OrderType::from(conditional_type)
@@ -230,7 +230,7 @@ pub fn hyperliquid_conditional_to_nautilus(
 /// # Panics
 ///
 /// Panics if the order type is not a conditional order type.
-pub fn nautilus_to_hyperliquid_conditional(
+pub fn xi_to_hyperliquid_conditional(
     order_type: OrderType,
 ) -> HyperliquidConditionalOrderType {
     HyperliquidConditionalOrderType::from(order_type)
@@ -241,7 +241,7 @@ pub fn nautilus_to_hyperliquid_conditional(
 /// # Errors
 ///
 /// Returns an error if the time in force is not supported (e.g. FOK).
-pub fn nautilus_time_in_force_to_hyperliquid(
+pub fn xi_time_in_force_to_hyperliquid(
     tif: TimeInForce,
 ) -> anyhow::Result<HyperliquidTimeInForce> {
     match tif {
@@ -266,7 +266,7 @@ pub fn nautilus_time_in_force_to_hyperliquid(
 }
 
 /// Converts a Hyperliquid time in force to a Nautilus `TimeInForce`.
-pub fn hyperliquid_time_in_force_to_nautilus(hl_tif: HyperliquidTimeInForce) -> TimeInForce {
+pub fn hyperliquid_time_in_force_to_xi(hl_tif: HyperliquidTimeInForce) -> TimeInForce {
     match hl_tif {
         HyperliquidTimeInForce::Gtc => TimeInForce::Gtc,
         HyperliquidTimeInForce::Ioc
@@ -374,7 +374,7 @@ mod tests {
     #[rstest]
     fn test_nautilus_to_hyperliquid_limit_order() {
         let result =
-            nautilus_order_type_to_hyperliquid(OrderType::Limit, Some(TimeInForce::Gtc), None)
+            xi_order_type_to_hyperliquid(OrderType::Limit, Some(TimeInForce::Gtc), None)
                 .unwrap();
 
         match result {
@@ -387,7 +387,7 @@ mod tests {
 
     #[rstest]
     fn test_nautilus_to_hyperliquid_stop_market() {
-        let result = nautilus_order_type_to_hyperliquid(
+        let result = xi_order_type_to_hyperliquid(
             OrderType::StopMarket,
             None,
             Some(Decimal::new(49000, 0)),
@@ -410,7 +410,7 @@ mod tests {
 
     #[rstest]
     fn test_nautilus_to_hyperliquid_stop_limit() {
-        let result = nautilus_order_type_to_hyperliquid(
+        let result = xi_order_type_to_hyperliquid(
             OrderType::StopLimit,
             None,
             Some(Decimal::new(49000, 0)),
@@ -433,7 +433,7 @@ mod tests {
 
     #[rstest]
     fn test_nautilus_to_hyperliquid_take_profit_market() {
-        let result = nautilus_order_type_to_hyperliquid(
+        let result = xi_order_type_to_hyperliquid(
             OrderType::MarketIfTouched,
             None,
             Some(Decimal::new(51000, 0)),
@@ -456,7 +456,7 @@ mod tests {
 
     #[rstest]
     fn test_nautilus_to_hyperliquid_take_profit_limit() {
-        let result = nautilus_order_type_to_hyperliquid(
+        let result = xi_order_type_to_hyperliquid(
             OrderType::LimitIfTouched,
             None,
             Some(Decimal::new(51000, 0)),
@@ -483,7 +483,7 @@ mod tests {
             tif: HyperliquidTimeInForce::Gtc,
         };
         assert_eq!(
-            hyperliquid_order_type_to_nautilus(&hl_order),
+            hyperliquid_order_type_to_xi(&hl_order),
             OrderType::Limit
         );
     }
@@ -496,7 +496,7 @@ mod tests {
             tpsl: HyperliquidTpSl::Sl,
         };
         assert_eq!(
-            hyperliquid_order_type_to_nautilus(&hl_order),
+            hyperliquid_order_type_to_xi(&hl_order),
             OrderType::StopMarket
         );
     }
@@ -509,7 +509,7 @@ mod tests {
             tpsl: HyperliquidTpSl::Sl,
         };
         assert_eq!(
-            hyperliquid_order_type_to_nautilus(&hl_order),
+            hyperliquid_order_type_to_xi(&hl_order),
             OrderType::StopLimit
         );
     }
@@ -522,7 +522,7 @@ mod tests {
             tpsl: HyperliquidTpSl::Tp,
         };
         assert_eq!(
-            hyperliquid_order_type_to_nautilus(&hl_order),
+            hyperliquid_order_type_to_xi(&hl_order),
             OrderType::MarketIfTouched
         );
     }
@@ -535,7 +535,7 @@ mod tests {
             tpsl: HyperliquidTpSl::Tp,
         };
         assert_eq!(
-            hyperliquid_order_type_to_nautilus(&hl_order),
+            hyperliquid_order_type_to_xi(&hl_order),
             OrderType::LimitIfTouched
         );
     }
@@ -544,33 +544,33 @@ mod tests {
     fn test_time_in_force_conversions() {
         // Test Nautilus to Hyperliquid
         assert_eq!(
-            nautilus_time_in_force_to_hyperliquid(TimeInForce::Gtc).unwrap(),
+            xi_time_in_force_to_hyperliquid(TimeInForce::Gtc).unwrap(),
             HyperliquidTimeInForce::Gtc
         );
         assert_eq!(
-            nautilus_time_in_force_to_hyperliquid(TimeInForce::Ioc).unwrap(),
+            xi_time_in_force_to_hyperliquid(TimeInForce::Ioc).unwrap(),
             HyperliquidTimeInForce::Ioc
         );
 
         // Test Hyperliquid to Nautilus
         assert_eq!(
-            hyperliquid_time_in_force_to_nautilus(HyperliquidTimeInForce::Gtc),
+            hyperliquid_time_in_force_to_xi(HyperliquidTimeInForce::Gtc),
             TimeInForce::Gtc
         );
         assert_eq!(
-            hyperliquid_time_in_force_to_nautilus(HyperliquidTimeInForce::Ioc),
+            hyperliquid_time_in_force_to_xi(HyperliquidTimeInForce::Ioc),
             TimeInForce::Ioc
         );
         assert_eq!(
-            hyperliquid_time_in_force_to_nautilus(HyperliquidTimeInForce::Alo),
+            hyperliquid_time_in_force_to_xi(HyperliquidTimeInForce::Alo),
             TimeInForce::Gtc
         );
         assert_eq!(
-            hyperliquid_time_in_force_to_nautilus(HyperliquidTimeInForce::FrontendMarket),
+            hyperliquid_time_in_force_to_xi(HyperliquidTimeInForce::FrontendMarket),
             TimeInForce::Ioc
         );
         assert_eq!(
-            hyperliquid_time_in_force_to_nautilus(HyperliquidTimeInForce::LiquidationMarket),
+            hyperliquid_time_in_force_to_xi(HyperliquidTimeInForce::LiquidationMarket),
             TimeInForce::Ioc
         );
     }
@@ -582,7 +582,7 @@ mod tests {
     #[case(TimeInForce::AtTheOpen, "AT_THE_OPEN")]
     #[case(TimeInForce::AtTheClose, "AT_THE_CLOSE")]
     fn test_unsupported_time_in_force_returns_error(#[case] tif: TimeInForce, #[case] name: &str) {
-        let result = nautilus_time_in_force_to_hyperliquid(tif);
+        let result = xi_time_in_force_to_hyperliquid(tif);
         assert!(result.is_err());
         assert!(
             result
@@ -596,37 +596,37 @@ mod tests {
     fn test_conditional_order_type_conversions() {
         // Test Hyperliquid conditional to Nautilus
         assert_eq!(
-            hyperliquid_conditional_to_nautilus(HyperliquidConditionalOrderType::StopMarket),
+            hyperliquid_conditional_to_xi(HyperliquidConditionalOrderType::StopMarket),
             OrderType::StopMarket
         );
         assert_eq!(
-            hyperliquid_conditional_to_nautilus(HyperliquidConditionalOrderType::StopLimit),
+            hyperliquid_conditional_to_xi(HyperliquidConditionalOrderType::StopLimit),
             OrderType::StopLimit
         );
         assert_eq!(
-            hyperliquid_conditional_to_nautilus(HyperliquidConditionalOrderType::TakeProfitMarket),
+            hyperliquid_conditional_to_xi(HyperliquidConditionalOrderType::TakeProfitMarket),
             OrderType::MarketIfTouched
         );
         assert_eq!(
-            hyperliquid_conditional_to_nautilus(HyperliquidConditionalOrderType::TakeProfitLimit),
+            hyperliquid_conditional_to_xi(HyperliquidConditionalOrderType::TakeProfitLimit),
             OrderType::LimitIfTouched
         );
 
         // Test Nautilus to Hyperliquid conditional
         assert_eq!(
-            nautilus_to_hyperliquid_conditional(OrderType::StopMarket),
+            xi_to_hyperliquid_conditional(OrderType::StopMarket),
             HyperliquidConditionalOrderType::StopMarket
         );
         assert_eq!(
-            nautilus_to_hyperliquid_conditional(OrderType::StopLimit),
+            xi_to_hyperliquid_conditional(OrderType::StopLimit),
             HyperliquidConditionalOrderType::StopLimit
         );
         assert_eq!(
-            nautilus_to_hyperliquid_conditional(OrderType::MarketIfTouched),
+            xi_to_hyperliquid_conditional(OrderType::MarketIfTouched),
             HyperliquidConditionalOrderType::TakeProfitMarket
         );
         assert_eq!(
-            nautilus_to_hyperliquid_conditional(OrderType::LimitIfTouched),
+            xi_to_hyperliquid_conditional(OrderType::LimitIfTouched),
             HyperliquidConditionalOrderType::TakeProfitLimit
         );
     }
