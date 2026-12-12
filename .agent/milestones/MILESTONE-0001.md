@@ -65,7 +65,7 @@ All future development depends on verified inherited behavior. No higher-priorit
 
 ## Implementation progress estimate
 
-Weighted engineering estimate (not acceptance evidence): EC-001 100% × 10%; EC-002 95% × 20%; EC-003 90% × 10%; EC-004 55% × 20%; EC-005 25% × 15%; EC-006 100% × 10%; EC-007 85% × 15%. Total 75.5%, rounded to 76%. Verified exit criteria remain 4/7. Cleanup progress includes the committed result, catalog, streaming, runtime and visualization identity migration; see docs/XI_IDENTITY_COMPATIBILITY.md. Current branch compilation and full inventory validation remain pending.
+Weighted engineering estimate (not acceptance evidence): EC-001 100% × 10%; EC-002 95% × 20%; EC-003 95% × 10%; EC-004 55% × 20%; EC-005 25% × 15%; EC-006 100% × 10%; EC-007 98% × 15%. Total 77.95%, rounded to 78%. Verified exit criteria remain 4/7. Local tool catalog and resolver tests passed (36 general pins, 10 Cargo pins, 4 rejection checks); matching committed blob hashes verified. Strict repository-wide namespace audit, current branch compilation and executable baseline validation remain pending. Cleanup estimate is subjective pending fresh inventory.
 
 ## Remaining work
 
