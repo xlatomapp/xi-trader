@@ -473,8 +473,8 @@ impl ParquetRunState {
     }
 }
 
-const PROMOTION_MANIFEST: &str = "_nautilus_promotions.json";
-const PROMOTION_MARKERS: &str = "_nautilus_promotions";
+const PROMOTION_MANIFEST: &str = "_xi_promotions.json";
+const PROMOTION_MARKERS: &str = "_xi_promotions";
 
 struct ParquetPromotionBackend {
     catalog: ParquetDataCatalog,
@@ -670,7 +670,7 @@ impl PromotionBackend for ParquetPromotionBackend {
             .truncate(false)
             .read(true)
             .write(true)
-            .open(run.join("_nautilus_feather_refusal.lock"))?;
+            .open(run.join("_xi_feather_refusal.lock"))?;
 
         // Separate writers can choose the same numbered name for a run
         lock.lock()?;
@@ -748,7 +748,7 @@ fn feather_replay_identity(
         "identifiers": identifiers,
     });
     format!(
-        "nautilus-feather:{}",
+        "xi-feather:{}",
         blake3::hash(identity.to_string().as_bytes()).to_hex(),
     )
 }
@@ -4093,12 +4093,12 @@ mod tests {
 
         assert_eq!(
             backend.manifest_path(),
-            ObjectPath::from(format!("{expected_prefix}_nautilus_promotions.json")),
+            ObjectPath::from(format!("{expected_prefix}_xi_promotions.json")),
         );
         assert_eq!(
             backend.marker_path("replay-id"),
             ObjectPath::from(format!(
-                "{expected_prefix}_nautilus_promotions/\
+                "{expected_prefix}_xi_promotions/\
                  cd3112001080bc2d11985ffe2b8b90b324d336d82c17ddb66127d3a05f08c69c.json"
             )),
         );
@@ -4119,7 +4119,7 @@ mod tests {
         let ordered = ["A".to_string(), "B".to_string()];
 
         let expected =
-            "nautilus-feather:10a9435c28f7536f26653c3fc808571be89bfe769e06c7307cb4743e273a23fd";
+            "xi-feather:10a9435c28f7536f26653c3fc808571be89bfe769e06c7307cb4743e273a23fd";
 
         assert_eq!(identity(Some(&unordered)), expected);
         assert_eq!(identity(Some(&ordered)), expected);
