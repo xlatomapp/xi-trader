@@ -927,15 +927,15 @@ mod tests {
     #[rstest]
     #[case::uint32_null(
         Arc::new(UInt32Array::from(vec![None::<u32>])),
-        Err("_nautilus_schema_version column contains null values")
+        Err("_xi_schema_version column contains null values")
     )]
     #[case::int32_null(
         Arc::new(Int32Array::from(vec![None::<i32>])),
-        Err("_nautilus_schema_version column contains null values")
+        Err("_xi_schema_version column contains null values")
     )]
     #[case::int64_null(
         Arc::new(Int64Array::from(vec![None::<i64>])),
-        Err("_nautilus_schema_version column contains null values")
+        Err("_xi_schema_version column contains null values")
     )]
     #[case::int32_negative(
         Arc::new(Int32Array::from(vec![-1])),
