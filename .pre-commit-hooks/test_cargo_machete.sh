@@ -9,7 +9,7 @@ cd "$REPO_ROOT"
 
 HOOK="$REPO_ROOT/.pre-commit-hooks/cargo_machete.sh"
 MACHETE_VERSION=$(bash scripts/cargo-tool-version.sh cargo-machete)
-CASE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/nautilus-cargo-machete.XXXXXX")
+CASE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/xi-cargo-machete.XXXXXX")
 trap 'rm -rf "$CASE_ROOT"' EXIT
 
 MOCK_BIN="$CASE_ROOT/bin"
