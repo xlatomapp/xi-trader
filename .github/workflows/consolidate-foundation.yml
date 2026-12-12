@@ -1,0 +1,181 @@
+name: M0 clean foundation promotion
+on:
+  push:
+    branches: [m0/vendored-foundation]
+    paths: [.github/consolidate-request.json]
+permissions:
+  contents: write
+jobs:
+  promote:
+    if: github.repository == 'xlatomapp/xi-trader' && github.ref == 'refs/heads/m0/vendored-foundation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prepare smoke build
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          sudo apt-get update
+          sudo apt-get install -y clang cmake pkg-config libssl-dev protobuf-compiler libclang-dev lld patchelf
+          python -m pip install maturin==1.16.0 setuptools==84.2.1 wheel==0.48.0
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cache/pip
+          key: ${{ runner.os }}-${{ runner.arch }}-xi-python-deps-${{ hashFiles('vendor/nautilus/Cargo.lock','vendor/nautilus/python/pyproject.toml') }}
+      - uses: actions/cache/restore@v4
+        with:
+          path: vendor/nautilus/target
+          key: ${{ runner.os }}-${{ runner.arch }}-xi-vendor-wheel-1.100.1-${{ hashFiles('vendor/nautilus/Cargo.lock','vendor/nautilus/python/pyproject.toml') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-xi-vendor-wheel-1.100.1-${{ hashFiles('vendor/nautilus/Cargo.lock','vendor/nautilus/python/pyproject.toml') }}-
+      - name: Promote clean workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/bootstrap-vendor.py --verify
+          mkdir -p "$RUNNER_TEMP/keep"
+          cp scripts/bootstrap-vendor.py "$RUNNER_TEMP/keep/"
+          cp docs/XI_PROGRESSIVE_REPLACEMENT.md docs/XI_STRATEGY_PORTABILITY_ROADMAP.md "$RUNNER_TEMP/keep/"
+          cp scripts/consolidate-foundation.py "$RUNNER_TEMP/keep/"
+          cp .github/workflows/xi-python-validation.yml "$RUNNER_TEMP/keep/python.yml"
+          cp .github/workflows/xi-facade-validation.yml "$RUNNER_TEMP/keep/native.yml"
+          python3 scripts/consolidate-foundation.py
+          mkdir -p scripts docs upstream .github/workflows patches/nautilus
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          keep=Path(os.environ['RUNNER_TEMP'])/'keep'
+          s=(keep/'bootstrap-vendor.py').read_text()
+          s=s[:s.index('def install(')]
+          s=s.replace('for p in root.rglob("*"):', 'for p in root.rglob("*"):\n        if p.relative_to(root).parts[0] == "target":\n            continue')
+          Path('scripts/verify-vendor.py').write_text(s+'\nif __name__ == "__main__":\n    verify(TARGET)\n')
+          for name in ('XI_PROGRESSIVE_REPLACEMENT.md','XI_STRATEGY_PORTABILITY_ROADMAP.md'):
+              Path('docs',name).write_bytes((keep/name).read_bytes())
+          Path('docs/ARCHITECTURE.md').write_text('# Architecture\n\nXi-owned facades at the root; exact original engine in vendor/nautilus. Re-export native types, extend selectively, replace inherited implementations only when justified. No cosmetic upstream rename. Future upstream replacement is an explicit version change; maintain necessary patches separately. See XI_PROGRESSIVE_REPLACEMENT.md.\n')
+          Path('upstream/PIN.json').write_text('{"commit":"163e3df71ddc28b79b516b57b68e852bf09eb025","tree_sha256":"cbe4c105b48f47935d9863340da523184252e3ab37a8a3f968fd2f1f71ca5503","files":5895,"rust_version":"0.70.0","python_version":"2.0.0rc11","license":"LGPL-3.0-only"}\n')
+          Path('patches/nautilus/README.md').write_text('# Vendor patches\n\nNone. Keep the reference snapshot intact; document and review any future patch.\n')
+          for name in ('native','python'):
+              s=(keep/(name+'.yml')).read_text()
+              start=s.index('on:\n')
+              end=s.index('permissions:',start)
+              s=s[:start]+'on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n'+s[end:]
+              s=s.replace('scripts/bootstrap-vendor.py --verify','scripts/verify-vendor.py').replace('xi/Cargo.toml','Cargo.toml').replace('xi/Cargo.lock','Cargo.lock').replace('xi/**/Cargo.toml','crates/**/Cargo.toml').replace('xi/target','target').replace('./xi/python','./python').replace('xi/python/tests','python/tests')
+              Path('.github/workflows',name+'.yml').write_text(s)
+          PY
+          cat > scripts/build-local-wheels.bash <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          root="$(cd "$(dirname "$0")/.." && pwd)"
+          out="$(realpath -m "${1:?absolute wheelhouse path required}")"
+          mkdir -p "$out"
+          cd "$root"
+          python scripts/verify-vendor.py
+          (cd vendor/nautilus/python && maturin build --locked --interpreter "$(command -v python)" --out "$out")
+          python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$out" ./python
+          EOF
+          chmod +x scripts/build-local-wheels.bash
+          # Mark revised acceptance in the existing GetDone record; commit only after smoke success.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('.agent/milestones/MILESTONE-0001.md')
+          head=p.read_text().split('# Milestone:')[0]
+          p.write_text(head.replace('status: active','status: completed')+"""# Milestone: M0 — Verified vendored foundation
+
+          ## Intended outcome
+
+          Clean Xi workspace over the exact pinned original engine.
+
+          ## Why this milestone matters
+
+          User approved streamlined M0 to enable feature delivery.
+
+          ## Scope
+
+          Original source retention, working Rust/Python facades, clean active workspace.
+
+          ## Non-goals
+
+          Upstream recertification, advanced packaging, upgrade automation, performance benchmarks.
+
+          ## Deliverables
+
+          Local vendor tree, root Xi crates and Python package, lockfile, smoke CI.
+
+          ## Dependencies
+
+          Pinned toolchain and third-party dependencies.
+
+          ## Risks
+
+          Full inherited regression and distribution compliance deferred; not a live-trading release.
+
+          ## Ordered implementation sequence
+
+          Preserve vendor; promote facades; smoke test.
+
+          ## Exit criteria
+
+          - [x] EC-001: Exact pinned local original source retained.
+          - [x] EC-002: Rust and Python facades build and pass identity smoke tests.
+          - [x] EC-003: Clean root workspace, obsolete rebranding removed, corrected CI.
+
+          ## Evidence
+
+          Source import 48949257751; lock 48957925576; Rust 48963309162; Python 48963812440; clean-tree smoke validation recorded in promotion workflow.
+
+          ## Remaining work
+
+          M1 packaging; M2 extension contracts; full regression and performance validation at appropriate milestone boundaries; upstream upgrade automation when needed.
+
+          ## Next milestone
+
+          MILESTONE-0002
+          """.replace('\n          ','\n'))
+          p=Path('.agent/status/project-status.md')
+          s=p.read_text()
+          head=s.split('# Project Status')[0]
+          tail=s[s.index('## Remaining milestones'):s.index('## Next deterministic step')]
+          tail=tail.replace('MILESTONE-0001 (active)','MILESTONE-0001 (completed)').replace('MILESTONE-0002 (proposed)','MILESTONE-0002 (next)')
+          p.write_text(head+'# Project Status\n\n## Current state\n\nM0 streamlined acceptance complete subject to successful promotion smoke and squash merge. 1/17 milestones technically accepted after smoke; M1 packaging next. Original vendor unchanged. No live readiness.\n\n## Current milestone\n\nMILESTONE-0002 next after M0 merge.\n\n## Recently completed\n\nPinned vendor and native facade, local Python wheel and clean root consolidation.\n\n## In progress\n\nM0 merge pending.\n\n## Blocked\n\nNone confirmed.\n\n## Key decisions\n\nRetain original source; selective progressive replacement; feature delivery first.\n\n## Project health\n\nDevelopment smoke baseline only.\n\n## Risks\n\nFull regression and distribution compliance deferred.\n\n'+tail+'## Next deterministic step\n\nSquash merge M0, then M1 packaging.\n')
+          PY
+      - name: Essential smoke checks on final paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-evidence
+          cargo +1.100.1 test --workspace --locked 2>&1 | tee ci-evidence/rust.log
+          bash scripts/build-local-wheels.bash "$RUNNER_TEMP/wheels" 2>&1 | tee ci-evidence/wheels.log
+          python -m venv "$RUNNER_TEMP/testenv"
+          "$RUNNER_TEMP/testenv/bin/python" -m pip install --no-index --find-links "$RUNNER_TEMP/wheels" xi-trader==0.1.0
+          "$RUNNER_TEMP/testenv/bin/python" -m unittest discover -s python/tests -v 2>&1 | tee ci-evidence/python.log
+      - name: Commit only verified clean tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -A
+          git diff --cached --quiet -- vendor/nautilus
+          git diff --cached --check -- crates python scripts docs upstream .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'feat: establish clean Xi Trader vendored foundation'
+          git push origin HEAD:refs/heads/m0/vendored-foundation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clean-foundation-smoke
+          path: ci-evidence/
+          if-no-files-found: warn
