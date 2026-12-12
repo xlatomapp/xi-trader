@@ -18,7 +18,7 @@
 //!
 //! The public `xi-plugin` crate supplies the token types used to declare
 //! the plug-in init symbol while the host implementation remains an internal
-//! Nautilus deployment detail.
+//! Xi Trader deployment detail.
 
 /// Opaque host service table supplied by the host implementation.
 #[repr(C)]
