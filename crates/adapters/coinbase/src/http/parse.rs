@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing functions for converting Coinbase API responses to Nautilus domain types.
+//! Parsing functions for converting Coinbase API responses to Xi Trader domain types.
 
 use std::str::FromStr;
 
@@ -104,7 +104,7 @@ pub fn precision_from_increment(increment: &str) -> u8 {
     }
 }
 
-/// Converts a Coinbase market trade side to a Nautilus aggressor side.
+/// Converts a Coinbase market trade side to a Xi Trader aggressor side.
 ///
 /// Coinbase reports the maker side on public market trades, so the aggressor is the
 /// opposite side.
@@ -117,7 +117,7 @@ pub fn coinbase_side_to_aggressor(side: &CoinbaseOrderSide) -> AggressorSide {
 }
 
 /// Parses an optional quantity from a string, returning `None` for empty,
-/// zero, or values that exceed Nautilus's `QUANTITY_RAW_MAX`.
+/// zero, or values that exceed Xi Trader's `QUANTITY_RAW_MAX`.
 fn parse_optional_quantity(value: &str) -> Option<Quantity> {
     if value.is_empty() || value == "0" {
         None
@@ -312,7 +312,7 @@ pub fn parse_future_instrument(
     Ok(InstrumentAny::CryptoFuture(instrument))
 }
 
-/// Parses a Coinbase product into the appropriate Nautilus instrument type.
+/// Parses a Coinbase product into the appropriate Xi Trader instrument type.
 pub fn parse_instrument(product: &Product, ts_init: UnixNanos) -> anyhow::Result<InstrumentAny> {
     match product.product_type {
         CoinbaseProductType::Spot => parse_spot_instrument(product, ts_init),
@@ -483,7 +483,7 @@ fn parse_book_delta(
     )
 }
 
-/// Converts a Coinbase order side to the Nautilus [`Option<OrderSide>`].
+/// Converts a Coinbase order side to the Xi Trader [`Option<OrderSide>`].
 pub fn parse_order_side_optional(side: &CoinbaseOrderSide) -> Option<OrderSide> {
     match side {
         CoinbaseOrderSide::Buy => Some(OrderSide::Buy),
@@ -492,7 +492,7 @@ pub fn parse_order_side_optional(side: &CoinbaseOrderSide) -> Option<OrderSide> 
     }
 }
 
-/// Converts a Coinbase order side to a Nautilus [`OrderSide`].
+/// Converts a Coinbase order side to a Xi Trader [`OrderSide`].
 ///
 /// # Errors
 ///
@@ -505,13 +505,13 @@ pub fn parse_order_side(side: &CoinbaseOrderSide) -> anyhow::Result<OrderSide> {
     }
 }
 
-/// Converts a Coinbase order status to the Nautilus [`OrderStatus`].
+/// Converts a Coinbase order status to the Xi Trader [`OrderStatus`].
 ///
 /// `Pending` and `Queued` are transient pre-`Open` states the venue passes
 /// through after acknowledging the order. They are mapped to `Accepted`
 /// (rather than `Submitted`) so user-channel updates that race the REST
 /// `OrderAccepted` event do not appear as a backwards transition to the
-/// reconciler. `Open` also maps to `Accepted` because Nautilus differentiates
+/// reconciler. `Open` also maps to `Accepted` because Xi Trader differentiates
 /// the initial accept event from later partial-fill states; callers should
 /// promote the status to `PartiallyFilled` / `Filled` based on `filled_qty`.
 pub fn parse_order_status(status: CoinbaseOrderStatus) -> OrderStatus {
@@ -529,7 +529,7 @@ pub fn parse_order_status(status: CoinbaseOrderStatus) -> OrderStatus {
     }
 }
 
-/// Converts a Coinbase time-in-force to the Nautilus [`TimeInForce`].
+/// Converts a Coinbase time-in-force to the Xi Trader [`TimeInForce`].
 pub fn parse_time_in_force(tif: Option<CoinbaseTimeInForce>) -> TimeInForce {
     match tif {
         Some(CoinbaseTimeInForce::GoodUntilCancelled) => TimeInForce::Gtc,
@@ -540,7 +540,7 @@ pub fn parse_time_in_force(tif: Option<CoinbaseTimeInForce>) -> TimeInForce {
     }
 }
 
-/// Converts a Coinbase liquidity indicator to the Nautilus [`LiquiditySide`].
+/// Converts a Coinbase liquidity indicator to the Xi Trader [`LiquiditySide`].
 pub fn parse_liquidity_side(indicator: &CoinbaseLiquidityIndicator) -> LiquiditySide {
     match indicator {
         CoinbaseLiquidityIndicator::Maker => LiquiditySide::Maker,
@@ -549,9 +549,9 @@ pub fn parse_liquidity_side(indicator: &CoinbaseLiquidityIndicator) -> Liquidity
     }
 }
 
-/// Converts a Coinbase order type to the Nautilus [`OrderType`].
+/// Converts a Coinbase order type to the Xi Trader [`OrderType`].
 ///
-/// Coinbase uses `BRACKET` on history endpoints for multi-leg orders. Nautilus
+/// Coinbase uses `BRACKET` on history endpoints for multi-leg orders. Xi Trader
 /// has no bracket order type, so the parser falls back to [`OrderType::Limit`].
 pub fn parse_order_type(order_type: CoinbaseOrderType) -> OrderType {
     match order_type {
@@ -620,7 +620,7 @@ pub fn parse_order_status_report(
     let quantity = base_quantity_from_configuration(order, size_precision).unwrap_or(filled_qty);
 
     // Promote Accepted to PartiallyFilled when some fill has landed but the
-    // order is still open, matching Nautilus' lifecycle.
+    // order is still open, matching Xi Trader' lifecycle.
     if order_status == OrderStatus::Accepted && filled_qty.is_positive() && filled_qty < quantity {
         order_status = OrderStatus::PartiallyFilled;
     }
@@ -744,7 +744,7 @@ pub fn parse_fill_report(
     ))
 }
 
-/// Parses a list of Coinbase [`Account`] entries into a Nautilus [`AccountState`].
+/// Parses a list of Coinbase [`Account`] entries into a Xi Trader [`AccountState`].
 ///
 /// Builds one [`AccountBalance`] per currency where
 /// `total = available_balance + hold`, `free = available_balance`, and
@@ -765,7 +765,7 @@ pub fn parse_account_state(
 ) -> anyhow::Result<AccountState> {
     // Coinbase returns one row per wallet, so the same currency may appear
     // multiple times (per retail portfolio or sub-account). Aggregate by
-    // currency before emitting balances: Nautilus stores balances keyed by
+    // currency before emitting balances: Xi Trader stores balances keyed by
     // `Currency`, so emitting duplicates would drop funds via last-write-wins.
     let mut aggregated: ahash::AHashMap<Currency, (Money, Money)> = ahash::AHashMap::new();
 
@@ -1017,7 +1017,7 @@ pub fn parse_ws_cfm_account_state(
     ))
 }
 
-/// Parses a single CFM position into a Nautilus [`PositionStatusReport`].
+/// Parses a single CFM position into a Xi Trader [`PositionStatusReport`].
 ///
 /// The position's quantity is scaled by `contract_size` (expressed in the
 /// instrument's size precision). Callers are expected to supply the
@@ -2517,7 +2517,7 @@ mod tests {
     #[rstest]
     fn test_parse_cfm_position_drops_avg_px_when_entry_zero() {
         // Coinbase reports `avg_entry_price=0` on freshly-opened positions
-        // before a fill lands; Nautilus represents "no open price" as None.
+        // before a fill lands; Xi Trader represents "no open price" as None.
         let report = parse_cfm_position_status_report(
             &cfm_position(CoinbaseFcmPositionSide::Long, "1", "0"),
             &btc_perp_instrument(),
