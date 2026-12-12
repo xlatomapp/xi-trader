@@ -51,7 +51,7 @@ Workspace feature unification, dependency lock resolution, Python native class i
 
 - [x] EC-001: Local and remote vendored tree matches supplied snapshot including modes, licensing and provenance.
 - [ ] EC-002: Separate Xi public interfaces and buildable local dependency graph.
-- [ ] EC-003: Locked dependency resolution and static acceptance.
+- [x] EC-003: Locked dependency resolution and static acceptance.
 - [ ] EC-004: Original Rust and Xi tests pass.
 - [ ] EC-005: Local native Python wheel, facade tests and deterministic simulation pass.
 - [ ] EC-006: Offline source retention, patch/update procedure and source archive validated.
@@ -59,11 +59,11 @@ Workspace feature unification, dependency lock resolution, Python native class i
 
 ## Evidence
 
-Local prototype verifies 5,895 source entries and passes TOML/Python syntax and three negative-path checks. Remote import passed: run 48949257751, commit 204db6d, 5,895 exact staged file entries. Executable validation pending. See docs/XI_VENDORED_FOUNDATION.md. Earlier rename evidence is historical, not current acceptance.
+Local prototype verifies 5,895 source entries and passes TOML/Python syntax and three negative-path checks. Remote import passed: run 48949257751, commit 204db6d, 5,895 exact staged file entries. Graph resolution passed: run 48950919341. Lock acceptance run 48957925576 retained 163 registry records, zero additions and 12 local engine crates; lock commit 7ae2383. Native Xi facade test command passed in run 48963309162 (38.88s Cargo test profile). Full original suite and Python execution pending. See docs/XI_VENDORED_FOUNDATION.md. Earlier rename evidence is historical, not current acceptance.
 
 ## Implementation progress estimate
 
-Rebaselined after architecture change: 1/7 revised acceptance criteria verified; do not carry over prior percentages. Local prototype and remote bootstrap are substantial implementation evidence, but current source graph and executable validation are unverified.
+Rebaselined after architecture change: 2/7 revised acceptance criteria verified; do not carry over prior percentages. Source graph, locked resolution and native facade compilation verified; full inherited suite and Python integration remain unverified. Candidate staging utility and eight regression tests implemented; execution pending.
 
 ## Remaining work
 
