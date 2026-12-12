@@ -34,8 +34,8 @@ printf '%s\n' \
   'edition = "2024"' \
   '' \
   '[workspace.dependencies]' \
-  'nautilus-alpha = "1.0"' \
-  'nautilus-beta = { version = "1.0", optional = true }' \
+  'xi-alpha = "1.0"' \
+  'xi-beta = { version = "1.0", optional = true }' \
   '' \
   'alpha = "1.0"' \
   '' \
@@ -65,8 +65,8 @@ printf '%s\n' \
   'readme = "README.md"' \
   '' \
   '[dependencies]' \
-  'nautilus-alpha = { workspace = true }' \
-  'nautilus-beta = { workspace = true, optional = true }' \
+  'xi-alpha = { workspace = true }' \
+  'xi-beta = { workspace = true, optional = true }' \
   '' \
   'alpha = { workspace = true }' \
   '' \
