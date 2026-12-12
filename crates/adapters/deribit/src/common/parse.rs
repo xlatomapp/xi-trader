@@ -14,7 +14,7 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//! Parsing functions for Deribit API responses into Nautilus domain types.
+//! Parsing functions for Deribit API responses into Xi Trader domain types.
 
 use anyhow::Context;
 use indexmap::IndexMap;
@@ -159,7 +159,7 @@ pub fn extract_server_timestamp(us_out: Option<u64>) -> anyhow::Result<UnixNanos
     Ok(UnixNanos::from(us_out * NANOSECONDS_IN_MICROSECOND))
 }
 
-/// Parses a Deribit instrument into a Nautilus [`InstrumentAny`].
+/// Parses a Deribit instrument into a Xi Trader [`InstrumentAny`].
 ///
 /// Returns `Ok(None)` for unsupported instrument types.
 ///
@@ -557,7 +557,7 @@ fn deribit_amount_quantity_multiplier() -> Quantity {
     Quantity::from(1)
 }
 
-/// Parses Deribit account summaries into a Nautilus [`AccountState`].
+/// Parses Deribit account summaries into a Xi Trader [`AccountState`].
 ///
 /// Processes multiple currency summaries and creates balance entries for each currency.
 ///
@@ -626,7 +626,7 @@ pub fn parse_account_state(
         }
     }
 
-    // Ensure at least one balance exists (Nautilus requires non-empty balances)
+    // Ensure at least one balance exists (Xi Trader requires non-empty balances)
     if balances.is_empty() {
         let zero_currency = Currency::USD();
         let zero_money = Money::zero(zero_currency);
@@ -650,10 +650,10 @@ pub fn parse_account_state(
     ))
 }
 
-/// Parses a Deribit WebSocket portfolio message into a Nautilus [`AccountState`].
+/// Parses a Deribit WebSocket portfolio message into a Xi Trader [`AccountState`].
 ///
 /// This function converts real-time portfolio updates from the `user.portfolio.{currency}`
-/// subscription channel into Nautilus account state events.
+/// subscription channel into Xi Trader account state events.
 ///
 /// # Returns
 ///
@@ -756,7 +756,7 @@ pub fn build_public_trade_id(
     }
 }
 
-// Parses a Deribit public trade into a Nautilus [`TradeTick`].
+// Parses a Deribit public trade into a Xi Trader [`TradeTick`].
 ///
 /// # Errors
 ///
@@ -818,7 +818,7 @@ pub fn use_cost_for_bar_volume(instrument: &InstrumentAny) -> bool {
     )
 }
 
-/// Parses Deribit chart data into Nautilus [`Bar`]s.
+/// Parses Deribit chart data into Xi Trader [`Bar`]s.
 ///
 /// Converts OHLCV arrays from the `public/get_tradingview_chart_data` endpoint
 /// into a vector of [`Bar`] objects.
@@ -896,7 +896,7 @@ pub fn parse_bars(
     Ok(bars)
 }
 
-/// Parses Deribit order book data into a Nautilus [`OrderBook`].
+/// Parses Deribit order book data into a Xi Trader [`OrderBook`].
 ///
 /// Converts bids and asks from the `public/get_order_book` endpoint
 /// into an `L2_MBP` order book.
@@ -934,7 +934,7 @@ pub fn parse_order_book(
     Ok(book)
 }
 
-/// Converts a Nautilus `BarType` to a Deribit chart resolution.
+/// Converts a Xi Trader `BarType` to a Deribit chart resolution.
 ///
 /// Deribit resolutions: "1", "3", "5", "10", "15", "30", "60", "120", "180", "360", "720", "1D"
 pub fn bar_spec_to_resolution(bar_type: &BarType) -> String {
