@@ -48,7 +48,7 @@ ARG CARGO_BUILD_JOBS=2
 ARG CARGO_PROFILE_RELEASE_LTO
 ARG TARGETARCH
 ARG TARGETVARIANT
-RUN --mount=type=cache,id=nautilus-registry-$TARGETARCH$TARGETVARIANT,target=/usr/local/cargo/registry,sharing=locked \
+RUN --mount=type=cache,id=xi-trader-registry-$TARGETARCH$TARGETVARIANT,target=/usr/local/cargo/registry,sharing=locked \
     bash scripts/package-version.sh --check > /dev/null && \
     cd python && uv run --no-sync maturin build --locked --release --out ../dist
 RUN uv pip install --system dist/*.whl
