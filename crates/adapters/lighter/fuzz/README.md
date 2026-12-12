@@ -19,7 +19,7 @@ make install-tools
 rustup toolchain install nightly
 ```
 
-`make install-tools` installs the `cargo-fuzz` version pinned in `.nautilus-engineering/tools.toml`.
+`make install-tools` installs the `cargo-fuzz` version pinned in `tools.toml`.
 
 ## Adapter targets
 
