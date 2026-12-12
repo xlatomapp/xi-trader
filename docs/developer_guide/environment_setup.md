@@ -556,8 +556,8 @@ docker compose -f .docker/docker-compose.yml up -d postgres
 
 The development services are:
 
-- `postgres`: PostgreSQL with `POSTGRES_USER=nautilus`, `POSTGRES_PASSWORD=pass`, and
-  `POSTGRES_DB=nautilus` by default.
+- `postgres`: PostgreSQL with `POSTGRES_USER=xi_trader`, `POSTGRES_PASSWORD=pass`, and
+  `POSTGRES_DB=xi_trader` by default.
 - `redis`: Redis server.
 - `pgadmin`: pgAdmin 4 for database management and administration.
 
@@ -662,7 +662,7 @@ POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
 POSTGRES_USERNAME=postgres
 POSTGRES_PASSWORD=pass
-POSTGRES_DATABASE=nautilus
+POSTGRES_DATABASE=xi_trader
 ```
 
 `xi database init` creates or updates the roles and schema from the SQL files. Pass the schema
