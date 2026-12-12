@@ -12,7 +12,7 @@ status: current
 
 ## Current state
 
-M0 is active on m0/identity-completion. Estimated weighted implementation progress: 76% (previous 75%); verified exit criteria 4/7, completed milestones 0/17. The estimate is not acceptance evidence. Latest main CI run 48914407645 failed on a pinned historical fixture import audit; branch correction is committed but unverified. Earlier native compilation reached backtest tests; complete native and Python acceptance remains pending.
+M0 is active on m0/identity-completion. Estimated weighted implementation progress: 78% (previous reported 77%); verified exit criteria 4/7, completed milestones 0/17. The estimate is not acceptance evidence. Latest main CI run 48914407645 failed on a pinned historical fixture import audit; branch correction is committed but unverified. Earlier native compilation reached backtest tests; complete native and Python acceptance remains pending.
 
 ## Current milestone
 
@@ -25,6 +25,9 @@ MILESTONE-0001 — M0, active. EC-004 native compilation/test, EC-005 Python and
 
 - Namespace migration run 48900350982 succeeded; main squash commit 11b6fa8621daa388062cf64dd8c3faaba8a14990.
 - M0 branch implements Xi result schema, catalog metadata, streaming and promotion names, visualization and runtime API cleanup. See docs/XI_IDENTITY_COMPATIBILITY.md.
+
+- Consolidated 36 tool pins into Xi-owned tools.toml, removed inherited engineering catalog and validated matching resolver/catalog Git blobs locally: 36 general, 10 Cargo and 4 rejection checks passed.
+- Strategy portability is deferred: docs/XI_STRATEGY_PORTABILITY_ROADMAP.md.
 
 ## In progress
 
