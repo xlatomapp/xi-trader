@@ -2,6 +2,7 @@
 # Run only on a clean development environment without live venue credentials.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python3 scripts/test-audit-xi-namespace.py
 python3 scripts/audit-xi-namespace.py
 python3 scripts/validate-xi-migration.py "$@"
 cargo fmt --all --check
