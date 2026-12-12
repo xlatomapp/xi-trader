@@ -9223,7 +9223,7 @@ mod tests {
     }
 
     #[rstest]
-    fn test_nautilus_strategy_macro_forms() {
+    fn test_xi_strategy_macro_forms() {
         let config = StrategyConfig {
             strategy_id: Some(StrategyId::from("MACRO-001")),
             order_id_tag: Some("001".to_string()),
