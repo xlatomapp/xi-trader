@@ -12,7 +12,7 @@ status: current
 
 ## Current state
 
-M0 clean source reset verified; CI workflow cleanup and squash merge pending. 0/17 milestones completed. Original vendor unchanged. No live readiness.
+M0 all three streamlined technical acceptance criteria satisfied; squash merge pending. 1/17 technically accepted, 0/17 merged. Original vendor unchanged. No live readiness.
 
 ## Current milestone
 
@@ -44,7 +44,7 @@ Full regression and distribution compliance deferred.
 
 ## Remaining milestones
 
-1. MILESTONE-0001 (active)
+1. MILESTONE-0001 (completed)
 2. MILESTONE-0002 (proposed)
 3. MILESTONE-0003 (proposed)
 4. MILESTONE-0004 (proposed)
