@@ -485,9 +485,9 @@ def test_query_catalog_defaults_to_pandas(tmp_path: Path) -> None:
     _assert_quotes(df)
 
 
-def test_query_catalog_accepts_nautilus_data_type(tmp_path: Path) -> None:
+def test_query_catalog_accepts_xi_data_type(tmp_path: Path) -> None:
     """
-    Verify query catalog accepts nautilus data type.
+    Verify query catalog accepts Xi Trader data type.
     """
     path = tmp_path / "parquet" / "quotes"
     path.mkdir(parents=True, exist_ok=True)
@@ -500,11 +500,11 @@ def test_query_catalog_accepts_nautilus_data_type(tmp_path: Path) -> None:
     _assert_quotes(df)
 
 
-def test_query_catalog_accepts_nautilus_record_type_through_parquet(
+def test_query_catalog_accepts_xi_record_type_through_parquet(
     tmp_path: Path,
 ) -> None:
     """
-    Verify query catalog accepts nautilus record type through parquet.
+    Verify query catalog accepts Xi Trader record type through parquet.
     """
     path = tmp_path / "parquet_catalog"
     path.mkdir()
@@ -528,12 +528,12 @@ def test_query_catalog_accepts_nautilus_record_type_through_parquet(
 
 
 @pytest.mark.parametrize("catalog_backend", ["parquet"])
-def test_query_catalog_accepts_nautilus_instrument_type(
+def test_query_catalog_accepts_xi_instrument_type(
     tmp_path: Path,
     catalog_backend: str,
 ) -> None:
     """
-    Verify query catalog accepts nautilus instrument type.
+    Verify query catalog accepts Xi Trader instrument type.
     """
     path = tmp_path / f"{catalog_backend}_catalog"
     if catalog_backend == "parquet":
