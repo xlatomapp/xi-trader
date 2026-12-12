@@ -10,7 +10,7 @@ The Rust model and persistence crates define the Arrow schemas for built-in data
 data supplies its schema and encode/decode handlers at runtime.
 
 Instant timestamps use `Timestamp(Nanosecond, Some("UTC"))`. Durations stay integers. Arrow readers and
-Nautilus queries preserve the nanoseconds and UTC annotation. SQL readers that map these columns to
+Xi Trader queries preserve the nanoseconds and UTC annotation. SQL readers that map these columns to
 microsecond-precision `TIMESTAMPTZ` can truncate sub-microsecond values.
 
 Parquet provides compressed columnar storage and cross-language access. The catalog stores these
@@ -58,7 +58,7 @@ Pass credentials and other backend settings through `storage_options`:
 
 ```python
 catalog = ParquetDataCatalog(
-    "s3://my-bucket/nautilus-data/",
+    "s3://my-bucket/xi-data/",
     storage_options={
         "access_key_id": "your-key",
         "secret_access_key": "your-secret",
@@ -67,7 +67,7 @@ catalog = ParquetDataCatalog(
 )
 
 azure_catalog = ParquetDataCatalog(
-    "abfs://container@account.dfs.core.windows.net/nautilus-data/",
+    "abfs://container@account.dfs.core.windows.net/xi-data/",
     storage_options={"account_key": "your-account-key"},
 )
 ```
