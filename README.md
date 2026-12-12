@@ -24,6 +24,8 @@ bash scripts/validate-xi-baseline.bash
 
 The second command includes workspace type checking, Rust unit/integration tests and doctests, native extension build/import and Python tests. It exits nonzero on the first failure. See [M0 migration report](docs/XI_BASELINE_MIGRATION.md) for observed results and limitations. The original test suites remain in the repository. No live venue calls or release publication are part of M0. Inherited deployment, benchmark and documentation tools require review before use. Xi publishing is not configured.
 
+Development uses feature branches and squash merges. Full CI runs after pushes to `main` (or manual dispatch), not on development commits or pull requests. Failed CI blocks milestone acceptance and release, not iterative development merges.
+
 ## Roadmap
 
 The GetDone state under `.agent/` governs ongoing work. Complete the M0 build and executable validation gates before changing trading behavior. Preserve the existing Xi Execution M3 Iteration 12 archive as a reference for parent-order lifecycle, quantity conservation, allocation, corrections, idempotency and recovery; migrate its business contracts only after this baseline is accepted.
