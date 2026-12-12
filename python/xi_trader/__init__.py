@@ -16,7 +16,7 @@
 """
 Open-source, production-grade, Rust-native engine for multi-asset, multi-venue trading.
 
-XiTrader (https://nautilustrader.io) spans research, deterministic simulation, and live
+Xi Trader spans research, deterministic simulation, and live
 execution within a single event-driven architecture, with Python serving as the control plane
 for strategy logic, configuration, and orchestration.
 
