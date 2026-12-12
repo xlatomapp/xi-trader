@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Enforces Nautilus conventions:
-# 1. Nautilus domain types should not be fully qualified in code
+# Enforces Xi Trader conventions:
+# 1. Xi Trader domain types should not be fully qualified in code
 #    (identifiers, data types, enums, etc. should be imported and used directly)
 # 2. std::fmt conventions: import Debug/Display (use as `impl Debug`/`impl Display`),
 #    but fully qualify std::fmt::Formatter and std::fmt::Result (do not import them)
@@ -13,7 +13,7 @@ set -euo pipefail
 
 # Exit cleanly if ripgrep is not installed
 if ! command -v rg &> /dev/null; then
-  echo "WARNING: ripgrep not found, skipping Nautilus convention checks"
+  echo "WARNING: ripgrep not found, skipping Xi Trader convention checks"
   exit 0
 fi
 
@@ -27,7 +27,7 @@ NC='\033[0m' # No Color
 
 ALLOW_MARKER="xi-import-ok"
 
-echo "Checking for fully qualified Nautilus types..."
+echo "Checking for fully qualified Xi Trader types..."
 
 # Use rg with context (-B 5) to get surrounding lines in one pass
 # Format: file:line:content (with -- separators for context)
@@ -35,7 +35,7 @@ echo "Checking for fully qualified Nautilus types..."
 output=$(rg_workspace -n -B 5 \
   --no-heading \
   --glob '!crates/macros/**' \
-  'nautilus_[a-z_]+(?:::[a-z_]+)+::[A-Z][A-Za-z0-9_]+' \
+  'xi_[a-z_]+(?:::[a-z_]+)+::[A-Z][A-Za-z0-9_]+' \
   crates examples \
   --type rust \
   2> /dev/null || true)
@@ -43,7 +43,7 @@ output=$(rg_workspace -n -B 5 \
 VIOLATIONS=0
 
 if [[ -z "$output" ]]; then
-  echo "Nautilus import conventions are valid"
+  echo "Xi Trader import conventions are valid"
 else
   seen_violations="" # Track unique violations (POSIX compatible, no associative arrays)
 
@@ -100,9 +100,9 @@ else
       fi
 
       # Extract the matched pattern for error message
-      if [[ "$line_content" =~ (nautilus_[a-z_]+(::[a-z_]+)+::[A-Z][A-Za-z0-9_]+) ]]; then
+      if [[ "$line_content" =~ (xi_[a-z_]+(::[a-z_]+)+::[A-Z][A-Za-z0-9_]+) ]]; then
         matched="${BASH_REMATCH[1]}"
-        echo -e "${RED}Error:${NC} Fully qualified Nautilus type in $file:$line_num"
+        echo -e "${RED}Error:${NC} Fully qualified Xi Trader type in $file:$line_num"
         echo "  Found: $matched"
         echo "  Import the type and use it directly instead of fully qualifying"
         echo "  Line: ${trimmed:0:100}"
@@ -119,7 +119,7 @@ else
   done <<< "$output"
 
   if [ $VIOLATIONS -gt 0 ]; then
-    echo -e "${RED}Found $VIOLATIONS Nautilus convention violation(s)${NC}"
+    echo -e "${RED}Found $VIOLATIONS Xi Trader convention violation(s)${NC}"
     echo
     echo -e "${YELLOW}To fix:${NC} Import the type at the top of the file and use it directly"
     echo "Example: use xi_model::identifiers::InstrumentId;"
@@ -127,7 +127,7 @@ else
     echo
     echo "Add '// xi-import-ok' comment to allow specific exceptions"
   else
-    echo "Nautilus import conventions are valid"
+    echo "Xi Trader import conventions are valid"
   fi
 
 fi # end of if [[ -z "$output" ]]
@@ -291,7 +291,7 @@ echo "Checking for fully qualified macro calls..."
 
 MACRO_VIOLATIONS=0
 macro_output=$(rg_workspace -n --no-heading \
-  'nautilus_(common|trading)::(xi_actor|xi_strategy)!' \
+  'xi_(common|trading)::(xi_actor|xi_strategy)!' \
   crates examples \
   --type rust \
   2> /dev/null || true)
@@ -484,5 +484,5 @@ if [ $VIOLATIONS -gt 0 ] || [ $FMT_VIOLATIONS -gt 0 ] || [ "$GOT_VIOLATIONS" -gt
 fi
 
 echo
-echo "All Nautilus conventions are valid"
+echo "All Xi Trader conventions are valid"
 exit 0
