@@ -99,14 +99,14 @@ def test_postgres_cache_config_accepts_explicit_kwargs() -> None:
         port=5433,
         username="user",
         password="secret",
-        database="nautilus",
+        database="xi_trader",
     )
 
     assert config.host == "postgres.example.com"
     assert config.port == 5433
     assert config.username == "user"
     assert config.password == "secret"
-    assert config.database == "nautilus"
+    assert config.database == "xi_trader"
 
 
 @pytest.mark.parametrize(
