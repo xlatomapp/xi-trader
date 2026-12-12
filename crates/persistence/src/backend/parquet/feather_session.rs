@@ -90,7 +90,7 @@ use crate::{
     },
 };
 
-const PROMOTION_ROW_INDEX: &str = "nautilus_promotion_row_index";
+const PROMOTION_ROW_INDEX: &str = "xi_promotion_row_index";
 
 impl ParquetDataCatalog {
     pub(crate) fn promote_feather_file(
@@ -1755,7 +1755,7 @@ mod promotion_group_tests {
 
         assert_eq!(
             error.to_string(),
-            "Feather source uses reserved column nautilus_promotion_row_index"
+            "Feather source uses reserved column xi_promotion_row_index"
         );
         assert_eq!(
             catalog
