@@ -97,7 +97,7 @@ pub enum DydxError {
     Wallet(String),
 
     /// Nautilus core errors.
-    #[error("Nautilus error: {0}")]
+    #[error("Xi Trader error: {0}")]
     Nautilus(#[from] anyhow::Error),
 }
 
