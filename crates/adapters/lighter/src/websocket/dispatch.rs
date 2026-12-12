@@ -3549,7 +3549,7 @@ fn mint_auth_token(credential: &Credential) -> anyhow::Result<SecretString> {
 /// FOK ("fill or kill") is rejected because Lighter has no native
 /// fill-or-kill primitive: routing FOK as IOC would let a partial fill
 /// satisfy the request, violating the FOK guarantee.
-pub(crate) fn nautilus_to_lighter_tif(
+pub(crate) fn xi_to_lighter_tif(
     order_type: OrderType,
     tif: TimeInForce,
     post_only: bool,
@@ -3601,7 +3601,7 @@ pub(crate) fn nautilus_to_lighter_tif(
 
 /// Translate a Nautilus [`OrderType`] into the venue's [`LighterOrderType`]
 /// discriminant for use in `CreateOrder` tx bodies.
-pub(crate) fn nautilus_to_lighter_order_type(
+pub(crate) fn xi_to_lighter_order_type(
     order_type: OrderType,
 ) -> anyhow::Result<LighterOrderType> {
     LighterOrderType::try_from(order_type)
@@ -5112,24 +5112,24 @@ mod tests {
     #[case(TimeInForce::Gtc, LighterTimeInForce::GoodTillTime)]
     #[case(TimeInForce::Day, LighterTimeInForce::GoodTillTime)]
     #[case(TimeInForce::Gtd, LighterTimeInForce::GoodTillTime)]
-    fn nautilus_to_lighter_tif_supported_variants(
+    fn xi_to_lighter_tif_supported_variants(
         #[case] input: TimeInForce,
         #[case] expected: LighterTimeInForce,
     ) {
         assert_eq!(
-            nautilus_to_lighter_tif(OrderType::Limit, input, false).unwrap(),
+            xi_to_lighter_tif(OrderType::Limit, input, false).unwrap(),
             expected
         );
     }
 
     #[rstest]
-    fn nautilus_to_lighter_tif_market_orders_use_ioc() {
+    fn xi_to_lighter_tif_market_orders_use_ioc() {
         assert_eq!(
-            nautilus_to_lighter_tif(OrderType::Market, TimeInForce::Gtc, false).unwrap(),
+            xi_to_lighter_tif(OrderType::Market, TimeInForce::Gtc, false).unwrap(),
             LighterTimeInForce::ImmediateOrCancel,
         );
         assert_eq!(
-            nautilus_to_lighter_tif(OrderType::Market, TimeInForce::Ioc, false).unwrap(),
+            xi_to_lighter_tif(OrderType::Market, TimeInForce::Ioc, false).unwrap(),
             LighterTimeInForce::ImmediateOrCancel,
         );
     }
@@ -5137,38 +5137,38 @@ mod tests {
     #[rstest]
     #[case(TimeInForce::Day)]
     #[case(TimeInForce::Gtd)]
-    fn nautilus_to_lighter_tif_market_orders_reject_resting_tifs(#[case] tif: TimeInForce) {
-        let err = nautilus_to_lighter_tif(OrderType::Market, tif, false).unwrap_err();
+    fn xi_to_lighter_tif_market_orders_reject_resting_tifs(#[case] tif: TimeInForce) {
+        let err = xi_to_lighter_tif(OrderType::Market, tif, false).unwrap_err();
         assert!(err.to_string().contains("market orders"));
     }
 
     #[rstest]
     #[case(OrderType::StopMarket)]
     #[case(OrderType::MarketIfTouched)]
-    fn nautilus_to_lighter_tif_conditional_market_orders_use_ioc_wire_tif(
+    fn xi_to_lighter_tif_conditional_market_orders_use_ioc_wire_tif(
         #[case] order_type: OrderType,
     ) {
         for tif in [TimeInForce::Gtc, TimeInForce::Day, TimeInForce::Gtd] {
             assert_eq!(
-                nautilus_to_lighter_tif(order_type, tif, false).unwrap(),
+                xi_to_lighter_tif(order_type, tif, false).unwrap(),
                 LighterTimeInForce::ImmediateOrCancel,
             );
         }
     }
 
     #[rstest]
-    fn nautilus_to_lighter_tif_conditional_market_orders_reject_nautilus_ioc() {
+    fn xi_to_lighter_tif_conditional_market_orders_reject_nautilus_ioc() {
         let err =
-            nautilus_to_lighter_tif(OrderType::StopMarket, TimeInForce::Ioc, false).unwrap_err();
+            xi_to_lighter_tif(OrderType::StopMarket, TimeInForce::Ioc, false).unwrap_err();
         assert!(err.to_string().contains("positive expiry"));
     }
 
     #[rstest]
     #[case(OrderType::StopLimit)]
     #[case(OrderType::LimitIfTouched)]
-    fn nautilus_to_lighter_tif_conditional_limit_orders_allow_ioc(#[case] order_type: OrderType) {
+    fn xi_to_lighter_tif_conditional_limit_orders_allow_ioc(#[case] order_type: OrderType) {
         assert_eq!(
-            nautilus_to_lighter_tif(order_type, TimeInForce::Ioc, false).unwrap(),
+            xi_to_lighter_tif(order_type, TimeInForce::Ioc, false).unwrap(),
             LighterTimeInForce::ImmediateOrCancel,
         );
     }
@@ -5177,28 +5177,28 @@ mod tests {
     #[case(TimeInForce::Gtc)]
     #[case(TimeInForce::Gtd)]
     #[case(TimeInForce::Ioc)]
-    fn nautilus_to_lighter_tif_post_only_overrides_base_tif(#[case] tif: TimeInForce) {
+    fn xi_to_lighter_tif_post_only_overrides_base_tif(#[case] tif: TimeInForce) {
         // post_only=true must take precedence regardless of the nominal TIF
         // because Lighter exposes a dedicated PostOnly slot.
         assert_eq!(
-            nautilus_to_lighter_tif(OrderType::Limit, tif, true).unwrap(),
+            xi_to_lighter_tif(OrderType::Limit, tif, true).unwrap(),
             LighterTimeInForce::PostOnly,
         );
     }
 
     #[rstest]
-    fn nautilus_to_lighter_tif_rejects_fok() {
+    fn xi_to_lighter_tif_rejects_fok() {
         // Lighter has no fill-or-kill primitive; mapping FOK to IOC would
         // let a partial fill satisfy the order. Reject explicitly.
-        let err = nautilus_to_lighter_tif(OrderType::Limit, TimeInForce::Fok, false).unwrap_err();
+        let err = xi_to_lighter_tif(OrderType::Limit, TimeInForce::Fok, false).unwrap_err();
         assert!(err.to_string().contains("fill-or-kill"));
     }
 
     #[rstest]
     #[case(TimeInForce::AtTheOpen)]
     #[case(TimeInForce::AtTheClose)]
-    fn nautilus_to_lighter_tif_unsupported_variants_error(#[case] tif: TimeInForce) {
-        let err = nautilus_to_lighter_tif(OrderType::Limit, tif, false).unwrap_err();
+    fn xi_to_lighter_tif_unsupported_variants_error(#[case] tif: TimeInForce) {
+        let err = xi_to_lighter_tif(OrderType::Limit, tif, false).unwrap_err();
         assert!(err.to_string().contains("does not support"));
     }
 
