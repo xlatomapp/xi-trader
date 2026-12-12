@@ -35,6 +35,8 @@ jobs:
           rustc --version
           cargo --version
           uv --version
+          cargo install cargo-nextest --locked --version "$(bash scripts/cargo-tool-version.sh cargo-nextest)"
+          cargo nextest --version
       - name: Restore dependency downloads
         id: deps
         uses: actions/cache/restore@v4
