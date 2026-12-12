@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Verify pristine source before restoring build cache
+        run: python3 scripts/bootstrap-vendor.py --verify
       - name: Prepare smoke build
         run: |
           rustup toolchain install 1.100.1 --profile minimal
@@ -46,7 +48,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/bootstrap-vendor.py --verify
           mkdir -p "$RUNNER_TEMP/keep"
           cp scripts/bootstrap-vendor.py "$RUNNER_TEMP/keep/"
           cp docs/XI_PROGRESSIVE_REPLACEMENT.md docs/XI_STRATEGY_PORTABILITY_ROADMAP.md "$RUNNER_TEMP/keep/"
@@ -61,7 +62,7 @@ jobs:
           keep=Path(os.environ['RUNNER_TEMP'])/'keep'
           s=(keep/'bootstrap-vendor.py').read_text()
           s=s[:s.index('def install(')]
-          s=s.replace('for p in root.rglob("*"):', 'for p in root.rglob("*"):\n        if p.relative_to(root).parts[0] == "target":\n            continue')
+          s=s.replace('import sys', 'import sys\nimport subprocess').replace('for p in root.rglob("*"):', 'for name in subprocess.check_output(["git", "ls-files", "-z", "--", "vendor/nautilus"], cwd=ROOT).decode().split("\\0"):\n        if not name:\n            continue\n        p = ROOT / name\n        if not p.is_file() and not p.is_symlink():\n            raise ValueError(f"Missing tracked vendor file: {name}")')
           Path('scripts/verify-vendor.py').write_text(s+'\nif __name__ == "__main__":\n    verify(TARGET)\n')
           for name in ('XI_PROGRESSIVE_REPLACEMENT.md','XI_STRATEGY_PORTABILITY_ROADMAP.md'):
               Path('docs',name).write_bytes((keep/name).read_bytes())
@@ -166,7 +167,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -A
+          git add -A -- . ':!vendor/nautilus'
+          git diff --quiet -- vendor/nautilus
           git diff --cached --quiet -- vendor/nautilus
           git diff --cached --check -- crates python scripts docs upstream .github
           git config user.name 'github-actions[bot]'
