@@ -35,7 +35,7 @@ EC-004, EC-005 and EC-007 are the remaining M0 exit criteria; no higher-priority
 
 ## Ordered actions
 
-1. Verify GetDone composition and prerequisite versions.
+1. Verify GetDone composition and prerequisite versions. Namespace migration run 48900350982 passed (3221 changed files); confirm resulting source and remaining naming audit. Native validation uses process-isolated nextest, not shared-process cargo test.
 2. Resolve locked dependencies without changing versions or disabling tests.
 3. Accumulate implementation commits without full CI on branch pushes. Keep PR draft during development; mark ready only for merge validation. Inspect the exact PR head SHA and failed job logs; fix migration-related failures before squash merge. A skipped draft job is not acceptance evidence.
 4. Run deterministic backtest and compare results to inherited expectations.
