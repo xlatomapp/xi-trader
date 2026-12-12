@@ -30,6 +30,8 @@ Development uses feature branches and squash merges. Full CI runs after pushes t
 
 The GetDone state under `.agent/` governs ongoing work. Complete the M0 build and executable validation gates before changing trading behavior. Preserve the existing Xi Execution M3 Iteration 12 archive as a reference for parent-order lifecycle, quantity conservation, allocation, corrections, idempotency and recovery; migrate its business contracts only after this baseline is accepted.
 
+Future strategy portability and migration tooling is tracked in [the strategy portability roadmap](docs/XI_STRATEGY_PORTABILITY_ROADMAP.md). This work follows M0 acceptance.
+
 ## Attribution
 
 Based on [NautilusTrader](https://github.com/nautechsystems/nautilus_trader), originally developed by Nautech Systems Pty Ltd. Copyright (C) 2015–2026 Nautech Systems Pty Ltd. See [LICENSE](LICENSE), [TRADEMARK.md](TRADEMARK.md) (upstream policy), and [upstream/PROVENANCE.json](upstream/PROVENANCE.json). Modified for Xi Trader on 2026-12-11. Links to upstream documentation identify upstream reference material, not a Xi service or publication.
