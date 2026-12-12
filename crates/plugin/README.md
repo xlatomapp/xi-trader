@@ -2,7 +2,7 @@
 
 
 Plug-in artifact identity and boundary primitives for
-[XiTrader](https://nautilustrader.io).
+Xi Trader.
 
 The `xi-plugin` crate provides the public contract that lets an independently compiled Rust
 cdylib carry a versioned identity. It defines versioned build metadata, allocator-safe boundary
@@ -13,7 +13,7 @@ This crate gives plug-in artifacts a consistent identity and a compact contract.
 
 ## XiTrader
 
-[XiTrader](https://nautilustrader.io) is an open-source, production-grade, Rust-native
+Xi Trader is an open-source, production-grade, Rust-native
 engine for multi-asset, multi-venue trading systems.
 
 The system spans research, deterministic simulation, and live execution within a single
