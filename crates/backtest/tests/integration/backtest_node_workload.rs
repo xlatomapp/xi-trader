@@ -168,7 +168,7 @@ fn validate_result(result: &BacktestResult) -> anyhow::Result<()> {
 fn validate_canonical_result(result: &CanonicalBacktestResult) -> anyhow::Result<()> {
     let run = &result.as_value()["run"];
     anyhow::ensure!(
-        result.as_value()["schema"] == "nautilus-backtest-result/v1",
+        result.as_value()["schema"] == "xi-backtest-result/v1",
         "canonical result schema did not match version 1"
     );
     anyhow::ensure!(
@@ -307,7 +307,7 @@ mod tests {
         assert_eq!(bytes, repeated_bytes);
         assert_eq!(result.digest().unwrap(), repeated.digest().unwrap());
         assert_eq!(result.first_divergence(&repeated), None);
-        assert_eq!(value["schema"], "nautilus-backtest-result/v1");
+        assert_eq!(value["schema"], "xi-backtest-result/v1");
         assert_eq!(value["run"]["run_config_id"], RUN_CONFIG_ID);
         assert_eq!(
             parse_count(&value["run"]["iterations"]),
