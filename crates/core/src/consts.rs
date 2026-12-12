@@ -47,7 +47,7 @@ mod tests {
 
     #[cfg(not(feature = "python"))]
     #[rstest]
-    fn test_nautilus_versions_rust() {
+    fn test_xi_versions_rust() {
         assert_eq!(XI_VERSION_CORE, env!("CARGO_PKG_VERSION"));
         assert_eq!(XI_VERSION, env!("CARGO_PKG_VERSION"));
         assert_eq!(
@@ -58,7 +58,7 @@ mod tests {
 
     #[cfg(feature = "python")]
     #[rstest]
-    fn test_nautilus_versions_python() {
+    fn test_xi_versions_python() {
         assert_eq!(XI_VERSION_CORE, env!("CARGO_PKG_VERSION"));
         assert_eq!(XI_VERSION, env!("XI_VERSION"));
         assert_eq!(XI_USER_AGENT, env!("XI_USER_AGENT"));
