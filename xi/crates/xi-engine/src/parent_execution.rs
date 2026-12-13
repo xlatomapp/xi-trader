@@ -84,6 +84,14 @@ impl<G: ChildGateway> ParentExecution<G> {
         }
     }
 
+    /// Retry only after the caller has reconciled the previous attempt and
+    /// established that cancellation is still required and safe to repeat.
+    pub fn retry_cancel_after_reconciliation(&mut self, id: &str) -> Result<Dispatch, LedgerError> {
+        let child = self.ledger.child(id).ok_or(LedgerError::UnknownChild)?;
+        if child.state != ChildState::PendingCancel { return Err(LedgerError::Conflict); }
+        Ok(self.gateway.cancel(id))
+    }
+
     pub fn amend_target(&mut self, quantity: u64) -> Result<(), LedgerError> {
         self.ledger.amend_target(quantity)
     }
@@ -152,6 +160,17 @@ mod tests {
         p.report(ChildReport::Terminal { child: "a".into() }).unwrap();
         assert_eq!(p.ledger().state(), ParentState::Cancelled);
         assert_eq!(p.ledger().filled(), 20);
+    }
+    #[test]
+    fn explicit_cancel_retry_retains_reservation() {
+        let mut p = setup(Dispatch::Unknown);
+        p.submit(request("a", 100)).unwrap();
+        assert_eq!(p.retry_cancel_after_reconciliation("a"), Err(LedgerError::Conflict));
+        p.cancel_child("a").unwrap();
+        assert_eq!(p.retry_cancel_after_reconciliation("a"), Ok(Dispatch::Unknown));
+        assert_eq!(p.ledger().reserved(), 100);
+        p.report(ChildReport::Terminal { child: "a".into() }).unwrap();
+        assert_eq!(p.retry_cancel_after_reconciliation("a"), Err(LedgerError::Conflict));
     }
     #[test]
     fn cancel_dispatch_does_not_release_or_repeat() {
