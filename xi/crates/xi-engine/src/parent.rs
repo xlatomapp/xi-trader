@@ -8,7 +8,7 @@ pub enum ParentState { Active, Draining, Completed, Cancelled }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ChildState { PendingSubmit, Working, PendingCancel, Terminal }
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Error { InvalidQuantity, DuplicateChild, UnknownChild, Conflict, NoCapacity, Closed, Overflow }
+pub enum Error { InvalidQuantity, DuplicateChild, UnknownChild, UnknownFill, Conflict, NoCapacity, Closed, Overflow }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Child {
     pub quantity: u64,
@@ -16,18 +16,21 @@ pub struct Child {
     pub state: ChildState,
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
-struct Fill { child: String, quantity: u64 }
+struct Fill { child: String, quantity: u64, effective: u64 }
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Correction { fill_id: String, quantity: u64 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Parent {
     target: u64,
     cancelled: bool,
     children: BTreeMap<String, Child>,
     fills: BTreeMap<String, Fill>,
+    corrections: BTreeMap<String, Correction>,
 }
 impl Parent {
     pub fn new(target: u64) -> Result<Self, Error> {
         if target == 0 { return Err(Error::InvalidQuantity); }
-        Ok(Self { target, cancelled: false, children: BTreeMap::new(), fills: BTreeMap::new() })
+        Ok(Self { target, cancelled: false, children: BTreeMap::new(), fills: BTreeMap::new(), corrections: BTreeMap::new() })
     }
     pub fn target(&self) -> u64 { self.target }
     pub fn filled(&self) -> u128 {
@@ -83,15 +86,45 @@ impl Parent {
     /// Overfills remain visible as a negative capacity; they never authorize more orders.
     pub fn fill(&mut self, report_id: String, child: &str, quantity: u64) -> Result<bool, Error> {
         if quantity == 0 || report_id.is_empty() { return Err(Error::InvalidQuantity); }
-        let report = Fill { child: child.to_owned(), quantity };
+        let report = Fill { child: child.to_owned(), quantity, effective: quantity };
+        if self.corrections.contains_key(&report_id) { return Err(Error::Conflict); }
         if let Some(old) = self.fills.get(&report_id) {
-            return if old == &report { Ok(false) } else { Err(Error::Conflict) };
+            return if old.child == report.child && old.quantity == report.quantity { Ok(false) } else { Err(Error::Conflict) };
         }
         let c = self.children.get_mut(child).ok_or(Error::UnknownChild)?;
         c.filled = c.filled.checked_add(quantity).ok_or(Error::Overflow)?;
         if c.filled >= c.quantity { c.state = ChildState::Terminal; }
         self.fills.insert(report_id, report);
         Ok(true)
+    }
+    /// Replace the effective quantity of an existing fill; zero means a bust.
+    /// Corrections must arrive in authoritative source order. Terminal children
+    /// remain terminal until an explicit reconciliation workflow establishes otherwise.
+    pub fn correct_fill(&mut self, report_id: String, fill_id: &str, quantity: u64) -> Result<bool, Error> {
+        if report_id.is_empty() { return Err(Error::InvalidQuantity); }
+        if self.fills.contains_key(&report_id) { return Err(Error::Conflict); }
+        let correction = Correction { fill_id: fill_id.to_owned(), quantity };
+        if let Some(old) = self.corrections.get(&report_id) {
+            return if old == &correction { Ok(false) } else { Err(Error::Conflict) };
+        }
+        let fill = self.fills.get_mut(fill_id).ok_or(Error::UnknownFill)?;
+        let child = self.children.get_mut(&fill.child).ok_or(Error::UnknownChild)?;
+        let updated = child.filled.checked_sub(fill.effective).ok_or(Error::Conflict)?
+            .checked_add(quantity).ok_or(Error::Overflow)?;
+        child.filled = updated;
+        fill.effective = quantity;
+        if updated >= child.quantity { child.state = ChildState::Terminal; }
+        self.corrections.insert(report_id, correction);
+        Ok(true)
+    }
+    /// Update target after checking all outstanding commitments. Decreasing below
+    /// committed quantity requires cancellation and definitive terminal reports first.
+    pub fn amend_target(&mut self, target: u64) -> Result<(), Error> {
+        if target == 0 { return Err(Error::InvalidQuantity); }
+        if self.state() != ParentState::Active { return Err(Error::Closed); }
+        if u128::from(target) < self.filled() + self.reserved() { return Err(Error::NoCapacity); }
+        self.target = target;
+        Ok(())
     }
 }
 
@@ -146,6 +179,39 @@ mod tests {
         p.confirm_terminal("a").unwrap();
         assert_eq!(p.state(), ParentState::Cancelled);
         assert_eq!(p.filled(), 10);
+    }
+    #[test]
+    fn correction_and_bust_preserve_original_report_identity() {
+        let mut p = parent();
+        p.reserve("a".into(), 100).unwrap();
+        p.fill("f".into(), "a", 100).unwrap();
+        assert_eq!(p.state(), ParentState::Completed);
+        assert_eq!(p.correct_fill("c1".into(), "f", 80), Ok(true));
+        assert_eq!(p.available(), 20);
+        assert_eq!(p.fill("f".into(), "a", 100), Ok(false));
+        assert_eq!(p.correct_fill("c1".into(), "f", 80), Ok(false));
+        assert_eq!(p.correct_fill("c1".into(), "f", 81), Err(Error::Conflict));
+        assert_eq!(p.correct_fill("c2".into(), "f", 0), Ok(true));
+        assert_eq!(p.filled(), 0);
+        assert_eq!(p.child("a").unwrap().state, ChildState::Terminal);
+    }
+    #[test]
+    fn correction_to_working_child_restores_reservation() {
+        let mut p = parent();
+        p.reserve("a".into(), 100).unwrap();
+        p.fill("f".into(), "a", 60).unwrap();
+        p.correct_fill("c".into(), "f", 40).unwrap();
+        assert_eq!((p.filled(), p.reserved(), p.available()), (40, 60, 0));
+    }
+    #[test]
+    fn amendments_respect_commitments() {
+        let mut p = parent();
+        p.reserve("a".into(), 60).unwrap();
+        assert_eq!(p.amend_target(59), Err(Error::NoCapacity));
+        p.amend_target(80).unwrap();
+        assert_eq!(p.available(), 20);
+        p.cancel();
+        assert_eq!(p.amend_target(100), Err(Error::Closed));
     }
     #[test]
     fn invalid_reports_leave_state_unchanged() {
