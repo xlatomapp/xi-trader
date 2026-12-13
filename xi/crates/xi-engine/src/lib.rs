@@ -5,3 +5,5 @@ pub use nautilus_trading as trading;
 pub use xi_model as model;
 
 pub mod parent;
+
+pub mod parent_execution;
