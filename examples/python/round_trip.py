@@ -9,6 +9,7 @@ from xi_trader.model import (
     OrderSide, Price, Quantity, Symbol, Venue,
 )
 from xi_trader.execution import MakerTakerFeeModel
+from xi_trader.risk import RiskEngineConfig
 from xi_trader.trading import Strategy, StrategyConfig
 from xi_trader.research import CsvQuoteSource, load_quotes, snapshot
 
@@ -48,9 +49,14 @@ class RoundTrip(Strategy):
             self.bought = True
 
 
-def run(source=None):
+def run(source=None, *, max_notional=Decimal('10000')):
     source = CsvQuoteSource(FIXTURE) if source is None else source
-    engine = BacktestEngine(BacktestEngineConfig(bypass_logging=True))
+    engine = BacktestEngine(BacktestEngineConfig(
+        bypass_logging=True,
+        risk_engine=RiskEngineConfig(
+            bypass=False, max_notional_per_order={str(INSTRUMENT): max_notional},
+        ),
+    ))
     try:
         usd, eur = Currency.from_str("USD"), Currency.from_str("EUR")
         engine.add_venue(
