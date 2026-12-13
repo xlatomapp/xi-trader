@@ -51,6 +51,9 @@ impl Parent {
             if live { ParentState::Draining } else { ParentState::Cancelled }
         } else { ParentState::Active }
     }
+    pub fn children(&self) -> impl Iterator<Item = (&str, &Child)> {
+        self.children.iter().map(|(id, child)| (id.as_str(), child))
+    }
     pub fn child(&self, id: &str) -> Option<&Child> { self.children.get(id) }
     pub fn reserve(&mut self, id: String, quantity: u64) -> Result<(), Error> {
         if quantity == 0 || id.is_empty() { return Err(Error::InvalidQuantity); }
