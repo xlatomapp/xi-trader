@@ -12,11 +12,11 @@ status: current
 
 ## Current state
 
-M0 complete and squash-merged at eb4ee719. M1 technically accepted on m1/local-install; squash merge pending. Original vendor unchanged. No live readiness.
+M0 complete and squash-merged at eb4ee719. M1 complete and squash-merged at f18261bc. M2 technically accepted; squash merge pending. M3 next. Original vendor unchanged. No live readiness.
 
 ## Current milestone
 
-MILESTONE-0002 technical acceptance complete; M2 next.
+MILESTONE-0003 accepted; MILESTONE-0004 institutional parent-child execution next.
 
 ## Recently completed
 
@@ -25,6 +25,8 @@ Pinned vendor and native facade, local Python wheel and clean workspace consolid
 ## In progress
 
 M1 acceptance passed in runs 48981765352 and 48983513364. Main Rust and Python validation passed in runs 48981516024 and 48981515966.
+
+M2 native strategy, custom source, deterministic results and risk denial passed run 49066291898.
 
 ## Blocked
 
@@ -46,8 +48,8 @@ Full regression and distribution compliance deferred.
 
 1. MILESTONE-0001 (completed)
 2. MILESTONE-0002 (completed)
-3. MILESTONE-0003 (proposed)
-4. MILESTONE-0004 (proposed)
+3. MILESTONE-0003 (completed)
+4. MILESTONE-0004 (active)
 5. MILESTONE-0005 (proposed)
 6. MILESTONE-0006 (proposed)
 7. MILESTONE-0007 (proposed)
@@ -64,4 +66,4 @@ Full regression and distribution compliance deferred.
 
 ## Next deterministic step
 
-Squash merge accepted M1, then implement M2 component contracts.
+Squash merge M2, then implement authoritative parent order lifecycle with native child execution integration.
