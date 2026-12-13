@@ -6,7 +6,7 @@ project_owned: true
 record_contract: roadmap
 record_schema_version: 1
 status: current
-current_milestone: MILESTONE-0003
+current_milestone: MILESTONE-0004
 ---
 
 # Project Roadmap
@@ -81,7 +81,7 @@ MILESTONE-0003
 
 ### MILESTONE-0003 — M2 — Executable strategy workflow and extension boundaries
 
-- **Status:** active
+- **Status:** completed
 - **Outcome:** Run representative historical strategy through Xi API, with deterministic order/fill/position/PnL output and documented extension points.
 - **Why now:** Highest-priority next step: establish usable strategy workflow before institutional extensions.
 - **Depends on:** MILESTONE-0002
@@ -96,11 +96,11 @@ No speculative rewrite of inherited functionality; no unrelated infrastructure e
 
 #### Exit criteria
 
-- [ ] EC-001: 1. Runnable Python strategy/backtest example using pinned engine and local fixture. 2. Repeat runs compare normalized results. 3. Document ownership and demonstrate one meaningful custom data or strategy extension, with targeted tests. 4. Document Rust/Python usage and limitations.
+- [x] EC-001: 1. Runnable Python strategy/backtest example using pinned engine and local fixture. 2. Repeat runs compare normalized results. 3. Document ownership and demonstrate one meaningful custom data or strategy extension, with targeted tests. 4. Document Rust/Python usage and limitations.
 
 #### Evidence
 
-Pending implementation and acceptance.
+Runs 48985535086 and 49066291898; eight final tests passed.
 
 #### Next milestone
 
@@ -108,7 +108,7 @@ MILESTONE-0004
 
 ### MILESTONE-0004 — M3 — Institutional parent-child order management
 
-- **Status:** proposed
+- **Status:** active
 - **Outcome:** Xi-owned institutional parent lifecycle integrated with inherited child execution.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0003
