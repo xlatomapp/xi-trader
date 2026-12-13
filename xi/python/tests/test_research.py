@@ -40,12 +40,17 @@ class ResearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 list(CsvQuoteSource(path).quotes())
 
-    def test_native_round_trip(self):
+    @staticmethod
+    def example():
         root = Path(__file__).resolve().parents[3]
         path = root / "examples/python/round_trip.py"
         spec = importlib.util.spec_from_file_location("round_trip", path)
         example = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(example)
+        return example
+
+    def test_native_round_trip(self):
+        example = self.example()
         first = example.run()
         second = example.run(MemorySource(list(CsvQuoteSource(example.FIXTURE).quotes())))
         self.assertEqual(first, second)
@@ -53,6 +58,20 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(len(first["fills"]), 2)
         self.assertTrue(first["positions"])
         self.assertTrue(all(row["quantity"] == "0" for row in first["positions"]))
+        self.assertEqual(first["positions"][0]["realized_pnl"], "0.98 USD")
+        self.assertEqual([f["price"] for f in first["fills"]], ["1.10002", "1.10100"])
+        self.assertTrue(all(o["status"] == "FILLED" for o in first["orders"]))
+
+    def test_native_risk_denies_excess_notional(self):
+        from decimal import Decimal
+        example = self.example()
+        result = example.run(max_notional=Decimal("100"))
+        self.assertEqual(result["total_orders"], 1)
+        self.assertEqual(len(result["orders"]), 1)
+        self.assertEqual(result["orders"][0]["status"], "DENIED")
+        self.assertEqual(result["fills"], [])
+        self.assertEqual(result["positions"], [])
+        self.assertEqual(result["total_positions"], 0)
 
 
 if __name__ == "__main__":
