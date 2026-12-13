@@ -108,3 +108,74 @@ mod tests {
         assert_eq!(decimal_atoms("18446744073709551615", 1), Err(BridgeError::InvalidQuantity));
     }
 }
+
+
+/// Native command gateway borrowing the strategy only for a single operation.
+/// A caller retains the ledger and bridge between event-loop callbacks.
+pub struct NativeChildGateway<'a, S, F> {
+    strategy: &'a mut S,
+    bridge: &'a mut NativeReportBridge,
+    factory: F,
+    client_id: Option<xi_model::identifiers::ClientId>,
+}
+
+impl<'a, S, F> NativeChildGateway<'a, S, F> {
+    pub fn new(
+        strategy: &'a mut S,
+        bridge: &'a mut NativeReportBridge,
+        factory: F,
+        client_id: Option<xi_model::identifiers::ClientId>,
+    ) -> Self {
+        Self { strategy, bridge, factory, client_id }
+    }
+}
+
+impl<S, F> super::parent_execution::ChildGateway for NativeChildGateway<'_, S, F>
+where
+    S: nautilus_trading::strategy::Strategy + nautilus_trading::strategy::StrategyNative,
+    F: FnMut(&S, &super::parent_execution::ChildRequest) -> Option<xi_model::orders::OrderAny>,
+{
+    fn submit(&mut self, request: &super::parent_execution::ChildRequest)
+        -> super::parent_execution::Dispatch
+    {
+        use super::parent_execution::Dispatch;
+        use xi_model::{enums::OrderStatus, orders::Order};
+        // Factory is construction only; it must not dispatch or mutate the OMS.
+        let Some(order) = (self.factory)(self.strategy, request) else {
+            return Dispatch::DefinitelyNotSent;
+        };
+        if order.instrument_id() != self.bridge.instrument
+            || order.strategy_id() != self.bridge.strategy
+            || order.order_side() != self.bridge.side
+            || order.status() != OrderStatus::Initialized
+            || self.bridge.atoms(order.quantity()) != Ok(request.quantity)
+            || request.quantity == 0
+        {
+            return Dispatch::DefinitelyNotSent;
+        }
+        if self.bridge.bind(order.client_order_id().to_string(), request.id.clone()).is_err() {
+            return Dispatch::DefinitelyNotSent;
+        }
+        // Native errors may occur after cache insertion or command dispatch.
+        // Keep both the binding and reservation until authoritative reconciliation.
+        match self.strategy.submit_order(order, None, self.client_id, None) {
+            Ok(()) => Dispatch::Sent,
+            Err(_) => Dispatch::Unknown,
+        }
+    }
+
+    fn cancel(&mut self, child_id: &str) -> super::parent_execution::Dispatch {
+        use super::parent_execution::Dispatch;
+        use xi_model::identifiers::ClientOrderId;
+        let Some(native_id) = self.bridge.native_id(child_id) else {
+            return Dispatch::DefinitelyNotSent;
+        };
+        let Ok(id) = ClientOrderId::new_checked(native_id) else {
+            return Dispatch::DefinitelyNotSent;
+        };
+        match self.strategy.cancel_order(id, self.client_id, None) {
+            Ok(()) => Dispatch::Sent,
+            Err(_) => Dispatch::Unknown,
+        }
+    }
+}
