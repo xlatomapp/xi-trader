@@ -13,7 +13,7 @@ The example subscribes to five synthetic EUR/USD quotes, buys 1,000 units and se
 
 ## Python composition
 
-Use `xi_trader.backtest.BacktestEngine`, `xi_trader.trading.Strategy` and the native types from `xi_trader.model`. The engine owns event dispatch, clock, matching, risk, cache and accounting. A strategy overrides callbacks such as `on_start`, `on_quote` and `on_order_filled`; submit orders via its inherited order factory. Configure a simulated venue and explicit fee model, register instruments and strategies, add native data, run and dispose. See the complete executable example rather than duplicating engine logic.
+Use `xi_trader.backtest.BacktestEngine`, `xi_trader.trading.Strategy` and the native types from `xi_trader.model`. The engine owns event dispatch, clock, matching, risk, cache and accounting. A strategy overrides callbacks such as `on_start`, `on_quote` and `on_order_filled`; submit orders via its inherited order factory. Configure an explicit native risk limit (bypass disabled), simulated venue and explicit fee model, register instruments and strategies, add native data, run and dispose. See the complete executable example rather than duplicating engine logic.
 
 ## Custom historical source
 
@@ -52,4 +52,4 @@ Introduce additional boundaries only for concrete requirements. See [progressive
 
 ## Verified scope
 
-Linux CPython 3.13, pinned local native wheel, seven passing facade and research tests in run 48985535086. No live trading, broad risk policy certification, production data ingestion, multi-venue behavior or performance claim.
+Linux CPython 3.13, pinned local native wheel, eight passing facade and research tests in final run 49066291898, including explicit notional-limit denial with no fills or positions. No live trading, broad risk policy certification, production data ingestion, multi-venue behavior or performance claim.
