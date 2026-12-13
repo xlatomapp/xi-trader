@@ -12,9 +12,9 @@ Use pinned local engine and Xi public interfaces. Provide representative histori
 
 ## Exit criteria
 
-- [ ] EC-001: Representative Python strategy and backtest run using local data through Xi APIs.
+- [x] EC-001: Representative Python strategy and backtest run using local data through Xi APIs.
 - [ ] EC-002: Repeat executions agree on normalized orders, fills, positions and PnL; essential risk and accounting behavior preserved.
-- [ ] EC-003: One concrete custom data or strategy extension demonstrated with targeted tests; ownership and substitution boundaries documented.
+- [x] EC-003: One concrete custom data or strategy extension demonstrated with targeted tests; ownership and substitution boundaries documented.
 - [ ] EC-004: Usable documentation of Rust and Python interfaces and limitations; milestone acceptance and squash merge.
 
 ## Non-goals
@@ -24,3 +24,7 @@ Reimplement inherited runtime or build speculative generic ports, public distrib
 ## Next
 
 M3 institutional parent-child execution. Reuse applicable Xi Execution business contracts with inherited child-order execution; validate source materials before porting.
+
+## Evidence
+
+Run 48985535086 passed all seven tests and native round trip. CSV and memory sources yielded identical economic outcomes. Buy 1000 at 1.10002; sell 1000 at 1.10100; final flat, realized 0.98 USD. Documentation: docs/STRATEGY_WORKFLOW.md. Essential negative risk case remains pending before EC-002 and final acceptance.
