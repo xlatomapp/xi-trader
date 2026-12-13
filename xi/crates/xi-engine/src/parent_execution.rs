@@ -39,6 +39,13 @@ impl<G: ChildGateway> ParentExecution<G> {
     pub fn ledger(&self) -> &Parent { &self.ledger }
     pub fn gateway(&self) -> &G { &self.gateway }
 
+    /// Recover ownership after a callback-scoped gateway has finished.
+    /// No ledger state or outstanding reservation is discarded.
+    pub fn into_parts(self) -> (Parent, G) {
+        (self.ledger, self.gateway)
+    }
+
+
     /// Reserve before calling the gateway. An ambiguous submission is retained.
     pub fn submit(&mut self, request: ChildRequest) -> Result<Dispatch, LedgerError> {
         self.ledger.reserve(request.id.clone(), request.quantity)?;
