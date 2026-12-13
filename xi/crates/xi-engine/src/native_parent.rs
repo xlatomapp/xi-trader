@@ -34,11 +34,17 @@ impl NativeReportBridge {
         self.children.insert(native_id, child);
         Ok(())
     }
+    pub fn native_id(&self, child: &str) -> Option<&str> {
+        self.children.iter().find(|(_, value)| value.as_str() == child)
+            .map(|(key, _)| key.as_str())
+    }
+
     /// Convert a native fixed-point quantity to instrument atoms, without floating point.
     /// Reject excessive precision rather than silently truncating.
     pub fn atoms(&self, quantity: Quantity) -> Result<u64, BridgeError> {
         if quantity.is_undefined() { return Err(BridgeError::InvalidQuantity); }
-        decimal_atoms(&quantity.to_string(), self.precision)
+        // Decimal conversion retains the native fixed-point value, not a formatted display.
+        decimal_atoms(&quantity.as_decimal().to_string(), self.precision)
     }
     /// Accept only authoritative order-level events in the configured scope.
     /// Void events require explicit reconciliation of remaining quantity and
