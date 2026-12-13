@@ -1,5 +1,5 @@
 pub use xi_engine as engine;
-pub use xi_engine::{backtest, common, core, trading};
+pub use xi_engine::{backtest, common, core, parent, trading};
 pub use xi_model as model;
 #[cfg(test)]
 mod tests {
