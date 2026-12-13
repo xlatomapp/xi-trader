@@ -1,0 +1,22 @@
+name: M3 parent ledger feature checks
+on:
+  push:
+    branches: [m3/parent-execution]
+    paths: [.github/m3-feature-check.json]
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-24.04
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+      - name: Execute dependency-free parent ledger tests
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustc +1.100.1 --edition=2024 --test xi/crates/xi-engine/src/parent.rs -o "$RUNNER_TEMP/parent-tests"
+          "$RUNNER_TEMP/parent-tests"
