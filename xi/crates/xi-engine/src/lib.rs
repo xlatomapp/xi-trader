@@ -9,3 +9,5 @@ pub mod parent;
 pub mod parent_execution;
 
 pub mod native_parent;
+
+pub mod parent_algorithm;

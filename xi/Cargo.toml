@@ -16,7 +16,14 @@ nautilus-model = { path = "../vendor/nautilus/crates/model", version = "=0.70.0"
 nautilus-core = { path = "../vendor/nautilus/crates/core", version = "=0.70.0" }
 nautilus-common = { path = "../vendor/nautilus/crates/common", version = "=0.70.0" }
 nautilus-backtest = { path = "../vendor/nautilus/crates/backtest", version = "=0.70.0" }
+nautilus-execution = { path = "../vendor/nautilus/crates/execution", version = "=0.70.0" }
 nautilus-trading = { path = "../vendor/nautilus/crates/trading", version = "=0.70.0" }
+
+anyhow = "1"
+log = "0.4"
+rust_decimal = "1"
+ustr = "1"
+indexmap = "2"
 
 [patch.crates-io]
 pyo3-stub-gen = { path = "../vendor/nautilus/crates/pyo3-stubgen/src/metadata" }

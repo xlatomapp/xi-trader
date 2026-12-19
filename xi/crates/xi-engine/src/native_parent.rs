@@ -78,7 +78,7 @@ impl NativeReportBridge {
     }
 }
 
-fn decimal_atoms(value: &str, precision: u8) -> Result<u64, BridgeError> {
+pub(crate) fn decimal_atoms(value: &str, precision: u8) -> Result<u64, BridgeError> {
     let (whole, fractional) = value.split_once('.').unwrap_or((value, ""));
     if whole.is_empty() || !whole.bytes().chain(fractional.bytes()).all(|b| b.is_ascii_digit()) {
         return Err(BridgeError::InvalidQuantity);

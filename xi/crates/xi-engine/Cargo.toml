@@ -12,3 +12,11 @@ nautilus-common.workspace = true
 nautilus-backtest.workspace = true
 nautilus-trading.workspace = true
 xi-model.workspace = true
+anyhow.workspace = true
+log.workspace = true
+rust_decimal.workspace = true
+ustr.workspace = true
+
+[dev-dependencies]
+nautilus-execution.workspace = true
+indexmap.workspace = true
