@@ -12,11 +12,11 @@ status: current
 
 ## Current state
 
-M0 complete and squash-merged at eb4ee719. M1 complete and squash-merged at f18261bc. M2 technically accepted; squash merge pending. M3 next. Original vendor unchanged. No live readiness.
+M0, M1 and M2 complete and squash-merged (eb4ee719, f18261bc, 61d3fdda). M3 accepted (CI run 50583021790); squash merge pending. M4 deferred by user decision; M5 advanced execution algorithms next. Original vendor unchanged. No live readiness.
 
 ## Current milestone
 
-MILESTONE-0003 accepted; MILESTONE-0004 institutional parent-child execution next.
+MILESTONE-0004 (M3) accepted; squash merge pending. Next: MILESTONE-0006 (M5).
 
 ## Recently completed
 
@@ -27,6 +27,8 @@ Pinned vendor and native facade, local Python wheel and clean workspace consolid
 M1 acceptance passed in runs 48981765352 and 48983513364. Main Rust and Python validation passed in runs 48981516024 and 48981515966.
 
 M2 native strategy, custom source, deterministic results and risk denial passed run 49066291898.
+
+M3 parent execution: Xi ledger hosted in a native execution algorithm (ADR-0002), replay, child intents; local validation passed 2026-12-20 via scripts/validate-xi-baseline.bash.
 
 ## Blocked
 
@@ -49,9 +51,9 @@ Full regression and distribution compliance deferred.
 1. MILESTONE-0001 (completed)
 2. MILESTONE-0002 (completed)
 3. MILESTONE-0003 (completed)
-4. MILESTONE-0004 (active)
-5. MILESTONE-0005 (proposed)
-6. MILESTONE-0006 (proposed)
+4. MILESTONE-0004 (accepted; merge pending)
+5. MILESTONE-0005 (deferred)
+6. MILESTONE-0006 (next)
 7. MILESTONE-0007 (proposed)
 8. MILESTONE-0008 (proposed)
 9. MILESTONE-0009 (proposed)

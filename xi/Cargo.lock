@@ -1737,10 +1737,16 @@ checksum = "1ebf944e87a7c253233ad6766e082e3cd714b5d03812acc24c318f549614536e"
 name = "xi-engine"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
+ "indexmap",
+ "log",
  "nautilus-backtest",
  "nautilus-common",
  "nautilus-core",
+ "nautilus-execution",
  "nautilus-trading",
+ "rust_decimal",
+ "ustr",
  "xi-model",
 ]
 

@@ -108,7 +108,7 @@ MILESTONE-0004
 
 ### MILESTONE-0004 — M3 — Institutional parent-child order management
 
-- **Status:** active
+- **Status:** accepted (CI run 50583021790); squash merge pending
 - **Outcome:** Xi-owned institutional parent lifecycle integrated with inherited child execution.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0003
@@ -123,19 +123,19 @@ No speculative rewrite of inherited functionality; no unrelated infrastructure e
 
 #### Exit criteria
 
-- [ ] EC-001: Parent-child workflow through simulated gateway; invariant tests and replay; no double counting of inherited child state.
+- [x] EC-001: Parent-child workflow through simulated gateway; invariant tests and replay; no double counting of inherited child state.
 
 #### Evidence
 
-Pending implementation and acceptance.
+Local validation 2026-12-20 passed and CI run 50583021790 passed (see MILESTONE-0004 and ADR-0002; docs/PARENT_EXECUTION.md).
 
 #### Next milestone
 
-MILESTONE-0005
+MILESTONE-0006 (MILESTONE-0005 deferred)
 
 ### MILESTONE-0005 — M4 — Allocation, netting and coordination
 
-- **Status:** proposed
+- **Status:** deferred (user decision 2026-12-20: no current need for multi-account allocation or netting; revisit if one parent must trade for several accounts, strategies or clients)
 - **Outcome:** Shared order coordination across accounts, strategies and clients.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0004
@@ -162,14 +162,14 @@ MILESTONE-0006
 
 ### MILESTONE-0006 — M5 — Advanced execution algorithms
 
-- **Status:** proposed
+- **Status:** next
 - **Outcome:** Usable institutional execution policies.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
-- **Depends on:** MILESTONE-0005
+- **Depends on:** MILESTONE-0004 (M4 deferred)
 
 #### Scope
 
-Reuse inherited algorithm hooks; deliver TWAP/VWAP/POV/adaptive scheduling only where absent or insufficient; configurable urgency and limits.
+Reuse inherited algorithm hooks and the M3 parent ledger and child intents; pluggable child policy, repricing and a per-child decision record; deliver TWAP/VWAP/POV/adaptive scheduling only where absent or insufficient; configurable urgency and limits.
 
 #### Non-goals
 

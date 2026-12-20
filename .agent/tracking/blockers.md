@@ -12,5 +12,5 @@ status: current
 
 | ID | Blocked work | Cause | Owner | Unblock condition | Next check | Status |
 |---|---|---|---|---|---|---|
-| BLOCKER-0001 | EC-004 | Missing registry crates; DNS unavailable | development environment | Complete Cargo cache/vendor or network | next session | open |
-| BLOCKER-0002 | EC-005 | uv 0.10.0 below >=0.13,<0.14; no compiled extension | development environment | Compatible uv and locked native/Python build dependencies | next session | open |
+| BLOCKER-0001 | EC-004 | Missing registry crates; DNS unavailable | development environment | Complete Cargo cache/vendor or network | next session | resolved (M0 accepted; native build and tests pass) |
+| BLOCKER-0002 | EC-005 | uv 0.10.0 below >=0.13,<0.14; no compiled extension | development environment | Compatible uv and locked native/Python build dependencies | next session | resolved (M0 accepted; native build and tests pass) |
