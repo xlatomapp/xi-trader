@@ -2,7 +2,8 @@ name: M3 parent ledger feature checks
 on:
   push:
     branches: [m3/parent-execution]
-    paths: [.github/m3-feature-check.json]
+    paths: [.github/m3-feature-check.json, .github/m3-acceptance.json]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -20,3 +21,37 @@ jobs:
           rustup toolchain install 1.100.1 --profile minimal
           rustc +1.100.1 --edition=2024 --test xi/crates/xi-engine/src/parent.rs -o "$RUNNER_TEMP/parent-tests"
           "$RUNNER_TEMP/parent-tests"
+  engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GIT_LFS_SKIP_SMUDGE: "1"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          lfs: false
+      - name: Prepare toolchain
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component clippy
+          rustup default 1.100.1
+          sudo apt-get update
+          sudo apt-get install -y clang cmake pkg-config libssl-dev protobuf-compiler libclang-dev lld
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            xi/target
+          key: ${{ runner.os }}-${{ runner.arch }}-xi-m3-engine-1.100.1-${{ hashFiles('xi/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-xi-m3-engine-1.100.1-
+      - name: Authoritative Xi validation (native backtest parent execution)
+        run: bash scripts/validate-xi-baseline.bash "$GITHUB_WORKSPACE/ci-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: xi-m3-parent-execution-evidence
+          path: ci-evidence/

@@ -96,18 +96,6 @@ pub(crate) fn decimal_atoms(value: &str, precision: u8) -> Result<u64, BridgeErr
     Ok(result)
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn exact_atoms_never_round() {
-        assert_eq!(decimal_atoms("1.250", 2), Ok(125));
-        assert_eq!(decimal_atoms("1.251", 2), Err(BridgeError::InvalidQuantity));
-        assert_eq!(decimal_atoms("1000", 0), Ok(1000));
-        assert_eq!(decimal_atoms("-1", 0), Err(BridgeError::InvalidQuantity));
-        assert_eq!(decimal_atoms("18446744073709551615", 1), Err(BridgeError::InvalidQuantity));
-    }
-}
 
 
 /// Native command gateway borrowing the strategy only for a single operation.
@@ -177,5 +165,18 @@ where
             Ok(()) => Dispatch::Sent,
             Err(_) => Dispatch::Unknown,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn exact_atoms_never_round() {
+        assert_eq!(decimal_atoms("1.250", 2), Ok(125));
+        assert_eq!(decimal_atoms("1.251", 2), Err(BridgeError::InvalidQuantity));
+        assert_eq!(decimal_atoms("1000", 0), Ok(1000));
+        assert_eq!(decimal_atoms("-1", 0), Err(BridgeError::InvalidQuantity));
+        assert_eq!(decimal_atoms("18446744073709551615", 1), Err(BridgeError::InvalidQuantity));
     }
 }

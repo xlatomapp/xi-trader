@@ -108,7 +108,7 @@ MILESTONE-0004
 
 ### MILESTONE-0004 — M3 — Institutional parent-child order management
 
-- **Status:** active
+- **Status:** verifying (local pass; CI confirmation and merge pending)
 - **Outcome:** Xi-owned institutional parent lifecycle integrated with inherited child execution.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0003
@@ -123,11 +123,11 @@ No speculative rewrite of inherited functionality; no unrelated infrastructure e
 
 #### Exit criteria
 
-- [ ] EC-001: Parent-child workflow through simulated gateway; invariant tests and replay; no double counting of inherited child state.
+- [x] EC-001: Parent-child workflow through simulated gateway; invariant tests and replay; no double counting of inherited child state.
 
 #### Evidence
 
-Pending implementation and acceptance.
+Local validation 2026-12-20 passed (see MILESTONE-0004 and ADR-0002; docs/PARENT_EXECUTION.md). CI run pending.
 
 #### Next milestone
 

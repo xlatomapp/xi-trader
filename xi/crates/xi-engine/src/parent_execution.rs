@@ -1,11 +1,12 @@
 //! Parent execution coordination. The gateway owns child order transport;
 //! the ledger owns parent commitments. Submission uncertainty must not release capacity.
-use super::parent::{Parent, Error as LedgerError, ChildState};
+use super::parent::{Parent, Error as LedgerError, ChildIntent, ChildState};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ChildRequest {
     pub id: String,
     pub quantity: u64,
+    pub intent: ChildIntent,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -48,7 +49,7 @@ impl<G: ChildGateway> ParentExecution<G> {
 
     /// Reserve before calling the gateway. An ambiguous submission is retained.
     pub fn submit(&mut self, request: ChildRequest) -> Result<Dispatch, LedgerError> {
-        self.ledger.reserve(request.id.clone(), request.quantity)?;
+        self.ledger.reserve(request.id.clone(), request.quantity, request.intent.clone())?;
         let outcome = self.gateway.submit(&request);
         if outcome == Dispatch::DefinitelyNotSent {
             self.ledger.confirm_terminal(&request.id)?;
@@ -129,7 +130,7 @@ mod tests {
         })
     }
     fn request(id: &str, quantity: u64) -> ChildRequest {
-        ChildRequest { id: id.into(), quantity }
+        ChildRequest { id: id.into(), quantity, intent: ChildIntent::Take }
     }
     #[test]
     fn submit_checks_capacity_before_gateway() {

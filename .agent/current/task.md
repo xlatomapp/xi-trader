@@ -12,4 +12,8 @@ milestone_id: MILESTONE-0001
 
 # Current Task
 
-M0 clean vendored foundation accepted. Source verification, locked graph, executable Rust and Python facade tests and clean-tree consolidation passed. See MILESTONE-0001 and run 48981180412. Next: squash merge M0, then M1 packaging. No further upstream recertification.
+M3 institutional parent-child execution (MILESTONE-0004). Xi parent ledger hosted in a
+native execution algorithm (ADR-0002) with child intents, published parent reports,
+fill-bust handling, replay and restart recovery from the native cache. Local
+validation passed; CI confirmation and squash merge pending. See
+docs/PARENT_EXECUTION.md and the 2026-12-19 M3 journal entry.

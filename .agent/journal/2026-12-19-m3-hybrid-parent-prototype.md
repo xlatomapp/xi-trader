@@ -66,3 +66,43 @@ parent, native orders are the children.
 - `OrderFillVoided` and `OrderUpdated` reconciliation into the ledger.
 - Pluggable child policy for scheduled versus liquidity-seeking logic.
 - M3 CI workflow still compiles only parent.rs; it does not run these tests.
+
+## Addendum 2026-12-20: child intent
+
+Decision (with the user): each child has exactly one intent, describing why the execution
+algorithm created it. Liquidity side is a fill fact (`liquidity_side`); open/close is the
+parent's position effect; unwinding is a strategy/risk decision expressed as a new parent or a
+parent cancel, not a child intent. `Probe` is deferred until dark or multi-venue routing exists.
+
+- `parent::ChildIntent` (`#[non_exhaustive]`): `Make`, `Take`, `Reprice { replaces }`, `FinishUp`.
+  `Parent::reserve` now requires an intent; a reprice must name an existing child of the same
+  parent, and the replaced child keeps its reservation until terminal.
+- `ChildRequest` carries the intent into the ledger.
+- `XiParentAlgorithm` assigns `Take` (market slice), `Make` (limit slice) or `FinishUp` (final
+  residual smaller than a slice), records it in the ledger, exposes it in `ParentReport::intents`,
+  and mirrors it on the native child as tag `xi:intent=<code>` (plus `xi:replaces=<id>`),
+  appended to envelope tags.
+- Not yet recorded: decision snapshot (policy/version, decision time, reference price, remaining
+  quantity, schedule deviation). `Reprice` is defined but not produced by the prototype policy.
+
+Validation (2026-12-20):
+- `cargo test --manifest-path xi/Cargo.toml --workspace --locked --offline`: 16 unit, 3 end-to-end,
+  1 facade test passed.
+- Mutation (disable `FinishUp` assignment): market end-to-end test failed as expected; restored.
+- `rustc 1.100.1 --edition=2024 --test xi/crates/xi-engine/src/parent.rs`: 9 passed (the CI command).
+- `cargo clippy -p xi-engine --all-targets`: only the pre-existing items-after-test-module warning.
+
+## Addendum 2026-12-20: M3 completion work
+
+The prototype was promoted to the M3 implementation (ADR-0002):
+- Parent outcomes published as `ParentReport` on `xi.parent.<strategy_id>` (replaces the in-process `Rc` side channel); reports carry `parent_id`, `strategy_id` and `closed`.
+- One `apply_child_event` function applies native child events for live handling and for `replay_parent`; live reservation also goes through the child's `OrderInitialized` event.
+- `OrderFillVoided` applied as a ledger correction (`Parent::fill_effective` added).
+- A denied or rejected child cancels the parent (no retry storm); expired children do not.
+- Completion seals the ledger (`cancel()`), so a closed parent never trades again.
+- `on_start` replays and resumes open envelopes owned by the algorithm; unexplained history is logged and left untouched.
+- Tests: randomized ledger invariants (300 seeds), rejection, concurrent parents, replay equivalence, bust replay, native fill cross-checks. Mutation checks recorded in MILESTONE-0004.
+- Added `scripts/validate-xi-baseline.bash` (the authoritative command named in AGENTS.md), an engine job in the M3 CI workflow, `docs/PARENT_EXECUTION.md`, MILESTONE-0004 and ADR-0002. Moved the `native_parent` test module to the end of the file (clippy).
+- Refreshed stale `.agent/current` task and next-step records; closed M0 environment blockers.
+
+Not done: live restart against a persisted cache, Python submission of parents, repricing policy, decision snapshot, CI run (needs push).
