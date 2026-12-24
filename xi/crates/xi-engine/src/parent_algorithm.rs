@@ -36,8 +36,12 @@
 //! and submit a new parent), and children on other instruments or venues.
 //!
 //! Primary order parameters (`exec_algorithm_params`): `xi_policy`,
-//! `xi_interval_secs` (whole seconds between policy evaluations, default 1) and the
-//! parameters of the chosen policy.
+//! `xi_interval_secs` (whole seconds between policy evaluations, default 1),
+//! `xi_start_at_ns` and the parameters of the chosen policy.
+//!
+//! `xi_start_at_ns` (UNIX nanoseconds) lets a parent be submitted before the session it
+//! trades in. Until that time, and until a quote from that time or later has arrived,
+//! the policy is not asked and no child exists; schedules are measured from it.
 
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -81,6 +85,7 @@ use crate::{
 const POLICY_PARAM: &str = "xi_policy";
 const DEFAULT_POLICY: &str = "slice";
 const INTERVAL_PARAM: &str = "xi_interval_secs";
+const START_PARAM: &str = "xi_start_at_ns";
 const INTENT_TAG: &str = "xi:intent=";
 const REPLACES_TAG: &str = "xi:replaces=";
 const DECISION_TAG: &str = "xi:decision=";
@@ -213,6 +218,8 @@ struct Plan {
     policy_name: String,
     policy: Box<dyn ChildPolicy>,
     interval_secs: u64,
+    /// Earliest time to trade; also the oldest quote that may be traded on.
+    start_at_ns: Option<u64>,
     side: Side,
     limit: Option<i64>,
     terms: Terms,
@@ -264,6 +271,9 @@ impl Plan {
             Some(Ok(secs)) if (1..=u64::MAX / 1_000_000_000).contains(&secs) => secs,
             Some(_) => return Err("XI_INVALID_INTERVAL"),
         };
+        let start_at_ns = values.get(START_PARAM)
+            .map(|v| v.parse::<u64>().map_err(|_| "XI_INVALID_START"))
+            .transpose()?;
         let policy_name = values.get(POLICY_PARAM).map_or(DEFAULT_POLICY, String::as_str).to_owned();
         let factory = custom.get(&policy_name).copied()
             .or_else(|| policy::builtin(&policy_name))
@@ -279,7 +289,11 @@ impl Plan {
             }
         }
         let policy = factory(&PolicyParams { values, target, precision, limited: limit.is_some() })?;
-        Ok(Self { policy_name, policy, interval_secs, side, limit, terms })
+        Ok(Self { policy_name, policy, interval_secs, start_at_ns, side, limit, terms })
+    }
+
+    fn needs_quotes(&self) -> bool {
+        self.start_at_ns.is_some() || self.policy.needs_quotes()
     }
 }
 
@@ -500,7 +514,8 @@ impl XiParentAlgorithm {
         ExecutionAlgorithmNative::exec_algorithm_core_mut(self)
             .clock_mut()
             .set_timer(primary_id.as_str(), Duration::from_secs(plan.interval_secs), None, None, None, None, None)?;
-        let (quotes, trades) = (plan.policy.needs_quotes(), plan.policy.needs_trades());
+        let (quotes, trades) = (plan.needs_quotes(), plan.policy.needs_trades());
+        let plan_start = plan.start_at_ns.unwrap_or(0);
         let filled = u64::try_from(ledger.filled())?;
         self.parents.insert(primary_id, ParentRecord {
             market_volume: plan.policy.resume_volume(filled),
@@ -510,7 +525,7 @@ impl XiParentAlgorithm {
             precision: envelope.quantity().precision,
             strategy_id: envelope.strategy_id(),
             instrument_id,
-            start_ns: envelope.ts_init().as_u64(),
+            start_ns: envelope.ts_init().as_u64().max(plan_start),
             replacing: None,
             envelope_closed: false,
             finished: false,
@@ -526,9 +541,9 @@ impl XiParentAlgorithm {
 
     /// Drop market data that no unfinished parent needs.
     fn release_feeds(&mut self, instrument_id: InstrumentId) {
-        let needed = |need: fn(&dyn ChildPolicy) -> bool| self.parents.values()
-            .any(|r| !r.finished && r.instrument_id == instrument_id && need(r.plan.policy.as_ref()));
-        let (quotes, trades) = (needed(|p| p.needs_quotes()), needed(|p| p.needs_trades()));
+        let needed = |need: fn(&Plan) -> bool| self.parents.values()
+            .any(|r| !r.finished && r.instrument_id == instrument_id && need(&r.plan));
+        let (quotes, trades) = (needed(Plan::needs_quotes), needed(|p| p.policy.needs_trades()));
         if !quotes && self.quote_feeds.remove(&instrument_id) {
             self.unsubscribe_quotes(instrument_id, None, None);
         }
@@ -554,6 +569,19 @@ impl XiParentAlgorithm {
         log::info!("Recovered parent {primary_id} with {} children", children.len());
         self.maybe_finish(primary_id);
         self.evaluate(primary_id)
+    }
+
+    /// A parent with a start time waits for it and for a quote from no earlier, so one
+    /// submitted between sessions cannot trade on the previous session's last price.
+    fn started(&self, record: &ParentRecord) -> bool {
+        if record.plan.start_at_ns.is_none() {
+            return true;
+        }
+        let core = ExecutionAlgorithmNative::exec_algorithm_core(self);
+        let now = core.clock_rc().borrow().timestamp_ns().as_u64();
+        now >= record.start_ns
+            && core.cache_ref().quote(&record.instrument_id)
+                .is_some_and(|q| q.ts_event.as_u64() >= record.start_ns)
     }
 
     /// What the policy may see now, or `None` while a child is in transition.
@@ -609,6 +637,9 @@ impl XiParentAlgorithm {
                 return Ok(());
             }
             _ => return Ok(()),
+        }
+        if !self.started(record) {
+            return Ok(());
         }
         let Some(view) = self.view(primary_id)? else { return Ok(()) };
         let decision = self.parents[&primary_id].plan.policy.decide(&view);

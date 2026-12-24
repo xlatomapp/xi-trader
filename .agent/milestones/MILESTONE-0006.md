@@ -1,6 +1,6 @@
 # MILESTONE-0006 — M5 advanced execution algorithms
 
-Status: verifying — exit criterion passes locally; CI confirmation and squash merge pending
+Status: completed — CI run 51575164276 passed; squash-merged at bc2eb424
 
 ## Scope
 
@@ -8,7 +8,7 @@ Pluggable child policy over the M3 parent, repricing, a decision record per chil
 
 ## Exit criteria
 
-- [x] EC-001: Deterministic simulation comparing algorithms, participation/scheduling and cancellation contracts. (Local evidence below; CI run pending.)
+- [x] EC-001: Deterministic simulation comparing algorithms, participation/scheduling and cancellation contracts. (Local evidence below; confirmed by CI run 51575164276.)
 
 ## Non-goals
 
@@ -32,9 +32,9 @@ A venue-refused cancel left the ledger child pending cancel forever, so the pare
 - Slippage figures from the comparison describe one random path; they do not rank the policies.
 - The simulated venue has no queue model here, so resting fills are not realistic fill-rate evidence.
 - Restart recovery of these policies is covered by replay and unit tests, not a live restart.
-- Policies do not check quote age: a parent submitted between sessions can trade on the previous session's last quote (found 2026-12-23, fix planned in MILESTONE-0018).
+- Policies do not check quote age: a parent submitted between sessions can trade on the previous session's last quote (found 2026-12-23, fixed by `xi_start_at_ns` in MILESTONE-0018).
 - Python strategies cannot yet submit Xi parents.
 
 ## Next
 
-CI confirmation, squash merge, then MILESTONE-0018 (reference strategy and look-ahead controls); M6 is deferred.
+Merged; MILESTONE-0018 (reference strategy and look-ahead controls); M6 is deferred.

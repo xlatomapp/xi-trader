@@ -156,7 +156,8 @@ fn instrument() -> InstrumentAny {
     )
 }
 
-/// One second of market: quote on the second, trade half a second later.
+/// One second of market: quote on the second, trade half a second later. A zero bid
+/// means no data that second.
 #[derive(Clone, Copy)]
 struct Tick {
     bid: i64,
@@ -267,6 +268,7 @@ fn run_rejecting(order: ParentSpec, market: &[Tick], cancel_on_quote: Option<usi
 
     let mut data = Vec::new();
     for (i, t) in market.iter().enumerate() {
+        if t.bid == 0 { continue; }
         let at = (i as u64 + 1) * SEC;
         data.push(Data::Quote(QuoteTick::new(id, cents(t.bid), cents(t.ask), size(t.bid_size),
             size(t.ask_size), at.into(), at.into())));
@@ -557,6 +559,7 @@ fn invalid_envelopes_are_denied() {
         (buy(&[("xi_policy", "nope")]), "XI_UNKNOWN_POLICY"),
         (buy(TWAP).with("xi_slice_qty", "0.1"), "XI_UNKNOWN_PARAMETER"),
         (buy(TWAP).with("xi_interval_secs", "0"), "XI_INVALID_INTERVAL"),
+        (buy(TWAP).with("xi_start_at_ns", "09:30"), "XI_INVALID_START"),
         (ParentSpec { quantity: "1.0", ..buy(TWAP) }, "XI_INVALID_PRECISION"),
     ] {
         let r = run(order, &flat_market(3), None, 0);
@@ -577,4 +580,51 @@ fn policy_names_are_validated() {
     assert!(algorithm.register_policy("a;b", factory).is_err());
     algorithm.register_policy("mine", factory).unwrap();
     assert!(algorithm.register_policy("mine", factory).is_err());
+}
+
+/// A parent submitted between sessions (t=1) for an open at t=10. The first quote after
+/// the open is late (t=13) and far from the old price.
+#[test]
+fn a_start_time_blocks_trading_until_a_quote_from_after_it() {
+    let quiet = Tick { bid: 0, ask: 0, bid_size: 0, ask_size: 0, traded: 0 };
+    let old = Tick { bid: 100_000, ask: 100_002, bid_size: 5000, ask_size: 5000, traded: 400 };
+    let premarket = Tick { bid: 101_000, ask: 101_002, ..old };
+    let open = Tick { bid: 105_000, ask: 105_002, ..old };
+    let mut market = vec![quiet; 40];
+    market[0] = old;
+    market[8] = premarket;
+    for tick in &mut market[12..] { *tick = open; }
+
+    const SLICE: Params = &[("xi_slice_qty", "0.500")];
+    for (name, params) in POLICIES.into_iter().chain([("slice", SLICE)]) {
+        for latency in [0, 300] {
+            let gated = buy(params).with("xi_urgency", "aggressive").with("xi_start_at_ns", "10000000000");
+            let gated = if name == "slice" {
+                buy(params).with("xi_start_at_ns", "10000000000")
+            } else { gated };
+            let run = run(gated, &market, None, latency);
+            let (envelope, children) = parent(&run);
+            let report = run.published.borrow().last().unwrap().clone();
+            assert_eq!(replay_parent(&envelope, &children).unwrap(), report);
+            assert!(report.filled > 0, "{name} never traded");
+            for child in &children {
+                assert!(child.ts_init().as_u64() >= 13 * SEC, "{name} traded before a fresh quote");
+                assert!(child.avg_px().is_none_or(|px| px >= Decimal::from(1050)), "{name} filled at an old price");
+            }
+            assert!(report.decisions.values().all(|d| d.bid == Some(105_000)), "{name} saw an old quote");
+        }
+    }
+    // Schedules are measured from the start time, not from submission.
+    let twap = run(buy(TWAP).with("xi_start_at_ns", "13000000000").with("xi_urgency", "aggressive"), &market, None, 0);
+    let (_, children) = parent(&twap);
+    assert_eq!(children.len(), 10);
+    assert!(children.iter().all(|c| atoms(c.quantity()) == 100));
+}
+
+#[test]
+fn a_parent_cancelled_before_its_start_never_trades() {
+    let run = run(buy(TWAP).with("xi_start_at_ns", "10000000000"), &flat_market(30), Some(5), 0);
+    let (envelope, children) = parent(&run);
+    assert!(children.is_empty() && envelope.is_closed());
+    assert_eq!(run.published.borrow().last().unwrap().state, ParentState::Cancelled);
 }
