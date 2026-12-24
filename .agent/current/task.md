@@ -12,5 +12,6 @@ milestone_id: MILESTONE-0001
 
 # Current Task
 
-M7 execution analytics (MILESTONE-0008): `xi_engine::tca`, reports and summaries. Local
-validation passed; CI confirmation and squash merge pending. See docs/EXECUTION_ANALYTICS.md.
+M8 market microstructure (MILESTONE-0009): `xi_engine::microstructure`, the `pressure`
+policy and the `xi_strategies::pressure` example. Local validation passed; CI confirmation
+and squash merge pending, after M7. See docs/MICROSTRUCTURE.md.

@@ -28,8 +28,8 @@ use xi_engine::{
     policy::{ChildPolicy, Decision, Placement, PolicyParams, PolicyView},
 };
 use xi_model::{
-    data::{Data, QuoteTick, TradeTick},
-    enums::{AccountType, AggressorSide, BookType, LiquiditySide, OmsType, OrderSide, OrderStatus, OrderType},
+    data::{BookOrder, Data, OrderBookDelta, QuoteTick, TradeTick},
+    enums::{AccountType, AggressorSide, BookAction, BookType, LiquiditySide, OmsType, OrderSide, OrderStatus, OrderType},
     events::{OrderCancelRejected, OrderEventAny},
     identifiers::{ExecAlgorithmId, InstrumentId, StrategyId, Symbol, TradeId, Venue},
     instruments::{CryptoPerpetual, Instrument, InstrumentAny},
@@ -49,7 +49,11 @@ const POV: Params =
     &[("xi_policy", "pov"), ("xi_participation_bps", "1000"), ("xi_max_behind_qty", "0.050")];
 const ADAPTIVE: Params = &[("xi_policy", "adaptive"), ("xi_horizon_secs", "20"), ("xi_slices", "10"),
     ("xi_opportunity_qty", "3.000"), ("xi_max_ahead_bps", "2000")];
-const POLICIES: [(&str, Params); 4] = [("twap", TWAP), ("vwap", VWAP), ("pov", POV), ("adaptive", ADAPTIVE)];
+/// Every trade in these markets is a buy, so any excess size on the bid sets off a buyer.
+const PRESSURE: Params = &[("xi_policy", "pressure"), ("xi_horizon_secs", "20"), ("xi_slices", "10"),
+    ("xi_signal_secs", "3"), ("xi_signal_bps", "1"), ("xi_max_ahead_bps", "2000")];
+const POLICIES: [(&str, Params); 5] =
+    [("twap", TWAP), ("vwap", VWAP), ("pov", POV), ("adaptive", ADAPTIVE), ("pressure", PRESSURE)];
 
 #[derive(Clone)]
 struct ParentSpec {
@@ -214,6 +218,12 @@ fn run(order: ParentSpec, market: &[Tick], cancel_on_quote: Option<usize>, laten
 
 fn run_rejecting(order: ParentSpec, market: &[Tick], cancel_on_quote: Option<usize>, latency_ms: u64,
                  reject_cancel_on_quote: Option<usize>) -> Run {
+    run_with_book(order, market, cancel_on_quote, latency_ms, reject_cancel_on_quote, None)
+}
+
+/// With `book`, the venue also trades on it and it is published as order book updates.
+fn run_with_book(order: ParentSpec, market: &[Tick], cancel_on_quote: Option<usize>, latency_ms: u64,
+                 reject_cancel_on_quote: Option<usize>, book: Option<Vec<Data>>) -> Run {
     let mut engine =
         BacktestEngine::new(BacktestEngineConfig { bypass_logging: true, ..Default::default() }).unwrap();
     let ns = latency_ms * 1_000_000;
@@ -225,7 +235,7 @@ fn run_rejecting(order: ParentSpec, market: &[Tick], cancel_on_quote: Option<usi
                 .venue(Venue::from("BINANCE"))
                 .oms_type(OmsType::Netting)
                 .account_type(AccountType::Margin)
-                .book_type(BookType::L1_MBP)
+                .book_type(if book.is_some() { BookType::L2_MBP } else { BookType::L1_MBP })
                 .starting_balances(vec![Money::from("1_000_000 USDT")])
                 .fee_model(FeeModelAny::MakerTaker(MakerTakerFeeModel::zero()).into())
                 .maybe_latency_model(latency.map(Into::into))
@@ -266,7 +276,7 @@ fn run_rejecting(order: ParentSpec, market: &[Tick], cancel_on_quote: Option<usi
         })
         .unwrap();
 
-    let mut data = Vec::new();
+    let mut data = book.unwrap_or_default();
     for (i, t) in market.iter().enumerate() {
         if t.bid == 0 { continue; }
         let at = (i as u64 + 1) * SEC;
@@ -391,7 +401,7 @@ fn check(run: &Run, market: &[Tick], max_ahead: u64) -> Outcome {
 }
 
 fn ahead(name: &str) -> u64 {
-    if name == "adaptive" { 200 } else { 0 }
+    if matches!(name, "adaptive" | "pressure") { 200 } else { 0 }
 }
 
 #[test]
@@ -410,10 +420,14 @@ fn policies_compare_deterministically_on_one_market() {
             outcomes.insert((name, urgency), outcome);
         }
     }
-    for name in ["twap", "vwap", "adaptive"] {
+    for name in ["twap", "vwap", "adaptive", "pressure"] {
         for urgency in ["passive", "neutral", "aggressive"] {
             let o = &outcomes[&(name, urgency)];
             assert_eq!((o.state, o.filled), (ParentState::Completed, 1000), "{name} {urgency}");
+        }
+        if name == "pressure" {
+            // It ran ahead at every urgency here, so urgency need not change when it ends.
+            continue;
         }
         // Urgency trades certainty for spread: it finishes sooner and rests less.
         let (passive, aggressive) = (&outcomes[&(name, "passive")], &outcomes[&(name, "aggressive")]);
@@ -426,6 +440,7 @@ fn policies_compare_deterministically_on_one_market() {
     assert_eq!(sizes("twap"), vec![100; 10]);
     assert_ne!(sizes("twap"), sizes("vwap"));
     assert_ne!(sizes("twap"), sizes("adaptive"));
+    assert_ne!(sizes("twap"), sizes("pressure"));
 }
 
 #[test]
@@ -627,4 +642,49 @@ fn a_parent_cancelled_before_its_start_never_trades() {
     let (envelope, children) = parent(&run);
     assert!(children.is_empty() && envelope.is_closed());
     assert_eq!(run.published.borrow().last().unwrap().state, ParentState::Cancelled);
+}
+
+/// The touch is balanced throughout; only the levels behind it, or recent trades, differ.
+#[test]
+fn pressure_reads_the_order_book_and_records_what_it_saw() {
+    let market = flat_market(30);
+    let levels = |behind: [u64; 2]| -> Vec<Data> {
+        let sides = [(OrderSide::Buy, 100_000, 1000), (OrderSide::Buy, 99_990, behind[0]),
+            (OrderSide::Sell, 100_002, 1000), (OrderSide::Sell, 100_012, behind[1])];
+        // Once for the venue before the parent exists, and again as the snapshot a feed
+        // sends to a new subscriber.
+        [SEC / 2, SEC + SEC / 4].into_iter().flat_map(|at| {
+            sides.into_iter().enumerate().map(move |(i, (side, price, shown))| {
+                let order = BookOrder::new(side, cents(price), size(shown), i as u64 + 1);
+                let flags = if i == 3 { 128 } else { 0 };
+                Data::BookDelta(OrderBookDelta::new(instrument().id(), BookAction::Add, order, flags, i as u64,
+                    at.into(), at.into()))
+            })
+        }).collect()
+    };
+    let order = |side| ParentSpec { side, ..buy(PRESSURE).with("xi_urgency", "aggressive").with("xi_signal_bps", "5000")
+        .with("xi_depth_levels", "5") };
+    let run = |side, book| {
+        let run = run_with_book(order(side), &market, None, 0, None, book);
+        check(&run, &market, 200);
+        let (envelope, children) = parent(&run);
+        let report = replay_parent(&envelope, &children).unwrap();
+        children.iter().map(|c| (atoms(c.quantity()), report.decisions[&c.client_order_id()].clone())).collect::<Vec<_>>()
+    };
+    let plain = vec![100; 10];
+    let sizes = |rows: &[(u64, xi_engine::parent_algorithm::DecisionRecord)]| rows.iter().map(|r| r.0).collect::<Vec<_>>();
+
+    // 9.000 against 1.000 in total is 8000 basis points, and every trade is a buy.
+    let pressed = run(OrderSide::Buy, Some(levels([8000, 1])));
+    let first = pressed.iter().find(|r| r.0 > 100).expect("ran ahead");
+    let seen = first.1.pressure.unwrap();
+    assert!(seen.warm && seen.trades == Some(10_000) && seen.book.unwrap() > 7_900, "{seen:?}");
+    assert_ne!(sizes(&pressed), plain);
+    // The same market offers a seller no reason to hurry, nor a buyer facing a heavy ask.
+    assert_eq!(sizes(&run(OrderSide::Sell, Some(levels([8000, 1])))), plain);
+    assert_eq!(sizes(&run(OrderSide::Buy, Some(levels([1, 8000])))), plain);
+    // Without a book the signal is missing, not guessed from the touch.
+    let blind = run(OrderSide::Buy, None);
+    assert_eq!(sizes(&blind), plain);
+    assert!(blind.iter().all(|r| r.1.pressure.unwrap().book.is_none()));
 }

@@ -12,12 +12,16 @@
 //! - `vwap`: quantity per time bucket following a supplied volume curve.
 //! - `pov`: a fixed share of the volume traded since the parent started.
 //! - `adaptive`: `twap` that may run ahead when enough size is offered at a tight spread.
+//! - `pressure`: `twap` that may run ahead when the market is about to move against it (M8).
 //!
 //! Quantities are instrument size atoms and prices are instrument price atoms.
 
-use std::{collections::BTreeMap, fmt::Debug};
+use std::{collections::BTreeMap, fmt::Debug, num::NonZeroUsize};
 
-use crate::native_parent::decimal_atoms;
+use crate::{
+    microstructure::{Config, Depth, Snapshot, Touch, bps},
+    native_parent::decimal_atoms,
+};
 
 const BPS: u128 = 10_000;
 const NANOS_PER_SEC: u64 = 1_000_000_000;
@@ -43,6 +47,46 @@ pub struct Working {
     pub remaining: u64,
 }
 
+/// Market signals a policy asks its host to follow.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SignalNeeds {
+    pub config: Config,
+    /// Order book levels to read; `None` when quotes and trades are enough.
+    pub levels: Option<NonZeroUsize>,
+}
+
+/// Market signals at the time of a decision, followed since the parent was registered.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Signals {
+    pub features: Snapshot,
+    /// `None` unless levels were asked for and the book has both sides.
+    pub depth: Option<Depth>,
+}
+
+/// Buying pressure in basis points, from -10000 (all selling) to 10000 (all buying).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Pressure {
+    /// The signals cover their whole window.
+    pub warm: bool,
+    /// Resting size: the order book if levels were asked for, otherwise the touch.
+    pub book: Option<i64>,
+    /// Signed traded volume.
+    pub trades: Option<i64>,
+}
+
+impl SignalNeeds {
+    /// Missing book levels are reported as missing, never replaced by the touch.
+    #[must_use]
+    pub fn pressure(&self, signals: &Signals) -> Pressure {
+        let features = &signals.features;
+        let book = match self.levels {
+            Some(_) => signals.depth.as_ref().and_then(Depth::imbalance),
+            None => features.touch.as_ref().map(Touch::imbalance),
+        };
+        Pressure { warm: features.warm, book: book.map(bps), trades: features.traded.imbalance().map(bps) }
+    }
+}
+
 /// Everything a policy may base a decision on.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PolicyView {
@@ -60,6 +104,8 @@ pub struct PolicyView {
     pub quote: Option<Quote>,
     /// Volume traded in the instrument since the parent started (policies that need trades).
     pub market_volume: u64,
+    /// Present only for a policy that asks for them with [`ChildPolicy::signals`].
+    pub signals: Option<Signals>,
     pub price_tick: i64,
     pub lot: u64,
     pub min_quantity: u64,
@@ -167,6 +213,10 @@ pub trait ChildPolicy: Debug {
     fn needs_trades(&self) -> bool {
         false
     }
+    /// Market signals to follow for this parent.
+    fn signals(&self) -> Option<SignalNeeds> {
+        None
+    }
     /// Market volume to assume when resuming a parent whose observed volume was lost.
     fn resume_volume(&self, _filled: u64) -> u64 {
         0
@@ -235,6 +285,7 @@ pub fn builtin(name: &str) -> Option<PolicyFactory> {
         "vwap" => Some(vwap),
         "pov" => Some(pov),
         "adaptive" => Some(adaptive),
+        "pressure" => Some(pressure),
         _ => None,
     }
 }
@@ -321,6 +372,16 @@ impl Tactic {
         } else {
             Decision::Submit { quantity, placement: Placement::Cross, finish }
         })
+    }
+
+    /// Take up to `size`, but no more than `max_ahead_bps` of the target beyond the schedule.
+    fn run_ahead(&self, view: &PolicyView, due: u64, max_ahead_bps: u64, size: u64) -> Option<Decision> {
+        if !view.can_cross() {
+            return None;
+        }
+        let ahead = u128::from(view.target) * u128::from(max_ahead_bps) / BPS;
+        let ceiling = (u128::from(due) + ahead).min(u128::from(view.target)) as u64;
+        self.take(view, ceiling.saturating_sub(view.filled).min(size), false)
     }
 
     fn drifted(&self, view: &PolicyView, working: Working) -> bool {
@@ -512,14 +573,9 @@ impl ChildPolicy for Adaptive {
             && let (Some(quote), Some((_, size))) = (view.quote, view.far())
             && size >= self.opportunity
             && quote.ask.saturating_sub(quote.bid) <= self.tight_ticks.saturating_mul(view.price_tick)
-            && view.can_cross()
+            && let Some(decision) = self.tactic.run_ahead(view, due, self.max_ahead_bps, size)
         {
-            let ahead = u128::from(view.target) * u128::from(self.max_ahead_bps) / BPS;
-            let ceiling = (u128::from(due) + ahead).min(u128::from(view.target)) as u64;
-            let want = ceiling.saturating_sub(view.filled).min(size);
-            if let Some(decision) = self.tactic.take(view, want, false) {
-                return decision;
-            }
+            return decision;
         }
         self.tactic.track(view, due, ended)
     }
@@ -540,8 +596,70 @@ fn adaptive(p: &PolicyParams) -> Result<Box<dyn ChildPolicy>, &'static str> {
     }))
 }
 
+/// `twap` that takes liquidity early when resting size and recent trades both press
+/// against the parent. Without usable signals it is `twap`.
+#[derive(Debug)]
+struct PressureAware {
+    curve: Curve,
+    tactic: Tactic,
+    needs: SignalNeeds,
+    threshold_bps: i64,
+    max_ahead_bps: u64,
+}
+
+impl PressureAware {
+    fn adverse(&self, view: &PolicyView) -> bool {
+        let Some(pressure) = view.signals.as_ref().map(|s| self.needs.pressure(s)) else { return false };
+        let against = |value: Option<i64>| value.is_some_and(|v| match view.side {
+            Side::Buy => v >= self.threshold_bps,
+            Side::Sell => v <= -self.threshold_bps,
+        });
+        pressure.warm && against(pressure.book) && against(pressure.trades)
+    }
+}
+
+impl ChildPolicy for PressureAware {
+    fn version(&self) -> u32 { 1 }
+    fn due(&self, view: &PolicyView) -> u64 { self.curve.due(view) }
+    fn signals(&self) -> Option<SignalNeeds> { Some(self.needs) }
+    fn decide(&self, view: &PolicyView) -> Decision {
+        let (due, ended) = (self.curve.due(view), self.curve.ended(view));
+        if !ended
+            && self.adverse(view)
+            && let Some((_, size)) = view.far()
+            && let Some(decision) = self.tactic.run_ahead(view, due, self.max_ahead_bps, size)
+        {
+            return decision;
+        }
+        self.tactic.track(view, due, ended)
+    }
+}
+
+fn pressure(p: &PolicyParams) -> Result<Box<dyn ChildPolicy>, &'static str> {
+    p.allow(&[&TACTIC_KEYS[..], &["xi_horizon_secs", "xi_slices", "xi_signal_secs", "xi_signal_bps",
+        "xi_depth_levels", "xi_max_ahead_bps"]].concat())?;
+    let curve = even_curve(p)?;
+    let tactic = Tactic::parse(p, Some(curve.largest_bucket(p.target)))?;
+    let window = p.whole("xi_signal_secs", 1..=86_400, "XI_INVALID_SIGNAL_WINDOW")?.unwrap_or(30);
+    let levels = p.whole("xi_depth_levels", 1..=1_000, "XI_INVALID_DEPTH_LEVELS")?;
+    Ok(Box::new(PressureAware {
+        curve,
+        tactic,
+        needs: SignalNeeds {
+            config: Config { window_ns: window * NANOS_PER_SEC, ..Config::default() },
+            levels: levels.and_then(|n| NonZeroUsize::new(n as usize)),
+        },
+        threshold_bps: p.whole("xi_signal_bps", 1..=10_000, "XI_INVALID_SIGNAL_THRESHOLD")?.unwrap_or(3_000) as i64,
+        max_ahead_bps: p.whole("xi_max_ahead_bps", 0..=10_000, "XI_INVALID_MAX_AHEAD")?.unwrap_or(1_000),
+    }))
+}
+
 #[cfg(test)]
 mod tests {
+    use rust_decimal::Decimal;
+
+    use crate::microstructure::TradeFlow;
+
     use super::*;
 
     const SEC: u64 = NANOS_PER_SEC;
@@ -558,7 +676,7 @@ mod tests {
             now_ns: 0, start_ns: 0, side: Side::Buy, limit: None, target, filled: 0,
             available: target, children: 0, working: None,
             quote: Some(Quote { bid: 99, ask: 101, bid_size: 50, ask_size: 50 }),
-            market_volume: 0, price_tick: 1, lot: 1, min_quantity: 1,
+            market_volume: 0, signals: None, price_tick: 1, lot: 1, min_quantity: 1,
         }
     }
 
@@ -647,6 +765,64 @@ mod tests {
         assert_eq!(p.decide(&ahead), Decision::Wait, "the ceiling caps running ahead");
     }
 
+    /// Signals with the given size shown on each side and volume traded on each side.
+    fn signals(warm: bool, shown: [i64; 2], traded: [i64; 2]) -> Option<Signals> {
+        let [bid_size, ask_size, buy, sell] = [shown[0], shown[1], traded[0], traded[1]].map(Decimal::from);
+        Some(Signals {
+            features: Snapshot {
+                at_ns: 0, warm,
+                touch: Some(Touch { bid: Decimal::from(99), ask: Decimal::from(101), bid_size, ask_size, event_ns: 0 }),
+                average_spread: None,
+                traded: TradeFlow { buy, sell, trades: 1, ..TradeFlow::default() },
+                quote_flow: Decimal::ZERO, impact: None, impact_slope: None,
+            },
+            depth: None,
+        })
+    }
+
+    #[test]
+    fn pressure_runs_ahead_only_when_size_and_trades_both_press_against_it() {
+        let values = [("xi_policy", "pressure"), ("xi_horizon_secs", "10"), ("xi_slices", "10"),
+            ("xi_signal_bps", "5000"), ("xi_max_ahead_bps", "2000")];
+        let p = build(100, false, &values).unwrap();
+        let early = submit(30, Placement::Cross);
+        let plain = submit(10, Placement::Join);
+        let decide = |side, signals| p.decide(&PolicyView { side, signals, ..view(100) });
+        // 75 against 25 is exactly 5000 basis points.
+        assert_eq!(decide(Side::Buy, signals(true, [75, 25], [75, 25])), early);
+        assert_eq!(decide(Side::Sell, signals(true, [25, 75], [25, 75])), early);
+        for (side, signals) in [
+            (Side::Buy, None),
+            (Side::Buy, signals(false, [75, 25], [75, 25])),
+            (Side::Buy, signals(true, [74, 26], [75, 25])),
+            (Side::Buy, signals(true, [75, 25], [74, 26])),
+            (Side::Buy, signals(true, [75, 25], [0, 0])),
+            (Side::Buy, signals(true, [25, 75], [25, 75])),
+            (Side::Sell, signals(true, [75, 25], [75, 25])),
+        ] {
+            assert_eq!(decide(side, signals.clone()), plain, "{side:?} {signals:?}");
+        }
+        let ahead = PolicyView { filled: 30, available: 70, signals: signals(true, [9, 1], [9, 1]), ..view(100) };
+        assert_eq!(p.decide(&ahead), Decision::Wait, "the ceiling caps running ahead");
+        let limited = build(100, true, &values).unwrap();
+        let beyond = PolicyView { limit: Some(100), signals: signals(true, [9, 1], [9, 1]), ..view(100) };
+        assert_eq!(limited.decide(&beyond), plain, "never past the parent limit");
+    }
+
+    #[test]
+    fn pressure_from_the_book_is_never_replaced_by_the_touch() {
+        let p = build(100, false, &[("xi_policy", "pressure"), ("xi_horizon_secs", "10"), ("xi_slices", "10"),
+            ("xi_depth_levels", "5")]).unwrap();
+        let mut v = PolicyView { signals: signals(true, [9, 1], [9, 1]), ..view(100) };
+        assert_eq!(p.decide(&v), submit(10, Placement::Join), "the book is missing");
+        let level = |price: i64, size: i64| (Decimal::from(price), Decimal::from(size));
+        for (bid, expected) in [(90, submit(20, Placement::Cross)), (10, submit(10, Placement::Join))] {
+            v.signals.as_mut().unwrap().depth =
+                Some(Depth { event_ns: 0, bids: vec![level(99, bid)], asks: vec![level(101, 100 - bid)] });
+            assert_eq!(p.decide(&v), expected);
+        }
+    }
+
     #[test]
     fn children_respect_lots_and_never_strand_a_remainder() {
         let v = |available| PolicyView { lot: 5, min_quantity: 10, available, ..view(100) };
@@ -676,5 +852,8 @@ mod tests {
         assert_eq!(refuse("pov", &[("xi_participation_bps", "10001")]), "XI_INVALID_PARTICIPATION");
         assert_eq!(refuse("pov", &[("xi_participation_bps", "100")]), "XI_INVALID_MAX_BEHIND");
         assert_eq!(refuse("adaptive", &timed), "XI_INVALID_OPPORTUNITY");
+        assert_eq!(refuse("pressure", &[timed[0], timed[1], ("xi_signal_secs", "0")]), "XI_INVALID_SIGNAL_WINDOW");
+        assert_eq!(refuse("pressure", &[timed[0], timed[1], ("xi_signal_bps", "0")]), "XI_INVALID_SIGNAL_THRESHOLD");
+        assert_eq!(refuse("pressure", &[timed[0], timed[1], ("xi_depth_levels", "0")]), "XI_INVALID_DEPTH_LEVELS");
     }
 }

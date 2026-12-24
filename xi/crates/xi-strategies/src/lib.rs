@@ -6,4 +6,5 @@
 pub mod backtest;
 pub mod daily;
 pub mod markov;
+pub mod pressure;
 pub mod rotation;

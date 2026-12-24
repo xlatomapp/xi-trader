@@ -1,4 +1,4 @@
-# Parent execution (M3, M5)
+# Parent execution (M3, M5, M8)
 
 Xi parents are institutional orders whose lifecycle and quantity accounting Xi
 owns, executed through ordinary NautilusTrader child orders. Design decisions:
@@ -50,6 +50,7 @@ so a misspelling is never ignored.
 | `vwap` | Buckets weighted by a curve you supply | `xi_horizon_secs`, `xi_volume_curve` (`"4,3,2,3,4"`) |
 | `pov` | Share of volume traded since the start | `xi_participation_bps`, and `xi_max_behind_qty` when neutral |
 | `adaptive` | `twap`, running ahead when size is offered | `xi_horizon_secs`, `xi_slices`, `xi_opportunity_qty` |
+| `pressure` | `twap`, running ahead when the market presses against it | `xi_horizon_secs`, `xi_slices` |
 
 `xi_start_at_ns` (any policy, UNIX nanoseconds) is the earliest time to trade, for a
 parent submitted before its session opens. The policy is not asked until that time has
@@ -71,7 +72,15 @@ Options for every policy except `slice`:
 `xi_opportunity_qty` and the spread is at most `xi_tight_ticks` (default 1), up to
 `xi_max_ahead_bps` of the target ahead of schedule (default 1000).
 
-A child never commits more than is due (plus the adaptive allowance) and is never
+`pressure` also takes liquidity when resting size and signed trades both lean against the
+parent (towards buying for a buyer) by at least `xi_signal_bps` (default 3000, out of
+10000), up to `xi_max_ahead_bps` ahead of schedule (default 1000). Trades are counted over
+`xi_signal_secs` (default 30). Resting size is the touch, or the best `xi_depth_levels`
+levels if you set it, which needs an order book feed. Until a whole window has been
+followed, or when a signal is missing, it is plain `twap`. See
+[MICROSTRUCTURE.md](MICROSTRUCTURE.md).
+
+A child never commits more than is due (plus the `adaptive` or `pressure` allowance) and is never
 priced beyond the parent limit. At the horizon the remainder is taken; if the limit
 does not allow that, or the remainder is below the instrument minimum, the parent
 ends `Cancelled` with its shortfall in the report. `pov` has no horizon and runs
@@ -120,7 +129,8 @@ a strategy or risk decision: submit a new parent or cancel the current one.
 - To reprice or cross, the working child is cancelled first and replaced only once
   the cancel is confirmed, so the two can never both fill. A refused cancel is retried.
 - `ParentReport::decisions` holds what the policy saw for each child: policy and
-  version, time, bid, ask, filled, due and market volume. It is mirrored in the child's
+  version, time, bid, ask, filled, due, market volume and, for policies that use market
+  signals, the pressure seen. It is mirrored in the child's
   `xi:decision=` tag.
 - Cancelling the envelope (strategy `cancel_order`) stops new children and
   cancels working ones; the parent drains to `Cancelled`.
@@ -151,6 +161,10 @@ untouched and logged for the operator.
 - After a restart `pov` counts volume from its filled quantity, so volume traded while
   it was down is ignored.
 - `pov` counts all printed volume, which on a live feed includes its own fills.
+- After a restart market signals start empty, so `pressure` is `twap` for one window.
+- With `xi_depth_levels` the algorithm subscribes to managed L2 book deltas. If another
+  component already manages that book differently, such as from depth snapshots, the
+  native engine logs a refusal and the policy reads the book that component keeps.
 - Restart recovery is exercised through replay of cached history; a live
   restart against a persisted cache has not been run end to end.
 - Python strategies cannot yet submit Xi parents through the facade.

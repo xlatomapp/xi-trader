@@ -61,8 +61,8 @@ use nautilus_trading::{
 use rust_decimal::{Decimal, prelude::ToPrimitive};
 use ustr::Ustr;
 use xi_model::{
-    data::TradeTick,
-    enums::{OrderSide, OrderType, TimeInForce},
+    data::{QuoteTick, TradeTick},
+    enums::{BookType, OrderSide, OrderType, TimeInForce},
     events::{
         OrderAccepted, OrderCancelRejected, OrderCanceled, OrderDenied, OrderEventAny,
         OrderExpired, OrderFillVoided, OrderFilled, OrderPendingCancel, OrderRejected,
@@ -76,9 +76,10 @@ use xi_model::{
 use crate::{
     native_parent::decimal_atoms,
     parent::{ChildIntent, ChildState, Parent, ParentState},
+    microstructure::{Depth, Microstructure},
     policy::{
         self, CancelReason, ChildPolicy, Decision, Placement, PolicyFactory, PolicyParams,
-        PolicyView, Quote, Side, Working,
+        PolicyView, Pressure, Quote, Side, Signals, Working,
     },
 };
 
@@ -108,28 +109,42 @@ pub struct DecisionRecord {
     pub filled: u64,
     pub due: u64,
     pub market_volume: u64,
+    /// Buying pressure seen, for policies that ask for market signals.
+    pub pressure: Option<Pressure>,
 }
 
 impl DecisionRecord {
     fn tag(&self) -> Ustr {
-        let price = |p: Option<i64>| p.map_or_else(|| "none".to_owned(), |p| p.to_string());
-        Ustr::from(&format!("{DECISION_TAG}{};{};{};{};{};{};{};{}", self.policy, self.version,
-            self.at_ns, price(self.bid), price(self.ask), self.filled, self.due, self.market_volume))
+        let optional = |v: Option<i64>| v.map_or_else(|| "none".to_owned(), |v| v.to_string());
+        let mut tag = format!("{DECISION_TAG}{};{};{};{};{};{};{};{}", self.policy, self.version,
+            self.at_ns, optional(self.bid), optional(self.ask), self.filled, self.due, self.market_volume);
+        if let Some(p) = self.pressure {
+            tag.push_str(&format!(";{};{};{}", p.warm, optional(p.book), optional(p.trades)));
+        }
+        Ustr::from(&tag)
     }
 
     fn parse(value: &str) -> Option<Self> {
-        let price = |v: &str| if v == "none" { Some(None) } else { v.parse().ok().map(Some) };
-        let [policy, version, at_ns, bid, ask, filled, due, volume] =
-            value.split(';').collect::<Vec<_>>().try_into().ok()?;
+        let optional = |v: &str| if v == "none" { Some(None) } else { v.parse().ok().map(Some) };
+        let fields: Vec<&str> = value.split(';').collect();
+        let (seen, pressure) = fields.split_at_checked(8)?;
+        let [policy, version, at_ns, bid, ask, filled, due, volume] = seen.try_into().ok()?;
         Some(Self {
             policy: policy.to_owned(),
             version: version.parse().ok()?,
             at_ns: at_ns.parse().ok()?,
-            bid: price(bid)?,
-            ask: price(ask)?,
+            bid: optional(bid)?,
+            ask: optional(ask)?,
             filled: filled.parse().ok()?,
             due: due.parse().ok()?,
             market_volume: volume.parse().ok()?,
+            pressure: match pressure {
+                [] => None,
+                [warm, book, trades] => Some(Pressure {
+                    warm: warm.parse().ok()?, book: optional(book)?, trades: optional(trades)?,
+                }),
+                _ => return None,
+            },
         })
     }
 }
@@ -293,7 +308,15 @@ impl Plan {
     }
 
     fn needs_quotes(&self) -> bool {
-        self.start_at_ns.is_some() || self.policy.needs_quotes()
+        self.start_at_ns.is_some() || self.policy.needs_quotes() || self.policy.signals().is_some()
+    }
+
+    fn needs_trades(&self) -> bool {
+        self.policy.needs_trades() || self.policy.signals().is_some()
+    }
+
+    fn needs_book(&self) -> bool {
+        self.policy.signals().is_some_and(|s| s.levels.is_some())
     }
 }
 
@@ -437,6 +460,9 @@ struct ParentRecord {
     start_ns: u64,
     /// Volume traded since the start, for policies that need trades.
     market_volume: u64,
+    /// Market signals followed since registration, if the policy asked for them. They are
+    /// not recovered: a resumed parent starts cold.
+    signals: Option<Microstructure>,
     /// Child whose cancel the policy asked for, until it is replaced.
     replacing: Option<(ClientOrderId, CancelReason)>,
     /// Set once the envelope is closed, by Xi completion or by the strategy's cancel.
@@ -452,6 +478,7 @@ pub struct XiParentAlgorithm {
     custom_policies: BTreeMap<String, PolicyFactory>,
     quote_feeds: BTreeSet<InstrumentId>,
     trade_feeds: BTreeSet<InstrumentId>,
+    book_feeds: BTreeSet<InstrumentId>,
 }
 
 impl XiParentAlgorithm {
@@ -464,6 +491,7 @@ impl XiParentAlgorithm {
             custom_policies: BTreeMap::new(),
             quote_feeds: BTreeSet::new(),
             trade_feeds: BTreeSet::new(),
+            book_feeds: BTreeSet::new(),
         }
     }
 
@@ -508,13 +536,15 @@ impl XiParentAlgorithm {
 
     fn register(&mut self, envelope: &OrderAny, ledger: Parent, decisions: Decisions, plan: Plan) -> anyhow::Result<()> {
         let (primary_id, instrument_id) = (envelope.client_order_id(), envelope.instrument_id());
+        let signals = plan.policy.signals()
+            .map(|needs| Microstructure::new(instrument_id, needs.config)).transpose()?;
         for (child, _) in ledger.children() {
             self.child_parent.insert(ClientOrderId::new(child), primary_id);
         }
         ExecutionAlgorithmNative::exec_algorithm_core_mut(self)
             .clock_mut()
             .set_timer(primary_id.as_str(), Duration::from_secs(plan.interval_secs), None, None, None, None, None)?;
-        let (quotes, trades) = (plan.needs_quotes(), plan.policy.needs_trades());
+        let (quotes, trades, book) = (plan.needs_quotes(), plan.needs_trades(), plan.needs_book());
         let plan_start = plan.start_at_ns.unwrap_or(0);
         let filled = u64::try_from(ledger.filled())?;
         self.parents.insert(primary_id, ParentRecord {
@@ -525,6 +555,7 @@ impl XiParentAlgorithm {
             precision: envelope.quantity().precision,
             strategy_id: envelope.strategy_id(),
             instrument_id,
+            signals,
             start_ns: envelope.ts_init().as_u64().max(plan_start),
             replacing: None,
             envelope_closed: false,
@@ -536,6 +567,9 @@ impl XiParentAlgorithm {
         if trades && self.trade_feeds.insert(instrument_id) {
             self.subscribe_trades(instrument_id, None, None);
         }
+        if book && self.book_feeds.insert(instrument_id) {
+            self.subscribe_book_deltas(instrument_id, BookType::L2_MBP, None, None, true, None);
+        }
         Ok(())
     }
 
@@ -543,12 +577,16 @@ impl XiParentAlgorithm {
     fn release_feeds(&mut self, instrument_id: InstrumentId) {
         let needed = |need: fn(&Plan) -> bool| self.parents.values()
             .any(|r| !r.finished && r.instrument_id == instrument_id && need(&r.plan));
-        let (quotes, trades) = (needed(Plan::needs_quotes), needed(|p| p.policy.needs_trades()));
+        let (quotes, trades, book) =
+            (needed(Plan::needs_quotes), needed(Plan::needs_trades), needed(Plan::needs_book));
         if !quotes && self.quote_feeds.remove(&instrument_id) {
             self.unsubscribe_quotes(instrument_id, None, None);
         }
         if !trades && self.trade_feeds.remove(&instrument_id) {
             self.unsubscribe_trades(instrument_id, None, None);
+        }
+        if !book && self.book_feeds.remove(&instrument_id) {
+            self.unsubscribe_book_deltas(instrument_id, None, None);
         }
     }
 
@@ -584,6 +622,23 @@ impl XiParentAlgorithm {
                 .is_some_and(|q| q.ts_event.as_u64() >= record.start_ns)
     }
 
+    /// Market signals as of now, for a policy that asked for them.
+    fn signals(&mut self, primary_id: ClientOrderId) -> Option<Signals> {
+        let core = ExecutionAlgorithmNative::exec_algorithm_core(self);
+        let now = core.clock_rc().borrow().timestamp_ns().as_u64();
+        let record = self.parents.get(&primary_id)?;
+        let depth = record.plan.policy.signals()?.levels
+            .and_then(|levels| Some(Depth::from_book(core.cache_ref().order_book(&record.instrument_id)?, levels)))
+            .filter(|d| !d.bids.is_empty() && !d.asks.is_empty());
+        match self.parents.get_mut(&primary_id)?.signals.as_mut()?.snapshot(now) {
+            Ok(features) => Some(Signals { features, depth }),
+            Err(e) => {
+                log::warn!("Parent {primary_id} decides without market signals: {e}");
+                None
+            }
+        }
+    }
+
     /// What the policy may see now, or `None` while a child is in transition.
     fn view(&self, primary_id: ClientOrderId) -> anyhow::Result<Option<PolicyView>> {
         let Some(record) = self.parents.get(&primary_id) else { return Ok(None) };
@@ -617,6 +672,7 @@ impl XiParentAlgorithm {
             working,
             quote,
             market_volume: record.market_volume,
+            signals: None,
             price_tick: terms.price_tick,
             lot: terms.lot,
             min_quantity: terms.min_quantity,
@@ -641,7 +697,8 @@ impl XiParentAlgorithm {
         if !self.started(record) {
             return Ok(());
         }
-        let Some(view) = self.view(primary_id)? else { return Ok(()) };
+        let Some(mut view) = self.view(primary_id)? else { return Ok(()) };
+        view.signals = self.signals(primary_id);
         let decision = self.parents[&primary_id].plan.policy.decide(&view);
         match decision {
             Decision::Wait => Ok(()),
@@ -700,6 +757,7 @@ impl XiParentAlgorithm {
             filled: view.filled,
             due: record.plan.policy.due(view),
             market_volume: view.market_volume,
+            pressure: record.plan.policy.signals().zip(view.signals.as_ref()).map(|(needs, s)| needs.pressure(s)),
         };
         let child_quantity = quantity(atoms, record.precision)?;
         let price_precision = record.plan.terms.price_precision;
@@ -879,8 +937,22 @@ impl DataActor for XiParentAlgorithm {
         ExecutionAlgorithm::on_time_event(self, event)
     }
 
+    fn on_quote(&mut self, quote: &QuoteTick) -> anyhow::Result<()> {
+        for record in self.parents.values_mut().filter(|r| !r.finished) {
+            if let Some(signals) = &mut record.signals {
+                signals.on_quote(quote);
+            }
+        }
+        Ok(())
+    }
+
     fn on_trade(&mut self, tick: &TradeTick) -> anyhow::Result<()> {
         for record in self.parents.values_mut() {
+            if !record.finished
+                && let Some(signals) = &mut record.signals
+            {
+                signals.on_trade(tick);
+            }
             if !record.finished
                 && record.instrument_id == tick.instrument_id
                 && record.plan.policy.needs_trades()
@@ -951,6 +1023,7 @@ nautilus_execution_algorithm!(XiParentAlgorithm, {
         self.child_parent.clear();
         self.quote_feeds.clear();
         self.trade_feeds.clear();
+        self.book_feeds.clear();
         Ok(())
     }
 
@@ -1001,3 +1074,27 @@ nautilus_execution_algorithm!(XiParentAlgorithm, {
         self.on_child_event(&OrderEventAny::Expired(event));
     }
 });
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn decision_tags_read_back_exactly_with_and_without_pressure() {
+        // Written before market signals existed; such parents must still be replayed.
+        let old = "twap;1;1000;99;none;5;10;400";
+        let record = DecisionRecord::parse(old).unwrap();
+        assert_eq!((record.ask, record.pressure), (None, None));
+        assert_eq!(record.tag().as_str(), format!("{DECISION_TAG}{old}"));
+        for pressure in [
+            Pressure { warm: true, book: Some(-2500), trades: None },
+            Pressure { warm: false, book: None, trades: Some(10_000) },
+        ] {
+            let record = DecisionRecord { pressure: Some(pressure), ..record.clone() };
+            assert_eq!(DecisionRecord::parse(record.tag().strip_prefix(DECISION_TAG).unwrap()), Some(record));
+        }
+        for bad in ["twap;1;1000;99;none;5;10", "twap;1;1000;99;none;5;10;400;true", "twap;1;1000;99;none;5;10;400;yes;1;1"] {
+            assert_eq!(DecisionRecord::parse(bad), None, "{bad}");
+        }
+    }
+}

@@ -12,11 +12,11 @@ status: current
 
 ## Current state
 
-M0, M1, M2, M3, M5 and M5.1 complete and squash-merged (eb4ee719, f18261bc, 61d3fdda, d777e191, bc2eb424, 82a2e131). M4 and M6 deferred by user decision. M7 passes locally on m7/execution-analytics. Original vendor unchanged. No live readiness.
+M0, M1, M2, M3, M5 and M5.1 complete and squash-merged (eb4ee719, f18261bc, 61d3fdda, d777e191, bc2eb424, 82a2e131). M4 and M6 deferred by user decision. M7 passes locally on m7/execution-analytics. M8 passes locally on m8/microstructure, on top of M7. Original vendor unchanged. No live readiness.
 
 ## Current milestone
 
-MILESTONE-0008 (M7) execution analytics and TCA: verifying.
+MILESTONE-0009 (M8) market microstructure analytics: verifying. MILESTONE-0008 (M7) awaits CI and merge.
 
 ## Recently completed
 
@@ -59,7 +59,7 @@ Full regression and distribution compliance deferred.
 7. MILESTONE-0018 (completed)
 8. MILESTONE-0007 (deferred)
 9. MILESTONE-0008 (verifying)
-10. MILESTONE-0009 (proposed)
+10. MILESTONE-0009 (verifying)
 11. MILESTONE-0010 (proposed)
 12. MILESTONE-0011 (proposed)
 13. MILESTONE-0012 (proposed)
@@ -71,4 +71,4 @@ Full regression and distribution compliance deferred.
 
 ## Next deterministic step
 
-Confirm M7 in CI and squash merge it, then MILESTONE-0009 (M8).
+Confirm M7 in CI and squash merge it, then the same for M8.

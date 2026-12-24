@@ -6,7 +6,7 @@ project_owned: true
 record_contract: roadmap
 record_schema_version: 1
 status: current
-current_milestone: MILESTONE-0008
+current_milestone: MILESTONE-0009
 ---
 
 # Project Roadmap
@@ -273,7 +273,7 @@ MILESTONE-0009
 
 ### MILESTONE-0009 — M8 — Market microstructure analytics
 
-- **Status:** proposed
+- **Status:** verifying (local pass; CI confirmation and merge pending)
 - **Outcome:** Reusable order-flow and liquidity features for execution/research.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0008
@@ -288,11 +288,11 @@ No speculative rewrite of inherited functionality; no unrelated infrastructure e
 
 #### Exit criteria
 
-- [ ] EC-001: Causal features, deterministic replay, known-value tests, execution/research example.
+- [x] EC-001: Causal features, deterministic replay, known-value tests, execution/research example.
 
 #### Evidence
 
-Pending implementation and acceptance.
+Local validation 2026-12-24 passed (MILESTONE-0009, docs/MICROSTRUCTURE.md). CI run pending.
 
 #### Next milestone
 
