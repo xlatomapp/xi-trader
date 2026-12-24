@@ -1,6 +1,6 @@
 # MILESTONE-0004 — M3 institutional parent-child execution
 
-Status: accepted — CI run 50583021790 passed; squash merge pending
+Status: completed — CI run 50583021790 passed; squash-merged at d777e191
 
 ## Priority
 

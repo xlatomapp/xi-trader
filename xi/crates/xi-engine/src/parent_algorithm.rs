@@ -22,21 +22,28 @@
 //! (plus `xi:replaces=<child>` for a reprice), appended to envelope tags. Replay
 //! reads the intent back from that tag.
 //!
-//! Child policy is deliberately minimal (one working child at a time, fixed slice,
-//! fixed interval): `Take` for market slices, `Make` for limit slices, `FinishUp`
-//! for a final residual smaller than a slice. A denied or rejected child cancels
-//! the parent instead of retrying. A closed parent never trades again; a correction
-//! arriving later is applied and reported, and any shortfall is left to the strategy.
+//! How a parent is worked is decided by a [`ChildPolicy`] named in `xi_policy`
+//! (default `slice`; see [`crate::policy`]). The algorithm asks it on every timer
+//! tick, and again once a cancel it asked for is confirmed. One child works at a time.
+//! What the policy saw is kept as a [`DecisionRecord`] per child and mirrored in the
+//! tag `xi:decision=`.
+//!
+//! A denied or rejected child cancels the parent instead of retrying. A closed parent
+//! never trades again; a correction arriving later is applied and reported, and any
+//! shortfall is left to the strategy.
 //!
 //! Not covered: parent amendment (native modify of an envelope is denied; cancel
-//! and submit a new parent), children on other instruments or venues, repricing,
-//! and a pluggable child policy.
+//! and submit a new parent), and children on other instruments or venues.
 //!
-//! Primary order parameters (`exec_algorithm_params`):
-//! - `xi_slice_qty`: child size in instrument quantity units (required, exact).
-//! - `xi_interval_secs`: whole seconds between slice attempts (default 1).
+//! Primary order parameters (`exec_algorithm_params`): `xi_policy`,
+//! `xi_interval_secs` (whole seconds between policy evaluations, default 1) and the
+//! parameters of the chosen policy.
 
-use std::{collections::BTreeMap, fmt::Debug, time::Duration};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fmt::Debug,
+    time::Duration,
+};
 
 use nautilus_common::{
     actor::{DataActor, DataActorNative},
@@ -47,33 +54,82 @@ use nautilus_trading::{
     ExecutionAlgorithm, ExecutionAlgorithmConfig, ExecutionAlgorithmCore,
     algorithm::ExecutionAlgorithmNative, nautilus_execution_algorithm,
 };
+use rust_decimal::{Decimal, prelude::ToPrimitive};
 use ustr::Ustr;
 use xi_model::{
-    enums::OrderType,
+    data::TradeTick,
+    enums::{OrderSide, OrderType, TimeInForce},
     events::{
-        OrderAccepted, OrderCanceled, OrderDenied, OrderEventAny, OrderExpired, OrderFillVoided,
-        OrderFilled, OrderRejected,
+        OrderAccepted, OrderCancelRejected, OrderCanceled, OrderDenied, OrderEventAny,
+        OrderExpired, OrderFillVoided, OrderFilled, OrderPendingCancel, OrderRejected,
     },
-    identifiers::{ClientOrderId, StrategyId},
+    identifiers::{ClientOrderId, InstrumentId, StrategyId},
+    instruments::{Instrument, InstrumentAny},
     orders::{Order, OrderAny},
-    types::Quantity,
+    types::{Price, Quantity},
 };
 
 use crate::{
     native_parent::decimal_atoms,
     parent::{ChildIntent, ChildState, Parent, ParentState},
+    policy::{
+        self, CancelReason, ChildPolicy, Decision, Placement, PolicyFactory, PolicyParams,
+        PolicyView, Quote, Side, Working,
+    },
 };
 
-const SLICE_PARAM: &str = "xi_slice_qty";
+const POLICY_PARAM: &str = "xi_policy";
+const DEFAULT_POLICY: &str = "slice";
 const INTERVAL_PARAM: &str = "xi_interval_secs";
 const INTENT_TAG: &str = "xi:intent=";
 const REPLACES_TAG: &str = "xi:replaces=";
+const DECISION_TAG: &str = "xi:decision=";
 
 /// Message bus topic on which parent reports for a strategy are published.
 #[must_use]
 pub fn report_topic(strategy_id: StrategyId) -> String {
     format!("xi.parent.{strategy_id}")
 }
+
+/// What a policy saw when it created a child. Prices and quantities are in atoms.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DecisionRecord {
+    pub policy: String,
+    pub version: u32,
+    pub at_ns: u64,
+    pub bid: Option<i64>,
+    pub ask: Option<i64>,
+    /// Parent quantity filled, and the cumulative quantity the schedule called for.
+    pub filled: u64,
+    pub due: u64,
+    pub market_volume: u64,
+}
+
+impl DecisionRecord {
+    fn tag(&self) -> Ustr {
+        let price = |p: Option<i64>| p.map_or_else(|| "none".to_owned(), |p| p.to_string());
+        Ustr::from(&format!("{DECISION_TAG}{};{};{};{};{};{};{};{}", self.policy, self.version,
+            self.at_ns, price(self.bid), price(self.ask), self.filled, self.due, self.market_volume))
+    }
+
+    fn parse(value: &str) -> Option<Self> {
+        let price = |v: &str| if v == "none" { Some(None) } else { v.parse().ok().map(Some) };
+        let [policy, version, at_ns, bid, ask, filled, due, volume] =
+            value.split(';').collect::<Vec<_>>().try_into().ok()?;
+        Some(Self {
+            policy: policy.to_owned(),
+            version: version.parse().ok()?,
+            at_ns: at_ns.parse().ok()?,
+            bid: price(bid)?,
+            ask: price(ask)?,
+            filled: filled.parse().ok()?,
+            due: due.parse().ok()?,
+            market_volume: volume.parse().ok()?,
+        })
+    }
+}
+
+type Decisions = BTreeMap<ClientOrderId, DecisionRecord>;
 
 /// Externally observable parent outcome, published on every parent change.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -88,10 +144,12 @@ pub struct ParentReport {
     pub closed: bool,
     /// Authoritative intent per child, keyed by child client order ID.
     pub intents: BTreeMap<ClientOrderId, ChildIntent>,
+    /// What the policy saw when it created each child.
+    pub decisions: BTreeMap<ClientOrderId, DecisionRecord>,
 }
 
 impl ParentReport {
-    fn new(envelope: &OrderAny, ledger: &Parent, closed: bool) -> Self {
+    fn new(envelope: &OrderAny, ledger: &Parent, decisions: &Decisions, closed: bool) -> Self {
         Self {
             parent_id: envelope.client_order_id(),
             strategy_id: envelope.strategy_id(),
@@ -104,6 +162,7 @@ impl ParentReport {
                 .children()
                 .map(|(id, c)| (ClientOrderId::new(id), c.intent.clone()))
                 .collect(),
+            decisions: decisions.clone(),
         }
     }
 }
@@ -117,33 +176,111 @@ fn atoms(quantity: Quantity, precision: u8) -> anyhow::Result<u64> {
 }
 
 fn quantity(atoms: u64, precision: u8) -> anyhow::Result<Quantity> {
-    let value = rust_decimal::Decimal::from_i128_with_scale(i128::from(atoms), u32::from(precision));
+    let value = Decimal::from_i128_with_scale(i128::from(atoms), u32::from(precision));
     Quantity::from_decimal_dp(value, precision).map_err(|e| anyhow::anyhow!("{e}"))
 }
 
-fn param(order: &OrderAny, key: &str) -> Option<Ustr> {
-    order.exec_algorithm_params().and_then(|p| p.get(&Ustr::from(key)).copied())
+fn scaled(value: Decimal, precision: u8) -> Option<Decimal> {
+    value.checked_mul(Decimal::from(10u64.checked_pow(u32::from(precision))?))
 }
 
-/// Validated envelope parameters, or the denial reason.
-fn parse_params(order: &OrderAny) -> Result<(u64, u64), &'static str> {
-    if !matches!(order.order_type(), OrderType::Market | OrderType::Limit) {
-        return Err("XI_UNSUPPORTED_PARENT_ORDER_TYPE");
+fn price_atoms(price: Price, precision: u8) -> Option<i64> {
+    scaled(price.as_decimal(), precision).filter(|v| v.fract().is_zero())?.to_i64()
+}
+
+fn price(atoms: i64, precision: u8) -> anyhow::Result<Price> {
+    Price::from_decimal_dp(Decimal::from_i128_with_scale(i128::from(atoms), u32::from(precision)), precision)
+        .map_err(|e| anyhow::anyhow!("{e}"))
+}
+
+/// Observed market size; anything finer than the instrument precision is dropped.
+fn market_atoms(size: Quantity, precision: u8) -> u64 {
+    scaled(size.as_decimal(), precision).and_then(|v| v.trunc().to_u64()).unwrap_or(0)
+}
+
+/// Instrument constraints in atoms.
+#[derive(Debug, Clone, Copy)]
+struct Terms {
+    price_precision: u8,
+    price_tick: i64,
+    lot: u64,
+    min_quantity: u64,
+}
+
+/// How a validated envelope will be worked.
+#[derive(Debug)]
+struct Plan {
+    policy_name: String,
+    policy: Box<dyn ChildPolicy>,
+    interval_secs: u64,
+    side: Side,
+    limit: Option<i64>,
+    terms: Terms,
+}
+
+impl Plan {
+    /// Validate an envelope, or return the denial reason.
+    fn new(
+        order: &OrderAny,
+        instrument: Option<&InstrumentAny>,
+        custom: &BTreeMap<String, PolicyFactory>,
+    ) -> Result<Self, &'static str> {
+        const PRECISION: &str = "XI_INVALID_PRECISION";
+        const QUANTITY: &str = "XI_INVALID_QUANTITY";
+        if !matches!(order.order_type(), OrderType::Market | OrderType::Limit) {
+            return Err("XI_UNSUPPORTED_PARENT_ORDER_TYPE");
+        }
+        let instrument = instrument.ok_or("XI_INSTRUMENT_NOT_FOUND")?;
+        let precision = instrument.size_precision();
+        if order.quantity().precision != precision {
+            return Err(PRECISION);
+        }
+        let price_precision = instrument.price_precision();
+        let terms = Terms {
+            price_precision,
+            price_tick: price_atoms(instrument.price_increment(), price_precision).ok_or(PRECISION)?,
+            lot: atoms(instrument.size_increment(), precision).map_err(|_| PRECISION)?.max(1),
+            min_quantity: instrument.min_quantity()
+                .map_or(Ok(0), |q| atoms(q, precision))
+                .map_err(|_| PRECISION)?,
+        };
+        let target = atoms(order.quantity(), precision).map_err(|_| QUANTITY)?;
+        if target % terms.lot != 0 || target < terms.min_quantity {
+            return Err(QUANTITY);
+        }
+        let limit = match order.price() {
+            Some(price) => Some(price_atoms(price, price_precision).ok_or(PRECISION)?),
+            None => None,
+        };
+        let side = match order.order_side() {
+            OrderSide::Buy => Side::Buy,
+            OrderSide::Sell => Side::Sell,
+        };
+        let values: BTreeMap<String, String> = order.exec_algorithm_params()
+            .map(|p| p.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect())
+            .unwrap_or_default();
+        let interval_secs = match values.get(INTERVAL_PARAM).map(|v| v.parse::<u64>()) {
+            None => 1,
+            Some(Ok(secs)) if (1..=u64::MAX / 1_000_000_000).contains(&secs) => secs,
+            Some(_) => return Err("XI_INVALID_INTERVAL"),
+        };
+        let policy_name = values.get(POLICY_PARAM).map_or(DEFAULT_POLICY, String::as_str).to_owned();
+        let factory = custom.get(&policy_name).copied()
+            .or_else(|| policy::builtin(&policy_name))
+            .ok_or("XI_UNKNOWN_POLICY")?;
+        // Only fixed slices rest at the parent price with the parent's own instructions;
+        // other policies place, reprice and cross children themselves.
+        if policy_name != DEFAULT_POLICY {
+            if order.is_post_only() {
+                return Err("XI_UNSUPPORTED_POST_ONLY");
+            }
+            if !matches!(order.time_in_force(), TimeInForce::Gtc | TimeInForce::Day | TimeInForce::Gtd) {
+                return Err("XI_UNSUPPORTED_TIME_IN_FORCE");
+            }
+        }
+        let policy = factory(&PolicyParams { values, target, precision, limited: limit.is_some() })?;
+        Ok(Self { policy_name, policy, interval_secs, side, limit, terms })
     }
-    let precision = order.quantity().precision;
-    // Exact decimal parsing; a slice finer than the instrument precision is refused.
-    let slice = param(order, SLICE_PARAM)
-        .and_then(|v| decimal_atoms(v.as_str(), precision).ok())
-        .filter(|atoms| *atoms > 0)
-        .ok_or("XI_INVALID_SLICE_QTY")?;
-    let interval = match param(order, INTERVAL_PARAM) {
-        None => 1,
-        Some(v) => match v.as_str().parse::<u64>() {
-            Ok(secs) if secs > 0 => secs,
-            _ => return Err("XI_INVALID_INTERVAL"),
-        },
-    };
-    Ok((slice, interval))
 }
 
 fn intent_tags(intent: &ChildIntent) -> Vec<Ustr> {
@@ -186,6 +323,8 @@ fn apply_child_event(ledger: &mut Parent, precision: u8, event: &OrderEventAny) 
             ledger.reserve(e.client_order_id.to_string(), atoms(e.quantity, precision)?, intent).map_err(err)?;
         }
         OrderEventAny::Accepted(e) => ledger.acknowledge(e.client_order_id.as_str()).map_err(err)?,
+        OrderEventAny::PendingCancel(e) => ledger.request_cancel(e.client_order_id.as_str()).map_err(err)?,
+        OrderEventAny::CancelRejected(e) => ledger.reject_cancel(e.client_order_id.as_str()).map_err(err)?,
         OrderEventAny::Filled(e) => {
             let report_id = fill_report_id(e.client_order_id, e.trade_id);
             ledger.fill(report_id, e.client_order_id.as_str(), atoms(e.last_qty, precision)?).map_err(err)?;
@@ -214,16 +353,33 @@ fn apply_child_event(ledger: &mut Parent, precision: u8, event: &OrderEventAny) 
     Ok(false)
 }
 
-fn rebuild_ledger(envelope: &OrderAny, children: &[OrderAny]) -> anyhow::Result<Parent> {
+/// The decision recorded on a child, if any. A malformed or repeated record is an error.
+fn decision_from_tags(child: &OrderAny) -> anyhow::Result<Option<DecisionRecord>> {
+    let found: Vec<&str> = child.tags().unwrap_or_default().iter()
+        .filter_map(|t| t.as_str().strip_prefix(DECISION_TAG))
+        .collect();
+    match found.as_slice() {
+        [] => Ok(None),
+        [value] => DecisionRecord::parse(value).map(Some)
+            .ok_or_else(|| anyhow::anyhow!("child {} has an invalid decision tag", child.client_order_id())),
+        _ => anyhow::bail!("child {} has several decision tags", child.client_order_id()),
+    }
+}
+
+fn rebuild(envelope: &OrderAny, children: &[OrderAny]) -> anyhow::Result<(Parent, Decisions)> {
     let precision = envelope.quantity().precision;
     let mut ledger = Parent::new(atoms(envelope.quantity(), precision)?)
         .map_err(|e| anyhow::anyhow!("{e:?}"))?;
     // Merge child histories in event-time order; at equal times, child events
     // precede envelope events (completion closes the envelope after the last fill).
     let mut events: Vec<(u64, u8, usize, usize, &OrderEventAny)> = Vec::new();
+    let mut decisions = Decisions::new();
     for (i, child) in children.iter().enumerate() {
         if child.exec_spawn_id() != Some(envelope.client_order_id()) || child.is_primary() {
             anyhow::bail!("{} is not a child of {}", child.client_order_id(), envelope.client_order_id());
+        }
+        if let Some(decision) = decision_from_tags(child)? {
+            decisions.insert(child.client_order_id(), decision);
         }
         for (j, event) in child.events().into_iter().enumerate() {
             events.push((event.ts_event().as_u64(), 0, i, j, event));
@@ -242,7 +398,7 @@ fn rebuild_ledger(envelope: &OrderAny, children: &[OrderAny]) -> anyhow::Result<
             apply_child_event(&mut ledger, precision, event)?;
         }
     }
-    Ok(ledger)
+    Ok((ledger, decisions))
 }
 
 /// Rebuild a parent from the native envelope and its children's event history.
@@ -252,16 +408,23 @@ fn rebuild_ledger(envelope: &OrderAny, children: &[OrderAny]) -> anyhow::Result<
 /// Returns an error if the history cannot be explained by the ledger rules, such as
 /// a child without an intent tag, an inexact quantity, or a conflicting fill.
 pub fn replay_parent(envelope: &OrderAny, children: &[OrderAny]) -> anyhow::Result<ParentReport> {
-    let ledger = rebuild_ledger(envelope, children)?;
-    Ok(ParentReport::new(envelope, &ledger, envelope.is_closed()))
+    let (ledger, decisions) = rebuild(envelope, children)?;
+    Ok(ParentReport::new(envelope, &ledger, &decisions, envelope.is_closed()))
 }
 
 #[derive(Debug)]
 struct ParentRecord {
     ledger: Parent,
+    decisions: Decisions,
+    plan: Plan,
     precision: u8,
-    slice: u64,
     strategy_id: StrategyId,
+    instrument_id: InstrumentId,
+    start_ns: u64,
+    /// Volume traded since the start, for policies that need trades.
+    market_volume: u64,
+    /// Child whose cancel the policy asked for, until it is replaced.
+    replacing: Option<(ClientOrderId, CancelReason)>,
     /// Set once the envelope is closed, by Xi completion or by the strategy's cancel.
     envelope_closed: bool,
     finished: bool,
@@ -272,6 +435,9 @@ pub struct XiParentAlgorithm {
     core: ExecutionAlgorithmCore,
     parents: BTreeMap<ClientOrderId, ParentRecord>,
     child_parent: BTreeMap<ClientOrderId, ClientOrderId>,
+    custom_policies: BTreeMap<String, PolicyFactory>,
+    quote_feeds: BTreeSet<InstrumentId>,
+    trade_feeds: BTreeSet<InstrumentId>,
 }
 
 impl XiParentAlgorithm {
@@ -281,7 +447,33 @@ impl XiParentAlgorithm {
             core: ExecutionAlgorithmCore::new(config),
             parents: BTreeMap::new(),
             child_parent: BTreeMap::new(),
+            custom_policies: BTreeMap::new(),
+            quote_feeds: BTreeSet::new(),
+            trade_feeds: BTreeSet::new(),
         }
+    }
+
+    /// Make a policy available to envelopes under `xi_policy = name`.
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if the name is taken or is not made of ASCII letters, digits,
+    /// `-` and `_`.
+    pub fn register_policy(&mut self, name: &str, factory: PolicyFactory) -> anyhow::Result<()> {
+        if name.is_empty() || !name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_') {
+            anyhow::bail!("invalid policy name {name:?}");
+        }
+        if policy::builtin(name).is_some() || self.custom_policies.contains_key(name) {
+            anyhow::bail!("policy {name} already exists");
+        }
+        self.custom_policies.insert(name.to_owned(), factory);
+        Ok(())
+    }
+
+    fn plan(&self, envelope: &OrderAny) -> Result<Plan, &'static str> {
+        let core = ExecutionAlgorithmNative::exec_algorithm_core(self);
+        let instrument = core.cache_ref().instrument(&envelope.instrument_id()).cloned();
+        Plan::new(envelope, instrument.as_ref(), &self.custom_policies)
     }
 
     fn cached_order(&self, id: &ClientOrderId) -> Option<OrderAny> {
@@ -296,33 +488,59 @@ impl XiParentAlgorithm {
         else {
             return;
         };
-        let report = ParentReport::new(&envelope, &record.ledger, record.envelope_closed);
+        let report = ParentReport::new(&envelope, &record.ledger, &record.decisions, record.envelope_closed);
         msgbus::publish_any(report_topic(record.strategy_id).into(), &report);
     }
 
-    fn register(&mut self, envelope: &OrderAny, ledger: Parent, slice: u64, interval: u64) -> anyhow::Result<()> {
-        let primary_id = envelope.client_order_id();
+    fn register(&mut self, envelope: &OrderAny, ledger: Parent, decisions: Decisions, plan: Plan) -> anyhow::Result<()> {
+        let (primary_id, instrument_id) = (envelope.client_order_id(), envelope.instrument_id());
         for (child, _) in ledger.children() {
             self.child_parent.insert(ClientOrderId::new(child), primary_id);
         }
         ExecutionAlgorithmNative::exec_algorithm_core_mut(self)
             .clock_mut()
-            .set_timer(primary_id.as_str(), Duration::from_secs(interval), None, None, None, None, None)?;
+            .set_timer(primary_id.as_str(), Duration::from_secs(plan.interval_secs), None, None, None, None, None)?;
+        let (quotes, trades) = (plan.policy.needs_quotes(), plan.policy.needs_trades());
+        let filled = u64::try_from(ledger.filled())?;
         self.parents.insert(primary_id, ParentRecord {
+            market_volume: plan.policy.resume_volume(filled),
             ledger,
+            decisions,
+            plan,
             precision: envelope.quantity().precision,
-            slice,
             strategy_id: envelope.strategy_id(),
+            instrument_id,
+            start_ns: envelope.ts_init().as_u64(),
+            replacing: None,
             envelope_closed: false,
             finished: false,
         });
+        if quotes && self.quote_feeds.insert(instrument_id) {
+            self.subscribe_quotes(instrument_id, None, None);
+        }
+        if trades && self.trade_feeds.insert(instrument_id) {
+            self.subscribe_trades(instrument_id, None, None);
+        }
         Ok(())
+    }
+
+    /// Drop market data that no unfinished parent needs.
+    fn release_feeds(&mut self, instrument_id: InstrumentId) {
+        let needed = |need: fn(&dyn ChildPolicy) -> bool| self.parents.values()
+            .any(|r| !r.finished && r.instrument_id == instrument_id && need(r.plan.policy.as_ref()));
+        let (quotes, trades) = (needed(|p| p.needs_quotes()), needed(|p| p.needs_trades()));
+        if !quotes && self.quote_feeds.remove(&instrument_id) {
+            self.unsubscribe_quotes(instrument_id, None, None);
+        }
+        if !trades && self.trade_feeds.remove(&instrument_id) {
+            self.unsubscribe_trades(instrument_id, None, None);
+        }
     }
 
     /// Resume an open envelope owned by this algorithm from the native cache.
     fn recover(&mut self, envelope: &OrderAny) -> anyhow::Result<()> {
         let primary_id = envelope.client_order_id();
-        let (slice, interval) = parse_params(envelope).map_err(|r| anyhow::anyhow!(r))?;
+        let plan = self.plan(envelope).map_err(|r| anyhow::anyhow!(r))?;
         let children: Vec<OrderAny> = ExecutionAlgorithmNative::exec_algorithm_core(self)
             .cache_ref()
             .orders_for_exec_spawn(&primary_id)
@@ -330,55 +548,154 @@ impl XiParentAlgorithm {
             .filter(|o| !o.is_primary())
             .map(|o| (*o).clone())
             .collect();
-        let ledger = rebuild_ledger(envelope, &children)?;
+        let (ledger, decisions) = rebuild(envelope, &children)?;
         self.subscribe_to_strategy_events(envelope.strategy_id());
-        self.register(envelope, ledger, slice, interval)?;
+        self.register(envelope, ledger, decisions, plan)?;
         log::info!("Recovered parent {primary_id} with {} children", children.len());
         self.maybe_finish(primary_id);
-        self.try_slice(primary_id)
+        self.evaluate(primary_id)
     }
 
-    /// Submit the next child when the parent is active and has no working child.
-    fn try_slice(&mut self, primary_id: ClientOrderId) -> anyhow::Result<()> {
+    /// What the policy may see now, or `None` while a child is in transition.
+    fn view(&self, primary_id: ClientOrderId) -> anyhow::Result<Option<PolicyView>> {
+        let Some(record) = self.parents.get(&primary_id) else { return Ok(None) };
+        let core = ExecutionAlgorithmNative::exec_algorithm_core(self);
+        let terms = record.plan.terms;
+        let working = match record.ledger.children().find(|(_, c)| c.state != ChildState::Terminal) {
+            None => None,
+            Some((id, child)) if child.state == ChildState::Working => Some(Working {
+                price: self.cached_order(&ClientOrderId::new(id))
+                    .and_then(|o| o.price())
+                    .and_then(|p| price_atoms(p, terms.price_precision)),
+                remaining: child.quantity.saturating_sub(child.filled),
+            }),
+            Some(_) => return Ok(None),
+        };
+        let quote = core.cache_ref().quote(&record.instrument_id).and_then(|q| Some(Quote {
+            bid: price_atoms(q.bid_price, terms.price_precision)?,
+            ask: price_atoms(q.ask_price, terms.price_precision)?,
+            bid_size: market_atoms(q.bid_size, record.precision),
+            ask_size: market_atoms(q.ask_size, record.precision),
+        }));
+        Ok(Some(PolicyView {
+            now_ns: core.clock_rc().borrow().timestamp_ns().as_u64(),
+            start_ns: record.start_ns,
+            side: record.plan.side,
+            limit: record.plan.limit,
+            target: record.ledger.target(),
+            filled: u64::try_from(record.ledger.filled())?,
+            available: u64::try_from(record.ledger.available().max(0))?,
+            children: record.ledger.children().count(),
+            working,
+            quote,
+            market_volume: record.market_volume,
+            price_tick: terms.price_tick,
+            lot: terms.lot,
+            min_quantity: terms.min_quantity,
+        }))
+    }
+
+    /// Ask the policy what to do now and carry it out.
+    fn evaluate(&mut self, primary_id: ClientOrderId) -> anyhow::Result<()> {
         let Some(record) = self.parents.get(&primary_id) else { return Ok(()) };
-        let ledger = &record.ledger;
-        if record.finished
-            || ledger.state() != ParentState::Active
-            || ledger.children().any(|(_, c)| c.state != ChildState::Terminal)
-        {
+        if record.finished {
             return Ok(());
         }
-        let available = u64::try_from(ledger.available().max(0))?;
-        let atoms = record.slice.min(available);
-        if atoms == 0 {
-            return Ok(());
+        match record.ledger.state() {
+            ParentState::Active => {}
+            // A refused cancel leaves its child working: ask again until it ends.
+            ParentState::Draining => {
+                self.cancel_working(primary_id);
+                return Ok(());
+            }
+            _ => return Ok(()),
         }
-        let residual = atoms == available && atoms < record.slice && ledger.children().next().is_some();
-        let child_quantity = quantity(atoms, record.precision)?;
+        let Some(view) = self.view(primary_id)? else { return Ok(()) };
+        let decision = self.parents[&primary_id].plan.policy.decide(&view);
+        match decision {
+            Decision::Wait => Ok(()),
+            Decision::Stop => {
+                log::warn!("Parent {primary_id} stopped by its policy with {} unfilled", view.target.saturating_sub(view.filled));
+                self.cancel_parent(primary_id);
+                Ok(())
+            }
+            Decision::CancelWorking(reason) => {
+                let record = self.parents.get_mut(&primary_id).expect("record exists");
+                record.replacing = record.ledger.children()
+                    .find(|(_, c)| c.state == ChildState::Working)
+                    .map(|(id, _)| (ClientOrderId::new(id), reason));
+                self.cancel_working(primary_id);
+                Ok(())
+            }
+            Decision::Submit { quantity, placement, finish } => {
+                let submitted = self.submit_child(primary_id, &view, quantity, placement, finish);
+                if submitted.is_err() {
+                    // Asking again would repeat the same failure.
+                    self.cancel_parent(primary_id);
+                }
+                submitted
+            }
+        }
+    }
+
+    fn submit_child(
+        &mut self,
+        primary_id: ClientOrderId,
+        view: &PolicyView,
+        atoms: u64,
+        placement: Placement,
+        finish: bool,
+    ) -> anyhow::Result<()> {
+        if atoms == 0 || atoms > view.available || view.working.is_some() {
+            anyhow::bail!("policy asked for {atoms} with {} available", view.available);
+        }
         let Some(mut primary) = self.cached_order(&primary_id) else {
             anyhow::bail!("envelope {primary_id} missing from cache");
         };
-
-        let intent = match primary.order_type() {
-            _ if residual => ChildIntent::FinishUp,
-            OrderType::Market => ChildIntent::Take,
+        let record = self.parents.get_mut(&primary_id).expect("record exists");
+        let replaced = record.replacing.take();
+        let intent = match (placement, replaced) {
+            _ if finish => ChildIntent::FinishUp,
+            (Placement::Cross, _) => ChildIntent::Take,
+            (_, Some((id, CancelReason::Drift))) => ChildIntent::Reprice { replaces: id.to_string() },
             _ => ChildIntent::Make,
         };
+        let decision = DecisionRecord {
+            policy: record.plan.policy_name.clone(),
+            version: record.plan.policy.version(),
+            at_ns: view.now_ns,
+            bid: view.quote.map(|q| q.bid),
+            ask: view.quote.map(|q| q.ask),
+            filled: view.filled,
+            due: record.plan.policy.due(view),
+            market_volume: view.market_volume,
+        };
+        let child_quantity = quantity(atoms, record.precision)?;
+        let price_precision = record.plan.terms.price_precision;
         let mut tags = primary.tags().map(<[Ustr]>::to_vec).unwrap_or_default();
         tags.extend(intent_tags(&intent));
+        tags.push(decision.tag());
         let tags = Some(tags);
+
         // Never reduce the primary: it keeps the original target.
-        let (tif, reduce_only) = (primary.time_in_force(), primary.is_reduce_only());
-        let (expire, post_only, price) = (primary.expire_time(), primary.is_post_only(), primary.price());
-        let child: OrderAny = match (primary.order_type(), price) {
-            (OrderType::Market, _) => self
+        let (tif, expire) = (primary.time_in_force(), primary.expire_time());
+        let (post_only, reduce_only) = (primary.is_post_only(), primary.is_reduce_only());
+        let limit = match placement {
+            Placement::Cross if view.limit.is_none() => None,
+            Placement::Cross => Some((view.cross_price(), TimeInForce::Ioc, None, false)),
+            Placement::Join => Some((view.join_price(), tif, expire, post_only)),
+            Placement::AtLimit => Some((view.limit, tif, expire, post_only)),
+        };
+        let child: OrderAny = match limit {
+            None => self
                 .spawn_market(&mut primary, child_quantity, tif, reduce_only, tags, false)?
                 .into(),
-            (OrderType::Limit, Some(price)) => self
-                .spawn_limit(&mut primary, child_quantity, price, tif, expire, post_only,
-                    reduce_only, None, None, tags, false)?
-                .into(),
-            (other, _) => anyhow::bail!("unsupported envelope order type {other:?}"),
+            Some((at, tif, expire, post_only)) => {
+                let at = at.ok_or_else(|| anyhow::anyhow!("no price available to {placement:?}"))?;
+                self.spawn_limit(&mut primary, child_quantity, price(at, price_precision)?, tif, expire,
+                    post_only, reduce_only, None, None, tags, false)?
+                    .into()
+            }
         };
         let child_id = child.client_order_id();
 
@@ -388,6 +705,7 @@ impl XiParentAlgorithm {
         let init = child.events().into_iter().next().cloned()
             .ok_or_else(|| anyhow::anyhow!("child {child_id} has no initialization event"))?;
         apply_child_event(&mut record.ledger, record.precision, &init)?;
+        record.decisions.insert(child_id, decision);
         self.child_parent.insert(child_id, primary_id);
         self.publish_report(primary_id);
 
@@ -402,6 +720,32 @@ impl XiParentAlgorithm {
         Ok(())
     }
 
+    /// Request cancellation of every working child. A request that cannot be sent leaves
+    /// the child working, so it is retried on the next evaluation.
+    fn cancel_working(&mut self, primary_id: ClientOrderId) {
+        let Some(record) = self.parents.get(&primary_id) else { return };
+        let working: Vec<ClientOrderId> = record.ledger.children()
+            .filter(|(_, c)| c.state == ChildState::Working)
+            .map(|(id, _)| ClientOrderId::new(id))
+            .collect();
+        self.request_cancels(primary_id, &working);
+    }
+
+    fn request_cancels(&mut self, primary_id: ClientOrderId, children: &[ClientOrderId]) {
+        for child_id in children {
+            if let Some(record) = self.parents.get_mut(&primary_id) {
+                let _ = record.ledger.request_cancel(child_id.as_str());
+            }
+            let Some(mut order) = self.cached_order(child_id) else { continue };
+            if let Err(e) = self.cancel_order(&mut order, None) {
+                log::warn!("Cancel for child {child_id} not sent: {e}");
+                if let Some(record) = self.parents.get_mut(&primary_id) {
+                    let _ = record.ledger.reject_cancel(child_id.as_str());
+                }
+            }
+        }
+    }
+
     fn on_child_event(&mut self, event: &OrderEventAny) {
         let child_id = event.client_order_id();
         let Some(primary_id) = self.child_parent.get(&child_id).copied() else {
@@ -414,7 +758,16 @@ impl XiParentAlgorithm {
                 log::warn!("Child {child_id} ended abnormally; cancelling parent {primary_id}");
                 self.cancel_parent(primary_id);
             }
-            Ok(_) => self.maybe_finish(primary_id),
+            Ok(_) => {
+                let replace = matches!(event, OrderEventAny::Canceled(_))
+                    && record.replacing.is_some_and(|(id, _)| id == child_id);
+                self.maybe_finish(primary_id);
+                // Only a cancel the policy asked for is followed up at once. Anything else
+                // waits for the timer, so an unfilled immediate child cannot loop.
+                if replace && let Err(e) = self.evaluate(primary_id) {
+                    log::error!("Parent {primary_id} not continued: {e}");
+                }
+            }
             Err(e) => {
                 log::error!("Parent {primary_id} rejected event on {child_id}: {e}");
                 self.maybe_finish(primary_id);
@@ -435,6 +788,8 @@ impl XiParentAlgorithm {
         record.finished = true;
         let close = !record.envelope_closed;
         record.envelope_closed = true;
+        let instrument_id = record.instrument_id;
+        self.release_feeds(instrument_id);
         let core = ExecutionAlgorithmNative::exec_algorithm_core_mut(self);
         if core.clock_mut().timer_names().contains(&primary_id.as_str()) {
             core.clock_mut().cancel_timer(primary_id.as_str());
@@ -479,13 +834,7 @@ impl XiParentAlgorithm {
         {
             log::error!("Failed to close envelope {primary_id}: {e}");
         }
-        for child_id in live {
-            if let Some(mut order) = self.cached_order(&child_id)
-                && let Err(e) = self.cancel_order(&mut order, None)
-            {
-                log::warn!("Cancel for child {child_id} not sent: {e}");
-            }
-        }
+        self.request_cancels(primary_id, &live);
         self.maybe_finish(primary_id);
     }
 }
@@ -497,6 +846,20 @@ impl DataActor for XiParentAlgorithm {
 
     fn on_time_event(&mut self, event: &TimeEvent) -> anyhow::Result<()> {
         ExecutionAlgorithm::on_time_event(self, event)
+    }
+
+    fn on_trade(&mut self, tick: &TradeTick) -> anyhow::Result<()> {
+        for record in self.parents.values_mut() {
+            if !record.finished
+                && record.instrument_id == tick.instrument_id
+                && record.plan.policy.needs_trades()
+                && tick.ts_event.as_u64() >= record.start_ns
+            {
+                let volume = market_atoms(tick.size, record.precision);
+                record.market_volume = record.market_volume.saturating_add(volume);
+            }
+        }
+        Ok(())
     }
 
     fn on_reset(&mut self) -> anyhow::Result<()> {
@@ -528,8 +891,8 @@ nautilus_execution_algorithm!(XiParentAlgorithm, {
         if self.parents.contains_key(&primary_id) {
             anyhow::bail!("Parent {primary_id} already active");
         }
-        let (slice, interval) = match parse_params(&order) {
-            Ok(params) => params,
+        let plan = match self.plan(&order) {
+            Ok(plan) => plan,
             Err(reason) => return self.deny_order(&order, Ustr::from(reason)),
         };
         let precision = order.quantity().precision;
@@ -541,13 +904,13 @@ nautilus_execution_algorithm!(XiParentAlgorithm, {
                 cache.add_order(order.clone(), None, None, false)?;
             }
         }
-        self.register(&order, ledger, slice, interval)?;
+        self.register(&order, ledger, Decisions::new(), plan)?;
         self.publish_report(primary_id);
-        self.try_slice(primary_id)
+        self.evaluate(primary_id)
     }
 
     fn on_time_event(&mut self, event: &TimeEvent) -> anyhow::Result<()> {
-        self.try_slice(ClientOrderId::new(event.name))
+        self.evaluate(ClientOrderId::new(event.name))
     }
 
     fn on_reset(&mut self) -> anyhow::Result<()> {
@@ -555,11 +918,21 @@ nautilus_execution_algorithm!(XiParentAlgorithm, {
         ExecutionAlgorithmNative::exec_algorithm_core_mut(self).reset();
         self.parents.clear();
         self.child_parent.clear();
+        self.quote_feeds.clear();
+        self.trade_feeds.clear();
         Ok(())
     }
 
     fn on_order_accepted(&mut self, event: OrderAccepted) {
         self.on_child_event(&OrderEventAny::Accepted(event));
+    }
+
+    fn on_order_pending_cancel(&mut self, event: OrderPendingCancel) {
+        self.on_child_event(&OrderEventAny::PendingCancel(event));
+    }
+
+    fn on_order_cancel_rejected(&mut self, event: OrderCancelRejected) {
+        self.on_child_event(&OrderEventAny::CancelRejected(event));
     }
 
     fn on_algo_order_filled(&mut self, event: OrderFilled) {

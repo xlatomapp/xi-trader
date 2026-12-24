@@ -104,6 +104,12 @@ impl Parent {
         if c.state != ChildState::Terminal { c.state = ChildState::PendingCancel; }
         Ok(())
     }
+    /// The venue refused a cancel: the child is still working and may be cancelled again.
+    pub fn reject_cancel(&mut self, id: &str) -> Result<(), Error> {
+        let c = self.children.get_mut(id).ok_or(Error::UnknownChild)?;
+        if c.state == ChildState::PendingCancel { c.state = ChildState::Working; }
+        Ok(())
+    }
     pub fn confirm_terminal(&mut self, id: &str) -> Result<(), Error> {
         let c = self.children.get_mut(id).ok_or(Error::UnknownChild)?;
         c.state = ChildState::Terminal;
@@ -192,6 +198,18 @@ mod tests {
         assert_eq!(p.reserved(), 100);
         p.confirm_terminal("a").unwrap();
         assert_eq!(p.available(), 100);
+    }
+    #[test]
+    fn rejected_cancel_keeps_the_reservation_and_never_reopens_a_terminal_child() {
+        let mut p = parent();
+        p.reserve("a".into(), 100, ChildIntent::Make).unwrap();
+        p.cancel();
+        p.reject_cancel("a").unwrap();
+        assert_eq!(p.child("a").unwrap().state, ChildState::Working);
+        assert_eq!((p.state(), p.reserved()), (ParentState::Draining, 100));
+        p.confirm_terminal("a").unwrap();
+        p.reject_cancel("a").unwrap();
+        assert_eq!(p.state(), ParentState::Cancelled);
     }
     #[test]
     fn late_fill_is_a_fact_and_duplicates_are_idempotent() {
@@ -290,7 +308,7 @@ mod tests {
                 let ids: Vec<String> = p.children().map(|(id, _)| id.to_owned()).collect();
                 let pick = |rng: &mut Lcg| if ids.is_empty() { "none".to_owned() }
                     else { ids[rng.next(ids.len() as u64) as usize].clone() };
-                let result: Result<(), Error> = match rng.next(9) {
+                let result: Result<(), Error> = match rng.next(10) {
                     0 | 1 => {
                         let q = 1 + rng.next(target);
                         let committed = p.filled() + p.reserved();
@@ -306,6 +324,7 @@ mod tests {
                     2 => p.acknowledge(&pick(&mut rng)),
                     3 => p.request_cancel(&pick(&mut rng)),
                     4 => p.confirm_terminal(&pick(&mut rng)),
+                    9 => p.reject_cancel(&pick(&mut rng)),
                     5 | 6 => {
                         let child = pick(&mut rng);
                         let q = 1 + rng.next(target / 2 + 1);

@@ -108,7 +108,7 @@ MILESTONE-0004
 
 ### MILESTONE-0004 — M3 — Institutional parent-child order management
 
-- **Status:** accepted (CI run 50583021790); squash merge pending
+- **Status:** completed (CI run 50583021790; squash-merged at d777e191)
 - **Outcome:** Xi-owned institutional parent lifecycle integrated with inherited child execution.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0003
@@ -162,7 +162,7 @@ MILESTONE-0006
 
 ### MILESTONE-0006 — M5 — Advanced execution algorithms
 
-- **Status:** next
+- **Status:** verifying (local pass; CI confirmation and merge pending)
 - **Outcome:** Usable institutional execution policies.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0004 (M4 deferred)
@@ -177,7 +177,37 @@ No speculative rewrite of inherited functionality; no unrelated infrastructure e
 
 #### Exit criteria
 
-- [ ] EC-001: Deterministic simulation comparing algorithms, participation/scheduling and cancellation contracts.
+- [x] EC-001: Deterministic simulation comparing algorithms, participation/scheduling and cancellation contracts.
+
+#### Evidence
+
+Local validation 2026-12-22 passed (MILESTONE-0006, ADR-0003, docs/PARENT_EXECUTION.md). CI run pending.
+
+#### Next milestone
+
+MILESTONE-0018 (MILESTONE-0007 deferred)
+
+### MILESTONE-0018 — M5.1 — Reference strategy and look-ahead controls
+
+- **Status:** proposed
+- **Outcome:** A TQQQ/SQQQ Markov state rotation strategy runs through Xi parents with enforced look-ahead controls.
+- **Why now:** Exercise the parent and policy work with a realistic strategy before extending execution further.
+- **Depends on:** MILESTONE-0006
+
+#### Scope
+
+Rust strategy, sell-before-buy rotation, bar timestamp and quote freshness checks, synthetic test data. Details and rules in MILESTONE-0018.
+
+#### Non-goals
+
+No profitability claim; no live trading; no Python parent submission.
+
+#### Exit criteria
+
+- [ ] EC-001: Deterministic rotation backtest with ledger, fills and positions in agreement.
+- [ ] EC-002: Look-ahead rules tested; removing each control fails a test.
+- [ ] EC-003: Xi parents submitted before the open wait for a quote from after it.
+- [ ] EC-004: Data assumptions and limitations documented.
 
 #### Evidence
 
@@ -185,11 +215,11 @@ Pending implementation and acceptance.
 
 #### Next milestone
 
-MILESTONE-0007
+MILESTONE-0008
 
 ### MILESTONE-0007 — M6 — Liquidity-aware smart order routing
 
-- **Status:** proposed
+- **Status:** deferred (user decision 2026-12-23: not needed immediately; revisit when a second venue is needed)
 - **Outcome:** Multi-venue execution decisions.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0006
@@ -219,7 +249,7 @@ MILESTONE-0008
 - **Status:** proposed
 - **Outcome:** Measure and explain execution quality.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
-- **Depends on:** MILESTONE-0007
+- **Depends on:** MILESTONE-0018 (M6 deferred)
 
 #### Scope
 
