@@ -1,6 +1,6 @@
 # MILESTONE-0018 — M5.1 reference strategy and look-ahead controls
 
-Status: verifying — exit criteria pass locally; CI confirmation and squash merge pending (order set by user decision 2026-12-23; M6 deferred)
+Status: completed — CI run 51580728749 passed; squash-merged at 82a2e131
 
 ## Priority
 

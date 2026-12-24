@@ -12,6 +12,5 @@ milestone_id: MILESTONE-0001
 
 # Current Task
 
-M5.1 reference strategy and look-ahead controls (MILESTONE-0018): `xi_start_at_ns`, the
-`xi-strategies` crate and its tests. Local validation passed; CI confirmation and squash
-merge pending. See docs/REFERENCE_STRATEGY.md.
+M7 execution analytics (MILESTONE-0008): `xi_engine::tca`, reports and summaries. Local
+validation passed; CI confirmation and squash merge pending. See docs/EXECUTION_ANALYTICS.md.

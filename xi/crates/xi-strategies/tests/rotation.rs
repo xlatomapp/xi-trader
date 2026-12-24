@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use rust_decimal::{Decimal, prelude::{FromPrimitive, ToPrimitive}};
-use xi_engine::{parent::ParentState, parent_algorithm::{ParentReport, replay_parent}};
+use xi_engine::{parent::ParentState, parent_algorithm::{ParentReport, replay_parent}, tca::summarise};
 use xi_model::{
     data::QuoteTick,
     enums::OrderSide,
@@ -13,7 +13,7 @@ use xi_model::{
     types::{Price, Quantity},
 };
 use xi_strategies::{
-    backtest::{BacktestInputs, BacktestOutcome, QuoteModel, run, simulate_quotes},
+    backtest::{BacktestInputs, BacktestOutcome, QuoteModel, analyse, run, simulate_quotes},
     daily::{Calendar, DailyRecord, History, Session, daily_bar},
     markov::Model,
     rotation::{RotationConfig, Skip, Target},
@@ -343,6 +343,52 @@ fn an_unfinished_sale_blocks_the_purchase() {
     assert!(most[0] > 0 && most[1] == 0);
     assert!(outcome.decisions.iter().any(|d| d.outcome == Ok(Target::Bear)));
     assert!(outcome.decisions.iter().all(|d| d.outcome != Err(Skip::ParentOpen)));
+}
+
+/// Costs of a whole backtest are measured from the previous close and explain all the cash
+/// spent on trading, including on parents that ended short.
+#[test]
+fn execution_costs_reconcile_with_the_backtest() {
+    let calendar = calendar(DAYS);
+    let records = records(2, &calendar);
+    let mut inputs = inputs(&records, &calendar);
+    inputs.latency_ms = 400;
+    let mut slow = inputs.clone();
+    slow.config.execution = [("xi_policy", "twap"), ("xi_horizon_secs", "46800"), ("xi_slices", "20"), ("xi_urgency", "aggressive")]
+        .map(|(k, v)| (k.to_owned(), v.to_owned())).to_vec();
+    for inputs in [inputs, slow] {
+        let outcome = run(&inputs).unwrap();
+        let costs = analyse(&inputs, &outcome).unwrap();
+        assert_eq!(costs.len(), final_reports(&outcome).len());
+        let mut waited = 0;
+        for report in &costs {
+            let session = session_of(&calendar, report.start_ns).unwrap();
+            let previous = records.iter().find(|r| (r.instrument_id, r.session) == (report.instrument_id, session - 1)).unwrap();
+            assert_eq!(report.decision_price, previous.close);
+            assert_eq!(report.children.iter().map(|c| c.filled).sum::<Decimal>(), report.filled);
+            waited += usize::from(report.submitted_ns > calendar.get(session).unwrap().open_ns);
+
+            let own: Vec<_> = fills_of(&outcome, report.parent_id);
+            let sign = if report.side == OrderSide::Buy { Decimal::ONE } else { -Decimal::ONE };
+            let traded: Decimal = own.iter().map(|(quantity, price)| sign * quantity * (price - previous.close)).sum();
+            assert_eq!(report.costs.total() - report.costs.opportunity, traded);
+            assert_eq!(report.costs.opportunity.is_zero(), report.filled == report.target);
+        }
+        let policies = summarise(&costs, |r| (r.policy.clone(), r.instrument_id)).unwrap();
+        assert!(!policies.is_empty());
+        println!("{} parents, {waited} waited for a sale, {:?} bps", costs.len(),
+            policies.values().map(|s| s.shortfall_bps().unwrap().round_dp(1)).collect::<Vec<_>>());
+        assert!(waited > 0 || costs.iter().any(|r| r.filled < r.target));
+    }
+}
+
+/// Quantity and price of each fill of one parent.
+fn fills_of(outcome: &BacktestOutcome, parent: ClientOrderId) -> Vec<(Decimal, Decimal)> {
+    outcome.orders.iter().filter(|o| !o.is_primary() && o.exec_spawn_id() == Some(parent))
+        .flat_map(|o| o.events()).filter_map(|e| match e {
+            OrderEventAny::Filled(f) => Some((f.last_qty.as_decimal(), f.last_px.as_decimal())),
+            _ => None,
+        }).collect()
 }
 
 #[test]

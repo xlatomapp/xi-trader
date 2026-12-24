@@ -6,7 +6,7 @@ project_owned: true
 record_contract: roadmap
 record_schema_version: 1
 status: current
-current_milestone: MILESTONE-0018
+current_milestone: MILESTONE-0008
 ---
 
 # Project Roadmap
@@ -189,7 +189,7 @@ MILESTONE-0018 (MILESTONE-0007 deferred)
 
 ### MILESTONE-0018 — M5.1 — Reference strategy and look-ahead controls
 
-- **Status:** verifying (local pass; CI confirmation and merge pending)
+- **Status:** completed (CI run 51580728749; squash-merged at 82a2e131)
 - **Outcome:** A TQQQ/SQQQ Markov state rotation strategy runs through Xi parents with enforced look-ahead controls.
 - **Why now:** Exercise the parent and policy work with a realistic strategy before extending execution further.
 - **Depends on:** MILESTONE-0006
@@ -211,7 +211,7 @@ No profitability claim; no live trading; no Python parent submission.
 
 #### Evidence
 
-Local validation 2026-12-24 passed (MILESTONE-0018, docs/REFERENCE_STRATEGY.md). CI run pending.
+Local validation 2026-12-24 passed (MILESTONE-0018, docs/REFERENCE_STRATEGY.md). CI run 51580728749 passed.
 
 #### Next milestone
 
@@ -246,7 +246,7 @@ MILESTONE-0008
 
 ### MILESTONE-0008 — M7 — Execution analytics and TCA
 
-- **Status:** proposed
+- **Status:** verifying (local pass; CI confirmation and merge pending)
 - **Outcome:** Measure and explain execution quality.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0018 (M6 deferred)
@@ -261,11 +261,11 @@ No speculative rewrite of inherited functionality; no unrelated infrastructure e
 
 #### Exit criteria
 
-- [ ] EC-001: Reproducible calculations on known fixtures and execution reports.
+- [x] EC-001: Reproducible calculations on known fixtures and execution reports.
 
 #### Evidence
 
-Pending implementation and acceptance.
+Local validation 2026-12-24 passed (MILESTONE-0008, docs/EXECUTION_ANALYTICS.md). CI run pending.
 
 #### Next milestone
 

@@ -82,10 +82,10 @@ use crate::{
     },
 };
 
-const POLICY_PARAM: &str = "xi_policy";
-const DEFAULT_POLICY: &str = "slice";
+pub(crate) const POLICY_PARAM: &str = "xi_policy";
+pub(crate) const DEFAULT_POLICY: &str = "slice";
 const INTERVAL_PARAM: &str = "xi_interval_secs";
-const START_PARAM: &str = "xi_start_at_ns";
+pub(crate) const START_PARAM: &str = "xi_start_at_ns";
 const INTENT_TAG: &str = "xi:intent=";
 const REPLACES_TAG: &str = "xi:replaces=";
 const DECISION_TAG: &str = "xi:decision=";

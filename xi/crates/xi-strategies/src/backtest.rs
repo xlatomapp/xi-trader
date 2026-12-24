@@ -20,13 +20,16 @@ use nautilus_execution::models::{
 };
 use nautilus_trading::ExecutionAlgorithmConfig;
 use rust_decimal::Decimal;
-use xi_engine::parent_algorithm::{ParentReport, XiParentAlgorithm, report_topic};
+use xi_engine::{
+    parent_algorithm::{ParentReport, XiParentAlgorithm, report_topic},
+    tca::{self, ExecutionReport, MarketData, Options},
+};
 use xi_model::{
     data::{Bar, Data, QuoteTick},
     enums::{AccountType, BookType, OmsType},
     identifiers::{InstrumentId, Symbol},
     instruments::{Equity, InstrumentAny},
-    orders::OrderAny,
+    orders::{Order, OrderAny},
     types::{Currency, Money, Price, Quantity},
 };
 
@@ -165,4 +168,30 @@ pub fn run(inputs: &BacktestInputs) -> anyhow::Result<BacktestOutcome> {
     let orders = engine.kernel().cache.borrow().orders(None, None, None, None, None).iter().map(|o| (*o).clone()).collect();
     let outcome = BacktestOutcome { decisions: decisions.take(), reports: reports.take(), orders, engine };
     Ok(outcome)
+}
+
+/// Execution cost of every parent, measured from the close the decision was made on.
+///
+/// Both legs of a switch are measured from that close, so the time the purchase waits for
+/// the sale counts as `delay`, as does the overnight gap.
+///
+/// # Errors
+///
+/// Returns an error if a parent cannot be placed in a session, its previous close is
+/// missing, or [`tca::analyse_all`] fails.
+pub fn analyse(inputs: &BacktestInputs, outcome: &BacktestOutcome) -> anyhow::Result<Vec<ExecutionReport>> {
+    let calendar = &inputs.config.calendar;
+    let mut options = Options::default();
+    for envelope in outcome.orders.iter().filter(|o| o.is_primary()) {
+        let (id, sent) = (envelope.instrument_id(), envelope.ts_init().as_u64());
+        // Submitted before the open of its session, or during it.
+        let session = calendar.sessions().partition_point(|s| s.close_ns <= sent);
+        let close = session.checked_sub(1).and_then(|previous| calendar.get(previous))
+            .and_then(|previous| inputs.bars.iter()
+                .find(|b| b.instrument_id() == id && b.ts_event.as_u64() == previous.close_ns))
+            .ok_or_else(|| anyhow::anyhow!("no previous close for {}", envelope.client_order_id()))?;
+        options.decision_prices.insert(envelope.client_order_id(), close.close.as_decimal());
+    }
+    let instruments = [inputs.config.bull, inputs.config.bear].map(us_equity);
+    tca::analyse_all(&outcome.orders, &instruments, &MarketData::new(inputs.quotes.iter().copied(), []), &options)
 }
