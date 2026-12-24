@@ -51,6 +51,13 @@ so a misspelling is never ignored.
 | `pov` | Share of volume traded since the start | `xi_participation_bps`, and `xi_max_behind_qty` when neutral |
 | `adaptive` | `twap`, running ahead when size is offered | `xi_horizon_secs`, `xi_slices`, `xi_opportunity_qty` |
 
+`xi_start_at_ns` (any policy, UNIX nanoseconds) is the earliest time to trade, for a
+parent submitted before its session opens. The policy is not asked until that time has
+passed **and** a quote from that time or later has arrived, so the parent cannot trade on
+the previous session's last price or on a pre-market quote. Schedules and `pov` volume
+are measured from it. **Without it a parent starts at once on the latest quote, however
+old**, so set it whenever you submit outside trading hours.
+
 Options for every policy except `slice`:
 
 | Parameter | Meaning | Default |

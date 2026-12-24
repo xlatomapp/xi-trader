@@ -12,11 +12,11 @@ status: current
 
 ## Current state
 
-M0, M1, M2 and M3 complete and squash-merged (eb4ee719, f18261bc, 61d3fdda, d777e191). M4 and M6 deferred by user decision. M5 exit criterion passes locally on branch m5/execution-policies; CI confirmation and squash merge pending. Original vendor unchanged. No live readiness.
+M0, M1, M2, M3 and M5 complete and squash-merged (eb4ee719, f18261bc, 61d3fdda, d777e191, bc2eb424). M4 and M6 deferred by user decision. M5.1 passes locally on m5.1/reference-strategy; CI confirmation and squash merge pending. Original vendor unchanged. No live readiness.
 
 ## Current milestone
 
-MILESTONE-0006 (M5) advanced execution algorithms: verifying.
+MILESTONE-0018 (M5.1) reference strategy and look-ahead controls: verifying.
 
 ## Recently completed
 
@@ -44,7 +44,7 @@ Development smoke baseline only.
 
 ## Risks
 
-Xi parents submitted between sessions can trade on the last quote of the previous session; fix planned in MILESTONE-0018.
+Xi parents submitted between sessions without `xi_start_at_ns` can trade on the last quote of the previous session.
 
 Full regression and distribution compliance deferred.
 
@@ -55,8 +55,8 @@ Full regression and distribution compliance deferred.
 3. MILESTONE-0003 (completed)
 4. MILESTONE-0004 (completed)
 5. MILESTONE-0005 (deferred)
-6. MILESTONE-0006 (verifying)
-7. MILESTONE-0018 (proposed, next after M5)
+6. MILESTONE-0006 (completed)
+7. MILESTONE-0018 (verifying)
 8. MILESTONE-0007 (deferred)
 9. MILESTONE-0008 (proposed)
 10. MILESTONE-0009 (proposed)
@@ -71,4 +71,4 @@ Full regression and distribution compliance deferred.
 
 ## Next deterministic step
 
-Confirm M5 in CI and squash merge, then MILESTONE-0018 (reference strategy and look-ahead controls).
+Confirm M5.1 in CI and squash merge it, then MILESTONE-0008 (M7).

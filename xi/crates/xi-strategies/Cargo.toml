@@ -1,0 +1,21 @@
+[package]
+name = "xi-strategies"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nautilus-backtest.workspace = true
+nautilus-common.workspace = true
+nautilus-core.workspace = true
+nautilus-execution.workspace = true
+nautilus-trading.workspace = true
+xi-engine.workspace = true
+xi-model.workspace = true
+anyhow.workspace = true
+indexmap.workspace = true
+log.workspace = true
+rust_decimal.workspace = true
+ustr.workspace = true

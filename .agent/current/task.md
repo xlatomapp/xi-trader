@@ -12,6 +12,6 @@ milestone_id: MILESTONE-0001
 
 # Current Task
 
-M5 advanced execution algorithms (MILESTONE-0006, ADR-0003): child policies, repricing,
-decision records and TWAP, VWAP, POV and adaptive scheduling. Local validation passed;
-CI confirmation and squash merge pending. See docs/PARENT_EXECUTION.md.
+M5.1 reference strategy and look-ahead controls (MILESTONE-0018): `xi_start_at_ns`, the
+`xi-strategies` crate and its tests. Local validation passed; CI confirmation and squash
+merge pending. See docs/REFERENCE_STRATEGY.md.

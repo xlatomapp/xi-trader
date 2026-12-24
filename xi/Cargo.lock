@@ -1758,6 +1758,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "xi-strategies"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "indexmap",
+ "log",
+ "nautilus-backtest",
+ "nautilus-common",
+ "nautilus-core",
+ "nautilus-execution",
+ "nautilus-trading",
+ "rust_decimal",
+ "ustr",
+ "xi-engine",
+ "xi-model",
+]
+
+[[package]]
 name = "xi-trader"
 version = "0.1.0"
 dependencies = [

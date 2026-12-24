@@ -6,7 +6,7 @@ project_owned: true
 record_contract: roadmap
 record_schema_version: 1
 status: current
-current_milestone: MILESTONE-0004
+current_milestone: MILESTONE-0018
 ---
 
 # Project Roadmap
@@ -162,7 +162,7 @@ MILESTONE-0006
 
 ### MILESTONE-0006 — M5 — Advanced execution algorithms
 
-- **Status:** verifying (local pass; CI confirmation and merge pending)
+- **Status:** completed (CI run 51575164276; squash-merged at bc2eb424)
 - **Outcome:** Usable institutional execution policies.
 - **Why now:** Deliver differentiated functionality after required preceding capabilities; reuse inherited components.
 - **Depends on:** MILESTONE-0004 (M4 deferred)
@@ -181,7 +181,7 @@ No speculative rewrite of inherited functionality; no unrelated infrastructure e
 
 #### Evidence
 
-Local validation 2026-12-22 passed (MILESTONE-0006, ADR-0003, docs/PARENT_EXECUTION.md). CI run pending.
+Local validation 2026-12-22 passed (MILESTONE-0006, ADR-0003, docs/PARENT_EXECUTION.md). CI run 51575164276 passed.
 
 #### Next milestone
 
@@ -189,7 +189,7 @@ MILESTONE-0018 (MILESTONE-0007 deferred)
 
 ### MILESTONE-0018 — M5.1 — Reference strategy and look-ahead controls
 
-- **Status:** proposed
+- **Status:** verifying (local pass; CI confirmation and merge pending)
 - **Outcome:** A TQQQ/SQQQ Markov state rotation strategy runs through Xi parents with enforced look-ahead controls.
 - **Why now:** Exercise the parent and policy work with a realistic strategy before extending execution further.
 - **Depends on:** MILESTONE-0006
@@ -204,14 +204,14 @@ No profitability claim; no live trading; no Python parent submission.
 
 #### Exit criteria
 
-- [ ] EC-001: Deterministic rotation backtest with ledger, fills and positions in agreement.
-- [ ] EC-002: Look-ahead rules tested; removing each control fails a test.
-- [ ] EC-003: Xi parents submitted before the open wait for a quote from after it.
-- [ ] EC-004: Data assumptions and limitations documented.
+- [x] EC-001: Deterministic rotation backtest with ledger, fills and positions in agreement.
+- [x] EC-002: Look-ahead rules tested; removing each control fails a test.
+- [x] EC-003: Xi parents submitted before the open wait for a quote from after it.
+- [x] EC-004: Data assumptions and limitations documented.
 
 #### Evidence
 
-Pending implementation and acceptance.
+Local validation 2026-12-24 passed (MILESTONE-0018, docs/REFERENCE_STRATEGY.md). CI run pending.
 
 #### Next milestone
 

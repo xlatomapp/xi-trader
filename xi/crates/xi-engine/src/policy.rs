@@ -192,7 +192,9 @@ impl PolicyParams {
     ///
     /// Returns `XI_UNKNOWN_PARAMETER`.
     pub fn allow(&self, keys: &[&str]) -> Result<(), &'static str> {
-        let known = |k: &str| keys.contains(&k) || k == "xi_policy" || k == "xi_interval_secs";
+        let known = |k: &str| {
+            keys.contains(&k) || matches!(k, "xi_policy" | "xi_interval_secs" | "xi_start_at_ns")
+        };
         if self.values.keys().any(|k| k.starts_with("xi_") && !known(k)) {
             return Err("XI_UNKNOWN_PARAMETER");
         }
