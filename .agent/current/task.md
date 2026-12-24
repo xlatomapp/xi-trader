@@ -12,8 +12,6 @@ milestone_id: MILESTONE-0001
 
 # Current Task
 
-M3 institutional parent-child execution (MILESTONE-0004). Xi parent ledger hosted in a
-native execution algorithm (ADR-0002) with child intents, published parent reports,
-fill-bust handling, replay and restart recovery from the native cache. Local
-validation passed; CI confirmation and squash merge pending. See
-docs/PARENT_EXECUTION.md and the 2026-12-19 M3 journal entry.
+M5 advanced execution algorithms (MILESTONE-0006, ADR-0003): child policies, repricing,
+decision records and TWAP, VWAP, POV and adaptive scheduling. Local validation passed;
+CI confirmation and squash merge pending. See docs/PARENT_EXECUTION.md.
